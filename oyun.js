@@ -878,27 +878,37 @@ const IK = {
   ileri: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
   kapat: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
 };
+const STAT_IK = {
+  saglik: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 16 12 21 12 21z"/></svg>',
+  mutluluk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14.5c2 2.4 6 2.4 8 0M9 9.5v.5M15 9.5v.5"/></svg>',
+  zeka: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 19h6v1.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 20.5z"/></svg>',
+  gorunus: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.2 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>',
+};
 let cizilen = -1;
 function ciz(kaydir) {
   if (!S) return;
   sahneCiz();
   $("ad").textContent = `${S.ad} ${S.soyad}`;
-  $("yas").textContent = S.olu ? `${S.dogum}–${S.olumYil}` : `${S.yas} yaşında · ${S.dogum + S.yas}`;
-  $("durum").textContent = `${durumMetni()} · ${S.sehir}`;
+  $("yas").textContent = S.olu ? `${S.dogum}–${S.olumYil} · ${S.sehir}` : `${S.dogum + S.yas} · ${S.sehir}`;
+  $("durum").textContent = durumMetni();
+  $("yasR").querySelector("b").textContent = S.yas;
+  $("yasR").querySelector("span").textContent = S.olu ? "yaşadı" : "yaş";
+  $("yasR").classList.toggle("olu", S.olu);
   $("para").textContent = tl(S.para);
   $("para").classList.toggle("eksi", S.para < 0);
-  $("statlar").innerHTML = Object.keys(STATAD).map((k) => `<div class="stat ${k}"><span>${STATAD[k]}</span>${bar(S.st[k])}<b>${S.st[k]}</b></div>`).join("");
+  $("statlar").innerHTML = Object.keys(STATAD).map((k) => `<div class="stat ${k}${S.st[k] < 25 ? " dusuk" : ""}" role="meter" aria-label="${STATAD[k]}" aria-valuenow="${S.st[k]}" aria-valuemin="0" aria-valuemax="100"><div class="halka" style="--v:${S.st[k]}"><b>${S.st[k]}</b></div><span>${STAT_IK[k]}${STATAD[k]}</span></div>`).join("");
   // günlük
   const log = S.log.slice(-700);
   let h = "", acik = false;
   for (const e of log) {
-    if (e.t === "baslik") { if (acik) h += "</section>"; h += `<section class="yil"><h3>${e.y === 0 ? "Doğum" : e.y + " yaş"}<small>${esc(e.m)}</small></h3>`; acik = true; continue; }
+    if (e.t === "baslik") { if (acik) h += "</section>"; h += `<section class="yil"><h3><span class="pil">${e.y === 0 ? "Doğum" : e.y + " yaş"}</span><small>${esc(e.m)}</small></h3>`; acik = true; continue; }
     if (!acik) { h += '<section class="yil">'; acik = true; }
     h += `<p class="${e.t}">${esc(e.m)}</p>`;
   }
   if (acik) h += "</section>";
   const g = $("gunluk");
   g.innerHTML = h;
+  g.lastElementChild?.classList.add("simdi");
   if (kaydir || cizilen !== S.log.length) g.scrollTop = g.scrollHeight;
   cizilen = S.log.length;
   $("btnYas").classList.toggle("olu", S.olu);
@@ -1301,6 +1311,11 @@ function girisAc(yeniForm) {
   el.hidden = false;
   const kayitli = yukle(KAYIT, null);
   const devamVar = kayitli && !kayitli.olu;
+  const aile = $("giris-aile");
+  if (!aile.children.length) {
+    const kisiler = [[sec(["E", "K"]), 34], [sec(["E", "K"]), 7], [sec(["E", "K"]), 74]];
+    aile.innerHTML = kisiler.map(([c, y]) => `<div>${avatar(gorunusUret(c), y, c, { mutluluk: 90, bg: false, kirp: false })}</div>`).join("");
+  }
   if (yeniForm) return formAc();
   $("giris-ic").innerHTML = `
     <h1>Ömür</h1>
