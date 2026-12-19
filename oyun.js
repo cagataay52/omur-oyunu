@@ -845,11 +845,11 @@ function avatar(g, yas, cins, o = {}) {
   else yaka = `<path d="M41,${gy + 0.5} Q50,${gy + 10} 59,${gy + 0.5}" stroke="rgba(255,255,255,.55)" stroke-width="2.6" fill="none"/>`;
   const govde = `<path d="${govdeD}" fill="${renk}"/><path d="${govdeD}" fill="url(#${id}k)"/><path d="M42,${gy} Q50,${gy + 7} 58,${gy}" fill="${ten}" opacity="${ortu ? 0 : 1}"/>${yaka}`;
   const boyun = `<rect x="44" y="${cy + ry - 6}" width="12" height="13" rx="5" fill="${ten}"/><rect x="44" y="${cy + ry - 6}" width="12" height="7" fill="rgba(80,40,20,.14)"/>`;
-  const bg = o.bg === false ? "" : `<circle cx="50" cy="50" r="50" fill="${o.bg || "#e7f4f3"}"/><circle cx="50" cy="50" r="50" fill="url(#${id}b)"/>`;
+  const bg = o.bg === false ? "" : `<circle cx="50" cy="50" r="50" fill="${o.bg || "#27305e"}"/><circle cx="50" cy="50" r="50" fill="url(#${id}b)"/>`;
   const parilti = !ortu && !bebek && !(cins === "E" && (g.tip === 2 || (yas >= 52 && g.tip === 0))) && !(cins === "K" && g.tip === 3)
     ? `<path d="M${50 - rx * 0.62},${ust + 7} Q${50 - rx * 0.15},${ust + 0.6} ${50 + rx * 0.32},${ust + 2.6}" stroke="#fff" stroke-opacity="${yas >= 55 ? 0.35 : 0.24}" stroke-width="2.4" fill="none" stroke-linecap="round"/>` : "";
   const defs = `<defs><clipPath id="${id}"><circle cx="50" cy="50" r="50"/></clipPath>
-    <radialGradient id="${id}b" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="${id}b" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#9fb4ff" stop-opacity=".35"/><stop offset="1" stop-color="#9fb4ff" stop-opacity="0"/></radialGradient>
     <linearGradient id="${id}k" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".72" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
     <radialGradient id="${id}y" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a2a10" stop-opacity=".16"/></radialGradient></defs>`;
   const yuz = `<ellipse cx="50" cy="${cy}" rx="${rx}" ry="${ry}" fill="${ten}"/><ellipse cx="50" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${id}y)"/>`;
@@ -860,54 +860,17 @@ function petAvatar(p) {
   if (p.tur === "kopek") return `<svg viewBox="0 0 100 100" class="av" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#f3ead9"/><ellipse cx="28" cy="46" rx="10" ry="20" fill="${renk}" opacity=".8" transform="rotate(18 28 46)"/><ellipse cx="72" cy="46" rx="10" ry="20" fill="${renk}" opacity=".8" transform="rotate(-18 72 46)"/><ellipse cx="50" cy="54" rx="24" ry="24" fill="${renk}"/><ellipse cx="50" cy="66" rx="12" ry="9" fill="#f6efe3"/><circle cx="41" cy="50" r="3" fill="#222"/><circle cx="59" cy="50" r="3" fill="#222"/><ellipse cx="50" cy="62" rx="4.5" ry="3.4" fill="#222"/></svg>`;
   return `<svg viewBox="0 0 100 100" class="av" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#f3ead9"/><path d="M28,44 L32,18 L48,34 Z M72,44 L68,18 L52,34 Z" fill="${renk}"/><ellipse cx="50" cy="56" rx="25" ry="22" fill="${renk}"/><ellipse cx="41" cy="52" rx="3" ry="4" fill="#3f6b2a"/><ellipse cx="59" cy="52" rx="3" ry="4" fill="#3f6b2a"/><path d="M47,60 L53,60 L50,63 Z" fill="#e58a8a"/><path d="M30,62 L18,60 M30,66 L19,68 M70,62 L82,60 M70,66 L81,68" stroke="#7a6a5a" stroke-width="1"/></svg>`;
 }
-function kisiAvatar(p) { return p.tip === "pet" ? petAvatar(p) : avatar(p.gor, p.yas, p.cins, { olu: !p.canli, bg: p.canli ? "#e7f4f3" : "#e4e2de" }); }
+function kisiAvatar(p) { return p.tip === "pet" ? petAvatar(p) : avatar(p.gor, p.yas, p.cins, { olu: !p.canli, bg: p.canli ? "#27305e" : "#2a2e3d" }); }
 
-/* gökyüzü: ömür bir gün gibi; bebeklik şafak, yaşlılık gün batımı */
-const GOK = [
-  { t: 0, ust: "#86bfe3", alt: "#ffd8ae", gunes: "#ffd36b" },
-  { t: 0.18, ust: "#4aa3db", alt: "#bfe4f4", gunes: "#fff1b8" },
-  { t: 0.5, ust: "#3d97d3", alt: "#cdebf5", gunes: "#fff6cf" },
-  { t: 0.72, ust: "#6f8fcf", alt: "#f6d39a", gunes: "#ffc96a" },
-  { t: 0.9, ust: "#59488c", alt: "#f39a68", gunes: "#ff8a4c" },
-  { t: 1, ust: "#2f2d63", alt: "#d9725a", gunes: "#ff6b45" },
-];
-function renkKaris(a, b, t) {
-  const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-  const x = p(a), y = p(b);
-  return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("");
-}
+/* portre: ruh hâline göre renk değiştiren halkanın içinde avatar */
 function sahneCiz() {
   const el = $("sahne");
-  const t = Math.min(1, S.yas / 90);
-  let a = GOK[0], b = GOK[GOK.length - 1];
-  for (let i = 0; i < GOK.length - 1; i++) if (t >= GOK[i].t && t <= GOK[i + 1].t) { a = GOK[i]; b = GOK[i + 1]; break; }
-  const k = (t - a.t) / Math.max(0.0001, b.t - a.t);
-  const gece = S.olu;
-  const ust = gece ? "#0f1736" : renkKaris(a.ust, b.ust, k), alt = gece ? "#33407a" : renkKaris(a.alt, b.alt, k);
-  const gunes = gece ? "#f3f1e4" : renkKaris(a.gunes, b.gunes, k);
-  const gx = 40 + t * 320, gy = 150 - Math.sin(Math.PI * Math.max(0.04, t)) * 105;
-  el.querySelector("#gk1").setAttribute("stop-color", ust);
-  el.querySelector("#gk2").setAttribute("stop-color", alt);
-  const g = el.querySelector("#gunes");
-  g.setAttribute("cx", gece ? 300 : gx); g.setAttribute("cy", gece ? 46 : gy); g.setAttribute("fill", gunes);
-  el.querySelector("#hale").setAttribute("cx", gece ? 300 : gx); el.querySelector("#hale").setAttribute("cy", gece ? 46 : gy);
-  el.querySelector("#hale").setAttribute("fill", gunes);
-  el.querySelector("#yildiz").style.opacity = gece ? 1 : 0;
-  el.querySelector("#karanlik").setAttribute("opacity", gece ? 0.45 : t > 0.85 ? (t - 0.85) * 1.6 : 0);
-  // uzak siluet, tepe ve deniz gökyüzünün rengini alır: gün batımında morarır
-  // geniş/uzun kaplarda siluet kırpılmasın: görünüm kutusunu yukarı, gökyüzüne doğru uzat
-  const svg = el.querySelector("svg"), en = el.clientWidth, boy = el.clientHeight;
-  if (svg && en && boy) { const h = Math.max(200, Math.round((400 * boy) / en)); svg.setAttribute("viewBox", `0 ${200 - h} 400 ${h}`); }
-  el.querySelector("#gokust")?.setAttribute("fill", ust);
-  const boya = (id, renk) => el.querySelector(id)?.setAttribute("fill", renk);
-  boya("#uzak", gece ? "#1b2350" : renkKaris(alt, "#3f7790", 0.62));
-  boya("#tepe", gece ? "#222c5a" : renkKaris(alt, "#7cb9b3", 0.6));
-  boya("#deniz", gece ? "#18204a" : renkKaris(ust, "#2b8aa6", 0.55));
-  const isik = el.querySelector("#isik");
-  if (isik) isik.setAttribute("opacity", gece ? 0.9 : t > 0.8 ? Math.min(0.9, (t - 0.8) * 5) : 0);
-  const kus = el.querySelector("#kuslar");
-  if (kus) kus.style.opacity = gece ? 0 : 0.7;
-  $("kahraman").innerHTML = avatar(S.gor, S.yas, S.cins, { mutluluk: S.st.mutluluk, olu: S.olu, bg: false, kirp: false });
+  if (!el || !S) return;
+  const m = S.st.mutluluk;
+  el.dataset.ruh = S.olu ? "olu" : m >= 70 ? "iyi" : m >= 35 ? "orta" : "kotu";
+  $("kahraman").innerHTML = avatar(S.gor, S.yas, S.cins, { mutluluk: m, olu: S.olu, bg: "#27305e" });
+  const ob = $("omurBar");
+  if (ob) ob.style.width = Math.min(100, Math.round((S.yas / 85) * 100)) + "%";
 }
 
 /* ================= Ana ekran ================= */
@@ -934,12 +897,12 @@ function ciz(kaydir) {
   $("yasR").classList.toggle("olu", S.olu);
   $("para").textContent = tl(S.para);
   $("para").classList.toggle("eksi", S.para < 0);
-  $("statlar").innerHTML = Object.keys(STATAD).map((k) => `<div class="stat ${k}${S.st[k] < 25 ? " dusuk" : ""}" role="meter" aria-label="${STATAD[k]}" aria-valuenow="${S.st[k]}" aria-valuemin="0" aria-valuemax="100"><div class="halka" style="--v:${S.st[k]}"><b>${S.st[k]}</b></div><span>${STAT_IK[k]}${STATAD[k]}</span></div>`).join("");
+  $("statlar").innerHTML = Object.keys(STATAD).map((k) => `<div class="stat ${k}${S.st[k] < 25 ? " dusuk" : ""}" role="meter" aria-label="${STATAD[k]}" aria-valuenow="${S.st[k]}" aria-valuemin="0" aria-valuemax="100"><span class="st-ust">${STAT_IK[k]}<b>${S.st[k]}</b></span><span class="st-ad">${STATAD[k]}</span><i class="cubuk"><i style="width:${S.st[k]}%"></i></i></div>`).join("");
   // günlük
   const log = S.log.slice(-700);
   let h = "", acik = false;
   for (const e of log) {
-    if (e.t === "baslik") { if (acik) h += "</section>"; h += `<section class="yil"><h3><span class="pil">${e.y === 0 ? "Doğum" : e.y + " yaş"}</span><small>${esc(e.m)}</small></h3>`; acik = true; continue; }
+    if (e.t === "baslik") { if (acik) h += "</section>"; h += `<section class="yil"><h3><span class="pil">${e.y === 0 ? "<b>0</b>doğum" : `<b>${e.y}</b>yaş`}</span><small>${esc(e.m)}</small></h3>`; acik = true; continue; }
     if (!acik) { h += '<section class="yil">'; acik = true; }
     h += `<p class="${e.t}">${esc(e.m)}</p>`;
   }
@@ -1296,7 +1259,7 @@ function olumEkrani() {
     ["Hedefler", (S.hedefler || []).map((h) => (h.tamam ? "✓ " : "✗ ") + ((HEDEFLER.find((x) => x.id === h.id) || {}).ad || "")).join(" · ") || "—"],
   ];
   el.innerHTML = `<div class="tas">
-    <div class="tas-av">${avatar(S.gor, S.yas, S.cins, { olu: true, bg: "#d9d6cf" })}</div>
+    <div class="tas-av">${avatar(S.gor, S.yas, S.cins, { olu: true, bg: "#2a2e3d" })}</div>
     <h2>${esc(S.ad)} ${esc(S.soyad)}</h2><p class="tarih">${S.dogum} – ${S.olumYil}</p>
     <p class="soz">“${esc(S.soz || "")}”</p>
     <p class="neden">${S.yas} yaşında, ${esc(S.olumSebep.startsWith("uykusunda") ? S.olumSebep : S.olumSebep + " nedeniyle")} aramızdan ayrıldı.</p>
@@ -1365,7 +1328,7 @@ function girisAc(yeniForm) {
   const aile = $("giris-aile");
   if (!aile.children.length) {
     const kisiler = [[sec(["E", "K"]), 34], [sec(["E", "K"]), 7], [sec(["E", "K"]), 74]];
-    aile.innerHTML = kisiler.map(([c, y]) => `<div>${avatar(gorunusUret(c), y, c, { mutluluk: 90, bg: false, kirp: false })}</div>`).join("");
+    aile.innerHTML = kisiler.map(([c, y], i) => `<div>${avatar(gorunusUret(c), y, c, { mutluluk: 90, bg: ["#3a2f7d", "#1d4f7a", "#5b2a6e"][i] })}</div>`).join("");
   }
   if (yeniForm) return formAc();
   $("giris-ic").innerHTML = `
@@ -1410,7 +1373,7 @@ function formAc() {
 function mezarAc() {
   const mz = yukle(MEZAR, []);
   $("giris-ic").innerHTML = `<h1 class="kucuk">Mezarlık</h1>
-    ${mz.length ? `<div class="mezarlar">${mz.map((m) => `<div class="mezar"><span class="mini">${avatar(m.gor, m.yas, m.cins, { olu: true, bg: "#d9d6cf" })}</span><div><b>${esc(m.ad)} ${esc(m.soyad)}</b><small>${m.dogum}–${m.olum} · ${m.yas} yaşında · ${esc(m.sebep)}</small><small>${esc(m.meslek)} · ${tl(m.servet)}${m.nesil > 1 ? ` · ${m.nesil}. kuşak` : ""}</small></div></div>`).join("")}</div>` : '<p class="alt">Henüz kimse burada yatmıyor. Uzun ömürler!</p>'}
+    ${mz.length ? `<div class="mezarlar">${mz.map((m) => `<div class="mezar"><span class="mini">${avatar(m.gor, m.yas, m.cins, { olu: true, bg: "#2a2e3d" })}</span><div><b>${esc(m.ad)} ${esc(m.soyad)}</b><small>${m.dogum}–${m.olum} · ${m.yas} yaşında · ${esc(m.sebep)}</small><small>${esc(m.meslek)} · ${tl(m.servet)}${m.nesil > 1 ? ` · ${m.nesil}. kuşak` : ""}</small></div></div>`).join("")}</div>` : '<p class="alt">Henüz kimse burada yatmıyor. Uzun ömürler!</p>'}
     <button class="btn" data-a="${act(() => girisAc())}">Geri</button>`;
 }
 function rozetAc() {

@@ -94,7 +94,7 @@ const SIMGE_KURAL = [
   ["liste", "turk", ["özet", "hayat"]],
   ["kalkan", "yesil", ["sigorta", "bedelli"]],
 ];
-const SIMGE_RENK = { turk: "#12a198", nar: "#ec3d57", altin: "#d99208", mavi: "#2f86e0", mor: "#a25ad9", yesil: "#2c9b5d", kahve: "#a0632b", gri: "#6b7a7d" };
+const SIMGE_RENK = { turk: "#2dd4bf", nar: "#ff5c7a", altin: "#fbbf24", mavi: "#60a5fa", mor: "#a78bfa", yesil: "#4ade80", kahve: "#fb923c", gri: "#94a3b8" };
 const SIMGE_YEDEK = ["turk", "mavi", "mor", "altin", "yesil", "nar"];
 
 function satirSimgesi(baslik) {
@@ -109,10 +109,3 @@ function satirSimgesi(baslik) {
   }
   return `<i class="st-i" style="--c:${SIMGE_RENK[renk]}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${SIMGE[ad]}</svg></i>`;
 }
-
-/* pencere boyutu değişince sahnenin görünüm kutusunu yeniden hesapla */
-let sahneZaman = 0;
-addEventListener("resize", () => {
-  clearTimeout(sahneZaman);
-  sahneZaman = setTimeout(() => { if (typeof S !== "undefined" && S && !$("oyun").hidden) sahneCiz(); }, 120);
-});
