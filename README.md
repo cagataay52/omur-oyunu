@@ -30,6 +30,13 @@ Tarayıcıda çalışan, Türkiye'de geçen ve yıl yıl ilerleyen bir hayat sim
 - **Lüks alışveriş:** saat, pırlanta, tablo, sürat teknesi, yat, özel jet.
 - **Dünya turu:** pasaport çıkar, 14 ülkeyi gez; yolda bavul kaybı ya da tatil aşkı.
 - **Tavla:** zar atarak üç el kazanan alır; istersen bahisle.
+- **Kişilik:** her karakter iki mizaç özelliğiyle doğar (hırslı, tembel, sosyal, tutumlu, savurgan, sportif,
+  şanslı, cömert, romantik); terfiyi, giderleri, arkadaşlığı ve şansı etkiler.
+- **Borsa:** yedi kurgusal şirketin hissesini al sat; her yıl fiyatlar değişir, arada büyük haberler gelir.
+- **Yurt dışına göç:** Berlin, Amsterdam, Londra, Toronto, New York, Dubai ya da Bakü. Maaşlar ve yaşam pahalı,
+  memleket özlemi var; bayramda eve dönüş, vatandaşlık, yurt dışından iş teklifi olayları.
+- **Soy ağacı:** atalar, anne baba, kardeşler, eş, çocuklar ve torunlar kuşak kuşak.
+- **Mini oyunlar:** deneme sınavı (matematik ve genel kültür soruları notunu yükseltir), penaltı atışları.
 - **Ses efektleri:** menüden açılıp kapatılabilir.
 - **Sağlık:** hastalıklar, devlet ya da özel hastanede tedavi, check-up, psikolog, spor, diyet.
 - **Yasa dışı yollar:** yakalanırsan cezaevi; içeride spor, kitap, kavga ya da firar.
@@ -47,6 +54,7 @@ Kayıt tarayıcının yerel deposunda tutulur.
 - `olaylar.js` — yıllık rastgele olaylar
 - `oyun.js` — oyun motoru ve arayüz
 - `ozellik.js` — banka, yetenek ve hobiler, hayat hedefleri, ses
-- `yasam.js` — sosyal medya, siyaset, lüks alışveriş, dünya turu, tavla; oyunu başlatır
+- `yasam.js` — sosyal medya, siyaset, lüks alışveriş, dünya turu, tavla
+- `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır
 
 Bir oyundur; kişiler, kurumlar ve olaylar kurgudur.

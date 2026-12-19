@@ -98,6 +98,7 @@ function bankadanKarsila() {
     S[k] -= n; para(n);
     kayit(`Açığını kapatmak için ${k === "mevduat" ? "mevduatından" : "borsa fonundan"} ${tl(n)} çektin.`, "para");
   }
+  hisseKarsila();
 }
 function bankaSayfasi() {
   const nakit = Math.max(0, S.para);
@@ -110,6 +111,7 @@ function bankaSayfasi() {
   if (S.yas < 18) return { b: "Banka", h: h + '<p class="not">Banka hesabı açmak için 18 yaşını beklemelisin.</p>' };
   h += `<p class="not">Mevduat her yıl güvenli bir faiz getirir. Borsa fonu ortalamada daha çok kazandırır ama bazı yıllar sert düşer.</p>`;
   h += bolum("Vadeli mevduat", [yatir(0.5, "Nakdin yarısını yatır"), yatir(1, "Nakdin tamamını yatır"), S.mevduat > 0 ? cek(0.5, "Yarısını çek") : "", S.mevduat > 0 ? cek(1, "Hepsini çek") : ""].join(""));
+  h += bolum("Hisse senetleri", satir({ a: "Borsada hisse al ya da sat", d: `Portföyün ${tl(borsaDeger())}`, f: () => sayfaAc(borsaSayfasi) }));
   h += bolum("Borsa fonu", [fonAl(fx(10000), "Küçük bir miktar al"), fonAl(fx(100000), "Orta miktar al"), fonAl(Math.round(nakit / 2), "Nakdin yarısıyla al"),
     S.fon > 0 ? satir({ a: "Fonun hepsini sat", r: tl(S.fon), f: () => yap(() => { const n = S.fon; S.fon = 0; para(n); return `Fonunu sattın: ${tl(n)} hesabına geçti.`; }) }) : ""].join(""));
   const kr = S.krediler.map((k) => { const kalan = Math.round(krediKalan(k)); return satir({ a: k.ad, d: `Yıllık taksit ${tl(k.taksit * S.fiyat)} · ${k.n} yıl kaldı`, r: tl(kalan), kapali: S.para < kalan ? "Kapatmak için nakdin yetmiyor" : null, f: () => sor({ b: "Erken kapama", m: `${k.ad} borcunu ${tl(kalan)} ödeyerek kapatmak ister misin?`, s: [{ a: "Kapat", f: () => { if (S.para < kalan) return "Nakdin yetmiyor."; para(-kalan); S.krediler = S.krediler.filter((x) => x !== k); return { m: `${k.ad} borcunu kapattın.`, t: "iyi" }; } }, { a: "Vazgeç" }] }) }); });
@@ -204,6 +206,8 @@ const HEDEFLER = [
   { id: "gezgin", ad: "Beş farklı ülke gez", k: () => (S.ulkeler || []).length >= 5 },
   { id: "baskan", ad: "Belediye başkanı ol", k: () => (S.bayrak.makam || 0) >= 3 },
   { id: "fenomen", ad: "100 bin takipçiye ulaş", k: () => S.takipci >= 1e5 },
+  { id: "gurbet", ad: "Bir süre yurt dışında yaşa", k: () => !!S.bayrak.gurbet },
+  { id: "portfoy", ad: "Hisse portföyünü 5 milyon TL'ye çıkar", k: () => borsaDeger() / S.fiyat >= 5e6 },
   { id: "yat", ad: "Bir yat ya da tekne sahibi ol", k: () => S.varlik.some((v) => v.tur === "yat" || v.tur === "tekne") },
   { id: "usta", ad: "Bir hobide ustalaş", k: () => Object.values(S.hobi || {}).some((v) => v >= 80) },
   { id: "roman", ad: "Bir roman yayımlat", k: () => !!S.bayrak.roman },

@@ -319,3 +319,29 @@ h1, h2, h3 { font-family: var(--baslik); font-weight: 800; }
 .zar i { width: 7px; height: 7px; border-radius: 50%; }
 .zar i.n { background: #1c1c1c; }
 @keyframes zar { from { transform: rotate(-90deg) scale(0.6); } }
+
+/* borsa */
+.satir.yukselen .st-r { color: light-dark(#0a7069, #4fd6cd); }
+.satir.dusen .st-r { color: var(--nar); }
+
+/* penaltı */
+.penalti { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 4px 10px; margin: 0 22px 18px; padding: 16px 14px 12px; border-radius: 20px; color: #fff; text-align: center; background: repeating-linear-gradient(90deg, #2f9a4a 0 28px, #2a8c43 28px 56px); box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.8), 0 4px 0 var(--golge); }
+.penalti span { font-weight: 800; }
+.penalti b { font: 800 30px/1 var(--baslik); }
+.penalti small { grid-column: 1 / -1; font-weight: 800; opacity: 0.9; }
+
+/* soy ağacı */
+.agac { display: flex; flex-direction: column; gap: 4px; }
+.agac-kat { position: relative; padding-left: 22px; }
+.agac-kat::before { content: ""; position: absolute; left: 7px; top: 0; bottom: -4px; width: 3px; border-radius: 3px; background: var(--cizgi); }
+.agac-kat:last-child::before { bottom: 50%; }
+.agac-kat h3 { position: relative; margin: 14px 4px 8px; }
+.agac-kat h3::before { content: ""; position: absolute; left: -21px; top: 50%; width: 11px; height: 11px; margin-top: -6px; border-radius: 50%; background: var(--turk); box-shadow: 0 0 0 3px var(--zem); }
+.agac-sira { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.agac-kisi { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; background: var(--kart); box-shadow: 0 3px 0 var(--golge); }
+.agac-kisi > div { display: flex; flex-direction: column; }
+.agac-kisi b { font-weight: 800; line-height: 1.2; }
+.agac-kisi small { font-size: 13px; color: var(--muted); font-weight: 700; }
+.agac-kisi.olu { opacity: 0.75; }
+.agac-kisi.sen { box-shadow: 0 0 0 3px var(--turk), 0 4px 0 var(--turk3); }
+.mini.torun { display: grid; place-items: center; background: var(--altin); color: #3a2600; font: 800 18px var(--baslik); }

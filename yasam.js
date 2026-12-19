@@ -5,6 +5,7 @@ function yasamKur(s) {
   s.takipci = s.takipci || 0;
   s.ulkeler = s.ulkeler || [];
   if (s.siyaset === undefined) s.siyaset = null;
+  eklerKur(s);
   return s;
 }
 const binlik = (n) => (n >= 1e6 ? NF1.format(n / 1e6) + " milyon" : n >= 1e3 ? NF1.format(n / 1e3) + " bin" : NF.format(n));
@@ -101,7 +102,7 @@ function siyasetSayfasi() {
     if (i < sy.m || (i <= sy.m && sy.m >= 1)) continue;
     if (i > Math.max(sy.m, 0) + 2) continue;
     const secimVar = m.secim === "yerel" ? yerel : genel;
-    const neden = sy.aday != null ? "Bu yıl zaten adaysın" : !secimVar ? `Seçim ${sonrakiSecim(m.secim === "yerel" ? yerelSecimYili : genelSecimYili)} yılında` : S.yas < m.yas ? `En az ${m.yas} yaşında olmalısın` : S.para < fx(m.masraf) ? "Kampanya masrafına paran yetmiyor" : S.hapis ? "Cezaevindesin" : null;
+    const neden = S.gurbet ? "Yurt dışındayken aday olamazsın" : sy.aday != null ? "Bu yıl zaten adaysın" : !secimVar ? `Seçim ${sonrakiSecim(m.secim === "yerel" ? yerelSecimYili : genelSecimYili)} yılında` : S.yas < m.yas ? `En az ${m.yas} yaşında olmalısın` : S.para < fx(m.masraf) ? "Kampanya masrafına paran yetmiyor" : S.hapis ? "Cezaevindesin" : null;
     ad.push(satir({ a: `${m.ad} adayı ol`, d: `Kampanya masrafı ${tl(fx(m.masraf))} · ödenek aylık ${tl(fx(m.maas))}`, kapali: neden, f: () => yap(() => { if (neden) return neden; para(-fx(m.masraf)); sy.aday = i; return `${m.ad} adaylığını açıkladın. Seçim sonuçları yıl sonunda belli olacak.`; }) }));
   }
   if (sy.m === 4 || sy.m === 5) ad.push(satir({ a: "Genel başkanlığa aday ol", d: "Parti kongresinde yarış; popülerlik 70 üstü gerekir", kapali: sy.pop < 70 ? "Popülerliğin yetmiyor" : S.bu.kongre ? "Bu yıl kongreye girdin" : null, f: () => yap(() => { S.bu.kongre = 1; if (sans(0.15 + (sy.pop - 70) / 100)) { sy.m = 6; S.bayrak.makam = 6; rozetVer("genelbaskan"); st("mutluluk", 15); return { m: `Kongrede delegelerin çoğunluğunu aldın! Artık ${sy.parti} genel başkanısın.`, t: "iyi" }; } popEkle(-6); return "Kongrede kaybettin; parti içinde sana küsenler çoğaldı."; }) }));
@@ -238,7 +239,7 @@ function tavlaTur(t) {
   const puan = (z) => (z[0] === z[1] ? z[0] * 4 : z[0] + z[1]);
   let a = at(), b = at();
   // zekâ ve satranç ustalığı biraz şans tanır: kötü atışta bir kez daha at
-  if (puan(a) < 6 && sans(S.st.zeka / 400 + (S.hobi.satranc || 0) / 400)) a = at();
+  if (puan(a) < 6 && sans(S.st.zeka / 400 + (S.hobi.satranc || 0) / 400 + (kisilikVar("sansli") ? 0.3 : 0))) a = at();
   const pa = puan(a), pb = puan(b);
   let sonuc;
   if (pa > pb) { t.ben++; sonuc = a[0] === a[1] ? "Çift attın! Eli aldın." : "Eli sen aldın."; }
@@ -273,6 +274,7 @@ function yasamYili() {
   }
   siyasetYili();
   luksYili();
+  eklerYili();
 }
 
 /* ================= Olaylar ================= */
@@ -307,5 +309,3 @@ OLAYLAR.push(
   { id: "gezi-ozlem", w: 1, k: (s) => s.yas >= 25 && s.bayrak.pasaport && s.ulkeler.length === 0, f: () => "Pasaportun çekmecede duruyor; bir gün mutlaka bir yere gideceksin." },
 );
 
-/* ================= Başlat (bütün betikler yüklendikten sonra) ================= */
-window.claude?.hot?.ready ? window.claude.hot.ready(basla) : basla(window.claude?.hot?.data ?? {});

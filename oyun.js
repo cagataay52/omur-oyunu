@@ -90,7 +90,7 @@ function arkadasEkle() {
   const p = kisiEkle({ tip: "arkadas", yas, yakinlik: rnd(45, 70) });
   return p;
 }
-function sehirBul(ad) { return SEHIRLER.find((c) => c.ad === ad) || { ad, k: 0.8, e: 0.8 }; }
+function sehirBul(ad) { return SEHIRLER.find((c) => c.ad === ad) || (typeof GURBET !== "undefined" && GURBET.find((c) => c.ad === ad)) || { ad, k: 0.8, e: 0.8 }; }
 
 function yeniHayat(o = {}) {
   const cins = o.cins || sec(["E", "K"]);
@@ -136,7 +136,7 @@ function ek(ad, t) {
 
 /* ================= Hesaplar ================= */
 function netServet() {
-  return S.para + S.varlik.reduce((t, v) => t + v.deger * S.fiyat, 0) + S.altin * altinFiyat() + (S.mevduat || 0) + (S.fon || 0) - (S.krediler ? krediBorcu() : 0);
+  return S.para + S.varlik.reduce((t, v) => t + v.deger * S.fiyat, 0) + S.altin * altinFiyat() + (S.mevduat || 0) + (S.fon || 0) - (S.krediler ? krediBorcu() : 0) + borsaDeger();
 }
 const altinFiyat = () => Math.round(6000 * S.fiyat * S.altinR);
 function evSahibi() { return S.varlik.some((v) => v.tip === "ev"); }
@@ -502,7 +502,7 @@ function isYili() {
   i.maas *= 1 + rnd(-2, 5) / 100;
   if (i.yarim) return;
   if (i.id === "futbolcu" && S.yas >= 34) { kayit("Futbolu bıraktın. Jübilende tribünler adını haykırdı.", "iyi"); isBirak(); return; }
-  if (i.perf >= 72 && i.yil - (i.terfiYil || 0) >= 2 && i.sv < m.un.length - 1 && sans(0.5)) terfi(m);
+  if (i.perf >= (kisilikVar("hirsli") ? 60 : 72) && i.yil - (i.terfiYil || 0) >= 2 && i.sv < m.un.length - 1 && sans(0.5)) terfi(m);
   else if (i.perf < 18 && sans(0.55)) { kayit(`Performansın düşük olduğu için işten çıkarıldın (${i.kurum}).`, "kotu"); st("mutluluk", -12); isBirak(); }
 }
 function terfi(m) {
@@ -535,6 +535,7 @@ function uygunluk(m) {
   if (m.askerlik && S.askerlik === "yok") return "Askerliğini yapmış olmalısın";
   if (m.sabikasiz && S.sabika) return "Sabıka kaydın var";
   if (m.id === "akademisyen" && S.egitim < 6) return "Yüksek lisans gerekir";
+  if (S.gurbet && (m.kpss || m.kurum?.some((k) => /Başkanlığı|Emniyet|Bakanlığı|Belediye|Devlet/.test(k)))) return "Yurt dışında bu işe giremezsin";
   if (m.hobi && (S.hobi[m.hobi[0]] || 0) < m.hobi[1]) return `${YETENEKLER.find((y) => y.id === m.hobi[0]).ad[0].toLocaleUpperCase("tr") + YETENEKLER.find((y) => y.id === m.hobi[0]).ad.slice(1)} seviyen yetersiz (${HOBI_SEVIYE(m.hobi[1])} gerekir)`;
   return null;
 }
@@ -553,8 +554,9 @@ function basvur(m) {
   if (!sans(p)) { st("mutluluk", -3); return m.kpss ? `${m.ad} kadrosu için KPSS puanın yetmedi.` : `${m.ad} başvurun olumsuz sonuçlandı. \"Sizi arayacağız\" dediler, aramadılar.`; }
   if (S.is) { kayit(`${S.is.unvan} işinden ayrıldın.`); isBirak(); }
   S.is = { id: m.id, unvan: m.un ? m.un[0] : m.ad, kurum: m.kurum ? sec(m.kurum) : sec(["Köşe Kafe", "Semt Market", "Özel ders"]), sv: 0, maas: m.maas, perf: 50, yil: 0, yarim: !m.un };
+  if (S.gurbet && !S.is.yarim) { S.is.maas *= S.gurbet.gelirX; S.is.kurum = `${S.is.kurum} ${S.gurbet.ad}`; }
   st("mutluluk", 7);
-  return { m: `İşe alındın! Yeni işin: ${S.is.unvan}, ${S.is.kurum}. Aylık maaşın ${tl(fx(m.maas))}.`, t: "iyi" };
+  return { m: `İşe alındın! Yeni işin: ${S.is.unvan}, ${S.is.kurum}. Aylık maaşın ${tl(S.is.maas * S.fiyat)}.`, t: "iyi" };
 }
 
 /* ---------- Para ---------- */
@@ -589,7 +591,7 @@ function ekonomiYili() {
     let yasam = GIDER.yasam * 12 * f * (es ? 1.6 : 1);
     if (S.evde && ebeveyn) yasam *= S.yas <= 24 || ogrenci ? 0 : 0.35;
     else if (ogrenci) yasam *= ebeveyn ? 0.2 : 0.55;
-    gider += yasam;
+    gider += yasam * (S.gurbet ? S.gurbet.giderX : 1) * (kisilikVar("tutumlu") ? 0.88 : kisilikVar("savurgan") ? 1.12 : 1);
     if (!S.evde && !evSahibi() && !ogrenci) gider += GIDER.kira * sehirBul(S.sehir).k * 12 * f;
   }
   gider += canli("cocuk").filter((c) => c.yas < 18).length * GIDER.cocuk * 12 * f;
@@ -887,7 +889,7 @@ function ciz(kaydir) {
   if (!S) return;
   sahneCiz();
   $("ad").textContent = `${S.ad} ${S.soyad}`;
-  $("yas").textContent = S.olu ? `${S.dogum}–${S.olumYil} · ${S.sehir}` : `${S.dogum + S.yas} · ${S.sehir}`;
+  $("yas").textContent = S.olu ? `${S.dogum}–${S.olumYil} · ${yerAd()}` : `${S.dogum + S.yas} · ${yerAd()}`;
   $("durum").textContent = durumMetni();
   $("yasR").querySelector("b").textContent = S.yas;
   $("yasR").querySelector("span").textContent = S.olu ? "yaşadı" : "yaş";
@@ -933,6 +935,7 @@ function kariyerSayfasi() {
       satir({ a: "Ders çalış", d: "Notların ve zekân artar", f: () => yap(() => { const f = azal("ders"); if (!f) return "Bu yıl zaten çok çalıştın; kafan doldu."; o._ders = (o._ders || 0) + 1; o.notu = kis((o.notu || 50) + 4 * f); st("zeka", rnd(1, 2) * f); st("mutluluk", -1); return sec(["Kütüphanede saatlerce çalıştın.", "Konuları tekrar ettin, soru bankası bitirdin.", "Arkadaşınla ders çalıştınız; çoğunlukla çalıştınız."]); }) }),
       satir({ a: "Öğretmenle konuş", d: "Belki not ortalamana yardımı olur", f: () => yap(() => { if (S.bu.ogrt) return "Öğretmenin seni bu yıl yeterince dinledi."; S.bu.ogrt = 1; if (sans(0.55)) { o.notu = kis(o.notu + 4); return "Öğretmenin sana ekstra ödev verdi; notun yükseldi."; } return "Öğretmenin \"daha çok çalış\" dedi, o kadar."; }) }),
       satir({ a: "Okulu as", d: "Mutluluk artar, notlar düşer", f: () => yap(() => { S.bu.as = (S.bu.as || 0) + 1; o.notu = kis(o.notu - 6); st("mutluluk", 3); return sans(0.25) ? (st("mutluluk", -6), "Okulu astın ama müdür yardımcısı veliye haber verdi.") : sec(["Okulu asıp sahilde çekirdek çitledin.", "Okulu asıp internet kafeye gittin.", "Okulu asıp parkta oturdun; saatler geçmedi."]); }) }),
+      satir({ a: "Deneme sınavı çöz", d: "Beş soru; doğruların notunu yükseltir", kapali: S.bu.deneme ? "Bu yıl çözdün" : null, f: () => denemeBasla() }),
       o.tur === "lise" ? satir({ a: "Dershaneye yazıl", d: `${tl(fx(70000))} · YKS hazırlığına katkı`, kapali: S.bu.dershane ? "Bu yıl zaten kayıtlısın" : null, f: () => yap(() => { const n = fx(70000); para(-n); S.bu.dershane = 1; o._dershane = 1; st("mutluluk", -2); return `Dershaneye yazıldın. ${S.para < 0 ? "Ailen borç harç ödedi." : ""}`; }) }) : "",
       ["lise", "uni"].includes(o.tur) && S.yas >= 16 ? satir({ a: "Okulu bırak", d: "Geri dönüşü zor bir karar", cls: "tehlike", f: () => sor({ b: "Okulu bırakmak", m: "Okulu bırakırsan diploma alamazsın. Emin misin?", s: [{ a: "Evet, bırak", f: () => { S.okul = null; st("mutluluk", 2); return `${o.ad}'nı bıraktın.`; } }, { a: "Vazgeç" }] }) }) : "",
     ].join(""));
@@ -960,7 +963,7 @@ function kariyerSayfasi() {
       h += bolum("Yarı zamanlı işler", YARIM_ISLER.map((m) => satir({ a: m.ad, d: `Aylık ${tl(fx(m.maas))}`, r: S.is && S.is.id === m.id ? "Çalışıyorsun" : "", kapali: S.is && S.is.id === m.id ? true : m.zeka && S.st.zeka < m.zeka ? "Zekâ puanın yetersiz" : null, f: () => yap(() => basvur(m)) })).join("") + (S.is && S.is.yarim ? satir({ a: "Yarı zamanlı işi bırak", cls: "tehlike", f: () => yap(() => { const u = S.is.unvan; isBirak(); return `${u} işini bıraktın.`; }) }) : ""));
     }
     const liste = MESLEKLER.map((m) => ({ m, n: uygunluk(m) })).sort((a, b) => (a.n ? 1 : 0) - (b.n ? 1 : 0) || b.m.maas - a.m.maas);
-    h += bolum(S.is ? "Başka bir iş ara" : "İş ilanları", liste.filter((x) => x.n !== "Zaten bu işte çalışıyorsun").map(({ m, n }) => satir({ a: m.ad, d: `Aylık ${tl(fx(m.maas))}${m.kpss ? " · KPSS ile" : ""}`, kapali: n, f: () => yap(() => basvur(m)) })).join(""));
+    h += bolum(S.is ? "Başka bir iş ara" : "İş ilanları", liste.filter((x) => x.n !== "Zaten bu işte çalışıyorsun").map(({ m, n }) => satir({ a: m.ad, d: `Aylık ${tl(fx(m.maas * (S.gurbet ? S.gurbet.gelirX : 1)))}${m.kpss ? " · KPSS ile" : ""}`, kapali: n, f: () => yap(() => basvur(m)) })).join(""));
   }
   if (S.gecmis.length) h += bolum("Geçmiş işlerin", S.gecmis.slice().reverse().map((g) => `<div class="satir duz"><span class="st-m"><b>${esc(g.ad)}</b><small>${esc(g.kurum)} · ${g.yil} yıl</small></span></div>`).join(""));
   return { b: S.okul ? "Okul" : "Kariyer", h };
@@ -974,7 +977,7 @@ function isEylemleri() {
     satir({ a: "İş arkadaşlarınla kaynaş", d: "Ofiste yalnız kalmazsın", f: () => yap(() => { if (S.bu.kaynas) return "Bu yıl çay ocağında yeterince sohbet ettin."; S.bu.kaynas = 1; st("mutluluk", 3); if (sans(0.5)) { const p = arkadasEkle(); return `Çay ocağında ${p.ad} ile tanıştın; iyi anlaşıyorsunuz.`; } i.perf = kis(i.perf + 2); return "Ekibinle akşam yemeğine çıktınız."; }) }),
   ];
   const emekliOl = (S.yas >= 58 && S.calismaYil >= 20) || (S.yas >= 65 && S.calismaYil >= 12);
-  if (emekliOl) l.push(satir({ a: "Emekli ol", d: `${S.calismaYil} yıl prim gününle`, f: () => yap(() => { S.emekli = { maas: Math.max(GIDER.emekli, i.maas * 0.42), unvan: i.unvan }; isBirak(); st("mutluluk", 10); return { m: "Emekli oldun! Artık sabahları alarm kurmak yok.", t: "iyi" }; }) }));
+  if (emekliOl) l.push(satir({ a: "Emekli ol", d: `${S.calismaYil} yıl prim gününle`, f: () => yap(() => { S.emekli = { maas: Math.max(GIDER.emekli, Math.min(i.maas * 0.42, 120000 * (S.gurbet ? S.gurbet.gelirX : 1))), unvan: i.unvan }; isBirak(); st("mutluluk", 10); return { m: "Emekli oldun! Artık sabahları alarm kurmak yok.", t: "iyi" }; }) }));
   l.push(satir({ a: "İstifa et", cls: "tehlike", f: () => sor({ b: "İstifa", m: `${i.kurum} bünyesindeki işinden istifa etmek istediğine emin misin?`, s: [{ a: "İstifa et", f: () => { const u = i.unvan; isBirak(); st("mutluluk", 3); return `${u} görevinden istifa ettin.`; } }, { a: "Vazgeç" }] }) }));
   return l;
 }
@@ -988,6 +991,7 @@ function varlikSayfasi() {
   if (S.yas < 18) { h += `<p class="not">Varlık alıp satmak için 18 yaşını beklemelisin.</p>`; return { b: "Varlıklar", h }; }
   const sahip = S.varlik.map((v) => satir({ a: v.ad, d: `${v.tip === "ev" ? v.sehir : v.tip === "isletme" ? "İşletme" : v.tip === "luks" ? "Lüks eşya" : "Araç"} · ${v.yil} yılında alındı`, r: tl(v.deger * S.fiyat), f: () => sor({ b: v.ad, m: `${v.ad} bugün ${tl(v.deger * S.fiyat)} ediyor. Satmak ister misin?`, s: [{ a: "Sat", f: () => { const n = Math.round(v.deger * S.fiyat * (v.tip === "isletme" ? 0.8 : 0.97)); para(n); S.varlik = S.varlik.filter((x) => x !== v); if (v.tip === "ev" && !evSahibi() && !S.evde) kayit("Artık kirada oturuyorsun."); return `${v.ad} satıldı: ${tl(n)}.`; } }, { a: "Vazgeç" }] }) }));
   if (S.mevduat > 0) sahip.push(satir({ a: "Vadeli mevduat", d: `Faiz yaklaşık %${Math.round(mevduatFaizi() * 100)}`, r: tl(S.mevduat), f: () => sayfaAc(bankaSayfasi) }));
+  if (borsaDeger() > 0) sahip.push(satir({ a: "Hisse senetleri", d: `${Object.keys(S.borsa.a).length} şirket`, r: tl(borsaDeger()), f: () => sayfaAc(borsaSayfasi) }));
   if (S.fon > 0) sahip.push(satir({ a: "Borsa fonu", d: "Getirisi her yıl değişir", r: tl(S.fon), f: () => sayfaAc(bankaSayfasi) }));
   S.krediler.forEach((k) => sahip.push(satir({ a: k.ad, d: `${k.n} yıl kaldı · yıllık ${tl(k.taksit * S.fiyat)}`, r: tl(-krediKalan(k)), f: () => sayfaAc(bankaSayfasi) })));
   if (S.altin) sahip.push(satir({ a: `${NF.format(S.altin)} gram altın`, d: `Gramı ${tl(altinFiyat())}`, r: tl(S.altin * altinFiyat()), f: () => sayfaAc(altinSayfasi) }));
@@ -999,6 +1003,7 @@ function varlikSayfasi() {
     satir({ a: "Banka", d: S.krediler.length ? `Mevduat ${tl(S.mevduat)} · ${S.krediler.length} kredi` : `Mevduat, borsa fonu ve kredi`, f: () => sayfaAc(bankaSayfasi) }),
     satir({ a: "Altın al ya da sat", d: `Gramı ${tl(altinFiyat())}`, f: () => sayfaAc(altinSayfasi) }),
     satir({ a: "Lüks alışveriş", d: "Saatten yata, özel jete", f: () => sayfaAc(luksSayfasi) }),
+    satir({ a: "Borsa", d: "Kurgusal şirketlerin hisseleri", f: () => sayfaAc(borsaSayfasi) }),
     satir({ a: "Kendi işini kur", d: "Büfeden oto galeriye", kapali: S.yas < 20 ? "En az 20 yaşında olmalısın" : null, f: () => sayfaAc(isletmeSayfasi) }),
   ].join(""));
   const konutE = [];
@@ -1154,10 +1159,11 @@ function etkinlikSayfasi() {
   ekle("Eğlence", y >= 18 && { a: "Yurt içinde tatile çık", f: () => sayfaAc(tatilSayfasi) });
   ekle("Eğlence", y >= 18 && { a: "Dünya turu", d: `${S.ulkeler.length} ülke gezdin`, f: () => sayfaAc(seyahatSayfasi) });
   ekle("Eğlence", y >= 7 && { a: "Tavla oyna", d: "Zarlar konuşsun", f: () => tavlaBasla() });
+  ekle("Eğlence", y >= 6 && { a: "Penaltı atışları", d: "Beş şut, beş kurtarış", kapali: S.bu.penalti ? "Bu yıl oynadın" : null, f: () => penaltiBasla() });
   ekle("Şöhret ve siyaset", y >= 13 && { a: "Sosyal medya", d: `${binlik(S.takipci)} takipçi · ${sohretAd()}`, f: () => sayfaAc(sosyalSayfasi) });
   ekle("Şöhret ve siyaset", y >= 18 && { a: "Siyaset", d: S.siyaset ? `${MAKAM[S.siyaset.m].ad} · ${S.siyaset.parti}` : "Partiye katıl, seçim kazan", f: () => sayfaAc(siyasetSayfasi) });
   ekle("Eğlence", y >= 18 && { a: "Geceye çık", f: () => yap(() => { const f = azal("gece"); st("mutluluk", Math.round(rnd(4, 8) * (f || 0.2))); st("saglik", -rnd(1, 3)); if (!canli("sevgili").length && !canli("es").length && sans(0.25)) { setTimeout(() => sayfaAc(sevgiliSayfasi), 0); return "Bir barda biriyle göz göze geldin..."; } return sec(["Arkadaşlarla sabaha kadar dans ettin.", "Bir türkü barında sesin kısılana kadar eşlik ettin.", "Bir konsere gittin; kulakların hâlâ çınlıyor."]); }) });
-  ekle("Eğlence", y >= 5 && { a: "Arkadaş edin", f: () => yap(() => { if (S.bu.ark) return "Bu yıl yeterince yeni insanla tanıştın."; S.bu.ark = 1; if (sans(0.6 + S.st.mutluluk / 300)) { const p = arkadasEkle(); return `${p.ad} ile tanıştın ve hemen kaynaştınız.`; } return "Kimseyle tam kaynaşamadın."; }) });
+  ekle("Eğlence", y >= 5 && { a: "Arkadaş edin", f: () => yap(() => { if (S.bu.ark) return "Bu yıl yeterince yeni insanla tanıştın."; S.bu.ark = 1; if (sans(0.6 + S.st.mutluluk / 300 + (kisilikVar("sosyal") ? 0.25 : 0))) { const p = arkadasEkle(); return `${p.ad} ile tanıştın ve hemen kaynaştınız.`; } return "Kimseyle tam kaynaşamadın."; }) });
   ekle("Eğlence", y >= 8 && canli("pet").length < 3 && { a: "Evcil hayvan sahiplen", d: "Barınaktan", f: () => sor({ b: "Barınak", m: "Barınakta seni bekleyen dostlar var.", s: [
     { a: "Kedi sahiplen", f: () => { const p = kisiEkle({ tip: "pet", tur: "kedi", ad: sec(["Pamuk", "Tekir", "Duman", "Boncuk", "Mırmır", "Zeytin", "Sarman", "Fıstık"]), yas: rnd(0, 4), yakinlik: 60 }); st("mutluluk", 7); return `${p.ad} adında bir kedi sahiplendin.`; } },
     { a: "Köpek sahiplen", f: () => { const p = kisiEkle({ tip: "pet", tur: "kopek", ad: sec(["Karabaş", "Çomar", "Paşa", "Bulut", "Zeus", "Lokum", "Badem"]), yas: rnd(0, 5), yakinlik: 60 }); st("mutluluk", 8); return `${p.ad} adında bir köpek sahiplendin.`; } },
@@ -1167,11 +1173,12 @@ function etkinlikSayfasi() {
   ekle("Aşk", y >= 15 && bos && { a: "Sevgili ara", f: () => sayfaAc(sevgiliSayfasi) });
 
   ekle("Resmî işler", y >= 18 && !S.ehliyet && { a: "Sürücü kursuna yazıl", d: tl(fx(32000)), f: () => yap(() => { para(-fx(32000)); if (sans(0.55 + S.st.zeka / 260)) { S.ehliyet = true; return { m: "Direksiyon sınavını geçtin, ehliyetini aldın!", t: "iyi" }; } return "Direksiyon sınavında yokuşta geri kaydın. Kaldın."; }) });
-  ekle("Resmî işler", y >= 18 && { a: "Başka bir şehre taşın", f: () => sayfaAc(sehirSayfasi) });
+  ekle("Resmî işler", y >= 18 && { a: S.gurbet ? "Türkiye'ye dön" : "Başka bir şehre taşın", d: S.gurbet ? "Bir şehir seç; gurbet biter" : null, f: () => sayfaAc(sehirSayfasi) });
+  ekle("Resmî işler", y >= 18 && { a: S.gurbet ? "Başka bir ülkeye taşın" : "Yurt dışına göç et", d: "Berlin'den New York'a", f: () => sayfaAc(gocSayfasi) });
   ekle("Resmî işler", y >= 18 && S.para > fx(5000) && { a: "Bağış yap", d: tl(fx(5000)), f: () => yap(() => { para(-fx(5000)); S.karma += 3; st("mutluluk", 3); return `${sec(["Bir köy okuluna", "Hayvan barınağına", "Afet bölgesine", "Bir öğrenci bursuna"])} bağış yaptın.`; }) });
 
   ekle("Şans oyunları", y >= 18 && { a: "Milli Piyango bileti al", d: tl(fx(200)), f: () => yap(piyango) });
-  ekle("Şans oyunları", y >= 18 && { a: "İddaa kuponu yap", d: tl(fx(500)), f: () => yap(() => { const n = fx(500); para(-n); if (sans(0.17)) { const k = n * rnd(2, 14); para(k); return { m: `Son dakika golüyle kupon tuttu! ${tl(k)} kazandın.`, t: "iyi" }; } return `${sec(["Son maç yattı.", "Banko dediğin maç berabere bitti.", "Uzatmada yenen golle kupon yattı."])} ${tl(n)} gitti.`; }) });
+  ekle("Şans oyunları", y >= 18 && { a: "İddaa kuponu yap", d: tl(fx(500)), f: () => yap(() => { const n = fx(500); para(-n); if (sans(kisilikVar("sansli") ? 0.27 : 0.17)) { const k = n * rnd(2, 14); para(k); return { m: `Son dakika golüyle kupon tuttu! ${tl(k)} kazandın.`, t: "iyi" }; } return `${sec(["Son maç yattı.", "Banko dediğin maç berabere bitti.", "Uzatmada yenen golle kupon yattı."])} ${tl(n)} gitti.`; }) });
 
   ekle("Yasa dışı", y >= 14 && { a: "Yankesicilik", cls: "tehlike", f: () => yap(() => suc("yankesicilik", 0.25, fx(rnd(5, 50) * 100), [1, 1])) });
   ekle("Yasa dışı", y >= 16 && { a: "Eve hırsız gir", cls: "tehlike", f: () => yap(() => suc("hırsızlık", 0.35, fx(rnd(20, 200) * 1000), [1, 3])) });
@@ -1221,7 +1228,7 @@ function tatilSayfasi() {
   return { b: "Tatil", h: bolum("Nereye gidelim?", T.map((t) => { const n = fx(t.n); return satir({ a: t.a, r: tl(n), kapali: S.para < n ? "Paran yetmiyor" : null, f: () => yap(() => { para(-n); if (t.yd) S.bayrak.yurtdisi = (S.bayrak.yurtdisi || 0) + 1; const f = azal("tatil"); st("mutluluk", Math.round(t.m * (f || 0.2))); st("saglik", t.s); if (canli("es")[0]) yakin(canli("es")[0], 8); return `${t.a} tatilinden döndün. ${sec(["Bavulun hediyelerle doldu.", "Yüzlerce fotoğraf çektin.", "Telefonu hiç açmadın.", "Bir daha dönmek istemedin."])}`; }) }); }).join("")) };
 }
 function sehirSayfasi() {
-  return { b: "Taşın", h: bolum("Hangi şehre?", SEHIRLER.filter((c) => c.ad !== S.sehir).map((c) => satir({ a: c.ad, d: `Kira çarpanı ×${NF1.format(c.k)}`, f: () => yap(() => { S.sehir = c.ad; S.evde = false; if (S.is && !S.is.yarim) S.is.perf = kis(S.is.perf - 5); st("mutluluk", 3); return `Eşyalarını toplayıp ${ek(c.ad, "e")} taşındın.`; }) })).join("")) };
+  return { b: "Taşın", h: bolum("Hangi şehre?", SEHIRLER.filter((c) => c.ad !== S.sehir).map((c) => satir({ a: c.ad, d: `Kira çarpanı ×${NF1.format(c.k)}`, f: () => yap(() => { gurbetBitir(); S.sehir = c.ad; S.evde = false; if (S.is && !S.is.yarim) S.is.perf = kis(S.is.perf - 5); st("mutluluk", 3); return `Eşyalarını toplayıp ${ek(c.ad, "e")} taşındın.`; }) })).join("")) };
 }
 let adayP = null;
 function sevgiliSayfasi() {
@@ -1293,6 +1300,7 @@ function devam(c) {
   kardesler.forEach((k) => kisiEkle({ tip: "kardes", cins: k.cins, ad: k.ad, soyad: k.soyad, yas: k.yas, gor: k.gor, yakinlik: k.yakinlik, meslek: k.meslek, zeka: k.zeka, gorunus: k.gorunus }));
   S.para = miras;
   ozellikKur(S);
+  S.atalar = [...(eski.atalar || []), { ad: eski.ad, soyad: eski.soyad, cins: eski.cins, gor: eski.gor, dogum: eski.dogum, olum: eski.olumYil, yas: eski.yas, meslek: eskiMeslek, nesil: eski.nesil }];
   S.log = [];
   kayit(`${S.dogum + S.yas}`, "baslik");
   kayit(`${eski.cins === "K" ? "Annen" : "Baban"} ${eski.ad} ${eski.soyad} ${eski.yas} yaşında hayatını kaybetti. Hayata ${S.ad} olarak devam ediyorsun.`, "sistem");
@@ -1388,6 +1396,7 @@ function menuSayfasi() {
   const mz = yukle(MEZAR, []);
   return { b: "Menü", h: bolum("Oyun", [
     satir({ a: "Hayat özeti", d: `${S.nesil}. kuşak · ${EGITIM_AD[S.egitim]}`, f: () => sayfaAc(ozetSayfasi) }),
+    satir({ a: "Soy ağacı", d: `${S.nesil}. kuşak · ${S.atalar.length} ata`, f: () => sayfaAc(soyAgaci) }),
     satir({ a: "Hayat hedeflerin", d: `${hedefOzet()} tamamlandı`, f: () => sayfaAc(hedefSayfasi) }),
     satir({ a: "Ses efektleri", d: "Yıl geçişleri ve sonuçlar için kısa sesler", r: sesAcik() ? "Açık" : "Kapalı", ok: false, f: () => { yaz("omur_ses", !sesAcik()); ses("tik"); sayfaYenile(); } }),
     satir({ a: "Ana menüye dön", d: "Hayatın kayıtlı kalır", f: () => { sayfaKapat(); girisAc(); } }),
@@ -1401,6 +1410,8 @@ function ozetSayfasi() {
     ["Askerlik", { yok: "Yapılmadı", yapildi: "Yapıldı", bedelli: "Bedelli", muaf: "Yok" }[S.askerlik]], ["Ehliyet", S.ehliyet ? "Var" : "Yok"],
     ["Çalışma yılı", S.calismaYil], ["Sabıka", S.sabika ? `${S.sabika} kayıt` : "Temiz"],
     ["Bilinen hastalıklar", S.hastalik.filter((h) => h.bilinen).map((h) => hastalikAd(h.id)).join(", ") || "Yok"], ["Torun", S.torun || 0],
+    ["Mizaç", S.kisilik.map((k) => `${kisilikAd(k)} (${KISILIK.find((x) => x.id === k).acik.toLocaleLowerCase("tr")})`).join(", ")],
+    ["Yaşadığı yer", yerAd()],
     ["Doğal yetenek", S.yetenek && S.yetenek.bilinen ? YETENEKLER.find((y) => y.id === S.yetenek.id).ad : "Henüz keşfedilmedi"],
     ["Hobiler", Object.entries(S.hobi).filter(([, v]) => v >= 15).map(([k, v]) => `${YETENEKLER.find((y) => y.id === k).ad} (${HOBI_SEVIYE(v).toLocaleLowerCase("tr")})`).join(", ") || "—"],
     ["Hayat hedefleri", hedefOzet()],

@@ -212,4 +212,8 @@ const ROZETLER = [
   { id: "jet", ad: "Jet sosyete", acik: "Özel jet satın al" },
   { id: "gezgin", ad: "Dünya gezgini", acik: "On farklı ülke gez" },
   { id: "tavla", ad: "Şeş beş", acik: "Tavlada on kez kazan" },
+  { id: "borsa", ad: "Borsa kurdu", acik: "Hisse portföyünü 10 milyon TL'ye çıkar" },
+  { id: "gurbetci", ad: "Gurbetçi", acik: "Yurt dışına göç et" },
+  { id: "inek", ad: "Sınıf birincisi", acik: "Deneme sınavında beş soruyu da bil" },
+  { id: "altinayak", ad: "Altın ayak", acik: "Penaltı atışlarında beş şutun beşini de gole çevir" },
 ];
