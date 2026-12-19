@@ -254,3 +254,8 @@ svg.av.gri { filter: grayscale(1); opacity: 0.85; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* hobiler ve hedefler */
+.bar.hobi i { background: var(--c-gorunus); }
+.hedef { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 700; color: #fff; }
+.hedef.tamam { background: var(--turk); border-color: var(--turk); }

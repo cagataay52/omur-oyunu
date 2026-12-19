@@ -118,6 +118,10 @@ const MESLEKLER = [
   { id: "akademisyen", ad: "Akademisyen", eg: 6, maas: 65000, un: ["Araştırma görevlisi", "Dr. öğretim üyesi", "Doçent", "Profesör", "Rektör"], kurum: ["Devlet üniversitesi"], zeka: 65 },
   { id: "futbolcu", ad: "Futbolcu", eg: 0, maas: 40000, un: ["Altyapı oyuncusu", "Profesyonel futbolcu", "Süper Lig oyuncusu", "Milli oyuncu", "Yıldız futbolcu"], kurum: ["Anadolu Gençlik", "Sahil Spor", "Büyükşehir Belediyespor"], saglik: 75, yasMax: 21, carpan: 2.2 },
   { id: "oyuncu", ad: "Oyuncu", eg: 0, maas: 26000, un: ["Figüran", "Dizi oyuncusu", "Başrol oyuncusu", "Yıldız"], kurum: ["Yıldız Yapım", "Perde Film", "Sahne Prodüksiyon"], gorunus: 65, carpan: 2.4 },
+  { id: "muzisyen", ad: "Müzisyen", eg: 0, maas: 24000, un: ["Sahne müzisyeni", "Stüdyo müzisyeni", "Albüm sanatçısı", "Konser yıldızı"], kurum: ["Kendi grubun", "Bağımsız plak şirketi", "Gece Kuşu Sahnesi"], hobi: ["muzik", 45], carpan: 2.1, yasMin: 16 },
+  { id: "ressam", ad: "Ressam", eg: 0, maas: 20000, un: ["Genç ressam", "Galeri sanatçısı", "Tanınmış ressam", "Usta ressam"], kurum: ["Kendi atölyen"], hobi: ["resim", 45], carpan: 2 },
+  { id: "yazar", ad: "Yazar", eg: 0, maas: 21000, un: ["Genç yazar", "Köşe yazarı", "Çok satan yazar", "Ödüllü yazar"], kurum: ["Kendi masan"], hobi: ["yazi", 45], carpan: 2 },
+  { id: "asci", ad: "Aşçı", eg: 0, maas: 32000, un: ["Komi aşçı", "Aşçı", "Sous chef", "Şef", "Ünlü şef"], kurum: ["Boğaz Restoran", "Ege Mutfağı", "Antep Sofrası", "Lezzet Durağı"], hobi: ["yemek", 35] },
   { id: "icerik", ad: "İçerik üreticisi", eg: 0, maas: 9000, un: ["Yeni içerik üreticisi", "Mikro fenomen", "Popüler fenomen", "Ünlü fenomen"], kurum: ["Kendi kanalın"], carpan: 3, yasMin: 14 },
 ];
 
@@ -195,4 +199,9 @@ const ROZETLER = [
   { id: "milli", ad: "Milli forma", acik: "Milli futbolcu ol" },
   { id: "yildiz", ad: "Ekranların yıldızı", acik: "Oyunculukta ya da fenomenlikte zirveye çık" },
   { id: "nesil", ad: "Soy ağacı", acik: "Çocuğunla hayata devam et" },
+  { id: "hedefler", ad: "Hayalini yaşadı", acik: "Bir hayatta üç hedefin hepsini tamamla" },
+  { id: "sanatci", ad: "Sanatın zirvesi", acik: "Müzik, resim, yazı ya da mutfakta zirveye çık" },
+  { id: "usta", ad: "Usta eller", acik: "Bir hobide ustalaş" },
+  { id: "satranc", ad: "Büyükusta", acik: "Bir satranç turnuvası kazan" },
+  { id: "borcsuz", ad: "Son taksit", acik: "Konut kredisinin son taksidini öde" },
 ];

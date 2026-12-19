@@ -17,6 +17,13 @@ Tarayıcıda çalışan, Türkiye'de geçen ve yıl yıl ilerleyen bir hayat sim
 - **İlişkiler:** anne, baba, kardeşler, arkadaşlar, sevgili, eş, çocuklar, evcil hayvanlar; düğün (takılar
   dahil), çocuk sahibi olma, evlat edinme, boşanma.
 - **Varlıklar:** şehre göre ev fiyatları, araba, gram altın, kendi işini kurma; kira, yaşam gideri, borç, icra.
+- **Banka:** vadeli mevduat (paran enflasyonda erimesin), inişli çıkışlı borsa fonu, enflasyona endeksli konut
+  kredisi (%20 peşinat, 10 yıl) ve ihtiyaç kredisi; erken kapama. Nakit açığın önce bankadaki paradan kapanır.
+- **Yetenek ve hobiler:** her karakterin gizli bir doğal yeteneği olabilir (müzik, resim, yazı, yemek, satranç,
+  futbol). Hobilerde ustalaştıkça düğünde çalma, sergi, roman, yemek yarışması, satranç turnuvası gibi olaylar ve
+  müzisyen, ressam, yazar, aşçı meslekleri açılır.
+- **Hayat hedefleri:** her hayat üç rastgele hedefle başlar (ev sahibi ol, roman yayımlat, 85 yaşını gör…).
+- **Ses efektleri:** menüden açılıp kapatılabilir.
 - **Sağlık:** hastalıklar, devlet ya da özel hastanede tedavi, check-up, psikolog, spor, diyet.
 - **Yasa dışı yollar:** yakalanırsan cezaevi; içeride spor, kitap, kavga ya da firar.
 - **Ölüm ve miras:** mezar taşı ekranı; çocuğun varsa mirasla onun hayatına devam edersin. Mezarlık ve rozetler
@@ -32,5 +39,6 @@ Kayıt tarayıcının yerel deposunda tutulur.
 - `veri.js` — adlar, şehirler, okullar, bölümler, meslekler, hastalıklar, fiyatlar
 - `olaylar.js` — yıllık rastgele olaylar
 - `oyun.js` — oyun motoru ve arayüz
+- `ozellik.js` — banka, yetenek ve hobiler, hayat hedefleri, ses
 
 Bir oyundur; kişiler, kurumlar ve olaylar kurgudur.

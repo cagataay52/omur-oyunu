@@ -325,3 +325,48 @@ OLAYLAR.push(
   { id: "torun-bakim", w: 2, k: (s) => s.yas >= 55 && (s.torun || 0) > 0, f: () => { st("mutluluk", 5); st("saglik", -1); return sec(["Bütün hafta torunlara baktın; akşam dizlerin tutmadı ama yüzün gülüyordu.", "Torununa bisiklet sürmeyi öğrettin.", "Torununla parkta güvercinleri besledin."]); } },
   { id: "emekli-ikramiye", w: 2, k: (s) => s.emekli, f: () => { const n = fx(4000); para(n); return `Bayramda emekli ikramiyesi yattı: ${tl(n)}. Torunlara harçlık oldu.`; } },
 );
+
+/* ---------- Yetenek, hobi ve para olayları ---------- */
+const hobiV = (id) => (S.hobi && S.hobi[id]) || 0;
+OLAYLAR.push(
+  { id: "yetenek-kesif", w: 5, k: (s) => s.yetenek && !s.yetenek.bilinen && s.yas >= 6 && s.yas <= 14, f: () => {
+    const y = S.yetenek; y.bilinen = true; S.hobi[y.id] = Math.max(hobiV(y.id), 8 + y.guc * 4); st("mutluluk", 5);
+    if (y.id === "futbol") S.bayrak.yetenek = 1;
+    return { muzik: "Müzik öğretmenin, flütü bir kez dinleyip çaldığını görünce ailene \"Bu çocuğun kulağı var\" dedi.", resim: "Resim dersinde yaptığın çizim okulun panosuna asıldı. Öğretmenin \"Bu çocukta yetenek var!\" dedi.", yazi: "Kompozisyonun sınıfta yüksek sesle okundu; edebiyat öğretmenin seni yazmaya teşvik etti.", yemek: "Annene yardım ederken yaptığın börek, misafirlerden \"Bunu kim yaptı?\" sorusunu getirdi.", satranc: "Dedenle oynadığın satrançta onu üç kez üst üste yendin. Dedenin gözleri doldu.", futbol: "Beden eğitimi öğretmenin, okul maçında seni izledikten sonra bir kulübün altyapısına önerdi." }[y.id];
+  } },
+  { id: "dugun-calma", w: 2, k: (s) => hobiV("muzik") >= 40 && s.yas >= 15, b: "Düğünde çalar mısın?", m: () => `Komşunun kızı evleniyor; düğünde ${S.bayrak.alet || "enstrüman"} çalmanı istiyorlar.`, s: [
+    { a: "Kabul et", f: () => { const n = fx(rnd(3, 6) * 1000 * (1 + hobiV("muzik") / 50)); para(n); st("mutluluk", 5); S.hobi.muzik = Math.min(100, hobiV("muzik") + 3); return sans(0.8) ? `Düğünü coşturdun; halay hiç bitmedi. ${tl(n)} bahşiş topladın.` : `Ortasında bir telin koptu ama doğaçlamayla kurtardın. ${tl(n)} kazandın.`; } },
+    { a: "Utanırım", f: () => "Kibarca reddettin; düğünde masada oturup alkışladın." },
+  ] },
+  { id: "yetenek-yarisma", w: 1.2, k: (s) => hobiV("muzik") >= 60 && s.yas >= 16 && s.yas <= 35 && !s.bayrak.tvYarisma, b: "Ses yarışması", m: () => "Televizyondaki bir ses yarışmasının seçmeleri senin şehrine geliyor.", s: [
+    { a: "Seçmelere katıl", f: () => { S.bayrak.tvYarisma = 1; const p = 0.15 + (hobiV("muzik") - 60) / 80 + (S.st.gorunus - 50) / 300; if (sans(p)) { S.bayrak.unlu = 1; st("mutluluk", 15); para(fx(250000)); return { m: "Jüriyi ayağa kaldırdın ve finale kadar gittin! Artık sokakta tanınıyorsun.", t: "iyi" }; } st("mutluluk", -4); return "Jüri \"Sesin güzel ama bir şey eksik\" dedi. İlk turda elendin."; } },
+    { a: "Bana göre değil", f: () => "Yarışmayı evden izledin; \"Ben daha iyi söylerdim\" dedin." },
+  ] },
+  { id: "sergi", w: 1.5, k: (s) => hobiV("resim") >= 50 && s.yas >= 18, b: "Kişisel sergi", m: () => `Bir galeri, tablolarından bir sergi açmayı teklif ediyor. Masraflar ${tl(fx(20000))}.`, s: [
+    { a: "Sergiyi aç", f: () => { para(-fx(20000)); const adet = Math.max(0, Math.round(rnd(0, 6) * hobiV("resim") / 70)); const n = adet * fx(rnd(8, 30) * 1000 * (hobiV("resim") / 50)); para(n); st("mutluluk", adet ? 9 : -3); return adet ? { m: `Sergin ilgi gördü; ${adet} tablon satıldı, ${tl(n)} kazandın.`, t: "iyi" } : "Sergiye gelenler beğendi ama kimse tablo almadı."; } },
+    { a: "Henüz hazır değilim", f: () => "Tablolarını atölyede biriktirmeye devam ettin." },
+  ] },
+  { id: "roman", w: 1.5, k: (s) => hobiV("yazi") >= 55 && !s.bayrak.roman && s.yas >= 18, b: "Romanın bitti", m: () => "Yıllardır üzerinde çalıştığın roman sonunda bitti. Ne yapacaksın?", s: [
+    { a: "Yayınevlerine gönder", f: () => { if (sans(0.25 + (hobiV("yazi") - 55) / 60)) { S.bayrak.roman = 1; const n = fx(rnd(40, 150) * 1000); para(n); st("mutluluk", 14); return { m: `Bir yayınevi romanını kabul etti! ${tl(n)} avans aldın; kitabın vitrinlerde.`, t: "iyi" }; } st("mutluluk", -5); return "Yedi yayınevinden ret mektubu geldi. Dosyayı çekmeceye kaldırdın."; } },
+    { a: "Kendi parayla bastır", f: () => { para(-fx(45000)); S.bayrak.roman = 1; st("mutluluk", 6); return sans(0.15) ? { m: "Kendi bastırdığın roman sosyal medyada keşfedildi ve ikinci baskıya girdi!", t: "iyi" } : "Romanını kendi paranla 500 adet bastırdın. Çoğunu akrabalara imzaladın."; } },
+  ] },
+  { id: "yemek-yarisma", w: 1.2, k: (s) => hobiV("yemek") >= 50 && s.yas >= 18 && s.yas <= 50 && !s.bayrak.yemekTv, b: "Yemek yarışması", m: () => "Televizyondaki yemek yarışmasına başvurman için arkadaşların ısrar ediyor.", s: [
+    { a: "Başvur", f: () => { S.bayrak.yemekTv = 1; if (sans(0.2 + (hobiV("yemek") - 50) / 70)) { const n = fx(500000); para(n); st("mutluluk", 14); return { m: `Final yemeğinde jüriyi ağlattın ve yarışmayı kazandın! Büyük ödül ${tl(n)}.`, t: "iyi" }; } st("mutluluk", 2); return "İlk haftalarda elendin ama şefin mutfak taktikleri ufkunu açtı."; } },
+    { a: "Evde pişirmek yeter", f: () => "Yarışma yerine pazar kahvaltılarına odaklandın." },
+  ] },
+  { id: "satranc-turnuva", w: 1.5, k: (s) => hobiV("satranc") >= 35 && s.yas >= 8, b: "Satranç turnuvası", m: () => "Şehrinde açık bir satranç turnuvası düzenleniyor.", s: [
+    { a: "Katıl", f: () => { const p = 0.1 + (hobiV("satranc") - 35) / 90 + (S.st.zeka - 50) / 250; st("zeka", 1); if (sans(p)) { rozetVer("satranc"); const n = fx(15000); para(n); st("mutluluk", 10); S.hobi.satranc = Math.min(100, hobiV("satranc") + 5); return { m: `Turnuvayı kazandın! Kupa ve ${tl(n)} ödül eve geldi.`, t: "iyi" }; } return sec(["Beşinci turda bir çocuğa mat oldun.", "Turnuvayı ilk ona girerek bitirdin.", "Son turda vezirini hediye ettin; üçüncü oldun."]); } },
+    { a: "Bu sefer değil", f: () => "Turnuvaya katılmadın; maçları internetten izledin." },
+  ] },
+  { id: "hobi-terk", w: 1.5, k: (s) => s.yas >= 25 && Object.values(s.hobi || {}).some((v) => v >= 20) && (s.is || canli("cocuk").length), f: () => { const [k] = Object.entries(S.hobi).sort((a, b) => b[1] - a[1])[0]; S.hobi[k] = Math.max(0, S.hobi[k] - 5); return `İş güç derken ${YETENEKLER.find((y) => y.id === k).ad} için hiç vakit kalmadı; biraz paslandın.`; } },
+  { id: "banka-arama", w: 1.5, k: (s) => s.yas >= 20 && s.mevduat === 0 && s.para > fx(100000), b: "Bankadan telefon", m: () => `Müşteri temsilcin aradı: "${tl(S.para)} nakdiniz vadesiz hesapta eriyor, vadeliye almak ister misiniz?"`, s: [
+    { a: "Yarısını vadeliye al", f: () => { const n = Math.round(S.para / 2); para(-n); S.mevduat += n; return `${tl(n)} vadeli hesaba geçti.`; } },
+    { a: "Kalsın", f: () => "\"Ben düşüneyim\" deyip kapattın." },
+  ] },
+  { id: "borsa-tuyo", w: 1.2, k: (s) => s.yas >= 22 && s.para > fx(50000), b: "Hisse tüyosu", m: () => "Bir arkadaşın kulağına eğildi: \"Şu hisse yarın uçacak, kimseye söyleme.\"", s: [
+    { a: () => `${tl(fx(40000))} yatır`, f: () => { const n = fx(40000); para(-n); if (sans(0.35)) { const k = Math.round(n * rnd(15, 40) / 10); para(k); return { m: `Tüyo doğru çıktı! ${tl(k)} geri aldın.`, t: "iyi" }; } const k = Math.round(n * rnd(2, 6) / 10); para(k); st("mutluluk", -4); return `Hisse ertesi gün tavan değil, taban oldu. Elinde ${tl(k)} kaldı.`; } },
+    { a: "Bulaşma", f: () => "Tüyoyu dinleyip geçtin. Ertesi gün hisse düştü; içinden şükrettin." },
+  ] },
+  { id: "kredi-zam", w: 1, k: (s) => s.krediler && s.krediler.length && s.enf > 0.2, f: () => { st("mutluluk", -2); return "Haberlerde enflasyonun yine arttığını duydun. Kredin endeksli; taksitin de artacak."; } },
+  { id: "ev-sahibi-sevinc", w: 1, k: (s) => s.krediler && s.krediler.some((k) => k.tur === "konut" && k.n <= 2), f: () => { st("mutluluk", 3); return "Konut kredinin bitmesine az kaldı; banka ekstresine artık gülümseyerek bakıyorsun."; } },
+);
