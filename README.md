@@ -7,8 +7,7 @@ Tarayıcıda çalışan, Türkiye'de geçen ve yıl yıl ilerleyen bir hayat sim
 
 - **Yıl yıl ilerle:** `+1 Yaş` düğmesi bir yıl geçirir; her yıl 1-2 rastgele olay çıkar (bayram harçlığı, mahalle
   maçı, ilk aşk, sigara teklifi, kripto fırsatı, deprem, akraba borcu, gurbet teklifi…), bazıları seçim ister.
-- **Dört gösterge ve para:** sağlık, mutluluk, zekâ, görünüş. Tutarlar 2026 Türk lirasıyla başlar, her yıl
-  enflasyonla güncellenir; arada kur krizi de çıkar.
+- **Dört gösterge ve para:** sağlık, mutluluk, zekâ, görünüş. Fiyatlar 2026 Türk lirasıyla sabittir; enflasyon yoktur.
 - **Eğitim:** ilkokul (6), ortaokul (10), LGS ile lise tercihi (fen, Anadolu, imam hatip, meslek), YKS ile
   üniversite ve bölüm tercihi ya da mezuna kalma, ön lisans, yüksek lisans, doktora, açık lise.
 - **Askerlik:** erkek karakterlere 20 yaşından sonra çağrı gelir: askere git, bedelli öde ya da ertele.
@@ -17,12 +16,20 @@ Tarayıcıda çalışan, Türkiye'de geçen ve yıl yıl ilerleyen bir hayat sim
 - **İlişkiler:** anne, baba, kardeşler, arkadaşlar, sevgili, eş, çocuklar, evcil hayvanlar; düğün (takılar
   dahil), çocuk sahibi olma, evlat edinme, boşanma.
 - **Varlıklar:** şehre göre ev fiyatları, araba, gram altın, kendi işini kurma; kira, yaşam gideri, borç, icra.
-- **Banka:** vadeli mevduat (paran enflasyonda erimesin), inişli çıkışlı borsa fonu, enflasyona endeksli konut
-  kredisi (%20 peşinat, 10 yıl) ve ihtiyaç kredisi; erken kapama. Nakit açığın önce bankadaki paradan kapanır.
+- **Banka:** %4 faizli vadeli mevduat, inişli çıkışlı borsa fonu, %9 faizli konut kredisi (%20 peşinat, 10 yıl)
+  ve %18 faizli ihtiyaç kredisi; erken kapama. Nakit açığın önce bankadaki paradan kapanır.
 - **Yetenek ve hobiler:** her karakterin gizli bir doğal yeteneği olabilir (müzik, resim, yazı, yemek, satranç,
   futbol). Hobilerde ustalaştıkça düğünde çalma, sergi, roman, yemek yarışması, satranç turnuvası gibi olaylar ve
   müzisyen, ressam, yazar, aşçı meslekleri açılır.
 - **Hayat hedefleri:** her hayat üç rastgele hedefle başlar (ev sahibi ol, roman yayımlat, 85 yaşını gör…).
+- **Sosyal medya ve şöhret:** fotoğraf, video, tartışma ve reklam paylaşımlarıyla takipçi topla; viral ol ya da
+  linç ye. 10 bin takipçiden sonra sponsorluk geliri gelir.
+- **Siyaset:** kurgusal bir partiye katıl; muhtarlık, belediye meclisi, belediye başkanlığı ve milletvekilliği
+  seçimlerine gir, bakan ya da genel başkan ol. Popülerlik, karma ve sabıka sonucu belirler; ihale ve skandal
+  olayları çıkar.
+- **Lüks alışveriş:** saat, pırlanta, tablo, sürat teknesi, yat, özel jet.
+- **Dünya turu:** pasaport çıkar, 14 ülkeyi gez; yolda bavul kaybı ya da tatil aşkı.
+- **Tavla:** zar atarak üç el kazanan alır; istersen bahisle.
 - **Ses efektleri:** menüden açılıp kapatılabilir.
 - **Sağlık:** hastalıklar, devlet ya da özel hastanede tedavi, check-up, psikolog, spor, diyet.
 - **Yasa dışı yollar:** yakalanırsan cezaevi; içeride spor, kitap, kavga ya da firar.
@@ -40,5 +47,6 @@ Kayıt tarayıcının yerel deposunda tutulur.
 - `olaylar.js` — yıllık rastgele olaylar
 - `oyun.js` — oyun motoru ve arayüz
 - `ozellik.js` — banka, yetenek ve hobiler, hayat hedefleri, ses
+- `yasam.js` — sosyal medya, siyaset, lüks alışveriş, dünya turu, tavla; oyunu başlatır
 
 Bir oyundur; kişiler, kurumlar ve olaylar kurgudur.

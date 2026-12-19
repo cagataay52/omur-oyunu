@@ -99,7 +99,7 @@ function yeniHayat(o = {}) {
     v: 1, nid: 0, ad: o.ad || adSec(cins), soyad: o.soyad || sec(SOYADLAR), cins, dogum: o.dogum || 2026, yas: 0,
     sehir: o.sehir || agirlikli(SEHIRLER).ad, sinif: sinif.id,
     st: { saglik: rnd(72, 100), mutluluk: rnd(65, 100), zeka: ikiOrt(8, 100), gorunus: ikiOrt(8, 100) },
-    para: 0, fiyat: o.fiyat || 1, enf: o.enf || 0.31, altinR: o.altinR || 1, karma: 0,
+    para: 0, fiyat: o.fiyat || 1, enf: 0, altinR: o.altinR || 1, karma: 0,
     egitim: 0, bolum: null, uniP: 0, okul: null, hazirlik: 0, is: null, gecmis: [], calismaYil: 0, emekli: null,
     askerlik: cins === "E" ? "yok" : "muaf", ehliyet: false, sabika: 0, hapis: null, hastalik: [], kisiler: [], varlik: [], altin: 0,
     log: [], bu: {}, bayrak: {}, evde: true, tercih: cins === "E" ? "K" : "E", olu: false, nesil: o.nesil || 1, torun: 0,
@@ -151,6 +151,7 @@ function hastalikEkle(id) {
 function durumMetni() {
   if (S.olu) return "Vefat etti";
   if (S.hapis) return `Cezaevinde · ${S.hapis.kalan} yıl kaldı`;
+  if (S.siyaset && S.siyaset.m >= 1) return MAKAM[S.siyaset.m].ad + (S.is && !S.is.yarim ? ` · ${S.is.unvan}` : "");
   if (S.is && !S.is.yarim) return `${S.is.unvan} · ${S.is.kurum}`;
   const ok = S.okul;
   let s = "";
@@ -266,6 +267,7 @@ function yasIlerlet() {
   iliskilerYili();
   if (S.hapis) hapisYili(); else { egitimYili(); askerlikYili(); }
   isYili();
+  yasamYili();
   ekonomiYili();
   saglikYili();
   S.bu = {};
@@ -280,12 +282,8 @@ function yasIlerlet() {
 }
 
 function ekonomiDunyasi() {
-  // uzun vadede enflasyon düşer: 2026'da ~%30, 2040'lardan sonra %5-10 bandı
-  const hedef = Math.max(0.045, 0.28 - (S.dogum + S.yas - 2026) * 0.02);
-  let d = (hedef - S.enf) * 0.35 + rnd(-4, 4) / 100;
-  if (sans(0.025)) { d += rnd(15, 30) / 100; kayit("Kur krizi! Fiyatlar bir gecede uçtu; market fişleri uzadı.", "kotu"); }
-  S.enf = kis(S.enf + d, 0.02, 0.7);
-  S.fiyat *= 1 + S.enf;
+  // enflasyon yok: fiyatlar sabit kalır, yalnızca altın fiyatı dalgalanır
+  S.enf = 0;
   S.altinR *= 1 + rnd(-9, 13) / 100;
   S.altinR = kis(S.altinR, 0.5, 4);
 }
@@ -609,7 +607,7 @@ function ekonomiYili() {
   if (gelir || gider) kayit(`Bu yıl ${tl(gelir)} gelir, ${tl(gider)} gider; ${net >= 0 ? "kenara " + tl(net) + " kaldı" : tl(-net) + " açık verdin"}.`, "para");
   notlar.forEach((n) => kayit(n, "para"));
   if (S.para < 0) {
-    S.para = Math.round(S.para * (1 + S.enf * 0.9 + 0.06));
+    S.para = Math.round(S.para * 1.08);
     st("mutluluk", -6);
     kayit(`Borcun faiziyle birlikte ${tl(-S.para)} oldu. Kredi kartı ekstreleri uykunu kaçırıyor.`, "kotu");
     // icra: varlıklar borca karşılık satılır
@@ -986,9 +984,9 @@ function azal(k) { const n = (S.bu["z-" + k] = (S.bu["z-" + k] || 0) + 1); retur
 function varlikSayfasi() {
   const sh = sehirBul(S.sehir);
   const konut = evSahibi() ? "Kendi evinde" : S.evde && (canli("anne").length || canli("baba").length) ? "Ailenle yaşıyorsun" : S.okul && S.okul.tur === "uni" ? "Yurtta kalıyorsun" : "Kirada oturuyorsun";
-  let h = `<div class="ozet iki"><div><span class="etiket">Nakit</span><b class="${S.para < 0 ? "eksi" : ""}">${tl(S.para)}</b></div><div><span class="etiket">Net servet</span><b>${tl(netServet())}</b></div><span class="tam">${konut} · Yıllık enflasyon %${Math.round(S.enf * 100)}</span></div>`;
+  let h = `<div class="ozet iki"><div><span class="etiket">Nakit</span><b class="${S.para < 0 ? "eksi" : ""}">${tl(S.para)}</b></div><div><span class="etiket">Net servet</span><b>${tl(netServet())}</b></div><span class="tam">${konut}</span></div>`;
   if (S.yas < 18) { h += `<p class="not">Varlık alıp satmak için 18 yaşını beklemelisin.</p>`; return { b: "Varlıklar", h }; }
-  const sahip = S.varlik.map((v) => satir({ a: v.ad, d: `${v.tip === "ev" ? v.sehir : v.tip === "isletme" ? "İşletme" : "Araç"} · ${v.yil} yılında alındı`, r: tl(v.deger * S.fiyat), f: () => sor({ b: v.ad, m: `${v.ad} bugün ${tl(v.deger * S.fiyat)} ediyor. Satmak ister misin?`, s: [{ a: "Sat", f: () => { const n = Math.round(v.deger * S.fiyat * (v.tip === "isletme" ? 0.8 : 0.97)); para(n); S.varlik = S.varlik.filter((x) => x !== v); if (v.tip === "ev" && !evSahibi() && !S.evde) kayit("Artık kirada oturuyorsun."); return `${v.ad} satıldı: ${tl(n)}.`; } }, { a: "Vazgeç" }] }) }));
+  const sahip = S.varlik.map((v) => satir({ a: v.ad, d: `${v.tip === "ev" ? v.sehir : v.tip === "isletme" ? "İşletme" : v.tip === "luks" ? "Lüks eşya" : "Araç"} · ${v.yil} yılında alındı`, r: tl(v.deger * S.fiyat), f: () => sor({ b: v.ad, m: `${v.ad} bugün ${tl(v.deger * S.fiyat)} ediyor. Satmak ister misin?`, s: [{ a: "Sat", f: () => { const n = Math.round(v.deger * S.fiyat * (v.tip === "isletme" ? 0.8 : 0.97)); para(n); S.varlik = S.varlik.filter((x) => x !== v); if (v.tip === "ev" && !evSahibi() && !S.evde) kayit("Artık kirada oturuyorsun."); return `${v.ad} satıldı: ${tl(n)}.`; } }, { a: "Vazgeç" }] }) }));
   if (S.mevduat > 0) sahip.push(satir({ a: "Vadeli mevduat", d: `Faiz yaklaşık %${Math.round(mevduatFaizi() * 100)}`, r: tl(S.mevduat), f: () => sayfaAc(bankaSayfasi) }));
   if (S.fon > 0) sahip.push(satir({ a: "Borsa fonu", d: "Getirisi her yıl değişir", r: tl(S.fon), f: () => sayfaAc(bankaSayfasi) }));
   S.krediler.forEach((k) => sahip.push(satir({ a: k.ad, d: `${k.n} yıl kaldı · yıllık ${tl(k.taksit * S.fiyat)}`, r: tl(-krediKalan(k)), f: () => sayfaAc(bankaSayfasi) })));
@@ -1000,6 +998,7 @@ function varlikSayfasi() {
     satir({ a: "Araba satın al", d: S.ehliyet ? "Sıfır ve ikinci el" : "Önce ehliyet almalısın", kapali: !S.ehliyet ? "Ehliyetin yok" : null, f: () => sayfaAc(arabaSayfasi) }),
     satir({ a: "Banka", d: S.krediler.length ? `Mevduat ${tl(S.mevduat)} · ${S.krediler.length} kredi` : `Mevduat, borsa fonu ve kredi`, f: () => sayfaAc(bankaSayfasi) }),
     satir({ a: "Altın al ya da sat", d: `Gramı ${tl(altinFiyat())}`, f: () => sayfaAc(altinSayfasi) }),
+    satir({ a: "Lüks alışveriş", d: "Saatten yata, özel jete", f: () => sayfaAc(luksSayfasi) }),
     satir({ a: "Kendi işini kur", d: "Büfeden oto galeriye", kapali: S.yas < 20 ? "En az 20 yaşında olmalısın" : null, f: () => sayfaAc(isletmeSayfasi) }),
   ].join(""));
   const konutE = [];
@@ -1152,7 +1151,11 @@ function etkinlikSayfasi() {
   ekle("Sağlık", y >= 10 && { a: "Psikoloğa git", d: tl(fx(3500)), f: () => yap(() => { para(-fx(3500)); const f = azal("psk"); st("mutluluk", Math.round(rnd(4, 9) * (f || 0.3))); const d = S.hastalik.find((h) => h.id === "depresyon"); if (d && sans(0.45)) { S.hastalik = S.hastalik.filter((h) => h !== d); return { m: "Terapi işe yaradı; depresyonun geride kaldı.", t: "iyi" }; } return "Psikoloğunla içini döktün. Kendini hafiflemiş hissediyorsun."; }) });
   ekle("Sağlık", y >= 18 && { a: "Estetik ameliyat", d: tl(fx(180000)), kapali: S.para < fx(180000) ? "Paran yetmiyor" : null, f: () => yap(() => { para(-fx(180000)); if (sans(0.1)) { st("gorunus", -10); st("saglik", -10); return "Ameliyat kötü geçti. Aynaya bakamıyorsun."; } st("gorunus", rnd(8, 15)); st("mutluluk", 4); return "Burun estetiği yaptırdın; sonuçtan çok memnunsun."; }) });
 
-  ekle("Eğlence", y >= 18 && { a: "Tatile çık", f: () => sayfaAc(tatilSayfasi) });
+  ekle("Eğlence", y >= 18 && { a: "Yurt içinde tatile çık", f: () => sayfaAc(tatilSayfasi) });
+  ekle("Eğlence", y >= 18 && { a: "Dünya turu", d: `${S.ulkeler.length} ülke gezdin`, f: () => sayfaAc(seyahatSayfasi) });
+  ekle("Eğlence", y >= 7 && { a: "Tavla oyna", d: "Zarlar konuşsun", f: () => tavlaBasla() });
+  ekle("Şöhret ve siyaset", y >= 13 && { a: "Sosyal medya", d: `${binlik(S.takipci)} takipçi · ${sohretAd()}`, f: () => sayfaAc(sosyalSayfasi) });
+  ekle("Şöhret ve siyaset", y >= 18 && { a: "Siyaset", d: S.siyaset ? `${MAKAM[S.siyaset.m].ad} · ${S.siyaset.parti}` : "Partiye katıl, seçim kazan", f: () => sayfaAc(siyasetSayfasi) });
   ekle("Eğlence", y >= 18 && { a: "Geceye çık", f: () => yap(() => { const f = azal("gece"); st("mutluluk", Math.round(rnd(4, 8) * (f || 0.2))); st("saglik", -rnd(1, 3)); if (!canli("sevgili").length && !canli("es").length && sans(0.25)) { setTimeout(() => sayfaAc(sevgiliSayfasi), 0); return "Bir barda biriyle göz göze geldin..."; } return sec(["Arkadaşlarla sabaha kadar dans ettin.", "Bir türkü barında sesin kısılana kadar eşlik ettin.", "Bir konsere gittin; kulakların hâlâ çınlıyor."]); }) });
   ekle("Eğlence", y >= 5 && { a: "Arkadaş edin", f: () => yap(() => { if (S.bu.ark) return "Bu yıl yeterince yeni insanla tanıştın."; S.bu.ark = 1; if (sans(0.6 + S.st.mutluluk / 300)) { const p = arkadasEkle(); return `${p.ad} ile tanıştın ve hemen kaynaştınız.`; } return "Kimseyle tam kaynaşamadın."; }) });
   ekle("Eğlence", y >= 8 && canli("pet").length < 3 && { a: "Evcil hayvan sahiplen", d: "Barınaktan", f: () => sor({ b: "Barınak", m: "Barınakta seni bekleyen dostlar var.", s: [
@@ -1213,7 +1216,7 @@ function doktorSayfasi() {
 function tatilSayfasi() {
   const T = [
     { a: "Karadeniz yaylaları", n: 22000, m: 6, s: 2 }, { a: "Kapadokya'da balon turu", n: 30000, m: 7, s: 0 },
-    { a: "Bodrum'da bir hafta", n: 60000, m: 9, s: 1 }, { a: "Gürcistan'da hafta sonu", n: 45000, m: 7, s: 0, yd: 1 }, { a: "Avrupa turu", n: 170000, m: 12, s: 0, yd: 1 }, { a: "Japonya'da kiraz çiçekleri", n: 320000, m: 14, s: 1, yd: 1 }, { a: "Maldivler", n: 480000, m: 16, s: 2, yd: 1 },
+    { a: "Bodrum'da bir hafta", n: 60000, m: 9, s: 1 }, { a: "Antalya'da her şey dahil", n: 75000, m: 9, s: 1 }, { a: "Doğu Ekspresi ile Kars", n: 40000, m: 8, s: 0 },
   ];
   return { b: "Tatil", h: bolum("Nereye gidelim?", T.map((t) => { const n = fx(t.n); return satir({ a: t.a, r: tl(n), kapali: S.para < n ? "Paran yetmiyor" : null, f: () => yap(() => { para(-n); if (t.yd) S.bayrak.yurtdisi = (S.bayrak.yurtdisi || 0) + 1; const f = azal("tatil"); st("mutluluk", Math.round(t.m * (f || 0.2))); st("saglik", t.s); if (canli("es")[0]) yakin(canli("es")[0], 8); return `${t.a} tatilinden döndün. ${sec(["Bavulun hediyelerle doldu.", "Yüzlerce fotoğraf çektin.", "Telefonu hiç açmadın.", "Bir daha dönmek istemedin."])}`; }) }); }).join("")) };
 }
@@ -1243,6 +1246,8 @@ function olumEkrani() {
   const sat = [
     ["Meslek", sonMeslek()], ["Eğitim", EGITIM_AD[S.egitim] + (S.bolum ? `, ${bolumAd(S.bolum)}` : "")], ["Servet", tl(netServet())],
     ["Eş", es ? `${es.ad} ${es.soyad}` : "Hiç evlenmedi"], ["Çocuk", aile("cocuk").length ? aile("cocuk").map((c) => c.ad).join(", ") : "Yok"],
+    ...(S.bayrak.makam ? [["Makam", MAKAM[S.bayrak.makam].ad]] : []),
+    ...(S.takipci >= 1e4 ? [["Takipçi", binlik(S.takipci)]] : []),
     ["Hedefler", (S.hedefler || []).map((h) => (h.tamam ? "✓ " : "✗ ") + ((HEDEFLER.find((x) => x.id === h.id) || {}).ad || "")).join(" · ") || "—"],
   ];
   el.innerHTML = `<div class="tas">
@@ -1387,7 +1392,7 @@ function menuSayfasi() {
     satir({ a: "Ses efektleri", d: "Yıl geçişleri ve sonuçlar için kısa sesler", r: sesAcik() ? "Açık" : "Kapalı", ok: false, f: () => { yaz("omur_ses", !sesAcik()); ses("tik"); sayfaYenile(); } }),
     satir({ a: "Ana menüye dön", d: "Hayatın kayıtlı kalır", f: () => { sayfaKapat(); girisAc(); } }),
     satir({ a: "Bu hayatı bitir", d: "Yeni bir hayata başla", cls: "tehlike", f: () => sor({ b: "Yeni hayat", m: "Bu hayat silinecek. Emin misin?", s: [{ a: "Evet, yeni hayat", direkt: true, f: () => { try { localStorage.removeItem(KAYIT); } catch (e) {} S = null; sayfaKapat(); girisAc(true); } }, { a: "Vazgeç" }] }) }),
-  ].join("")) + bolum("Hakkında", `<p class="not">Para tutarları 2026 fiyatlarıyla başlar ve her yıl enflasyonla güncellenir. Kayıt bu tarayıcıda tutulur. Mezarlıkta ${mz.length} hayat var.</p>`) };
+  ].join("")) + bolum("Hakkında", `<p class="not">Fiyatlar 2026 Türk lirasıyla sabittir; enflasyon yoktur. Kayıt bu tarayıcıda tutulur. Mezarlıkta ${mz.length} hayat var.</p>`) };
 }
 function ozetSayfasi() {
   const rows = [
@@ -1399,6 +1404,9 @@ function ozetSayfasi() {
     ["Doğal yetenek", S.yetenek && S.yetenek.bilinen ? YETENEKLER.find((y) => y.id === S.yetenek.id).ad : "Henüz keşfedilmedi"],
     ["Hobiler", Object.entries(S.hobi).filter(([, v]) => v >= 15).map(([k, v]) => `${YETENEKLER.find((y) => y.id === k).ad} (${HOBI_SEVIYE(v).toLocaleLowerCase("tr")})`).join(", ") || "—"],
     ["Hayat hedefleri", hedefOzet()],
+    ["Takipçi", `${binlik(S.takipci)} · ${sohretAd()}`],
+    ["Siyaset", S.siyaset ? `${MAKAM[S.siyaset.m].ad} · ${S.siyaset.parti}` : S.bayrak.makam ? `Eski ${MAKAM[S.bayrak.makam].ad.toLocaleLowerCase("tr")}` : "—"],
+    ["Gezilen ülkeler", S.ulkeler.length ? S.ulkeler.map((u) => (ULKELER.find((x) => x.id === u) || { ad: u }).ad).join(", ") : "—"],
   ];
   return { b: "Hayat özeti", h: `<dl class="dl">${rows.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}</dl>` };
 }

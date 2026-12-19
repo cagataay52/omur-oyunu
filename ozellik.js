@@ -31,13 +31,13 @@ function ozellikKur(s, cocukluk) {
   s.hobi = s.hobi || {};
   if (s.yetenek === undefined) s.yetenek = sans(0.65) ? { id: sec(YETENEKLER).id, guc: rnd(1, 3), bilinen: false } : null;
   if (!s.hedefler) s.hedefler = hedefSec(cocukluk);
+  yasamKur(s);
   return s;
 }
 
 /* ================= Banka ================= */
-/* Krediler enflasyona endekslidir: taksit ve borç 2026 fiyatıyla tutulur, her yıl fiyat endeksiyle ödenir.
-   Faiz reeldir (enflasyonun üstüne eklenen kısım). */
-const KREDI_REEL = { konut: 0.05, ihtiyac: 0.12 };
+/* Krediler sabit faizli, eşit taksitlidir. */
+const KREDI_REEL = { konut: 0.09, ihtiyac: 0.18 };
 const annuite = (A, r, n) => (r > 0 ? (A * r) / (1 - Math.pow(1 + r, -n)) : A / n);
 const krediKalan = (k) => (k.r > 0 ? (k.taksit * (1 - Math.pow(1 + k.r, -k.n))) / k.r : k.taksit * k.n) * S.fiyat;
 const krediBorcu = () => (S.krediler || []).reduce((t, k) => t + krediKalan(k), 0);
@@ -51,8 +51,8 @@ function yillikGelir() {
   if (es && es.maas) g += es.maas * 12 * S.fiyat;
   return g;
 }
-const mevduatFaizi = () => Math.max(0.01, S.enf - 0.02);
-const krediFaizi = (tur = "konut") => S.enf + KREDI_REEL[tur];
+const mevduatFaizi = () => 0.04;
+const krediFaizi = (tur = "konut") => KREDI_REEL[tur];
 function krediAc(tur, ad, tutar, yil) {
   const r = KREDI_REEL[tur];
   const taksit = annuite(tutar / S.fiyat, r, yil);
@@ -77,12 +77,12 @@ function bankaYili() {
   }
   S.krediler = S.krediler.filter((k) => k.n > 0);
   if (S.mevduat > 0) {
-    const f = Math.round(S.mevduat * Math.max(0.01, S.enf - 0.02 + rnd(-2, 2) / 100));
+    const f = Math.round(S.mevduat * (0.04 + rnd(-1, 1) / 100));
     S.mevduat += f;
     if (f > 0) kayit(`Mevduatın ${tl(f)} faiz getirdi.`, "para");
   }
   if (S.fon > 0) {
-    const r = Math.max(-0.55, S.enf + rnd(-30, 42) / 100);
+    const r = Math.max(-0.5, rnd(-24, 36) / 100);
     const once = S.fon;
     S.fon = Math.round(S.fon * (1 + r));
     if (Math.abs(r) > 0.25) kayit(`Borsa fonun ${r > 0 ? "uçtu" : "çakıldı"}: ${tl(once)} → ${tl(S.fon)}.`, r > 0 ? "iyi" : "kotu");
@@ -106,9 +106,9 @@ function bankaSayfasi() {
   const fonAl = (n, ad) => satir({ a: ad, r: tl(n), kapali: S.para < n || n <= 0 ? "Nakdin yetmiyor" : null, f: () => yap(() => { para(-n); S.fon += n; return `Borsa fonuna ${tl(n)} yatırdın. Artık her akşam endeksi kontrol ediyorsun.`; }) });
   let h = `<div class="ozet iki"><div><span class="etiket">Vadeli mevduat</span><b>${tl(S.mevduat)}</b></div><div><span class="etiket">Borsa fonu</span><b>${tl(S.fon)}</b></div>
     <div><span class="etiket">Kredi borcu</span><b>${tl(krediBorcu())}</b></div><div><span class="etiket">Yıllık taksit</span><b>${tl(krediTaksit())}</b></div>
-    <span class="tam">Enflasyon %${Math.round(S.enf * 100)} · mevduat faizi yaklaşık %${Math.round(mevduatFaizi() * 100)} · krediler enflasyon artı %5–12</span></div>`;
+    <span class="tam">Mevduat faizi %4 · konut kredisi %9 · ihtiyaç kredisi %18</span></div>`;
   if (S.yas < 18) return { b: "Banka", h: h + '<p class="not">Banka hesabı açmak için 18 yaşını beklemelisin.</p>' };
-  h += `<p class="not">Nakit, enflasyon karşısında her yıl erir. Mevduat enflasyona yakın faiz getirir; borsa fonu daha çok kazandırabilir ama sert düşebilir.</p>`;
+  h += `<p class="not">Mevduat her yıl güvenli bir faiz getirir. Borsa fonu ortalamada daha çok kazandırır ama bazı yıllar sert düşer.</p>`;
   h += bolum("Vadeli mevduat", [yatir(0.5, "Nakdin yarısını yatır"), yatir(1, "Nakdin tamamını yatır"), S.mevduat > 0 ? cek(0.5, "Yarısını çek") : "", S.mevduat > 0 ? cek(1, "Hepsini çek") : ""].join(""));
   h += bolum("Borsa fonu", [fonAl(fx(10000), "Küçük bir miktar al"), fonAl(fx(100000), "Orta miktar al"), fonAl(Math.round(nakit / 2), "Nakdin yarısıyla al"),
     S.fon > 0 ? satir({ a: "Fonun hepsini sat", r: tl(S.fon), f: () => yap(() => { const n = S.fon; S.fon = 0; para(n); return `Fonunu sattın: ${tl(n)} hesabına geçti.`; }) }) : ""].join(""));
@@ -197,11 +197,14 @@ const HEDEFLER = [
   { id: "uni", ad: "Üniversite bitir", k: () => S.egitim >= 5 },
   { id: "evlen", ad: "Evlen", k: () => aile("es").length > 0 || aile("eski").some((p) => p.eskiEs) },
   { id: "cocuk3", ad: "Üç çocuk sahibi ol", k: () => aile("cocuk").length >= 3 },
-  { id: "servet", ad: "Bugünün parasıyla 5 milyon TL servet yap", k: () => netServet() / S.fiyat >= 5e6 },
+  { id: "servet", ad: "5 milyon TL servet yap", k: () => netServet() / S.fiyat >= 5e6 },
   { id: "yas85", ad: "85 yaşını gör", k: () => S.yas >= 85 },
   { id: "isletme", ad: "Kendi işini kur", k: () => S.varlik.some((v) => v.tip === "isletme") },
   { id: "yonetici", ad: "Kariyerinde üçüncü basamağa çık", k: () => S.is && S.is.sv >= 2 },
-  { id: "gezgin", ad: "Üç kez yurt dışına çık", k: () => (S.bayrak.yurtdisi || 0) >= 3 },
+  { id: "gezgin", ad: "Beş farklı ülke gez", k: () => (S.ulkeler || []).length >= 5 },
+  { id: "baskan", ad: "Belediye başkanı ol", k: () => (S.bayrak.makam || 0) >= 3 },
+  { id: "fenomen", ad: "100 bin takipçiye ulaş", k: () => S.takipci >= 1e5 },
+  { id: "yat", ad: "Bir yat ya da tekne sahibi ol", k: () => S.varlik.some((v) => v.tur === "yat" || v.tur === "tekne") },
   { id: "usta", ad: "Bir hobide ustalaş", k: () => Object.values(S.hobi || {}).some((v) => v >= 80) },
   { id: "roman", ad: "Bir roman yayımlat", k: () => !!S.bayrak.roman },
   { id: "sporaraba", ad: "Spor araba al", k: () => S.varlik.some((v) => v.tur === "spor") },
@@ -234,5 +237,3 @@ function hedefSayfasi() {
 }
 const hedefOzet = () => (S.hedefler ? `${S.hedefler.filter((h) => h.tamam).length} / ${S.hedefler.length}` : "—");
 
-/* ================= Başlat (bütün betikler yüklendikten sonra) ================= */
-window.claude?.hot?.ready ? window.claude.hot.ready(basla) : basla(window.claude?.hot?.data ?? {});

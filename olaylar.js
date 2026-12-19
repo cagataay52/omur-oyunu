@@ -359,7 +359,7 @@ OLAYLAR.push(
     { a: "Bu sefer değil", f: () => "Turnuvaya katılmadın; maçları internetten izledin." },
   ] },
   { id: "hobi-terk", w: 1.5, k: (s) => s.yas >= 25 && Object.values(s.hobi || {}).some((v) => v >= 20) && (s.is || canli("cocuk").length), f: () => { const [k] = Object.entries(S.hobi).sort((a, b) => b[1] - a[1])[0]; S.hobi[k] = Math.max(0, S.hobi[k] - 5); return `İş güç derken ${YETENEKLER.find((y) => y.id === k).ad} için hiç vakit kalmadı; biraz paslandın.`; } },
-  { id: "banka-arama", w: 1.5, k: (s) => s.yas >= 20 && s.mevduat === 0 && s.para > fx(100000), b: "Bankadan telefon", m: () => `Müşteri temsilcin aradı: "${tl(S.para)} nakdiniz vadesiz hesapta eriyor, vadeliye almak ister misiniz?"`, s: [
+  { id: "banka-arama", w: 1.5, k: (s) => s.yas >= 20 && s.mevduat === 0 && s.para > fx(100000), b: "Bankadan telefon", m: () => `Müşteri temsilcin aradı: "${tl(S.para)} nakdiniz vadesiz hesapta boşta duruyor, vadeliye almak ister misiniz?"`, s: [
     { a: "Yarısını vadeliye al", f: () => { const n = Math.round(S.para / 2); para(-n); S.mevduat += n; return `${tl(n)} vadeli hesaba geçti.`; } },
     { a: "Kalsın", f: () => "\"Ben düşüneyim\" deyip kapattın." },
   ] },
@@ -367,6 +367,5 @@ OLAYLAR.push(
     { a: () => `${tl(fx(40000))} yatır`, f: () => { const n = fx(40000); para(-n); if (sans(0.35)) { const k = Math.round(n * rnd(15, 40) / 10); para(k); return { m: `Tüyo doğru çıktı! ${tl(k)} geri aldın.`, t: "iyi" }; } const k = Math.round(n * rnd(2, 6) / 10); para(k); st("mutluluk", -4); return `Hisse ertesi gün tavan değil, taban oldu. Elinde ${tl(k)} kaldı.`; } },
     { a: "Bulaşma", f: () => "Tüyoyu dinleyip geçtin. Ertesi gün hisse düştü; içinden şükrettin." },
   ] },
-  { id: "kredi-zam", w: 1, k: (s) => s.krediler && s.krediler.length && s.enf > 0.2, f: () => { st("mutluluk", -2); return "Haberlerde enflasyonun yine arttığını duydun. Kredin endeksli; taksitin de artacak."; } },
   { id: "ev-sahibi-sevinc", w: 1, k: (s) => s.krediler && s.krediler.some((k) => k.tur === "konut" && k.n <= 2), f: () => { st("mutluluk", 3); return "Konut kredinin bitmesine az kaldı; banka ekstresine artık gülümseyerek bakıyorsun."; } },
 );

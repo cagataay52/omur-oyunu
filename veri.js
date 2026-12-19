@@ -1,5 +1,5 @@
 /* ÖMÜR — sabit veriler: adlar, şehirler, okullar, bölümler, meslekler, hastalıklar.
-   Para tutarları 2026 Türk lirasıdır; oyunda her yıl enflasyon endeksiyle (S.fiyat) çarpılır. */
+   Para tutarları 2026 Türk lirasıdır; enflasyon yoktur, fiyatlar sabittir. */
 
 const ADLAR_E = ["Mehmet", "Mustafa", "Ahmet", "Ali", "Hüseyin", "Hasan", "İbrahim", "Murat", "Emre", "Burak", "Can", "Cem", "Kerem", "Yusuf", "Eymen", "Ömer", "Mert", "Arda", "Efe", "Kaan", "Barış", "Serkan", "Onur", "Tolga", "Oğuz", "Selim", "Berk", "Umut", "Volkan", "Alp", "Doruk", "Miraç", "Aras", "Çağan", "Koray", "Furkan", "Enes", "Baran", "Rüzgar", "Yiğit", "Emir", "Talha", "Batuhan", "Halil", "Serdar", "Tuna", "Ozan", "Sinan"];
 const ADLAR_K = ["Fatma", "Ayşe", "Emine", "Hatice", "Zeynep", "Elif", "Meryem", "Zehra", "Esra", "Merve", "Büşra", "Ecrin", "Defne", "Asel", "Nehir", "Ela", "Ceren", "Gizem", "Selin", "Derya", "İrem", "Damla", "Sude", "Buse", "Melis", "Yağmur", "Aslı", "Ezgi", "Pınar", "Ebru", "Sevgi", "Gül", "Nur", "Leyla", "Azra", "Duru", "Eylül", "Beren", "Lina", "Ada", "Hira", "Öykü", "Nisa", "Kübra", "Tuğba", "Seda", "Hande", "Dilek"];
@@ -187,7 +187,7 @@ const OLUM_SOZ = [
 /* Rozetler: hayatlar boyunca birikir */
 const ROZETLER = [
   { id: "yuz", ad: "Asırlık", acik: "100 yaşını gör" },
-  { id: "milyoner", ad: "Milyoner", acik: "Bugünün parasıyla 10 milyon TL servet yap" },
+  { id: "milyoner", ad: "Milyoner", acik: "10 milyon TL servet yap" },
   { id: "fen", ad: "Fen lisesi", acik: "LGS ile fen lisesine yerleş" },
   { id: "derece", ad: "Türkiye derecesi", acik: "YKS'den 540 üstü puan al" },
   { id: "hekim", ad: "Profesör doktor", acik: "Doktorlukta profesörlüğe yüksel" },
@@ -204,4 +204,12 @@ const ROZETLER = [
   { id: "usta", ad: "Usta eller", acik: "Bir hobide ustalaş" },
   { id: "satranc", ad: "Büyükusta", acik: "Bir satranç turnuvası kazan" },
   { id: "borcsuz", ad: "Son taksit", acik: "Konut kredisinin son taksidini öde" },
+  { id: "unlu", ad: "Milyonların sevgilisi", acik: "1 milyon takipçiye ulaş" },
+  { id: "koltuk", ad: "Başkan", acik: "Belediye başkanı seçil" },
+  { id: "kabine", ad: "Kabinede", acik: "Bakan ol" },
+  { id: "genelbaskan", ad: "Genel başkan", acik: "Partinin genel başkanı ol" },
+  { id: "kaptan", ad: "Kaptan", acik: "Bir yat satın al" },
+  { id: "jet", ad: "Jet sosyete", acik: "Özel jet satın al" },
+  { id: "gezgin", ad: "Dünya gezgini", acik: "On farklı ülke gez" },
+  { id: "tavla", ad: "Şeş beş", acik: "Tavlada on kez kazan" },
 ];
