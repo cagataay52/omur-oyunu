@@ -250,7 +250,7 @@ function sayfaCiz(koru) {
 function satir(o) {
   const dis = o.kapali ? `aria-disabled="true"` : "";
   return `<button class="satir ${o.cls || ""}" data-a="${act(o.f || (() => {}))}" ${dis}>
-    ${o.sol || ""}<span class="st-m"><b>${esc(o.a)}</b>${o.d ? `<small>${esc(o.d)}</small>` : ""}${o.kapali && o.kapali !== true ? `<small class="neden">${esc(o.kapali)}</small>` : ""}${o.ek || ""}</span>
+    ${o.sol || (o.ik === false || typeof satirSimgesi !== "function" ? "" : satirSimgesi(o.a))}<span class="st-m"><b>${esc(o.a)}</b>${o.d ? `<small>${esc(o.d)}</small>` : ""}${o.kapali && o.kapali !== true ? `<small class="neden">${esc(o.kapali)}</small>` : ""}${o.ek || ""}</span>
     ${o.r ? `<span class="st-r">${esc(o.r)}</span>` : ""}${o.ok === false ? "" : `<i class="ok">${IK.ileri}</i>`}</button>`;
 }
 const bolum = (b, ic) => (ic ? `<h3>${esc(b)}</h3><div class="liste">${ic}</div>` : "");
@@ -811,24 +811,49 @@ function avatar(g, yas, cins, o = {}) {
     if (g.tip === 3) on = [0, 1, 2, 3, 4, 5].map((i) => `<circle cx="${50 - rx + 3 + i * ((rx * 2 - 6) / 5)}" cy="${ust + 4 + (i === 0 || i === 5 ? 5 : 0)}" r="6" fill="${sac}"/>`).join("");
     else on = `<path d="M${50 - rx - 1},${cy + 2} C${50 - rx - 3},${ust - 6} ${50 + rx + 3},${ust - 6} ${50 + rx + 1},${cy + 2} C${50 + rx - 2},${ust + 10} ${56},${ust + 8} ${46},${ust + 11} C${50 - rx + 6},${ust + 12} ${50 - rx + 1},${ust + 14} ${50 - rx - 1},${cy + 2} Z" fill="${sac}"/>`;
   }
-  const gz = bebek ? 2.8 : cocuk ? 2.5 : 2.2;
+  const gz = bebek ? 3 : cocuk ? 2.7 : 2.4;
   const ey = cy + (bebek ? 2 : 0);
   const mutlu = o.mutluluk == null ? 60 : o.mutluluk;
   const my = cy + (bebek ? 11 : 12);
-  const agiz = o.olu ? `<path d="M45,${my} L55,${my}" stroke="#5b3a2e" stroke-width="1.6" stroke-linecap="round"/>` : mutlu >= 55 ? `<path d="M44,${my - 1} Q50,${my + 5} 56,${my - 1}" fill="none" stroke="#5b3a2e" stroke-width="1.7" stroke-linecap="round"/>` : mutlu >= 30 ? `<path d="M45,${my} Q50,${my + 1.5} 55,${my}" fill="none" stroke="#5b3a2e" stroke-width="1.6" stroke-linecap="round"/>` : `<path d="M44,${my + 2} Q50,${my - 3} 56,${my + 2}" fill="none" stroke="#5b3a2e" stroke-width="1.7" stroke-linecap="round"/>`;
-  const gozler = o.olu ? `<path d="M39,${ey} l5,0 M56,${ey} l5,0" stroke="#3a2a22" stroke-width="1.6" stroke-linecap="round"/>` : `<ellipse cx="42" cy="${ey}" rx="${gz}" ry="${gz * 1.15}" fill="${GOZLER[g.goz] || "#3a2a1e"}"/><ellipse cx="58" cy="${ey}" rx="${gz}" ry="${gz * 1.15}" fill="${GOZLER[g.goz] || "#3a2a1e"}"/><circle cx="${42.8}" cy="${ey - 0.9}" r="0.8" fill="#fff"/><circle cx="58.8" cy="${ey - 0.9}" r="0.8" fill="#fff"/>`;
-  const kas = bebek ? "" : `<path d="M38,${ey - 6} Q42,${ey - 8} 46,${ey - 6.5} M54,${ey - 6.5} Q58,${ey - 8} 62,${ey - 6}" stroke="${yas >= 70 ? "#bdb7b0" : SACLAR[g.sac]}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
-  const burun = `<path d="M50,${ey + 2} Q47.6,${ey + 7} 50.4,${ey + 7.6}" fill="none" stroke="rgba(90,50,30,.45)" stroke-width="1.3" stroke-linecap="round"/>`;
-  const yanak = cocuk || cins === "K" ? `<circle cx="38" cy="${ey + 7}" r="3.2" fill="#ff8a8a" opacity=".28"/><circle cx="62" cy="${ey + 7}" r="3.2" fill="#ff8a8a" opacity=".28"/>` : "";
-  const kirisik = yasli ? `<path d="M34,${ey + 1} l-2,1.5 M66,${ey + 1} l2,1.5 M44,${ust + 9} q6,-2 12,0" stroke="rgba(90,50,30,.35)" stroke-width="1" fill="none" stroke-linecap="round"/>` : "";
+  const dudak = "#6b2f28";
+  const agiz = o.olu ? `<path d="M45,${my} L55,${my}" stroke="${dudak}" stroke-width="1.6" stroke-linecap="round"/>`
+    : mutlu >= 78 && !bebek ? `<path d="M43.6,${my - 1.6} Q50,${my + 7} 56.4,${my - 1.6} Z" fill="${dudak}"/><path d="M44.8,${my - 1} Q50,${my + 1.6} 55.2,${my - 1} Z" fill="#fff"/><path d="M46.6,${my + 2.6} Q50,${my + 4.6} 53.4,${my + 2.6}" stroke="#e46d6d" stroke-width="1.6" fill="none" stroke-linecap="round"/>`
+    : mutlu >= 55 ? `<path d="M44,${my - 1} Q50,${my + 5} 56,${my - 1}" fill="none" stroke="${dudak}" stroke-width="1.8" stroke-linecap="round"/>`
+    : mutlu >= 30 ? `<path d="M45,${my} Q50,${my + 1.5} 55,${my}" fill="none" stroke="${dudak}" stroke-width="1.7" stroke-linecap="round"/>`
+    : `<path d="M44,${my + 2} Q50,${my - 3} 56,${my + 2}" fill="none" stroke="${dudak}" stroke-width="1.8" stroke-linecap="round"/>`;
+  const gr = GOZLER[g.goz] || "#3a2a1e";
+  const goz = (x) => `<ellipse cx="${x}" cy="${ey}" rx="${gz}" ry="${gz * 1.2}" fill="#241812"/><ellipse cx="${x}" cy="${ey + 0.4}" rx="${gz * 0.72}" ry="${gz * 0.85}" fill="${gr}"/><circle cx="${x + 0.9}" cy="${ey - 1}" r="${gz * 0.36}" fill="#fff"/><circle cx="${x - 0.8}" cy="${ey + 1.2}" r="${gz * 0.16}" fill="#fff" opacity=".8"/>`;
+  const kirpik = cins === "K" && !bebek && !o.olu ? `<path d="M${42 - gz + 0.3},${ey - gz * 0.8} l-2.2,-1.4 M${58 + gz - 0.3},${ey - gz * 0.8} l2.2,-1.4" stroke="#241812" stroke-width="1.3" stroke-linecap="round"/>` : "";
+  const gozler = o.olu ? `<path d="M39,${ey} q3,2 6,0 M55,${ey} q3,2 6,0" stroke="#3a2a22" stroke-width="1.6" fill="none" stroke-linecap="round"/>` : goz(42) + goz(58) + kirpik;
+  const kasR = yas >= 70 ? "#bdb7b0" : yas >= 55 ? "#7d7670" : SACLAR[g.sac];
+  const kas = bebek ? "" : mutlu < 30 && !o.olu ? `<path d="M38,${ey - 7.5} Q42,${ey - 7} 46,${ey - 5} M54,${ey - 5} Q58,${ey - 7} 62,${ey - 7.5}" stroke="${kasR}" stroke-width="1.9" fill="none" stroke-linecap="round"/>` : `<path d="M38,${ey - 6} Q42,${ey - 8.5} 46,${ey - 6.8} M54,${ey - 6.8} Q58,${ey - 8.5} 62,${ey - 6}" stroke="${kasR}" stroke-width="1.9" fill="none" stroke-linecap="round"/>`;
+  const burun = `<path d="M50.4,${ey + 2} Q47.4,${ey + 7} 50.6,${ey + 7.8}" fill="none" stroke="rgba(110,55,30,.42)" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="51.4" cy="${ey + 5.6}" rx="1" ry="1.6" fill="#fff" opacity=".18"/>`;
+  const yanak = !o.olu ? `<ellipse cx="37.6" cy="${ey + 7}" rx="3.6" ry="2.6" fill="#ff7a7a" opacity="${cocuk || cins === "K" ? 0.3 : 0.14}"/><ellipse cx="62.4" cy="${ey + 7}" rx="3.6" ry="2.6" fill="#ff7a7a" opacity="${cocuk || cins === "K" ? 0.3 : 0.14}"/>` : "";
+  const kirisik = yasli ? `<path d="M34,${ey + 1} l-2,1.5 M66,${ey + 1} l2,1.5 M44,${ust + 9} q6,-2 12,0 M41,${my + 1} q-1.5,2 -1,4 M59,${my + 1} q1.5,2 1,4" stroke="rgba(110,55,30,.32)" stroke-width="1" fill="none" stroke-linecap="round"/>` : "";
   const sakal = cins === "E" && g.sakal && yas >= 20 ? `<path d="M${50 - rx + 1},${cy + 3} C${50 - rx + 2},${cy + ry + 2} ${50 + rx - 2},${cy + ry + 2} ${50 + rx - 1},${cy + 3} C${50 + rx - 4},${cy + 12} ${57},${my + 5} 50,${my + 5} C${43},${my + 5} ${50 - rx + 4},${cy + 12} ${50 - rx + 1},${cy + 3} Z" fill="${sac}" opacity=".92"/><path d="M43,${my - 3} Q50,${my - 6} 57,${my - 3} Q50,${my - 1} 43,${my - 3} Z" fill="${sac}"/>` : "";
-  const gozluk = g.gozluk && yas >= 28 ? `<g fill="rgba(255,255,255,.18)" stroke="#2a2a2a" stroke-width="1.4"><circle cx="42" cy="${ey}" r="5.4"/><circle cx="58" cy="${ey}" r="5.4"/></g><path d="M47.4,${ey} L52.6,${ey}" stroke="#2a2a2a" stroke-width="1.4"/>` : "";
-  const kulak = ortu ? "" : `<ellipse cx="${50 - rx}" cy="${ey + 2}" rx="3" ry="4.4" fill="${ten}"/><ellipse cx="${50 + rx}" cy="${ey + 2}" rx="3" ry="4.4" fill="${ten}"/>`;
-  const govde = `<path d="M${bebek ? 22 : 16},100 C${bebek ? 22 : 16},${cy + ry + 12} ${32},${cy + ry + 6} 50,${cy + ry + 6} C68,${cy + ry + 6} ${bebek ? 78 : 84},${cy + ry + 12} ${bebek ? 78 : 84},100 Z" fill="${bebek ? "#f4f0e6" : kiyafet}"/><path d="M${42},${cy + ry + 6} Q50,${cy + ry + 13} ${58},${cy + ry + 6}" fill="${ten}" opacity="${ortu ? 0 : 1}"/>`;
-  const boyun = `<rect x="44" y="${cy + ry - 6}" width="12" height="13" rx="5" fill="${ten}"/><rect x="44" y="${cy + ry - 6}" width="12" height="6" fill="rgba(0,0,0,.08)"/>`;
-  const bg = o.bg === false ? "" : `<circle cx="50" cy="50" r="50" fill="${o.bg || "#e7f4f3"}"/>`;
+  const gozluk = g.gozluk && yas >= 28 ? `<g fill="rgba(255,255,255,.2)" stroke="#2a2a2a" stroke-width="1.5"><rect x="35.6" y="${ey - 5}" width="12.6" height="10" rx="4.4"/><rect x="51.8" y="${ey - 5}" width="12.6" height="10" rx="4.4"/></g><path d="M48.2,${ey - 1} Q50,${ey - 2.4} 51.8,${ey - 1}" stroke="#2a2a2a" stroke-width="1.5" fill="none"/><path d="M38,${ey - 2.6} l3,-1.4" stroke="#fff" stroke-width="1.2" opacity=".6" stroke-linecap="round"/>` : "";
+  const kulak = ortu ? "" : `<ellipse cx="${50 - rx}" cy="${ey + 2}" rx="3.2" ry="4.6" fill="${ten}"/><ellipse cx="${50 + rx}" cy="${ey + 2}" rx="3.2" ry="4.6" fill="${ten}"/><ellipse cx="${50 - rx + 0.4}" cy="${ey + 2.4}" rx="1.4" ry="2.4" fill="rgba(110,55,30,.18)"/><ellipse cx="${50 + rx - 0.4}" cy="${ey + 2.4}" rx="1.4" ry="2.4" fill="rgba(110,55,30,.18)"/>`;
   const id = "c" + Math.random().toString(36).slice(2, 8);
-  return `<svg viewBox="0 0 100 100" class="av ${o.olu ? "gri" : ""}" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="${o.kirp === false ? "" : `url(#${id})`}">${bg}${govde}${arka}${boyun}${kulak}<ellipse cx="50" cy="${cy}" rx="${rx}" ry="${ry}" fill="${ten}"/><ellipse cx="${50 + rx * 0.35}" cy="${cy + ry * 0.35}" rx="${rx * 0.55}" ry="${ry * 0.5}" fill="rgba(0,0,0,.05)"/>${on}${kas}${gozler}${burun}${yanak}${kirisik}${agiz}${sakal}${gozluk}</g></svg>`;
+  const gy = cy + ry + 6; // omuz çizgisi
+  const govdeD = `M${bebek ? 22 : 16},100 C${bebek ? 22 : 16},${gy + 6} 32,${gy} 50,${gy} C68,${gy} ${bebek ? 78 : 84},${gy + 6} ${bebek ? 78 : 84},100 Z`;
+  const renk = bebek ? "#f4f0e6" : kiyafet;
+  let yaka = "";
+  if (bebek) yaka = `<path d="M40,${gy + 1} Q50,${gy + 9} 60,${gy + 1}" stroke="#e7dccb" stroke-width="3" fill="none"/>`;
+  else if (ortu) yaka = "";
+  else if (cins === "E" && yas >= 22) yaka = `<path d="M50,${gy + 8} L43,${gy + 14} L39.5,${gy + 1.6} L43,${gy} Z M50,${gy + 8} L57,${gy + 14} L60.5,${gy + 1.6} L57,${gy} Z" fill="#fff" opacity=".92"/><path d="M50,${gy + 8} L50,100" stroke="rgba(0,0,0,.14)" stroke-width="1.2"/><circle cx="50" cy="${gy + 18}" r="1.1" fill="rgba(0,0,0,.22)"/><circle cx="50" cy="${gy + 26}" r="1.1" fill="rgba(0,0,0,.22)"/>`;
+  else if (cins === "K" && yas >= 18) yaka = `<path d="M41,${gy + 0.5} Q50,${gy + 12} 59,${gy + 0.5}" stroke="rgba(0,0,0,.14)" stroke-width="2.4" fill="none"/><path d="M43,${gy + 2.5} Q50,${gy + 11} 57,${gy + 2.5}" stroke="#f5c84b" stroke-width="0.9" fill="none"/><circle cx="50" cy="${gy + 7.4}" r="1.6" fill="#f5c84b"/>`;
+  else yaka = `<path d="M41,${gy + 0.5} Q50,${gy + 10} 59,${gy + 0.5}" stroke="rgba(255,255,255,.55)" stroke-width="2.6" fill="none"/>`;
+  const govde = `<path d="${govdeD}" fill="${renk}"/><path d="${govdeD}" fill="url(#${id}k)"/><path d="M42,${gy} Q50,${gy + 7} 58,${gy}" fill="${ten}" opacity="${ortu ? 0 : 1}"/>${yaka}`;
+  const boyun = `<rect x="44" y="${cy + ry - 6}" width="12" height="13" rx="5" fill="${ten}"/><rect x="44" y="${cy + ry - 6}" width="12" height="7" fill="rgba(80,40,20,.14)"/>`;
+  const bg = o.bg === false ? "" : `<circle cx="50" cy="50" r="50" fill="${o.bg || "#e7f4f3"}"/><circle cx="50" cy="50" r="50" fill="url(#${id}b)"/>`;
+  const parilti = !ortu && !bebek && !(cins === "E" && (g.tip === 2 || (yas >= 52 && g.tip === 0))) && !(cins === "K" && g.tip === 3)
+    ? `<path d="M${50 - rx * 0.62},${ust + 7} Q${50 - rx * 0.15},${ust + 0.6} ${50 + rx * 0.32},${ust + 2.6}" stroke="#fff" stroke-opacity="${yas >= 55 ? 0.35 : 0.24}" stroke-width="2.4" fill="none" stroke-linecap="round"/>` : "";
+  const defs = `<defs><clipPath id="${id}"><circle cx="50" cy="50" r="50"/></clipPath>
+    <radialGradient id="${id}b" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${id}k" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".72" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
+    <radialGradient id="${id}y" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a2a10" stop-opacity=".16"/></radialGradient></defs>`;
+  const yuz = `<ellipse cx="50" cy="${cy}" rx="${rx}" ry="${ry}" fill="${ten}"/><ellipse cx="50" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${id}y)"/>`;
+  return `<svg viewBox="${o.bg === false ? "0 0 100 100" : "9 12 82 82"}" class="av ${o.olu ? "gri" : ""}" aria-hidden="true">${defs}<g clip-path="${o.kirp === false ? "" : `url(#${id})`}">${bg}${govde}${arka}${boyun}${kulak}${yuz}${on}${parilti}${kas}${gozler}${burun}${yanak}${kirisik}${agiz}${sakal}${gozluk}</g></svg>`;
 }
 function petAvatar(p) {
   const renk = ["#e9a15a", "#5b5b5b", "#f2ede4", "#2b2b2b", "#c98e4a"][p.id % 5];
@@ -869,6 +894,19 @@ function sahneCiz() {
   el.querySelector("#hale").setAttribute("fill", gunes);
   el.querySelector("#yildiz").style.opacity = gece ? 1 : 0;
   el.querySelector("#karanlik").setAttribute("opacity", gece ? 0.45 : t > 0.85 ? (t - 0.85) * 1.6 : 0);
+  // uzak siluet, tepe ve deniz gökyüzünün rengini alır: gün batımında morarır
+  // geniş/uzun kaplarda siluet kırpılmasın: görünüm kutusunu yukarı, gökyüzüne doğru uzat
+  const svg = el.querySelector("svg"), en = el.clientWidth, boy = el.clientHeight;
+  if (svg && en && boy) { const h = Math.max(200, Math.round((400 * boy) / en)); svg.setAttribute("viewBox", `0 ${200 - h} 400 ${h}`); }
+  el.querySelector("#gokust")?.setAttribute("fill", ust);
+  const boya = (id, renk) => el.querySelector(id)?.setAttribute("fill", renk);
+  boya("#uzak", gece ? "#1b2350" : renkKaris(alt, "#3f7790", 0.62));
+  boya("#tepe", gece ? "#222c5a" : renkKaris(alt, "#7cb9b3", 0.6));
+  boya("#deniz", gece ? "#18204a" : renkKaris(ust, "#2b8aa6", 0.55));
+  const isik = el.querySelector("#isik");
+  if (isik) isik.setAttribute("opacity", gece ? 0.9 : t > 0.8 ? Math.min(0.9, (t - 0.8) * 5) : 0);
+  const kus = el.querySelector("#kuslar");
+  if (kus) kus.style.opacity = gece ? 0 : 0.7;
   $("kahraman").innerHTML = avatar(S.gor, S.yas, S.cins, { mutluluk: S.st.mutluluk, olu: S.olu, bg: false, kirp: false });
 }
 
@@ -1331,6 +1369,7 @@ function girisAc(yeniForm) {
   }
   if (yeniForm) return formAc();
   $("giris-ic").innerHTML = `
+    <span class="rozetcik"><i></i>Hayat simülasyonu</span>
     <h1>Ömür</h1>
     <p class="alt">Bir hayatı yıl yıl yaşa: doğ, büyü, LGS'ye ve YKS'ye gir, âşık ol, iş bul, ev al, torun sev. Her seçim bir iz bırakır.</p>
     <div class="tuslar">

@@ -16,9 +16,13 @@
   <!-- Giriş -->
   <section id="giris" class="giris" hidden>
     <svg class="giris-sahne" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <circle cx="318" cy="96" r="40" fill="#ffd36b" opacity=".25"/><circle cx="318" cy="96" r="22" fill="#ffd36b"/>
-      <path d="M0,150 L30,150 L30,128 L44,128 L44,150 L60,150 L60,118 L72,118 L72,150 L96,150 C96,128 128,128 128,150 L134,150 L134,96 L137,92 L140,96 L140,150 L150,150 L150,104 L164,104 L164,150 L180,150 L180,124 L196,124 L196,150 L212,150 L212,98 L215,94 L218,98 L218,150 L232,150 C232,134 252,134 252,150 L262,150 L262,114 L280,114 L280,150 L400,150 L400,200 L0,200 Z" fill="#0b7570" opacity=".55"/>
-      <path d="M0,168 C60,146 120,152 190,162 C260,172 330,150 400,158 L400,200 L0,200 Z" fill="#0a6c67"/>
+      <circle cx="318" cy="92" r="44" fill="#ffd36b" opacity=".2"/><circle cx="318" cy="92" r="24" fill="#ffd36b"/>
+      <g class="bulut b1" fill="#fff" opacity=".5"><path d="M40,92 a10,10 0 0 1 12,-11 a14,14 0 0 1 26,-2 a9,9 0 0 1 14,8 a6,6 0 0 1 0,5 Z"/></g>
+      <g class="kuslar" fill="none" stroke="#075c57" stroke-width="1.4" stroke-linecap="round" opacity=".6"><path d="M150,70 q3,-3.5 6,0 q3,-3.5 6,0"/><path d="M166,62 q2.4,-3 4.8,0 q2.4,-3 4.8,0"/></g>
+      <path d="M0,140 C40,128 80,132 120,138 C170,146 220,128 270,132 C320,136 360,126 400,134 L400,160 L0,160 Z" fill="#5fbfb0" opacity=".6"/>
+      <g fill="#0f857d" opacity=".75"><rect x="24" y="96" width="5" height="56"/><path d="M23,97 L26.5,80 L30,97 Z"/><rect x="22.5" y="110" width="8" height="2.4"/><rect x="22.5" y="123" width="8" height="2.4"/><rect x="112" y="96" width="5" height="56"/><path d="M111,97 L114.5,80 L118,97 Z"/><rect x="110.5" y="110" width="8" height="2.4"/><rect x="110.5" y="123" width="8" height="2.4"/><rect x="34" y="128" width="74" height="24"/><path d="M38,129 A13,10 0 0 1 64,129 Z M78,129 A13,10 0 0 1 104,129 Z M47,129 A24,21 0 0 1 95,129 Z"/><rect x="52" y="124" width="38" height="6"/><rect x="70.2" y="101" width="1.6" height="8"/><circle cx="71" cy="100" r="1.6"/><rect x="120" y="134" width="12" height="18"/><rect x="133" y="128" width="14" height="24"/><rect x="148" y="138" width="16" height="14"/><rect x="165" y="131" width="10" height="21"/><rect x="176" y="140" width="20" height="12"/><rect x="197" y="133" width="12" height="19"/><rect x="210" y="126" width="10" height="26"/><rect x="221" y="138" width="18" height="14"/><rect x="240" y="130" width="14" height="22"/><rect x="255" y="136" width="14" height="16"/><rect x="270" y="141" width="16" height="11"/><rect x="292" y="104" width="17" height="48"/><rect x="289" y="99" width="23" height="6"/><path d="M290,100 L300.5,78 L311,100 Z"/><rect x="300" y="72" width="1.2" height="7"/><rect x="316" y="132" width="16" height="20"/><rect x="333" y="123" width="14" height="29"/><rect x="348" y="136" width="20" height="16"/><rect x="369" y="127" width="12" height="25"/><rect x="382" y="138" width="18" height="14"/></g>
+      <rect y="150" width="400" height="14" fill="#0e7c75"/>
+      <path d="M0,166 C60,150 120,154 190,162 C260,172 330,152 400,158 L400,200 L0,200 Z" fill="#0a6c67"/>
     </svg>
     <div class="giris-aile" id="giris-aile" aria-hidden="true"></div>
     <svg class="giris-sahne on" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -32,16 +36,27 @@
     <header class="ust">
       <div class="sahne" id="sahne">
         <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <defs><linearGradient id="gok" x1="0" y1="0" x2="0" y2="1"><stop id="gk1" offset="0" stop-color="#4aa3db"/><stop id="gk2" offset="1" stop-color="#bfe4f4"/></linearGradient></defs>
-          <rect width="400" height="200" fill="url(#gok)"/>
-          <g id="yildiz" fill="#fff" style="opacity:0"><circle cx="40" cy="30" r="1.2"/><circle cx="90" cy="60" r="1"/><circle cx="140" cy="22" r="1.4"/><circle cx="200" cy="48" r="1"/><circle cx="250" cy="18" r="1.2"/><circle cx="350" cy="80" r="1"/><circle cx="370" cy="30" r="1.3"/><circle cx="20" cy="85" r="1"/><circle cx="175" cy="88" r="1"/></g>
+          <defs><linearGradient id="gok" x1="0" y1="0" x2="0" y2="1"><stop id="gk1" offset="0" stop-color="#4aa3db"/><stop id="gk2" offset="1" stop-color="#bfe4f4"/></linearGradient>
+          <linearGradient id="su" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+          <rect id="gokust" y="-800" width="400" height="801" fill="#4aa3db"/><rect width="400" height="200" fill="url(#gok)"/>
+          <g id="yildiz" fill="#fff" style="opacity:0"><circle cx="40" cy="30" r="1.2"/><circle cx="90" cy="60" r="1"/><circle cx="140" cy="22" r="1.4"/><circle cx="200" cy="48" r="1"/><circle cx="250" cy="18" r="1.2"/><circle cx="350" cy="80" r="1"/><circle cx="370" cy="30" r="1.3"/><circle cx="20" cy="85" r="1"/><circle cx="175" cy="88" r="1"/><circle cx="300" cy="14" r="1"/><circle cx="60" cy="-30" r="1.2"/><circle cx="130" cy="-70" r="1"/><circle cx="210" cy="-20" r="1.3"/><circle cx="280" cy="-90" r="1"/><circle cx="340" cy="-40" r="1.2"/><circle cx="30" cy="-120" r="1"/><circle cx="380" cy="-140" r="1.1"/><circle cx="170" cy="-150" r="1.2"/><circle cx="64" cy="12" r="1"/><circle cx="226" cy="76" r="1.1"/></g>
           <circle id="hale" cx="200" cy="50" r="34" fill="#fff6cf" opacity=".28"/>
           <circle id="gunes" cx="200" cy="50" r="16" fill="#fff6cf"/>
-          <g fill="#fff" opacity=".55"><ellipse cx="80" cy="56" rx="26" ry="7"/><ellipse cx="96" cy="50" rx="14" ry="8"/><ellipse cx="310" cy="40" rx="22" ry="6"/><ellipse cx="322" cy="35" rx="11" ry="6"/></g>
-          <path d="M0,150 L22,150 L22,126 L38,126 L38,150 L52,150 L52,112 L66,112 L66,150 L88,150 C88,126 122,126 122,150 L128,150 L128,92 L131,87 L134,92 L134,150 L146,150 L146,104 L160,104 L160,150 L176,150 L176,122 L192,122 L192,150 L214,150 L214,96 L217,91 L220,96 L220,150 L232,150 C232,132 256,132 256,150 L266,150 L266,112 L284,112 L284,150 L300,150 L300,128 L318,128 L318,150 L334,150 L334,100 L350,100 L350,150 L400,150 L400,200 L0,200 Z" fill="#7fb3c2" opacity=".55"/>
-          <path d="M0,160 C70,140 130,146 200,156 C270,166 330,144 400,152 L400,200 L0,200 Z" fill="#2c9c8a"/>
+          <g class="bulut b1" fill="#fff" opacity=".8"><path d="M52,62 a10,10 0 0 1 12,-11 a14,14 0 0 1 26,-2 a9,9 0 0 1 14,8 a6,6 0 0 1 0,5 Z"/></g>
+          <g class="bulut b2" fill="#fff" opacity=".65"><path d="M290,44 a8,8 0 0 1 10,-9 a11,11 0 0 1 21,-1 a7,7 0 0 1 11,7 a5,5 0 0 1 0,3 Z"/></g>
+          <g id="kuslar" class="kuslar" fill="none" stroke="#24404d" stroke-width="1.4" stroke-linecap="round" opacity=".7"><path d="M150,46 q3,-3.5 6,0 q3,-3.5 6,0"/><path d="M166,38 q2.4,-3 4.8,0 q2.4,-3 4.8,0"/><path d="M240,58 q2.4,-3 4.8,0 q2.4,-3 4.8,0"/></g>
+          <path id="tepe" d="M0,140 C40,128 80,132 120,138 C170,146 220,128 270,132 C320,136 360,126 400,134 L400,160 L0,160 Z" fill="#8cc4c9"/>
+          <g id="uzak" fill="#6aa0b4"><rect x="24" y="96" width="5" height="56"/><path d="M23,97 L26.5,80 L30,97 Z"/><rect x="22.5" y="110" width="8" height="2.4"/><rect x="22.5" y="123" width="8" height="2.4"/><rect x="112" y="96" width="5" height="56"/><path d="M111,97 L114.5,80 L118,97 Z"/><rect x="110.5" y="110" width="8" height="2.4"/><rect x="110.5" y="123" width="8" height="2.4"/><rect x="34" y="128" width="74" height="24"/><path d="M38,129 A13,10 0 0 1 64,129 Z M78,129 A13,10 0 0 1 104,129 Z M47,129 A24,21 0 0 1 95,129 Z"/><rect x="52" y="124" width="38" height="6"/><rect x="70.2" y="101" width="1.6" height="8"/><circle cx="71" cy="100" r="1.6"/><rect x="120" y="134" width="12" height="18"/><rect x="133" y="128" width="14" height="24"/><rect x="148" y="138" width="16" height="14"/><rect x="165" y="131" width="10" height="21"/><rect x="176" y="140" width="20" height="12"/><rect x="197" y="133" width="12" height="19"/><rect x="210" y="126" width="10" height="26"/><rect x="221" y="138" width="18" height="14"/><rect x="240" y="130" width="14" height="22"/><rect x="255" y="136" width="14" height="16"/><rect x="270" y="141" width="16" height="11"/><rect x="292" y="104" width="17" height="48"/><rect x="289" y="99" width="23" height="6"/><path d="M290,100 L300.5,78 L311,100 Z"/><rect x="300" y="72" width="1.2" height="7"/><rect x="316" y="132" width="16" height="20"/><rect x="333" y="123" width="14" height="29"/><rect x="348" y="136" width="20" height="16"/><rect x="369" y="127" width="12" height="25"/><rect x="382" y="138" width="18" height="14"/></g>
+          <g id="isik" fill="#ffd772" opacity="0"><rect x="137" y="134" width="2.2" height="2.6"/><rect x="142" y="140" width="2.2" height="2.6"/><rect x="152" y="142" width="2.2" height="2.6"/><rect x="168" y="136" width="2.2" height="2.6"/><rect x="181" y="144" width="2.2" height="2.6"/><rect x="200" y="138" width="2.2" height="2.6"/><rect x="212" y="132" width="2.2" height="2.6"/><rect x="225" y="142" width="2.2" height="2.6"/><rect x="244" y="136" width="2.2" height="2.6"/><rect x="258" y="140" width="2.2" height="2.6"/><rect x="320" y="138" width="2.2" height="2.6"/><rect x="326" y="144" width="2.2" height="2.6"/><rect x="337" y="130" width="2.2" height="2.6"/><rect x="341" y="138" width="2.2" height="2.6"/><rect x="352" y="142" width="2.2" height="2.6"/><rect x="372" y="132" width="2.2" height="2.6"/><rect x="386" y="144" width="2.2" height="2.6"/><rect x="298" y="112" width="2.2" height="2.6"/><rect x="298" y="124" width="2.2" height="2.6"/><rect x="60" y="136" width="2.2" height="2.6"/><rect x="82" y="136" width="2.2" height="2.6"/></g>
+          <rect id="deniz" y="150" width="400" height="14" fill="#3f93ad"/>
+          <rect y="150" width="400" height="14" fill="url(#su)"/>
+          <g fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".5"><path d="M18,154 h12 M64,157 h9 M112,154 h14 M168,158 h10 M226,155 h12 M280,158 h9 M318,154 h12 M372,157 h10"/></g>
+          <g class="vapur"><path d="M326,153 L358,153 L354,158 L330,158 Z" fill="#f2f1ea"/><rect x="332" y="148" width="20" height="5" rx="1" fill="#f2f1ea"/><rect x="334" y="149.5" width="16" height="1.6" fill="#24404d" opacity=".5"/><rect x="341" y="143" width="3.4" height="5" fill="#d9483b"/><path d="M326,153 L358,153 L357.4,154.4 L326.8,154.4 Z" fill="#d9483b"/></g>
+          <path d="M0,162 C70,146 130,150 200,158 C270,166 330,148 400,154 L400,200 L0,200 Z" fill="#2c9c8a"/>
           <path d="M0,178 C80,164 150,170 220,176 C290,182 350,168 400,172 L400,200 L0,200 Z" fill="#1d7f72"/>
-          <g fill="#17675d"><circle cx="40" cy="160" r="9"/><rect x="38.5" y="164" width="3" height="10"/><circle cx="356" cy="156" r="11"/><rect x="354.5" y="162" width="3" height="10"/><circle cx="372" cy="162" r="7"/></g>
+          <g fill="#17675d"><path d="M30,168 C25,158 29,144 33,138 C37,144 41,158 36,168 Z"/><rect x="32" y="166" width="2.4" height="8"/><path d="M44,170 C40,163 42,153 46,149 C50,153 52,163 48,170 Z"/><rect x="45.6" y="168" width="2" height="6"/><circle cx="356" cy="158" r="11"/><rect x="354.5" y="164" width="3" height="10"/><circle cx="372" cy="164" r="7"/></g>
+          <g fill="#fff" opacity=".85"><circle cx="70" cy="184" r="1.6"/><circle cx="96" cy="188" r="1.4"/><circle cx="312" cy="186" r="1.6"/><circle cx="330" cy="190" r="1.3"/></g>
+          <g fill="#f5b021"><circle cx="82" cy="190" r="1.5"/><circle cx="300" cy="191" r="1.5"/></g>
           <rect id="karanlik" width="400" height="200" fill="#0b1030" opacity="0"/>
         </svg>
         <div id="kahraman" class="kahraman"></div>
@@ -74,6 +89,7 @@
   <script src="veri.js"></script>
   <script src="olaylar.js"></script>
   <script src="oyun.js"></script>
+  <script src="gorsel.js"></script>
   <script src="ozellik.js"></script>
   <script src="yasam.js"></script>
   <script src="ekler.js"></script>
