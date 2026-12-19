@@ -185,7 +185,7 @@ function dlgGoster() {
   const kapat = () => { kuyruk.shift(); dlgGoster(); };
   const sec2 = (x) => () => { kuyruk.shift(); if (x.direkt) x.f(); else if (x.f) yap(x.f, true); dlgGoster(); };
   const tuslar = d.s ? d.s.map((x) => `<button class="btn ${x.ana ? "ana" : ""}" data-a="${act(sec2(x))}" ${x.kapali ? 'aria-disabled="true"' : ""}>${esc(x.a)}${x.d ? `<small>${esc(x.d)}</small>` : ""}</button>`).join("") : `<button class="btn ana" data-a="${act(kapat)}">Tamam</button>`;
-  el.innerHTML = `<div class="kart" role="dialog" aria-modal="true" aria-labelledby="dlg-b">
+  el.innerHTML = `<div class="kart" role="dialog" aria-modal="true" aria-labelledby="dlg-b">${diyalogSimgesi(d.b, d.m)}
     ${d.b ? `<h2 id="dlg-b">${esc(d.b)}</h2>` : ""}
     ${d.m ? `<p>${esc(d.m)}</p>` : ""}${d.h || ""}
     ${d.ch && d.ch.length ? `<div class="cips">${d.ch.join("")}</div>` : ""}
@@ -276,8 +276,10 @@ function yasIlerlet() {
   rozetKontrol();
   hedefKontrol();
   if (!S.olu) ses("yas");
+  tarihceKaydet();
   kaydet();
   ciz(true);
+  yasGecisi();
   dlgGoster();
 }
 
@@ -904,7 +906,7 @@ function ciz(kaydir) {
   for (const e of log) {
     if (e.t === "baslik") { if (acik) h += "</section>"; h += `<section class="yil"><h3><span class="pil">${e.y === 0 ? "<b>0</b>doğum" : `<b>${e.y}</b>yaş`}</span><small>${esc(e.m)}</small></h3>`; acik = true; continue; }
     if (!acik) { h += '<section class="yil">'; acik = true; }
-    h += `<p class="${e.t}">${esc(e.m)}</p>`;
+    h += `<p class="${e.t}">${olaySimgesi(e.m, e.t)}${esc(e.m)}</p>`;
   }
   if (acik) h += "</section>";
   const g = $("gunluk");
@@ -915,6 +917,7 @@ function ciz(kaydir) {
   $("btnYas").classList.toggle("olu", S.olu);
   $("btnYas").setAttribute("aria-label", S.olu ? "Mezar taşını göster" : "Bir yaş ilerle");
   $("nav-okul").querySelector("span").textContent = S.okul ? "Okul" : S.hapis ? "Cezaevi" : "Kariyer";
+  farkIsaretle();
 }
 
 /* ================= Menüler ================= */
@@ -1398,6 +1401,7 @@ function menuSayfasi() {
   const mz = yukle(MEZAR, []);
   return { b: "Menü", h: bolum("Oyun", [
     satir({ a: "Hayat özeti", d: `${S.nesil}. kuşak · ${EGITIM_AD[S.egitim]}`, f: () => sayfaAc(ozetSayfasi) }),
+    satir({ a: "Hayat grafiği", d: "Yıllara göre sağlık, mutluluk, zekâ, görünüş ve servet", f: () => sayfaAc(grafikSayfasi) }),
     satir({ a: "Soy ağacı", d: `${S.nesil}. kuşak · ${S.atalar.length} ata`, f: () => sayfaAc(soyAgaci) }),
     satir({ a: "Hayat hedeflerin", d: `${hedefOzet()} tamamlandı`, f: () => sayfaAc(hedefSayfasi) }),
     satir({ a: "Ses efektleri", d: "Yıl geçişleri ve sonuçlar için kısa sesler", r: sesAcik() ? "Açık" : "Kapalı", ok: false, f: () => { yaz("omur_ses", !sesAcik()); ses("tik"); sayfaYenile(); } }),
@@ -1421,7 +1425,7 @@ function ozetSayfasi() {
     ["Siyaset", S.siyaset ? `${MAKAM[S.siyaset.m].ad} · ${S.siyaset.parti}` : S.bayrak.makam ? `Eski ${MAKAM[S.bayrak.makam].ad.toLocaleLowerCase("tr")}` : "—"],
     ["Gezilen ülkeler", S.ulkeler.length ? S.ulkeler.map((u) => (ULKELER.find((x) => x.id === u) || { ad: u }).ad).join(", ") : "—"],
   ];
-  return { b: "Hayat özeti", h: `<dl class="dl">${rows.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}</dl>` };
+  return { b: "Hayat özeti", h: `<div class="liste">${satir({ a: "Hayat grafiği", d: "Yıllara göre değişimi gör", f: () => sayfaAc(grafikSayfasi) })}</div><dl class="dl">${rows.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}</dl>` };
 }
 
 /* ================= Başlat ================= */

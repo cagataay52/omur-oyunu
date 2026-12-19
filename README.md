@@ -55,7 +55,7 @@ Kayıt tarayıcının yerel deposunda tutulur.
 - `oyun.js` — oyun motoru ve arayüz
 - `ozellik.js` — banka, yetenek ve hobiler, hayat hedefleri, ses
 - `yasam.js` — sosyal medya, siyaset, lüks alışveriş, dünya turu, tavla
-- `gorsel.js` — liste satırlarındaki renkli simgeler
+- `gorsel.js` — liste, günlük ve diyalog simgeleri; değer değişimi göstergeleri; yaş geçişi; hayat grafiği
 - `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır
 
 Bir oyundur; kişiler, kurumlar ve olaylar kurgudur.

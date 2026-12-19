@@ -26,6 +26,7 @@ function eklerKur(s) {
     if (s === S && s.log) kayit(`Mizacın: ${s.kisilik.map((k) => kisilikAd(k).toLocaleLowerCase("tr")).join(" ve ")}.`, "sistem");
   }
   s.atalar = s.atalar || [];
+  s.tarihce = s.tarihce || [];
   if (!s.borsa) s.borsa = { f: Object.fromEntries(HISSELER.map((h) => [h.id, h.f])), d: {}, a: {}, m: {} };
   if (s.gurbet === undefined) s.gurbet = null;
   return s;
