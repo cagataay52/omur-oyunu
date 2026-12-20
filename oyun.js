@@ -926,7 +926,7 @@ function kariyerSayfasi() {
     if (S.okul && ["lise", "uni", "yl", "dr", "hazirlik", "acik"].includes(S.okul.tur) && S.yas >= 15) {
       h += bolum("Yarı zamanlı işler", YARIM_ISLER.map((m) => satir({ a: m.ad, d: `Aylık ${tl(fx(m.maas))}`, r: S.is && S.is.id === m.id ? "Çalışıyorsun" : "", kapali: S.is && S.is.id === m.id ? true : m.zeka && S.st.zeka < m.zeka ? "Zekâ puanın yetersiz" : null, f: () => yap(() => basvur(m)) })).join("") + (S.is && S.is.yarim ? satir({ a: "Yarı zamanlı işi bırak", cls: "tehlike", f: () => yap(() => { const u = S.is.unvan; isBirak(); return `${u} işini bıraktın.`; }) }) : ""));
     }
-    const liste = MESLEKLER.map((m) => ({ m, n: uygunluk(m) })).sort((a, b) => (a.n ? 1 : 0) - (b.n ? 1 : 0) || b.m.maas - a.m.maas);
+    const liste = MESLEKLER.filter((m) => !m.gizli).map((m) => ({ m, n: uygunluk(m) })).sort((a, b) => (a.n ? 1 : 0) - (b.n ? 1 : 0) || b.m.maas - a.m.maas);
     h += bolum(S.is ? "Başka bir iş ara" : "İş ilanları", liste.filter((x) => x.n !== "Zaten bu işte çalışıyorsun").map(({ m, n }) => satir({ a: m.ad, d: `Aylık ${tl(fx(m.maas * (S.gurbet ? S.gurbet.gelirX : 1)))}${m.kpss ? " · KPSS ile" : ""}`, kapali: n, f: () => yap(() => basvur(m)) })).join(""));
   }
   if (S.gecmis.length) h += bolum("Geçmiş işlerin", S.gecmis.slice().reverse().map((g) => `<div class="satir duz"><span class="st-m"><b>${esc(g.ad)}</b><small>${esc(g.kurum)} · ${g.yil} yıl</small></span></div>`).join(""));
