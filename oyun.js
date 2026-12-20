@@ -720,9 +720,9 @@ function rozetKontrol() {
   if (!S) return;
   if (canli("cocuk").length + aile("cocuk").filter((c) => !c.canli).length >= 4) rozetVer("kalabalik");
 }
-function tost(m) {
+function tost(m, cls) {
   const t = document.createElement("div");
-  t.className = "tost"; t.textContent = m;
+  t.className = "tost" + (cls ? " " + cls : ""); t.textContent = m;
   $("tostlar").appendChild(t);
   setTimeout(() => t.remove(), 3200);
 }
@@ -747,7 +747,7 @@ function olaylariSec() {
       sor({ b: o.b, m, s: o.s.map((x) => ({ a: typeof x.a === "function" ? x.a() : x.a, f: () => { try { return x.f(); } catch (e) { return null; } } })) });
     } else {
       const r = o.f(S);
-      if (r) kayit(r, "olay");
+      if (r) typeof r === "string" ? kayit(r, "olay") : r.m && kayit(r.m, r.t || "olay");
     }
   }
 }
@@ -864,6 +864,7 @@ function ciz(kaydir) {
   $("btnYas").classList.toggle("olu", S.olu);
   $("btnYas").setAttribute("aria-label", S.olu ? "Mezar taşını göster" : "Bir yaş ilerle");
   $("nav-okul").querySelector("span").textContent = S.okul ? "Okul" : S.hapis ? "Cezaevi" : "Kariyer";
+  if (typeof telRozet === "function") telRozet();
   farkIsaretle();
 }
 
@@ -1383,6 +1384,7 @@ function bagla() {
   $("nav-iliski").addEventListener("click", (e) => { navAc(e.currentTarget, iliskiSayfasi); });
   $("nav-etkinlik").addEventListener("click", (e) => { navAc(e.currentTarget, etkinlikSayfasi); });
   $("menuBtn").addEventListener("click", () => sayfaAc(menuSayfasi, true));
+  $("telBtn").addEventListener("click", () => { if (S && !S.olu) sayfaAc(telefonSayfasi, true); });
   $("cuzdan").addEventListener("click", () => { if (!S.olu) navAc($("nav-varlik"), varlikSayfasi); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { if (!$("sheet").hidden && !kuyruk.length) sayfaGeri(); }

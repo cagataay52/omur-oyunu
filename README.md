@@ -61,6 +61,7 @@ Kayıt tarayıcının yerel deposunda tutulur.
 - `portre.js` — gerçekçi portreler: ışık-gölge, yaşla kırışıklık ve ağaran saç, mesleğe göre kıyafet (önlük, takım elbise, üniforma)
 - `gercek.js` — statüye uymayan olayları eler (cumhurbaşkanı yerde para bulmaz); mesleğe ve statüye özgü 40+ olay
 - `meslek.js` — ikinci meslek paketi (70+ olay, yarı zamanlı işler dahil) ve sonucu sonraki yıllarda gelen kararlar (tıbbi hata davası, şike, sahte fatura, çeviri telifi, muayenehane)
+- `telefon.js` — telefon: yakınlardan, iş yerinden ve bankadan mesajlar; cevaplar yakınlığı etkiler, cevapsız mesajlar kırgınlık yaratır, sahte bağlantılı dolandırıcı mesajları
 - `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır
 
 Bir oyundur; kişiler, kurumlar ve olaylar kurgudur.

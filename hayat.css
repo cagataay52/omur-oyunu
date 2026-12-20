@@ -557,3 +557,28 @@ h1, h2, h3 { font-family: var(--font); font-weight: 800; letter-spacing: -0.02em
 /* değişim rozetleri ve yaş geçişi: parıltısız */
 .fark.art, .fark.eks { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); }
 .yasflas b { font-size: clamp(84px, 24vw, 132px); background: none; color: rgba(255, 255, 255, 0.92); -webkit-background-clip: border-box; background-clip: border-box; filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.6)); }
+
+/* ---------- Telefon ---------- */
+.k-ust .tel { position: relative; width: 32px; height: 32px; border-radius: 9px; }
+.k-ust .tel[hidden] { display: none; }
+.tel .sayi { position: absolute; top: -5px; right: -5px; min-width: 17px; height: 17px; padding: 0 4px; display: grid; place-items: center; border-radius: 99px; background: var(--kirmizi); color: #fff; font-style: normal; font-size: 10.5px; font-weight: 800; line-height: 1; border: 2px solid #151c30; }
+.tel .sayi[hidden] { display: none; }
+.sohbetler .satir.sohbet .st-m small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.sohbetler .satir.sohbet .st-r { font-size: 11.5px; color: var(--soluk); }
+.sohbetler .satir.sohbet.yeni .st-r { min-width: 22px; height: 22px; padding: 0 6px; display: grid; place-items: center; border-radius: 99px; background: #4561e8; color: #fff; font-weight: 800; }
+.sohbetler .satir.sohbet.yeni b { color: #fff; }
+.sohbet-bas { display: flex; align-items: center; gap: 10px; margin: 0 2px 10px; }
+.sohbet-bas > div { display: flex; flex-direction: column; }
+.sohbet-bas small { color: var(--muted); font-size: 12.5px; }
+.balonlar { display: flex; flex-direction: column; gap: 6px; padding: 4px 2px 10px; }
+.tarih-ayr { align-self: center; margin: 8px 0 2px; }
+.tarih-ayr span { display: inline-block; padding: 3px 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.06); color: var(--muted); font-size: 11.5px; font-weight: 700; }
+.balon { max-width: 80%; padding: 8px 12px; border-radius: 16px; font-size: 14.5px; line-height: 1.4; animation: satirgel 0.25s ease both; }
+.balon.gelen { align-self: flex-start; background: #1d2540; color: #e6e9f5; border-bottom-left-radius: 5px; }
+.balon.giden { align-self: flex-end; background: #3a55d6; color: #fff; border-bottom-right-radius: 5px; }
+.balon-not { align-self: flex-end; font-size: 11.5px; color: var(--soluk); font-style: italic; }
+.cevaplar { position: sticky; bottom: -1px; display: flex; flex-direction: column; gap: 6px; padding: 10px 0 4px; background: linear-gradient(transparent, var(--zem2) 30%); }
+.cevap { align-self: flex-end; max-width: 85%; padding: 9px 14px; border-radius: 16px; border: 1px solid rgba(138, 164, 255, 0.45); background: rgba(69, 97, 232, 0.14); color: #dbe3ff; font: inherit; font-size: 14.5px; font-weight: 600; text-align: right; cursor: pointer; }
+.cevap:hover { background: rgba(69, 97, 232, 0.26); }
+.tost.sade { border-color: rgba(255, 255, 255, 0.14); color: #e6e9f5; font-weight: 600; font-size: 13px; }
+.tost.sade::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #8aa4ff; }

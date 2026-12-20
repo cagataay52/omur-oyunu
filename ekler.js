@@ -29,6 +29,9 @@ function eklerKur(s) {
   s.tarihce = s.tarihce || [];
   if (!s.borsa) s.borsa = { f: Object.fromEntries(HISSELER.map((h) => [h.id, h.f])), d: {}, a: {}, m: {} };
   if (s.gurbet === undefined) s.gurbet = null;
+  s.tel = s.tel || { m: [], nid: 0, alacak: [] };
+  if (s.log) for (const l of s.log) if (l.m && typeof l.m === "object") { l.t = l.m.t || l.t; l.m = l.m.m || ""; }
+  s.tel.alacak = s.tel.alacak || [];
   return s;
 }
 function kisilikYili() {
