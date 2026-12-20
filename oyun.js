@@ -1343,7 +1343,7 @@ function menuSayfasi() {
   return { b: "Menü", h: bolum("Oyun", [
     satir({ a: "Hayat özeti", d: `${S.nesil}. kuşak · ${EGITIM_AD[S.egitim]}`, f: () => sayfaAc(ozetSayfasi) }),
     satir({ a: "Hayat grafiği", d: "Yıllara göre sağlık, mutluluk, zekâ, görünüş ve servet", f: () => sayfaAc(grafikSayfasi) }),
-    satir({ a: "Soy ağacı", d: `${S.nesil}. kuşak · ${S.atalar.length} ata`, f: () => sayfaAc(soyAgaci) }),
+    satir({ a: "Soy ağacı", d: `${S.nesil}. kuşak · ${S.atalar.length} ata`, f: () => sayfaAc(typeof soyAgaciSayfasi === "function" ? soyAgaciSayfasi : soyAgaci) }),
     typeof gundemSayfasi === "function" ? satir({ a: "Ülke gündemi", d: `${S.ulke && S.ulke.salgin ? "Salgın dönemi" : DURUM_AD[(S.ulke && S.ulke.durum) || "normal"]} · deprem hazırlığı`, f: () => sayfaAc(gundemSayfasi) }) : "",
     satir({ a: "Hedefler ve hayaller", d: `${hedefOzet()} hedef${S.hayal && typeof hayalBul === "function" && hayalBul() ? ` · hayal: ${hayalBul().ad.toLocaleLowerCase("tr")}` : ""}`, f: () => sayfaAc(hedefSayfasi) }),
     typeof rozetSayfasi === "function" ? satir({ a: "Rozetler", d: `${yukle(ROZET, []).length} / ${ROZETLER.length} açıldı`, f: () => sayfaAc(rozetSayfasi) }) : "",
