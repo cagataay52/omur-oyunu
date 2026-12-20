@@ -758,6 +758,8 @@ function olaylariSec() {
       // seçim yapılana kadar durum değişmiş olabilir (ör. iş kaybedildi): o zaman seçenek sessizce düşer
       sor({ b: o.b, m, s: o.s.map((x) => ({ a: typeof x.a === "function" ? x.a() : x.a, f: () => { try { return x.f(); } catch (e) { return null; } } })) });
     } else {
+      // aynı yıl önceki bir olay durumu değiştirmiş olabilir (ör. iş bitti): koşul artık tutmuyorsa olay düşer
+      if (secilen.length > 1 && !safe(() => o.k(S))) continue;
       const r = o.f(S);
       if (r) typeof r === "string" ? kayit(r, "olay") : r.m && kayit(r.m, r.t || "olay");
     }

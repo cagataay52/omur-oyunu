@@ -3,7 +3,7 @@
 
 const yarimIs = (s, ...id) => !!(s.is && s.is.yarim && id.includes(s.is.id));
 function terfiEt() { const m = S.is && meslekBul(S.is.id); if (m && S.is.sv < m.un.length - 1) { terfi(m); return true; } return false; }
-function kovul(neden) { kayit(`${neden} ${S.is.kurum} ile yollarınız ayrıldı.`, "kotu"); st("mutluluk", -10); isBirak(); }
+function kovul(neden) { if (!S.is) return; kayit(`${neden} ${S.is.kurum} ile yollarınız ayrıldı.`, "kotu"); st("mutluluk", -10); isBirak(); }
 
 /* sonucu sonra gelen kararlar: kayıtta yalnızca anahtar tutulur */
 function ertele(tip, yilSonra, veri) { S.bekleyen = S.bekleyen || []; S.bekleyen.push({ tip, yas: S.yas + yilSonra, veri: veri || null }); }
