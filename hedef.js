@@ -18,7 +18,7 @@ HEDEFLER.push(
   { id: "kanka20", ad: "Yirmi yıllık bir dostun olsun", k: () => canli("arkadas").some((p) => typeof tanisYil === "function" && tanisYil(p) >= 20 && p.yakinlik >= 60) },
   { id: "barinak", ad: "Barınaktan bir hayvana yuva ol", k: () => S.bayrak.barinak >= 1 },
   { id: "deprem", ad: "Evini depreme hazırla", k: () => S.ulke && S.ulke.dask && S.ulke.canta },
-  { id: "kitapyaz", ad: "Bir kitap yaz ya da yayımla", k: () => !!S.bayrak.roman || (S.sm && S.sm.kitap > 0) },
+  { id: "kitapyaz", ad: "Bir kitap yaz ya da yayımla", k: () => !!S.bayrak.roman || !!S.bayrak.anilar || (S.sm && S.sm.kitap > 0) },
   { id: "gonullu", ad: "Bir afet bölgesinde gönüllü ol", k: () => !!S.bayrak.gonullu },
   { id: "torun", ad: "Torun sev", k: () => torunSayisi() > 0 },
 );

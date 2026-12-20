@@ -1089,6 +1089,7 @@ function etkinlikSayfasi() {
   const L = [];
   const ekle = (grup, o) => { if (o) L.push({ grup, ...o }); };
   if (S.hapis && typeof cezaeviSayfasi === "function") return cezaeviSayfasi();
+  ekle("Emeklilik", S.emekli && typeof emekliSayfasi === "function" && { a: "Emekli hayatın", d: emekliOzet(), f: () => sayfaAc(emekliSayfasi) });
   ekle("Beden ve zihin", y >= 4 && { a: "Yürüyüşe çık", d: "Ücretsiz", f: () => yap(() => { const f = azal("yuru"); if (!f) return "Bu yıl ayakların su topladı; biraz dinlen."; st("saglik", Math.round(rnd(2, 4) * f)); st("mutluluk", Math.round(2 * f)); return sec(["Sahil boyunca yürüdün.", "Parkta uzun bir yürüyüş yaptın.", "Mahallenin dar sokaklarında kayboldun."]); }) });
   ekle("Beden ve zihin", y >= 3 && S.beden && { a: "Beden ve alışkanlıklar", d: bedenOzet(), f: () => sayfaAc(bedenSayfasi) });
   ekle("Beden ve zihin", y >= 6 && { a: "Kitap oku", d: "Zekâ artar", f: () => yap(() => { const f = azal("kitap"); if (!f) return "Bu yıl gözlerin kitaplardan yoruldu."; st("zeka", Math.round(rnd(2, 3) * f)); return `${sec(y < 13 ? ["Küçük Prens", "Pinokyo", "Şeker Portakalı", "Define Adası", "Pal Sokağı Çocukları"] : ["İnce Memed", "Tutunamayanlar", "Saatleri Ayarlama Enstitüsü", "Kürk Mantolu Madonna", "Suç ve Ceza", "Yüzyıllık Yalnızlık", "Simyacı", "Beyaz Kale"])} okudun.`; }) });
