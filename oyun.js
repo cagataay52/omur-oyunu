@@ -321,7 +321,7 @@ function iliskilerYili() {
     p.yakinlik = kis(p.yakinlik - sure);
     // ölüm
     let pOl = 0;
-    if (p.tip === "pet") pOl = p.yas > 9 ? (p.yas - 9) * 0.07 : 0.01;
+    if (p.tip === "pet") pOl = typeof petOlum === "function" ? petOlum(p) : p.yas > 9 ? (p.yas - 9) * 0.07 : 0.01;
     else if (p.yas >= 55) pOl = 0.004 + Math.pow((p.yas - 55) / 40, 3) * 0.45;
     else pOl = 0.0015;
     if (sans(pOl)) { kisiOldu(p); continue; }
@@ -1110,10 +1110,7 @@ function etkinlikSayfasi() {
   ekle("Şöhret ve siyaset", y >= 18 && { a: "Siyaset", d: S.siyaset ? `${MAKAM[S.siyaset.m].ad} · ${S.siyaset.parti}` : "Partiye katıl, seçim kazan", f: () => sayfaAc(siyasetSayfasi) });
   ekle("Eğlence", y >= 18 && { a: "Geceye çık", f: () => yap(() => { const f = azal("gece"); st("mutluluk", Math.round(rnd(4, 8) * (f || 0.2))); st("saglik", -rnd(1, 3)); if (!canli("sevgili").length && !canli("es").length && sans(0.25)) { setTimeout(() => sayfaAc(sevgiliSayfasi), 0); return "Bir barda biriyle göz göze geldin..."; } return sec(["Arkadaşlarla sabaha kadar dans ettin.", "Bir türkü barında sesin kısılana kadar eşlik ettin.", "Bir konsere gittin; kulakların hâlâ çınlıyor."]); }) });
   ekle("Eğlence", y >= 5 && { a: "Arkadaş edin", f: () => yap(() => { if (S.bu.ark) return "Bu yıl yeterince yeni insanla tanıştın."; S.bu.ark = 1; if (sans(0.6 + S.st.mutluluk / 300 + (kisilikVar("sosyal") ? 0.25 : 0))) { const p = arkadasEkle(); return `${p.ad} ile tanıştın ve hemen kaynaştınız.`; } return "Kimseyle tam kaynaşamadın."; }) });
-  ekle("Eğlence", y >= 8 && canli("pet").length < 3 && { a: "Evcil hayvan sahiplen", d: "Barınaktan", f: () => sor({ b: "Barınak", m: "Barınakta seni bekleyen dostlar var.", s: [
-    { a: "Kedi sahiplen", f: () => { const p = kisiEkle({ tip: "pet", tur: "kedi", ad: sec(["Pamuk", "Tekir", "Duman", "Boncuk", "Mırmır", "Zeytin", "Sarman", "Fıstık"]), yas: rnd(0, 4), yakinlik: 60 }); st("mutluluk", 7); return `${p.ad} adında bir kedi sahiplendin.`; } },
-    { a: "Köpek sahiplen", f: () => { const p = kisiEkle({ tip: "pet", tur: "kopek", ad: sec(["Karabaş", "Çomar", "Paşa", "Bulut", "Zeus", "Lokum", "Badem"]), yas: rnd(0, 5), yakinlik: 60 }); st("mutluluk", 8); return `${p.ad} adında bir köpek sahiplendin.`; } },
-    { a: "Vazgeç" }] }) });
+  ekle("Eğlence", y >= 6 && typeof hayvanlarSayfasi === "function" && { a: "Evcil hayvanlar", d: hayvanOzet(), f: () => sayfaAc(hayvanlarSayfasi) });
 
   const bos = !canli("sevgili").length && !canli("es").length;
   ekle("Aşk", y >= 15 && bos && { a: "Sevgili ara", f: () => sayfaAc(sevgiliSayfasi) });
