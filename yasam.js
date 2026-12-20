@@ -273,7 +273,8 @@ function yasamYili() {
   if (S.takipci) {
     // takipçiler azar azar erir; ünlülerin sponsorluk geliri olur
     S.takipci = Math.round(S.takipci * (1 - rnd(2, 8) / 100));
-    if (S.takipci >= 1e4 && !S.hapis) { const n = Math.round(S.takipci * (8 * S.fiyat)); para(n); kayit(`Sponsorluk ve reklam anlaşmalarından ${tl(n)} kazandın.`, "para"); }
+    const n = typeof sponsorGeliri === "function" ? sponsorGeliri() : S.takipci >= 1e4 && !S.hapis ? Math.round(S.takipci * (8 * S.fiyat)) : 0;
+    if (n > 0) { para(n); kayit(`Sponsorluk ve reklam anlaşmalarından ${tl(n)} kazandın${typeof sm === "function" && sm().menajer ? " (menajerinin payı düşüldü)" : ""}.`, "para"); }
   }
   siyasetYili();
   luksYili();
