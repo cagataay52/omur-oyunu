@@ -21,9 +21,10 @@ Tarayıcıda çalışan, Türkiye'de geçen ve yıl yıl ilerleyen bir hayat sim
 - **Yetenek ve hobiler:** her karakterin gizli bir doğal yeteneği olabilir (müzik, resim, yazı, yemek, satranç,
   futbol). Hobilerde ustalaştıkça düğünde çalma, sergi, roman, yemek yarışması, satranç turnuvası gibi olaylar ve
   müzisyen, ressam, yazar, aşçı meslekleri açılır.
-- **Hayat hedefleri:** her hayat üç rastgele hedefle başlar (ev sahibi ol, roman yayımlat, 85 yaşını gör…).
-- **Sosyal medya ve şöhret:** fotoğraf, video, tartışma ve reklam paylaşımlarıyla takipçi topla; viral ol ya da
-  linç ye. 10 bin takipçiden sonra sponsorluk geliri gelir.
+- **Hedefler ve hayaller:** her hayat üç rastgele hedefle başlar; ilerleme çubukları, tamamlanınca yeni hedefler.
+  16-19 yaşında bir büyük hayal seçersin (dünyayı gezmek, ünlü olmak, ülkeyi yönetmek…); ömür raporu hayaline göre yazılır.
+- **Sosyal medya ve şöhret:** sekiz içerik türü, canlı yayın, ortak video, mavi tik, menajer, marka anlaşmaları,
+  TV ve kitap teklifleri; etkileşim oranı, sahte takipçi riski, linç ve hesap çalınması. Takipçi artışı doyar.
 - **Siyaset:** kurgusal bir partiye katıl; muhtarlık, belediye meclisi, belediye başkanlığı ve milletvekilliği
   seçimlerine gir, bakan ya da genel başkan ol. Popülerlik, karma ve sabıka sonucu belirler; ihale ve skandal
   olayları çıkar.
@@ -36,16 +37,31 @@ Tarayıcıda çalışan, Türkiye'de geçen ve yıl yıl ilerleyen bir hayat sim
 - **Borsa:** yedi kurgusal şirketin hissesini al sat; her yıl fiyatlar değişir, arada büyük haberler gelir.
 - **Yurt dışına göç:** Berlin, Amsterdam, Londra, Toronto, New York, Dubai ya da Bakü. Maaşlar ve yaşam pahalı,
   memleket özlemi var; bayramda eve dönüş, vatandaşlık, yurt dışından iş teklifi olayları.
-- **Soy ağacı:** atalar, anne baba, kardeşler, eş, çocuklar ve torunlar kuşak kuşak.
+- **Soy ağacı:** kuşaklar bağlantı çizgileriyle; atalar eşleriyle, kardeşler, çocuklar ve torunlar isimleriyle.
+  Bir ataya dokununca hayat özeti: meslek, eğitim, servet, eş, çocuk, ölüm sebebi, ömür başlığı ve puanı.
 - **Mini oyunlar:** deneme sınavı (matematik ve genel kültür soruları notunu yükseltir), penaltı atışları.
 - **Ses efektleri:** menüden açılıp kapatılabilir.
 - **Sağlık:** hastalıklar, devlet ya da özel hastanede tedavi, check-up, psikolog, spor, diyet.
-- **Yasa dışı yollar:** yakalanırsan cezaevi; içeride spor, kitap, kavga ya da firar.
+- **Suç ve cezaevi:** usta ve iz puanına göre riskli suçlar, gözaltı ve mahkeme (avukat seçimi, beraat, erteleme),
+  cezaevinde spor, kütüphane, atölye, kurslar, açık lise, mektup, görüş, ağa ekibi, firar; denetimli serbestlik ve
+  sabıkayla iş bulmak.
+- **Evcil hayvanlar:** kedi, köpek, kuş, papağan, tavşan, balık; barınak ya da pet shop, ırk, mama, veteriner,
+  eğitim, yavrular, yaşlılık ve veda.
+- **Şans oyunları:** loto, iddaa, at yarışı, rulet, slot, poker, Kıbrıs gezisi; bağımlılık, gizli kayıplar,
+  tefeci, kendini kumardan men ettirme ve tedavi.
+- **Arkadaş ağı ve düşmanlar:** okul, iş, mahalle çevreleri, en yakın arkadaş, sır ve borç; dedikodu, ihanet,
+  zorbalık ve kin tutan düşmanlar.
+- **Ülke gündemi:** ekonomik kriz ve büyüme dönemleri, salgın, şehrine göre deprem riski, DASK, güçlendirme ve
+  deprem çantası; işten çıkarmalar ve borsa şokları.
+- **Emeklilik:** ikramiye ya da kıdem tazminatı, prim gününle sonradan başvuru ya da 65 yaş aylığı; torunlar,
+  emekliler derneği, bahçe, anı kitabı, danışmanlık, gönüllülük, emekli turları; kasabaya yerleşme, huzurevi,
+  bakıcı, yalnızlık, refah payı, dolandırıcı telefonları ve banka promosyonu.
 - **Ölüm ve miras:** mezar taşı ekranı; çocuğun varsa mirasla onun hayatına devam edersin. Mezarlık ve rozetler
   bütün hayatlar boyunca saklanır.
 - **Sahne:** ömür bir gün gibi akar; bebeklikte şafak, yaşlılıkta gün batımı, ölümde gece.
 
-Kayıt tarayıcının yerel deposunda tutulur.
+Kayıt tarayıcının yerel deposunda tutulur. Üç kayıt yuvası vardır: aynı anda üç ayrı hayat sürdürebilir,
+hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deneyebilirsin.
 
 ## Dosyalar
 
@@ -67,6 +83,16 @@ Kayıt tarayıcının yerel deposunda tutulur.
 - `sirket.js` — kendi işin: eleman, yönetici, şube, itibar, kalite, fiyat politikası, reklam, vergi; yıllık ciro ve kâr grafiği; satış, kapatma, çocuğa devir; işletme olayları
 - `ruh.js` — ruh sağlığı: stres ve kaynakları, tükenmişlik, kaygı bozukluğu, yas; terapi, ilaç, izin, kaçamak
 - `rapor.js` — ömür raporu: ömür puanı, grafikler, rakamlar, en önemli anlar, en iyi karar ve en büyük pişmanlık, kuşaklar
+- `suc.js` — suç dünyası, mahkeme, cezaevi hayatı, denetimli serbestlik
+- `hayvan.js` — evcil hayvan türleri, sahiplenme, bakım, sağlık ve yavrular
+- `sohret.js` — içerik üretimi, etkileşim, marka anlaşmaları, şöhret olayları
+- `kumar.js` — şans oyunları ve kumar bağımlılığı
+- `ag.js` — arkadaş çevreleri, en yakın arkadaş, düşmanlar
+- `gundem.js` — kriz, büyüme, salgın, deprem ve deprem hazırlığı
+- `hedef.js` — hedef ilerlemeleri, hayaller, oyun içi rozetler
+- `emekli.js` — emeklilik hayatı
+- `yuva.js` — kayıt yuvaları
+- `soy.js` — soy ağacı ve ata özetleri
 - `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır
 
 Bir oyundur; kişiler, kurumlar ve olaylar kurgudur.
