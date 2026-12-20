@@ -279,6 +279,7 @@ function yasamYili() {
   luksYili();
   eklerYili();
   if (typeof gercekYili === "function") gercekYili();
+  if (typeof meslekYili === "function") meslekYili();
 }
 
 /* ================= Olaylar ================= */
