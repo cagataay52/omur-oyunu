@@ -156,6 +156,15 @@ function hastalikEkle(id) {
   S.hastalik.push({ id, bilinen: ["grip", "bronsit", "migren", "depresyon", "belfitigi"].includes(id) || sans(0.5) });
   return true;
 }
+function medeniHal() {
+  if (S.yas < 16) return S.yas < 6 ? "—" : "Öğrenci";
+  if (canli("es").length) return "Evli";
+  const sv = canli("sevgili")[0];
+  if (sv) return sv.nisanli ? "Nişanlı" : "İlişkisi var";
+  if (S.kisiler.some((p) => p.tip === "es" && !p.canli)) return "Dul";
+  if (S.kisiler.some((p) => p.eskiEs)) return "Boşanmış";
+  return "Bekâr";
+}
 function durumMetni() {
   if (S.olu) return "Vefat etti";
   if (S.hapis) return `Cezaevinde · ${S.hapis.kalan} yıl kaldı`;
@@ -721,7 +730,7 @@ function tost(m) {
 /* ---------- Olaylar ---------- */
 function olaylariSec() {
   S.son = S.son || {};
-  const uy = OLAYLAR.filter((o) => o.w > 0 && safe(() => o.k(S)));
+  const uy = OLAYLAR.filter((o) => o.w > 0 && safe(() => o.k(S)) && !(typeof olayUygunsuz === "function" && safe(() => olayUygunsuz(o, S))));
   const agir = (o) => o.w * (S.son[o.id] != null && S.yas - S.son[o.id] < 4 ? 0.15 : 1);
   const n = S.yas < 3 ? 1 : 1 + (sans(0.6) ? 1 : 0) + (sans(0.15) ? 1 : 0);
   const secilen = [];
@@ -791,86 +800,12 @@ function bebekDogdu(es, evlat) {
 }
 
 /* ================= Avatar ve sahne ================= */
-function avatar(g, yas, cins, o = {}) {
-  if (!g) return "";
-  const ten = TENLER[g.ten] || TENLER[2];
-  let sac = SACLAR[g.sac] || SACLAR[0];
-  if (yas >= 70) sac = "#e8e6e1"; else if (yas >= 55) sac = "#9b9590";
-  const bebek = yas < 3, cocuk = yas < 13, yasli = yas >= 65;
-  const cy = bebek ? 53 : cocuk ? 51 : 48, rx = bebek ? 22 : cocuk ? 20.5 : 19, ry = bebek ? 21 : cocuk ? 21.5 : 22.5;
-  const kiyafet = KIYAFET[g.renk || 0];
-  const ust = cy - ry;
-  const ortu = g.ortu && cins === "K" && yas >= 14;
-  let arka = "", on = "";
-  if (cins === "K" && !ortu && !bebek) {
-    const tip = g.tip;
-    if (tip === 0 || tip === 3) arka = `<path d="M${50 - rx - 3},${cy} C${50 - rx - 5},${ust - 4} ${50 + rx + 5},${ust - 4} ${50 + rx + 3},${cy} L${50 + rx + 6},${cy + 32} C${50 + 14},${cy + 38} ${50 - 14},${cy + 38} ${50 - rx - 6},${cy + 32} Z" fill="${sac}"/>`;
-    if (tip === 2) arka = `<path d="M${50 - rx - 3},${cy} C${50 - rx - 5},${ust - 4} ${50 + rx + 5},${ust - 4} ${50 + rx + 3},${cy} L${50 + rx + 3},${cy + 14} L${50 - rx - 3},${cy + 14} Z" fill="${sac}"/>`;
-    if (tip === 1) arka = `<circle cx="50" cy="${ust - 2}" r="8" fill="${sac}"/>`;
-  }
-  if (ortu) arka = `<path d="M${50 - rx - 6},${cy + 2} C${50 - rx - 8},${ust - 10} ${50 + rx + 8},${ust - 10} ${50 + rx + 6},${cy + 2} C${50 + rx + 6},${cy + 20} ${62},${cy + 30} 64,${cy + 36} L36,${cy + 36} C38,${cy + 30} ${50 - rx - 6},${cy + 20} ${50 - rx - 6},${cy + 2} Z" fill="${KIYAFET[(g.renk + 3) % KIYAFET.length]}"/>`;
-  // ön saç
-  if (ortu) on = `<path d="M${50 - rx},${cy - 2} C${50 - rx},${ust - 3} ${50 + rx},${ust - 3} ${50 + rx},${cy - 2} C${50 + rx - 5},${ust + 7} ${50 - rx + 5},${ust + 7} ${50 - rx},${cy - 2} Z" fill="${KIYAFET[(g.renk + 3) % KIYAFET.length]}"/>`;
-  else if (bebek) on = `<path d="M44,${ust + 3} C46,${ust - 3} 52,${ust - 3} 53,${ust + 2} C50,${ust} 47,${ust + 1} 44,${ust + 3} Z" fill="${sac}"/>`;
-  else if (cins === "E") {
-    const kel = yas >= 52 && g.tip === 0;
-    if (g.tip === 2 && !kel) on = [0, 1, 2, 3, 4, 5, 6].map((i) => `<circle cx="${50 - rx + 3 + i * ((rx * 2 - 6) / 6)}" cy="${ust + 4 + (i === 0 || i === 6 ? 6 : i === 1 || i === 5 ? 1 : -1)}" r="${6.2}" fill="${sac}"/>`).join("");
-    else if (g.tip === 3 || kel) on = `<path d="M${50 - rx + 0.5},${cy - 4} C${50 - rx},${ust - 1} ${50 + rx},${ust - 1} ${50 + rx - 0.5},${cy - 4} C${50 + rx - 3},${ust + (kel ? 13 : 7)} ${50 - rx + 3},${ust + (kel ? 13 : 7)} ${50 - rx + 0.5},${cy - 4} Z" fill="${sac}" opacity="${kel ? 0.9 : 0.85}"/>${kel ? `<ellipse cx="50" cy="${ust + 6}" rx="${rx - 5}" ry="7" fill="${ten}"/>` : ""}`;
-    else on = `<path d="M${50 - rx - 1},${cy - 2} C${50 - rx - 3},${ust - 6} ${50 + rx + 3},${ust - 6} ${50 + rx + 1},${cy - 2} C${50 + rx - 2},${ust + 8} ${g.tip === 1 ? 44 : 56},${ust + 6} ${g.tip === 1 ? 40 : 50},${ust + 9} C${50 - rx + 6},${ust + 10} ${50 - rx + 1},${ust + 14} ${50 - rx - 1},${cy - 2} Z" fill="${sac}"/>`;
-  } else {
-    if (g.tip === 3) on = [0, 1, 2, 3, 4, 5].map((i) => `<circle cx="${50 - rx + 3 + i * ((rx * 2 - 6) / 5)}" cy="${ust + 4 + (i === 0 || i === 5 ? 5 : 0)}" r="6" fill="${sac}"/>`).join("");
-    else on = `<path d="M${50 - rx - 1},${cy + 2} C${50 - rx - 3},${ust - 6} ${50 + rx + 3},${ust - 6} ${50 + rx + 1},${cy + 2} C${50 + rx - 2},${ust + 10} ${56},${ust + 8} ${46},${ust + 11} C${50 - rx + 6},${ust + 12} ${50 - rx + 1},${ust + 14} ${50 - rx - 1},${cy + 2} Z" fill="${sac}"/>`;
-  }
-  const gz = bebek ? 3 : cocuk ? 2.7 : 2.4;
-  const ey = cy + (bebek ? 2 : 0);
-  const mutlu = o.mutluluk == null ? 60 : o.mutluluk;
-  const my = cy + (bebek ? 11 : 12);
-  const dudak = "#6b2f28";
-  const agiz = o.olu ? `<path d="M45,${my} L55,${my}" stroke="${dudak}" stroke-width="1.6" stroke-linecap="round"/>`
-    : mutlu >= 78 && !bebek ? `<path d="M43.6,${my - 1.6} Q50,${my + 7} 56.4,${my - 1.6} Z" fill="${dudak}"/><path d="M44.8,${my - 1} Q50,${my + 1.6} 55.2,${my - 1} Z" fill="#fff"/><path d="M46.6,${my + 2.6} Q50,${my + 4.6} 53.4,${my + 2.6}" stroke="#e46d6d" stroke-width="1.6" fill="none" stroke-linecap="round"/>`
-    : mutlu >= 55 ? `<path d="M44,${my - 1} Q50,${my + 5} 56,${my - 1}" fill="none" stroke="${dudak}" stroke-width="1.8" stroke-linecap="round"/>`
-    : mutlu >= 30 ? `<path d="M45,${my} Q50,${my + 1.5} 55,${my}" fill="none" stroke="${dudak}" stroke-width="1.7" stroke-linecap="round"/>`
-    : `<path d="M44,${my + 2} Q50,${my - 3} 56,${my + 2}" fill="none" stroke="${dudak}" stroke-width="1.8" stroke-linecap="round"/>`;
-  const gr = GOZLER[g.goz] || "#3a2a1e";
-  const goz = (x) => `<ellipse cx="${x}" cy="${ey}" rx="${gz}" ry="${gz * 1.2}" fill="#241812"/><ellipse cx="${x}" cy="${ey + 0.4}" rx="${gz * 0.72}" ry="${gz * 0.85}" fill="${gr}"/><circle cx="${x + 0.9}" cy="${ey - 1}" r="${gz * 0.36}" fill="#fff"/><circle cx="${x - 0.8}" cy="${ey + 1.2}" r="${gz * 0.16}" fill="#fff" opacity=".8"/>`;
-  const kirpik = cins === "K" && !bebek && !o.olu ? `<path d="M${42 - gz + 0.3},${ey - gz * 0.8} l-2.2,-1.4 M${58 + gz - 0.3},${ey - gz * 0.8} l2.2,-1.4" stroke="#241812" stroke-width="1.3" stroke-linecap="round"/>` : "";
-  const gozler = o.olu ? `<path d="M39,${ey} q3,2 6,0 M55,${ey} q3,2 6,0" stroke="#3a2a22" stroke-width="1.6" fill="none" stroke-linecap="round"/>` : goz(42) + goz(58) + kirpik;
-  const kasR = yas >= 70 ? "#bdb7b0" : yas >= 55 ? "#7d7670" : SACLAR[g.sac];
-  const kas = bebek ? "" : mutlu < 30 && !o.olu ? `<path d="M38,${ey - 7.5} Q42,${ey - 7} 46,${ey - 5} M54,${ey - 5} Q58,${ey - 7} 62,${ey - 7.5}" stroke="${kasR}" stroke-width="1.9" fill="none" stroke-linecap="round"/>` : `<path d="M38,${ey - 6} Q42,${ey - 8.5} 46,${ey - 6.8} M54,${ey - 6.8} Q58,${ey - 8.5} 62,${ey - 6}" stroke="${kasR}" stroke-width="1.9" fill="none" stroke-linecap="round"/>`;
-  const burun = `<path d="M50.4,${ey + 2} Q47.4,${ey + 7} 50.6,${ey + 7.8}" fill="none" stroke="rgba(110,55,30,.42)" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="51.4" cy="${ey + 5.6}" rx="1" ry="1.6" fill="#fff" opacity=".18"/>`;
-  const yanak = !o.olu ? `<ellipse cx="37.6" cy="${ey + 7}" rx="3.6" ry="2.6" fill="#ff7a7a" opacity="${cocuk || cins === "K" ? 0.3 : 0.14}"/><ellipse cx="62.4" cy="${ey + 7}" rx="3.6" ry="2.6" fill="#ff7a7a" opacity="${cocuk || cins === "K" ? 0.3 : 0.14}"/>` : "";
-  const kirisik = yasli ? `<path d="M34,${ey + 1} l-2,1.5 M66,${ey + 1} l2,1.5 M44,${ust + 9} q6,-2 12,0 M41,${my + 1} q-1.5,2 -1,4 M59,${my + 1} q1.5,2 1,4" stroke="rgba(110,55,30,.32)" stroke-width="1" fill="none" stroke-linecap="round"/>` : "";
-  const sakal = cins === "E" && g.sakal && yas >= 20 ? `<path d="M${50 - rx + 1},${cy + 3} C${50 - rx + 2},${cy + ry + 2} ${50 + rx - 2},${cy + ry + 2} ${50 + rx - 1},${cy + 3} C${50 + rx - 4},${cy + 12} ${57},${my + 5} 50,${my + 5} C${43},${my + 5} ${50 - rx + 4},${cy + 12} ${50 - rx + 1},${cy + 3} Z" fill="${sac}" opacity=".92"/><path d="M43,${my - 3} Q50,${my - 6} 57,${my - 3} Q50,${my - 1} 43,${my - 3} Z" fill="${sac}"/>` : "";
-  const gozluk = g.gozluk && yas >= 28 ? `<g fill="rgba(255,255,255,.2)" stroke="#2a2a2a" stroke-width="1.5"><rect x="35.6" y="${ey - 5}" width="12.6" height="10" rx="4.4"/><rect x="51.8" y="${ey - 5}" width="12.6" height="10" rx="4.4"/></g><path d="M48.2,${ey - 1} Q50,${ey - 2.4} 51.8,${ey - 1}" stroke="#2a2a2a" stroke-width="1.5" fill="none"/><path d="M38,${ey - 2.6} l3,-1.4" stroke="#fff" stroke-width="1.2" opacity=".6" stroke-linecap="round"/>` : "";
-  const kulak = ortu ? "" : `<ellipse cx="${50 - rx}" cy="${ey + 2}" rx="3.2" ry="4.6" fill="${ten}"/><ellipse cx="${50 + rx}" cy="${ey + 2}" rx="3.2" ry="4.6" fill="${ten}"/><ellipse cx="${50 - rx + 0.4}" cy="${ey + 2.4}" rx="1.4" ry="2.4" fill="rgba(110,55,30,.18)"/><ellipse cx="${50 + rx - 0.4}" cy="${ey + 2.4}" rx="1.4" ry="2.4" fill="rgba(110,55,30,.18)"/>`;
-  const id = "c" + Math.random().toString(36).slice(2, 8);
-  const gy = cy + ry + 6; // omuz çizgisi
-  const govdeD = `M${bebek ? 22 : 16},100 C${bebek ? 22 : 16},${gy + 6} 32,${gy} 50,${gy} C68,${gy} ${bebek ? 78 : 84},${gy + 6} ${bebek ? 78 : 84},100 Z`;
-  const renk = bebek ? "#f4f0e6" : kiyafet;
-  let yaka = "";
-  if (bebek) yaka = `<path d="M40,${gy + 1} Q50,${gy + 9} 60,${gy + 1}" stroke="#e7dccb" stroke-width="3" fill="none"/>`;
-  else if (ortu) yaka = "";
-  else if (cins === "E" && yas >= 22) yaka = `<path d="M50,${gy + 8} L43,${gy + 14} L39.5,${gy + 1.6} L43,${gy} Z M50,${gy + 8} L57,${gy + 14} L60.5,${gy + 1.6} L57,${gy} Z" fill="#fff" opacity=".92"/><path d="M50,${gy + 8} L50,100" stroke="rgba(0,0,0,.14)" stroke-width="1.2"/><circle cx="50" cy="${gy + 18}" r="1.1" fill="rgba(0,0,0,.22)"/><circle cx="50" cy="${gy + 26}" r="1.1" fill="rgba(0,0,0,.22)"/>`;
-  else if (cins === "K" && yas >= 18) yaka = `<path d="M41,${gy + 0.5} Q50,${gy + 12} 59,${gy + 0.5}" stroke="rgba(0,0,0,.14)" stroke-width="2.4" fill="none"/><path d="M43,${gy + 2.5} Q50,${gy + 11} 57,${gy + 2.5}" stroke="#f5c84b" stroke-width="0.9" fill="none"/><circle cx="50" cy="${gy + 7.4}" r="1.6" fill="#f5c84b"/>`;
-  else yaka = `<path d="M41,${gy + 0.5} Q50,${gy + 10} 59,${gy + 0.5}" stroke="rgba(255,255,255,.55)" stroke-width="2.6" fill="none"/>`;
-  const govde = `<path d="${govdeD}" fill="${renk}"/><path d="${govdeD}" fill="url(#${id}k)"/><path d="M42,${gy} Q50,${gy + 7} 58,${gy}" fill="${ten}" opacity="${ortu ? 0 : 1}"/>${yaka}`;
-  const boyun = `<rect x="44" y="${cy + ry - 6}" width="12" height="13" rx="5" fill="${ten}"/><rect x="44" y="${cy + ry - 6}" width="12" height="7" fill="rgba(80,40,20,.14)"/>`;
-  const bg = o.bg === false ? "" : `<circle cx="50" cy="50" r="50" fill="${o.bg || "#27305e"}"/><circle cx="50" cy="50" r="50" fill="url(#${id}b)"/>`;
-  const parilti = !ortu && !bebek && !(cins === "E" && (g.tip === 2 || (yas >= 52 && g.tip === 0))) && !(cins === "K" && g.tip === 3)
-    ? `<path d="M${50 - rx * 0.62},${ust + 7} Q${50 - rx * 0.15},${ust + 0.6} ${50 + rx * 0.32},${ust + 2.6}" stroke="#fff" stroke-opacity="${yas >= 55 ? 0.35 : 0.24}" stroke-width="2.4" fill="none" stroke-linecap="round"/>` : "";
-  const defs = `<defs><clipPath id="${id}"><circle cx="50" cy="50" r="50"/></clipPath>
-    <radialGradient id="${id}b" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#9fb4ff" stop-opacity=".35"/><stop offset="1" stop-color="#9fb4ff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="${id}k" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".72" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
-    <radialGradient id="${id}y" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a2a10" stop-opacity=".16"/></radialGradient></defs>`;
-  const yuz = `<ellipse cx="50" cy="${cy}" rx="${rx}" ry="${ry}" fill="${ten}"/><ellipse cx="50" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${id}y)"/>`;
-  return `<svg viewBox="${o.bg === false ? "0 0 100 100" : "9 12 82 82"}" class="av ${o.olu ? "gri" : ""}" aria-hidden="true">${defs}<g clip-path="${o.kirp === false ? "" : `url(#${id})`}">${bg}${govde}${arka}${boyun}${kulak}${yuz}${on}${parilti}${kas}${gozler}${burun}${yanak}${kirisik}${agiz}${sakal}${gozluk}</g></svg>`;
-}
 function petAvatar(p) {
   const renk = ["#e9a15a", "#5b5b5b", "#f2ede4", "#2b2b2b", "#c98e4a"][p.id % 5];
   if (p.tur === "kopek") return `<svg viewBox="0 0 100 100" class="av" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#f3ead9"/><ellipse cx="28" cy="46" rx="10" ry="20" fill="${renk}" opacity=".8" transform="rotate(18 28 46)"/><ellipse cx="72" cy="46" rx="10" ry="20" fill="${renk}" opacity=".8" transform="rotate(-18 72 46)"/><ellipse cx="50" cy="54" rx="24" ry="24" fill="${renk}"/><ellipse cx="50" cy="66" rx="12" ry="9" fill="#f6efe3"/><circle cx="41" cy="50" r="3" fill="#222"/><circle cx="59" cy="50" r="3" fill="#222"/><ellipse cx="50" cy="62" rx="4.5" ry="3.4" fill="#222"/></svg>`;
   return `<svg viewBox="0 0 100 100" class="av" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#f3ead9"/><path d="M28,44 L32,18 L48,34 Z M72,44 L68,18 L52,34 Z" fill="${renk}"/><ellipse cx="50" cy="56" rx="25" ry="22" fill="${renk}"/><ellipse cx="41" cy="52" rx="3" ry="4" fill="#3f6b2a"/><ellipse cx="59" cy="52" rx="3" ry="4" fill="#3f6b2a"/><path d="M47,60 L53,60 L50,63 Z" fill="#e58a8a"/><path d="M30,62 L18,60 M30,66 L19,68 M70,62 L82,60 M70,66 L81,68" stroke="#7a6a5a" stroke-width="1"/></svg>`;
 }
-function kisiAvatar(p) { return p.tip === "pet" ? petAvatar(p) : avatar(p.gor, p.yas, p.cins, { olu: !p.canli, bg: p.canli ? "#27305e" : "#2a2e3d" }); }
+function kisiAvatar(p) { return p.tip === "pet" ? petAvatar(p) : avatar(p.gor, p.yas, p.cins, { olu: !p.canli, bg: p.canli ? "#2a3146" : "#2a2e3d" }); }
 
 /* portre: ruh hâline göre renk değiştiren halkanın içinde avatar */
 function sahneCiz() {
@@ -878,7 +813,7 @@ function sahneCiz() {
   if (!el || !S) return;
   const m = S.st.mutluluk;
   el.dataset.ruh = S.olu ? "olu" : m >= 70 ? "iyi" : m >= 35 ? "orta" : "kotu";
-  $("kahraman").innerHTML = avatar(S.gor, S.yas, S.cins, { mutluluk: m, olu: S.olu, bg: "#27305e" });
+  $("kahraman").innerHTML = avatar(S.gor, S.yas, S.cins, { mutluluk: m, olu: S.olu, bg: "#2a3146", kiyafet: typeof kiyafetTuru === "function" ? kiyafetTuru() : null });
   const ob = $("omurBar");
   if (ob) ob.style.width = Math.min(100, Math.round((S.yas / 85) * 100)) + "%";
 }
@@ -900,21 +835,25 @@ function ciz(kaydir) {
   if (!S) return;
   sahneCiz();
   $("ad").textContent = `${S.ad} ${S.soyad}`;
-  $("yas").textContent = S.olu ? `${S.dogum}–${S.olumYil} · ${yerAd()}` : `${S.dogum + S.yas} · ${yerAd()}`;
+  $("yas").textContent = yerAd();
+  $("kDogum").textContent = S.olu ? `${S.dogum}–${S.olumYil}` : `${S.dogum}`;
+  $("kMedeni").textContent = medeniHal();
+  $("kNo").textContent = `${S.dogum + S.yas}`;
   $("durum").textContent = durumMetni();
   $("yasR").querySelector("b").textContent = S.yas;
-  $("yasR").querySelector("span").textContent = S.olu ? "yaşadı" : "yaş";
+  $("yasR").querySelector("dt").textContent = S.olu ? "Yaşadı" : "Yaş";
   $("yasR").classList.toggle("olu", S.olu);
   $("para").textContent = tl(S.para);
   $("para").classList.toggle("eksi", S.para < 0);
+  $("servet").textContent = kisaTL(netServet());
   $("statlar").innerHTML = Object.keys(STATAD).map((k) => `<div class="stat ${k}${S.st[k] < 25 ? " dusuk" : ""}" role="meter" aria-label="${STATAD[k]}" aria-valuenow="${S.st[k]}" aria-valuemin="0" aria-valuemax="100"><span class="st-ust">${STAT_IK[k]}<b>${S.st[k]}</b></span><span class="st-ad">${STATAD[k]}</span><i class="cubuk"><i style="width:${S.st[k]}%"></i></i></div>`).join("");
   // günlük
   const log = S.log.slice(-700);
   let h = "", acik = false;
   for (const e of log) {
-    if (e.t === "baslik") { if (acik) h += "</section>"; h += `<section class="yil"><h3><span class="pil">${e.y === 0 ? "<b>0</b>doğum" : `<b>${e.y}</b>yaş`}</span><small>${esc(e.m)}</small></h3>`; acik = true; continue; }
+    if (e.t === "baslik") { if (acik) h += "</section>"; h += `<section class="yil"><h3><span class="pil">${e.y === 0 ? "Doğum" : `${e.y} yaş`}</span><small>${esc(e.m)}</small></h3>`; acik = true; continue; }
     if (!acik) { h += '<section class="yil">'; acik = true; }
-    h += `<p class="${e.t}">${olaySimgesi(e.m, e.t)}${esc(e.m)}</p>`;
+    h += `<p class="${e.t}">${olaySimgesi(e.m, e.t)}<span class="kat">${olayKategori(e.m, e.t)}</span>${esc(e.m)}</p>`;
   }
   if (acik) h += "</section>";
   const g = $("gunluk");
@@ -1444,6 +1383,7 @@ function bagla() {
   $("nav-iliski").addEventListener("click", (e) => { navAc(e.currentTarget, iliskiSayfasi); });
   $("nav-etkinlik").addEventListener("click", (e) => { navAc(e.currentTarget, etkinlikSayfasi); });
   $("menuBtn").addEventListener("click", () => sayfaAc(menuSayfasi, true));
+  $("cuzdan").addEventListener("click", () => { if (!S.olu) navAc($("nav-varlik"), varlikSayfasi); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { if (!$("sheet").hidden && !kuyruk.length) sayfaGeri(); }
     if ((e.key === " " || e.key === "Enter") && e.target === document.body && !$("oyun").hidden && $("sheet").hidden && !kuyruk.length) { e.preventDefault(); yasIlerlet(); }

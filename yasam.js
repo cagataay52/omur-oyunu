@@ -278,6 +278,7 @@ function yasamYili() {
   siyasetYili();
   luksYili();
   eklerYili();
+  if (typeof gercekYili === "function") gercekYili();
 }
 
 /* ================= Olaylar ================= */

@@ -180,6 +180,16 @@ function olaySimgesi(metin, tip) {
   const renk = tip === "iyi" || tip === "kotu" || tip === "rozet" || tip === "sistem" || tip === "para" ? v[1] : k ? k[1] : v[1];
   return simgeKutu(ad, renk, "ol-i");
 }
+/* bildirim kartının üstündeki küçük kategori etiketi */
+const KATEGORI = { kupa: "Başarı", bayrak: "Siyaset", ucak: "Seyahat", dunya: "Dünya", parmaklik: "Adalet", hapis: "Adalet", kalp: "İlişki", sevgili: "İlişki", bebek: "Aile", saglik: "Sağlık", hasta: "Sağlık", para: "Finans", borsa: "Yatırım", ev: "Ev", araba: "Araç", kep: "Eğitim", kitap: "Eğitim", kalem: "Eğitim", canta: "İş", top: "Spor", spor: "Spor", nota: "Sanat", telefon: "Sosyal medya", pati: "Evcil hayvan", hediye: "Kutlama", lale: "Anma", simsek: "Olay", uyari: "Uyarı", tencere: "Ev hayatı", zar: "Eğlence", tavla: "Eğlence", sohbet: "Sohbet", grafik: "Ekonomi", gulen: "Güzel haber", bilgi: "Bilgi", kivilcim: "Olay" };
+function olayKategori(metin, tip) {
+  if (tip === "rozet") return "Rozet";
+  if (tip === "para") return "Finans";
+  if (tip === "sistem") return "Sistem";
+  const k = olaySimgeAd(metin);
+  if (k && KATEGORI[k[0]]) return KATEGORI[k[0]];
+  return tip === "iyi" ? "Güzel haber" : tip === "kotu" ? "Kötü haber" : "Gelişme";
+}
 function diyalogSimgesi(baslik, metin) {
   const k = olaySimgeAd(`${baslik || ""} ${metin || ""}`) || ["kivilcim", "#7c5cff"];
   return simgeKutu(k[0], k[1], "dlg-i");

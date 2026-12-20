@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b1020">
   <title>Ömür hayat simülasyonu</title>
-  <meta name="claude:search" content="Ömür, Türkiye'de geçen yıl yıl ilerleyen bir hayat simülasyonu oyunu. Doğarsın, okula gidersin, LGS ve YKS'ye girer, üniversite, askerlik, iş, aşk, evlilik, ev ve araba gibi kararlar verirsin; her yıl rastgele olaylar çıkar. Koyu lacivert zeminli, yarı saydam cam kartlı modern bir mobil uygulama arayüzü; üstte portre, yaş ve nakit kutuları ile ince çubuklu göstergeler, altında zaman çizelgesi biçiminde yıl yıl bir günlük vardır. Metin tabanlı hayat simülatörü türündendir.">
+  <meta name="claude:search" content="Ömür, Türkiye'de geçen yıl yıl ilerleyen bir hayat simülasyonu oyunu. Doğarsın, okula gidersin, LGS ve YKS'ye girer, üniversite, askerlik, iş, aşk, evlilik, ev ve araba gibi kararlar verirsin; her yıl rastgele olaylar çıkar. Koyu lacivert zeminli, yarı saydam cam kartlı modern bir mobil uygulama arayüzü; üstte fotoğraflı bir kişi kartı (yaş, doğum yılı, şehir, medeni hâl), banka kartı görünümlü cüzdan ve ince çubuklu göstergeler, altında bildirim kartları biçiminde yıl yıl bir günlük vardır. Metin tabanlı hayat simülatörü türündendir.">
   <meta name="description" content="Bir hayatı yıl yıl yaşa: doğ, büyü, okula git, âşık ol, iş bul, ev al.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,17 +22,31 @@
   <!-- Oyun -->
   <section id="oyun" class="oyun" hidden>
     <header class="ust">
-      <svg class="ust-arka" viewBox="0 70 400 82" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><defs><linearGradient id="siluetR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c5cff" stop-opacity=".55"/><stop offset="1" stop-color="#22d3ee" stop-opacity=".05"/></linearGradient></defs><g fill="url(#siluetR)"><rect x="24" y="96" width="5" height="56"/><path d="M23,97 L26.5,80 L30,97 Z"/><rect x="22.5" y="110" width="8" height="2.4"/><rect x="22.5" y="123" width="8" height="2.4"/><rect x="112" y="96" width="5" height="56"/><path d="M111,97 L114.5,80 L118,97 Z"/><rect x="110.5" y="110" width="8" height="2.4"/><rect x="110.5" y="123" width="8" height="2.4"/><rect x="34" y="128" width="74" height="24"/><path d="M38,129 A13,10 0 0 1 64,129 Z M78,129 A13,10 0 0 1 104,129 Z M47,129 A24,21 0 0 1 95,129 Z"/><rect x="52" y="124" width="38" height="6"/><rect x="70.2" y="101" width="1.6" height="8"/><circle cx="71" cy="100" r="1.6"/><rect x="120" y="134" width="12" height="18"/><rect x="133" y="128" width="14" height="24"/><rect x="148" y="138" width="16" height="14"/><rect x="165" y="131" width="10" height="21"/><rect x="176" y="140" width="20" height="12"/><rect x="197" y="133" width="12" height="19"/><rect x="210" y="126" width="10" height="26"/><rect x="221" y="138" width="18" height="14"/><rect x="240" y="130" width="14" height="22"/><rect x="255" y="136" width="14" height="16"/><rect x="270" y="141" width="16" height="11"/><rect x="292" y="104" width="17" height="48"/><rect x="289" y="99" width="23" height="6"/><path d="M290,100 L300.5,78 L311,100 Z"/><rect x="300" y="72" width="1.2" height="7"/><rect x="316" y="132" width="16" height="20"/><rect x="333" y="123" width="14" height="29"/><rect x="348" y="136" width="20" height="16"/><rect x="369" y="127" width="12" height="25"/><rect x="382" y="138" width="18" height="14"/></g><g fill="#fde68a" opacity=".55"><rect x="137" y="134" width="2.2" height="2.6"/><rect x="142" y="140" width="2.2" height="2.6"/><rect x="152" y="142" width="2.2" height="2.6"/><rect x="168" y="136" width="2.2" height="2.6"/><rect x="181" y="144" width="2.2" height="2.6"/><rect x="200" y="138" width="2.2" height="2.6"/><rect x="212" y="132" width="2.2" height="2.6"/><rect x="225" y="142" width="2.2" height="2.6"/><rect x="244" y="136" width="2.2" height="2.6"/><rect x="258" y="140" width="2.2" height="2.6"/><rect x="320" y="138" width="2.2" height="2.6"/><rect x="326" y="144" width="2.2" height="2.6"/><rect x="337" y="130" width="2.2" height="2.6"/><rect x="341" y="138" width="2.2" height="2.6"/><rect x="352" y="142" width="2.2" height="2.6"/><rect x="372" y="132" width="2.2" height="2.6"/><rect x="386" y="144" width="2.2" height="2.6"/><rect x="298" y="112" width="2.2" height="2.6"/><rect x="298" y="124" width="2.2" height="2.6"/><rect x="60" y="136" width="2.2" height="2.6"/><rect x="82" y="136" width="2.2" height="2.6"/></g></svg>
-      <div class="profil">
-        <div class="portre" id="sahne"><div id="kahraman" class="kahraman"></div></div>
-        <div class="kim"><h1 id="ad"></h1><p id="durum"></p><p id="yas"></p></div>
-        <button id="menuBtn" class="ikon menu" aria-label="Menü"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <div class="kimlik" id="kimlik">
+        <div class="k-ust"><span class="k-etiket">Kişi kartı</span><span class="k-no" id="kNo"></span>
+          <button id="menuBtn" class="ikon menu" aria-label="Menü"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+        <div class="k-govde">
+          <div class="portre" id="sahne"><div id="kahraman" class="kahraman"></div></div>
+          <div class="kim">
+            <h1 id="ad"></h1><p id="durum"></p>
+            <dl class="alanlar">
+              <div class="alan" id="yasR"><dt>Yaş</dt><dd><b></b></dd></div>
+              <div class="alan"><dt>Doğum</dt><dd id="kDogum"></dd></div>
+              <div class="alan"><dt>Yaşadığı yer</dt><dd id="yas"></dd></div>
+              <div class="alan"><dt>Medeni hâl</dt><dd id="kMedeni"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <i class="omur" aria-hidden="true"><i id="omurBar"></i></i>
       </div>
-      <div class="kutular">
-        <div class="kutu" id="yasR"><span>yaş</span><b></b><i class="omur" aria-hidden="true"><i id="omurBar"></i></i></div>
-        <div class="kutu cuzdan"><span>Nakit</span><b id="para"></b></div>
+      <div class="alt-satir">
+        <button class="kutu cuzdan" id="cuzdan" aria-label="Cüzdan ve varlıklar">
+          <span class="c-ust"><span>Cüzdan</span><svg class="kart-cip" viewBox="0 0 30 22" aria-hidden="true"><rect x=".5" y=".5" width="29" height="21" rx="4" fill="#d9c08a" stroke="#a88b4f"/><path d="M10 .5v21M20 .5v21M.5 8h9.5M20 8h9.5M.5 14h9.5M20 14h9.5" stroke="#a88b4f" fill="none"/></svg></span>
+          <span class="c-etiket">Nakit</span><b id="para"></b>
+          <span class="c-alt"><span>Net servet</span><span id="servet"></span></span>
+        </button>
+        <div class="statlar" id="statlar"></div>
       </div>
-      <div class="statlar" id="statlar"></div>
     </header>
     <main class="gunluk" id="gunluk" aria-live="polite" tabindex="-1"></main>
     <nav class="nav" aria-label="Eylemler">
@@ -53,9 +67,11 @@
   <script src="olaylar.js"></script>
   <script src="oyun.js"></script>
   <script src="gorsel.js"></script>
+  <script src="portre.js"></script>
   <script src="ozellik.js"></script>
   <script src="yasam.js"></script>
   <script src="devlet.js"></script>
+  <script src="gercek.js"></script>
   <script src="ekler.js"></script>
 </body>
 </html>

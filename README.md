@@ -27,6 +27,7 @@ Tarayıcıda çalışan, Türkiye'de geçen ve yıl yıl ilerleyen bir hayat sim
 - **Siyaset:** kurgusal bir partiye katıl; muhtarlık, belediye meclisi, belediye başkanlığı ve milletvekilliği
   seçimlerine gir, bakan ya da genel başkan ol. Popülerlik, karma ve sabıka sonucu belirler; ihale ve skandal
   olayları çıkar.
+- **Mesleğe göre olaylar:** doktorsan nöbet ve uçakta "aramızda doktor var mı", öğretmensen veli itirazı, taksiciysen unutulan çanta, yazılımcıysan girişim teklifi; zenginsen vergi denetimi, ünlüysen paparazzi. Yüksek makamdaki biri sıradan hayat olaylarıyla karşılaşmaz.
 - **Lüks alışveriş:** saat, pırlanta, tablo, sürat teknesi, yat, özel jet.
 - **Dünya turu:** pasaport çıkar, 14 ülkeyi gez; yolda bavul kaybı ya da tatil aşkı.
 - **Tavla:** zar atarak üç el kazanan alır; istersen bahisle.
@@ -57,6 +58,8 @@ Kayıt tarayıcının yerel deposunda tutulur.
 - `yasam.js` — sosyal medya, siyaset, lüks alışveriş, dünya turu, tavla
 - `devlet.js` — başbakanlık ve cumhurbaşkanlığı seçimleri, makam görevleri, yolsuzluk soruşturması; yurt dışı merkezi (Erasmus, Work and Travel, hafta sonu kaçamağı, memleket ziyareti)
 - `gorsel.js` — liste, günlük ve diyalog simgeleri; değer değişimi göstergeleri; yaş geçişi; hayat grafiği
+- `portre.js` — gerçekçi portreler: ışık-gölge, yaşla kırışıklık ve ağaran saç, mesleğe göre kıyafet (önlük, takım elbise, üniforma)
+- `gercek.js` — statüye uymayan olayları eler (cumhurbaşkanı yerde para bulmaz); mesleğe ve statüye özgü 40+ olay
 - `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır
 
 Bir oyundur; kişiler, kurumlar ve olaylar kurgudur.
