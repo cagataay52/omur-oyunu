@@ -78,7 +78,7 @@ async function omurKartiCiz() {
     ["Meslek", (typeof sonMeslek === "function" && sonMeslek() !== "—" && sonMeslek()) || (S.gecmis && S.gecmis.length ? S.gecmis[S.gecmis.length - 1].ad : S.yas < 18 ? "Öğrenciydi" : "Hiç çalışmadı")],
     ["En yüksek servet", kisaTL(o.servetEn)],
     ["Eğitim", S.okul && { ilk: 1, orta: 1, lise: 1, uni: 1 }[S.okul.tur] ? `${{ ilk: "İlkokul", orta: "Ortaokul", lise: "Lise", uni: "Üniversite" }[S.okul.tur]} öğrencisi` : EGITIM_AD[S.egitim] || "—"],
-    ["Aile", cocuk ? `${cocuk} çocuk${S.torun ? ` · ${S.torun} torun` : ""}` : es ? "Evlendi" : "Yalnız yaşadı"],
+    ["Aile", cocuk ? `${cocuk} çocuk${S.torun ? ` · ${S.torun} torun` : ""}` : es ? "Evlendi" : S.yas < 18 ? "Ailesinin yanındaydı" : "Yalnız yaşadı"],
   ];
   kutu.forEach(([a, b], i) => {
     const x = 80 + (i % 2) * 470, y = 830 + Math.floor(i / 2) * 140;
