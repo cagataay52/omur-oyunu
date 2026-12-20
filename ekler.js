@@ -34,6 +34,7 @@ function eklerKur(s) {
   s.tel.alacak = s.tel.alacak || [];
   if (!s.beden && typeof bedenUret === "function") s.beden = bedenUret(s);
   if (!s.ruh && typeof ruhUret === "function") s.ruh = ruhUret();
+  KUR_KANCA.forEach((fn) => fn(s));
   return s;
 }
 function kisilikYili() {

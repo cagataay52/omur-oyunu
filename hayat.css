@@ -693,3 +693,15 @@ h1, h2, h3 { font-family: var(--font); font-weight: 800; letter-spacing: -0.02em
 .tas .rapor-btn { border-color: rgba(138, 164, 255, 0.45); color: #c9d4ff; }
 .r-anlar .ol-i { position: static; grid-area: ik; width: 32px; height: 32px; margin-top: 2px; }
 .r-anlar li::before { left: -21px; top: 13px; }
+
+/* Ortak modül kartı (suç, hayvanlar, şöhret, kumar, emeklilik...) */
+.mk { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; padding: 14px 16px; border-radius: 18px; background: #141b2e; border: 1px solid rgba(255, 255, 255, 0.06); }
+.mk .etiket { margin: 0; }
+.mk > b { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+.mk > b.iyi { color: var(--yesil); } .mk > b.orta { color: var(--sari); } .mk > b.kotu { color: var(--kirmizi); }
+.mk > small { font-size: 12.5px; line-height: 1.45; color: #8b93ad; }
+.mk-iki { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; margin: 4px 0 2px; }
+.mk-iki > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mk-iki > div > span { font-size: 12px; color: #aab3cf; }
+.mk-iki > div > b { font-size: 16px; font-weight: 800; color: #fff; }
+.mk .cips { margin: 6px 0 0; }

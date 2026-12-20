@@ -196,6 +196,8 @@ document.addEventListener("click", (e) => {
 });
 
 const kuyruk = [];
+/* Sonradan yüklenen modüllerin yıl akışına bağlandığı kancalar */
+const ONCE_KANCA = [], YIL_KANCA = [], GIDER_KANCA = [], GELIR_KANCA = [], KUR_KANCA = [];
 function dlgEkle(d, onde) { onde ? kuyruk.unshift(d) : kuyruk.push(d); dlgGoster(); }
 function dlgGoster() {
   const el = $("dlg");
@@ -283,6 +285,7 @@ function yasIlerlet() {
   const yil = S.dogum + S.yas;
   kayit(`${yil}`, "baslik");
   ekonomiDunyasi();
+  ONCE_KANCA.forEach((fn) => fn());
   iliskilerYili();
   if (S.hapis) hapisYili(); else { egitimYili(); askerlikYili(); }
   isYili();
@@ -574,7 +577,7 @@ function basvur(m) {
   const k = "b-" + m.id;
   if (S.bu[k]) return `${m.ad} başvurun bu yıl zaten değerlendirildi. Gelecek yıl yeniden dene.`;
   S.bu[k] = 1;
-  let p = 0.55 + (S.st.zeka - 50) / 220 + (S.st.gorunus - 50) / 450 + (S.uniP || 0) * 0.07 + (S.bayrak.dil ? 0.05 : 0) - (S.sabika ? 0.2 : 0);
+  let p = 0.55 + (S.st.zeka - 50) / 220 + (S.st.gorunus - 50) / 450 + (S.uniP || 0) * 0.07 + (S.bayrak.dil ? 0.05 : 0) - (S.sabika ? 0.2 : 0) + (S.bayrak.kurs === m.id ? 0.3 : 0);
   if (m.kpss) p = 0.25 + (S.st.zeka - 50) / 90 + (S.bu.kpssDers ? 0.15 : 0);
   if (m.id === "hakim") p -= 0.15;
   if (m.id === "futbolcu") p = 0.08 + (S.bayrak.yetenek ? 0.45 : 0) + (S.st.saglik - 75) / 90;
@@ -621,6 +624,8 @@ function ekonomiYili() {
   if (S.beden && S.beden.spor) gider += 15000 * f;
   if (typeof cocukGider === "function") gider += cocukGider() * f;
   if (typeof ruhGider === "function") gider += ruhGider() * f;
+  GIDER_KANCA.forEach((fn) => { gider += (fn() || 0) * f; });
+  GELIR_KANCA.forEach((fn) => { const r = fn(f); if (r) { gelir += r.n || 0; if (r.not) notlar.push(r.not); } });
   if (S.beden && S.beden.alkol >= 25) gider += (S.beden.alkol >= 50 ? 3000 : 1200) * 12 * f;
   // aile desteği
   if (S.yas >= 12 && S.yas < 18 && S.evde) {
@@ -1083,13 +1088,7 @@ function etkinlikSayfasi() {
   const y = S.yas;
   const L = [];
   const ekle = (grup, o) => { if (o) L.push({ grup, ...o }); };
-  if (S.hapis) {
-    ekle("Cezaevi", { a: "Avluda spor yap", f: () => yap(() => { const f = azal("spor"); if (!f) return "Bu yıl yeterince şınav çektin."; st("saglik", Math.round(4 * f)); st("gorunus", Math.round(2 * f)); return "Avluda şınav ve barfiks çektin."; }) });
-    ekle("Cezaevi", { a: "Kütüphaneye git", f: () => yap(() => { const f = azal("kitap"); if (!f) return "Kütüphanede okumadığın kitap kalmadı."; st("zeka", Math.round(3 * f)); return `${sec(["Suç ve Ceza", "İnce Memed", "Tutunamayanlar", "Saatleri Ayarlama Enstitüsü", "Kürk Mantolu Madonna"])} okudun.`; }) });
-    ekle("Cezaevi", { a: "Kavga çıkar", cls: "tehlike", f: () => yap(() => { S.bu.kavga = 1; if (sans(0.5)) { st("mutluluk", 4); return "Koğuşta kimin sözünün geçtiğini gösterdin."; } st("saglik", -12); S.hapis.kalan += 1; return "Kavgada yaralandın; disiplin cezasıyla cezan bir yıl uzadı."; }) });
-    ekle("Cezaevi", { a: "Firar et", cls: "tehlike", d: "Çok riskli", f: () => yap(() => { if (S.bu.firar) return "Gardiyanlar seni gözlüyor; bu yıl imkânsız."; S.bu.firar = 1; if (sans(0.1)) { S.hapis = null; rozetVer("firari"); st("mutluluk", 12); return { m: "Çamaşırhaneden tünel kazıp kaçtın! Artık özgürsün, ama hep arkanı kollayacaksın.", t: "iyi" }; } S.hapis.kalan += 2; st("mutluluk", -6); return "Duvarın dibinde yakalandın. Cezana iki yıl eklendi."; }) });
-    return etkinlikListesi(L);
-  }
+  if (S.hapis && typeof cezaeviSayfasi === "function") return cezaeviSayfasi();
   ekle("Beden ve zihin", y >= 4 && { a: "Yürüyüşe çık", d: "Ücretsiz", f: () => yap(() => { const f = azal("yuru"); if (!f) return "Bu yıl ayakların su topladı; biraz dinlen."; st("saglik", Math.round(rnd(2, 4) * f)); st("mutluluk", Math.round(2 * f)); return sec(["Sahil boyunca yürüdün.", "Parkta uzun bir yürüyüş yaptın.", "Mahallenin dar sokaklarında kayboldun."]); }) });
   ekle("Beden ve zihin", y >= 3 && S.beden && { a: "Beden ve alışkanlıklar", d: bedenOzet(), f: () => sayfaAc(bedenSayfasi) });
   ekle("Beden ve zihin", y >= 6 && { a: "Kitap oku", d: "Zekâ artar", f: () => yap(() => { const f = azal("kitap"); if (!f) return "Bu yıl gözlerin kitaplardan yoruldu."; st("zeka", Math.round(rnd(2, 3) * f)); return `${sec(y < 13 ? ["Küçük Prens", "Pinokyo", "Şeker Portakalı", "Define Adası", "Pal Sokağı Çocukları"] : ["İnce Memed", "Tutunamayanlar", "Saatleri Ayarlama Enstitüsü", "Kürk Mantolu Madonna", "Suç ve Ceza", "Yüzyıllık Yalnızlık", "Simyacı", "Beyaz Kale"])} okudun.`; }) });
@@ -1127,10 +1126,7 @@ function etkinlikSayfasi() {
   ekle("Şans oyunları", y >= 18 && { a: "Milli Piyango bileti al", d: tl(fx(200)), f: () => yap(piyango) });
   ekle("Şans oyunları", y >= 18 && { a: "İddaa kuponu yap", d: tl(fx(500)), f: () => yap(() => { const n = fx(500); para(-n); if (sans(kisilikVar("sansli") ? 0.27 : 0.17)) { const k = n * rnd(2, 14); para(k); return { m: `Son dakika golüyle kupon tuttu! ${tl(k)} kazandın.`, t: "iyi" }; } return `${sec(["Son maç yattı.", "Banko dediğin maç berabere bitti.", "Uzatmada yenen golle kupon yattı."])} ${tl(n)} gitti.`; }) });
 
-  ekle("Yasa dışı", y >= 14 && { a: "Yankesicilik", cls: "tehlike", f: () => yap(() => suc("yankesicilik", 0.25, fx(rnd(5, 50) * 100), [1, 1])) });
-  ekle("Yasa dışı", y >= 16 && { a: "Eve hırsız gir", cls: "tehlike", f: () => yap(() => suc("hırsızlık", 0.35, fx(rnd(20, 200) * 1000), [1, 3])) });
-  ekle("Yasa dışı", y >= 18 && { a: "Araba çal", cls: "tehlike", f: () => yap(() => suc("araç hırsızlığı", 0.42, fx(rnd(150, 500) * 1000), [2, 4])) });
-  ekle("Yasa dışı", y >= 18 && { a: "Kuyumcu soy", cls: "tehlike", f: () => yap(() => suc("silahlı yağma", 0.6, fx(rnd(1000, 6000) * 1000), [6, 12])) });
+  ekle("Yasa dışı", y >= 14 && typeof sucSayfasi === "function" && { a: "Suç dünyası", d: sucOzet(), cls: "tehlike", f: () => sayfaAc(sucSayfasi) });
   return etkinlikListesi(L);
 }
 function etkinlikListesi(L) {

@@ -283,6 +283,7 @@ function yasamYili() {
   if (typeof telefonYili === "function") telefonYili();
   if (typeof bedenYili === "function") bedenYili();
   if (typeof ruhYili === "function") ruhYili();
+  YIL_KANCA.forEach((fn) => fn());
 }
 
 /* ================= Olaylar ================= */
