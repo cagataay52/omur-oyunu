@@ -52,6 +52,7 @@ const SIMGE = {
 /* [simge, renk, anahtar kelimeler] — ilk eşleşen kazanır */
 const SIMGE_KURAL = [
   ["kupa", "altin", ["devlet nişanı", "madalya"]],
+  ["yildiz", "mor", ["tiyatro", "oyunculuk", "seçme", "sahnele"]],
   ["para", "nar", ["ihale"]],
   ["cikis", "nar", ["bitir", "ana menü", "bırak", "istifa", "ayrıl", "boşan", "dondur", "terk"]],
   ["bayrak", "nar", ["başkan", "başbakan", "aday ol", "siyaset"]],
