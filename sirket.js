@@ -54,7 +54,7 @@ function isletmeYili(f) {
     const h = isletmeHesap(v, i === 0);
     const { t } = h;
     const sok = 1 + (Math.random() * 2 - 1) * t.risk;
-    const ciro = t.ciro * v.sube * h.talep * Math.min(1, h.kapasite) ** 0.7 * sok;
+    const ciro = t.ciro * v.sube * h.talep * Math.min(1, h.kapasite) ** 0.7 * sok * (typeof gundemTalep === "function" ? gundemTalep(v) : 1);
     const marj = Math.max(0.03, t.marj + h.fp.marj + (v.kalite - 55) / 900);
     const maliyet = ciro * (1 - marj) + v.calisan * t.maas * 12 + v.sube * t.kira * 12 + (v.yonetici ? yoneticiMaas(v) * 12 : 0);
     let kar = ciro - maliyet;

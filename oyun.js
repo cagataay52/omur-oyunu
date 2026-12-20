@@ -1343,6 +1343,7 @@ function menuSayfasi() {
     satir({ a: "Hayat özeti", d: `${S.nesil}. kuşak · ${EGITIM_AD[S.egitim]}`, f: () => sayfaAc(ozetSayfasi) }),
     satir({ a: "Hayat grafiği", d: "Yıllara göre sağlık, mutluluk, zekâ, görünüş ve servet", f: () => sayfaAc(grafikSayfasi) }),
     satir({ a: "Soy ağacı", d: `${S.nesil}. kuşak · ${S.atalar.length} ata`, f: () => sayfaAc(soyAgaci) }),
+    typeof gundemSayfasi === "function" ? satir({ a: "Ülke gündemi", d: `${S.ulke && S.ulke.salgin ? "Salgın dönemi" : DURUM_AD[(S.ulke && S.ulke.durum) || "normal"]} · deprem hazırlığı`, f: () => sayfaAc(gundemSayfasi) }) : "",
     satir({ a: "Hayat hedeflerin", d: `${hedefOzet()} tamamlandı`, f: () => sayfaAc(hedefSayfasi) }),
     satir({ a: "Ses efektleri", d: "Yıl geçişleri ve sonuçlar için kısa sesler", r: sesAcik() ? "Açık" : "Kapalı", ok: false, f: () => { yaz("omur_ses", !sesAcik()); ses("tik"); sayfaYenile(); } }),
     satir({ a: "Ana menüye dön", d: "Hayatın kayıtlı kalır", f: () => { sayfaKapat(); girisAc(); } }),
