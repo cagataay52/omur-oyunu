@@ -78,7 +78,7 @@ const MESAJ_SABLON = [
     { a: "Tamam ama adresi at", f: (p) => { yakin(p, 4); if (sans(0.1)) { st("mutluluk", -4); return "Aslında partideydim… Özür dilerim."; } return "Atıyorum. Teşekkürler!"; } },
     { a: "Hayır, eve gel", f: (p) => { yakin(p, -4); return "Hep böylesin!"; } },
   ] },
-  { id: "cocuk-is", kim: ["cocuk"], w: 2, k: (p) => p.yas >= 22 && p.yas <= 40 && p.meslek, m: () => sec(["İşte terfi aldım! İlk sana yazmak istedim.", "Müdürümle aram bozuk, istifa etmeyi düşünüyorum.", "Yeni ev bakıyoruz, bir fikrin var mı?"]), s: [
+  { id: "cocuk-is", kim: ["cocuk"], w: 2, k: (p) => p.yas >= 22 && p.yas <= 40 && p.isId, m: () => sec(["İşte terfi aldım! İlk sana yazmak istedim.", "Müdürümle aram bozuk, istifa etmeyi düşünüyorum.", "Yeni ev bakıyoruz, bir fikrin var mı?"]), s: [
     { a: "Seninle gurur duyuyorum", f: (p) => { yakin(p, 6); st("mutluluk", 3); return "Her şeyi sana borçluyum."; } },
     { a: "Sonra konuşalım", f: (p) => { yakin(p, -3); return "Tamam, müsait olunca ara."; } },
   ] },

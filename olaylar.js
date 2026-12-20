@@ -108,7 +108,7 @@ const OLAYLAR = [
     { a: "Ver", f: () => { const c = kisi(S._c); para(-fx(150000)); yakin(c, 15); return `${c.ad} çok sevindi, sana sarıldı.`; } },
     { a: "Kendi ayakların üstünde dur", f: () => { const c = kisi(S._c); yakin(c, -10); return `${c.ad} biraz bozuldu ama anladı.`; } },
   ] },
-  { id: "torun", w: 2, k: (s) => canli("cocuk").some((c) => c.yas >= 25 && c.yas <= 40), f: () => { const c = sec(canli("cocuk").filter((c) => c.yas >= 25 && c.yas <= 40)); S.torun = (S.torun || 0) + 1; st("mutluluk", 8); return `${c.ad} bir bebek sahibi oldu. Artık ${S.torun > 1 ? S.torun + " torunun" : "bir torunun"} var.`; } },
+  { id: "torun", w: 1, k: (s) => canli("cocuk").some((c) => c.evli && c.yas >= 25 && c.yas <= 40 && (c.torunlar || []).length < 3), f: () => { const c = sec(canli("cocuk").filter((c) => c.evli && c.yas >= 25 && c.yas <= 40 && (c.torunlar || []).length < 3)); const t = torunDogdu(c); return { m: `${c.ad} bir bebek sahibi oldu; adını ${t.ad} koydular. Artık ${S.torun > 1 ? S.torun + " torunun" : "bir torunun"} var.`, t: "iyi" }; } },
   { id: "emekli-kahve", w: 2, k: (s) => s.yas >= 62, f: () => { st("mutluluk", 2); return sec(["Parkta yaşıtlarınla tavla oynadın; mars yapmadan eve dönmedin.", "Torunlara örgü ördün, kazakların kolları uzun geldi.", "Cami avlusunda arkadaşlarla gençlik hatıralarını anlattınız.", "Muhtarla mahallenin sorunlarını konuştun; çözüm bulunmadı."]); } },
   { id: "yasli-dusme", w: 1.5, k: (s) => s.yas >= 70, f: () => { st("saglik", -rnd(5, 12)); return "Banyoda kayıp düştün. Kalçan ağrıyor, artık bastonla yürüyorsun."; } },
   { id: "doktor-kontrol", w: 1, k: (s) => s.yas >= 50, b: "Kontrol zamanı", m: () => "Aile hekimin genel bir check-up yaptırmanı öneriyor.", s: [
@@ -291,10 +291,10 @@ OLAYLAR.push(
     { a: "Bakıcı tut", f: () => { const p = kisi(S._k); const n = fx(300000); para(-n); yakin(p, 6); return `${p.ad} için yıllık ${tl(n)} karşılığında bir bakıcı tuttun.`; } },
     { a: "Huzurevine yerleştir", f: () => { const p = kisi(S._k); yakin(p, -15); return `${ek(p.ad, "i")} huzurevine yerleştirdin. Her ziyarette \"Ne zaman eve gidiyoruz?\" diye soruyor.`; } },
   ] },
-  { id: "cocuk-dugun", w: 2, k: (s) => canli("cocuk").some((c) => c.yas >= 24 && c.yas <= 35 && !c.evli), b: "Çocuğun evleniyor", m: () => { const c = sec(canli("cocuk").filter((c) => c.yas >= 24 && c.yas <= 35 && !c.evli)); S._k = c.id; return `${c.ad} evlenmeye karar verdi! Düğün masraflarına katkı istiyor.`; }, s: [
-    { a: `Masrafların hepsini üstlen`, f: () => { const c = kisi(S._k); c.evli = 1; para(-fx(600000)); yakin(c, 20); st("mutluluk", 10); return `${ek(c.ad, "in")} düğününde gözyaşlarını tutamadın.`; } },
-    { a: "Biraz katkı yap", f: () => { const c = kisi(S._k); c.evli = 1; para(-fx(150000)); yakin(c, 8); st("mutluluk", 7); return `${c.ad} evlendi; düğünde halayı sen başlattın.`; } },
-    { a: "Kendileri halletsin", f: () => { const c = kisi(S._k); c.evli = 1; yakin(c, -8); st("mutluluk", 4); return `${c.ad} sade bir nikâhla evlendi.`; } },
+  { id: "cocuk-dugun", w: 2, k: (s) => canli("cocuk").some((c) => c.yas >= 24 && c.yas <= 35 && !c.evli), b: "Çocuğun evleniyor", m: () => { const c = sec(canli("cocuk").filter((c) => c.yas >= 24 && c.yas <= 35 && !c.evli)); S._k = c.id; S._ke = sec(c.cins === "E" ? ADLAR_K : ADLAR_E); return `${c.ad}, ${S._ke} ile evlenmeye karar verdi! Düğün masraflarına katkı istiyor.`; }, s: [
+    { a: `Masrafların hepsini üstlen`, f: () => { const c = cocukEvlen(kisi(S._k), S._ke); para(-fx(600000)); yakin(c, 20); st("mutluluk", 10); return `${ek(c.ad, "in")} düğününde gözyaşlarını tutamadın.`; } },
+    { a: "Biraz katkı yap", f: () => { const c = cocukEvlen(kisi(S._k), S._ke); para(-fx(150000)); yakin(c, 8); st("mutluluk", 7); return `${c.ad} evlendi; düğünde halayı sen başlattın.`; } },
+    { a: "Kendileri halletsin", f: () => { const c = cocukEvlen(kisi(S._k), S._ke); yakin(c, -8); st("mutluluk", 4); return `${c.ad} sade bir nikâhla evlendi.`; } },
   ] },
   { id: "cocuk-asker", w: 1.5, k: (s) => canli("cocuk").some((c) => c.cins === "E" && c.yas === 21), f: () => { const c = canli("cocuk").find((c) => c.cins === "E" && c.yas === 21); yakin(c, 5); st("mutluluk", 3); return `${ek(c.ad, "i")} askere uğurladınız; konvoyla, davulla. Altı ay sonra tezkeresini aldı.`; } },
   { id: "okul-bulusma", w: 1, k: (s) => s.yas >= 30 && s.yas <= 60 && s.yas % 10 === 0, b: "Mezunlar buluşması", m: () => "Lise sınıfın mezuniyetin yıl dönümü için buluşuyor.", s: [

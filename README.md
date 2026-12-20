@@ -63,6 +63,7 @@ Kayıt tarayıcının yerel deposunda tutulur.
 - `meslek.js` — ikinci meslek paketi (70+ olay, yarı zamanlı işler dahil) ve sonucu sonraki yıllarda gelen kararlar (tıbbi hata davası, şike, sahte fatura, çeviri telifi, muayenehane)
 - `telefon.js` — telefon: yakınlardan, iş yerinden ve bankadan mesajlar; cevaplar yakınlığı etkiler, cevapsız mesajlar kırgınlık yaratır, sahte bağlantılı dolandırıcı mesajları
 - `beden.js` — beden ve alışkanlıklar: boy, kilo, beden kitle indeksi, uyku, alkol, sigara, spor üyeliği, diyet; kilo ve yorgunluk portreye yansır
+- `cocuk.js` — çocukların kendi hayatı: okul notu, ergenlik, üniversite, iş ve terfi, işsizlik, yurt dışı, evlilik ve boşanma, gerçek torunlar, yaşlılıkta ilgi ya da vefasızlık, vasiyet; çocukla devam edince eşi, çocukları ve işi taşınır
 - `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır
 
 Bir oyundur; kişiler, kurumlar ve olaylar kurgudur.

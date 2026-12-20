@@ -342,21 +342,7 @@ function kisiOldu(p, sebep) {
   }
   if (p.tip === "es") { p.tip = "es"; }
 }
-function cocukBuyut(c) {
-  if (c.yas === 6) kayit(`${c.ad} okula başladı. İlk gün ağlamadı, sen ağladın.`);
-  if (c.yas === 18) {
-    const ok = c.zeka + rnd(-20, 20);
-    if (ok > 55) { c.egitim = 5; c.bolum = sec(BOLUMLER.filter((b) => !b.onlisans && b.taban < 250 + ok * 3)).id; kayit(`${c.ad} üniversiteyi kazandı: ${bolumAd(c.bolum)}.`, "iyi"); st("mutluluk", 4); }
-    else if (ok > 35) { c.egitim = 4; c.bolum = sec(BOLUMLER.filter((b) => b.onlisans)).id; kayit(`${c.ad} bir ön lisans programına yerleşti.`); }
-    else { c.egitim = 3; kayit(`${c.ad} liseyi bitirdi, üniversiteye gitmedi.`); }
-  }
-  if (c.yas === 23 && !c.meslek) {
-    const uy = MESLEKLER.filter((m) => m.eg <= (c.egitim || 3) && (!m.bolum || m.bolum.includes(c.bolum)) && !m.yasMax && !m.carpan);
-    const m = sec(uy.length ? uy : MESLEKLER.slice(0, 3));
-    c.isId = m.id; c.meslek = m.ad.toLocaleLowerCase("tr");
-    kayit(`${c.ad} ${c.meslek} olarak işe başladı.`);
-  }
-}
+/* cocukBuyut: cocuk.js */
 
 function hapisYili() {
   const h = S.hapis;
@@ -616,6 +602,7 @@ function ekonomiYili() {
   gider += canli("cocuk").filter((c) => c.yas < 18).length * GIDER.cocuk * 12 * f;
   if (S.bayrak.sigara) gider += 1500 * 12 * f;
   if (S.beden && S.beden.spor) gider += 15000 * f;
+  if (typeof cocukGider === "function") gider += cocukGider() * f;
   if (S.beden && S.beden.alkol >= 25) gider += (S.beden.alkol >= 50 ? 3000 : 1200) * 12 * f;
   // aile desteği
   if (S.yas >= 12 && S.yas < 18 && S.evde) {
@@ -1042,6 +1029,7 @@ function kisiSayfasi(p) {
     if (S.yas >= 10) e.push(satir({ a: "Hediye al", d: tl(fx(2500)), kapali: S.para < fx(2500) ? "Paran yetmiyor" : null, f: () => yap(() => { const f = bir("hd"); para(-fx(2500)); yakin(p, Math.round(rnd(8, 14) * (f || 0.2))); return `${ek(p.ad, "e")} ${sec(["bir kazak", "bir kitap", "bir parfüm", "bir saat", "çiçek", "bir kutu lokum"])} aldın. Çok sevindi.`; }) }));
     if (["anne", "baba"].includes(p.tip) && S.yas >= 6) e.push(satir({ a: "Harçlık iste", f: () => yap(() => { if (S.bu[k + "hr"]) return `${p.ad}: \"Daha geçen verdim ya!\"`; S.bu[k + "hr"] = 1; const ds = AILE_SINIF.find((x) => x.id === S.sinif).destek; if (sans(0.25 + p.yakinlik / 140)) { const n = fx(rnd(5, 30) * 100 * ds * (S.yas >= 18 ? 4 : 1)); para(n); return `${p.ad} sana ${tl(n)} verdi.`; } yakin(p, -3); return `${p.ad} \"Para ağaçta mı yetişiyor?\" dedi.`; }) }));
     if (["sevgili", "es", "cocuk"].includes(p.tip)) e.push(satir({ a: "Sarıl", f: () => yap(() => { const f = bir("sr"); yakin(p, Math.round(4 * f)); st("mutluluk", Math.round(3 * f) || 1); return `${p.ad} ile sımsıkı sarıldınız.`; }) }));
+    if (p.tip === "cocuk" && typeof cocukEylemleri === "function") e.push(...cocukEylemleri(p, bir));
     if (p.tip === "sevgili") {
       e.push(satir({ a: "Evlenme teklif et", d: p.yakinlik < 50 ? "Önce aranızı güçlendirmelisin" : "Diz çöküp yüzüğü çıkar", kapali: S.yas < 18 || p.yas < 18 ? "İkiniz de 18 yaşını doldurmalısınız" : null, f: () => yap(() => evlenmeTeklifi(p)) }));
       e.push(satir({ a: "Ayrıl", cls: "tehlike", f: () => sor({ b: "Ayrılık", m: `${p.ad} ile ayrılmak istediğine emin misin?`, s: [{ a: "Ayrıl", f: () => { ayril(p); st("mutluluk", -4); return `${p.ad} ile ayrıldınız.`; } }, { a: "Vazgeç" }] }) }));
@@ -1056,7 +1044,7 @@ function kisiSayfasi(p) {
     if (p.tip === "eski" && !canli("sevgili").length && !canli("es").length && S.yas >= 15) e.push(satir({ a: "Yeniden deneyelim mi?", d: "Barışma teklif et", kapali: S.bu[k + "bar"] ? "Bu yıl zaten sordun" : null, f: () => yap(() => { S.bu[k + "bar"] = 1; if (sans(0.1 + p.yakinlik / 150)) { p.tip = "sevgili"; p.eskiEs = false; yakin(p, 15); return { m: `${p.ad} kabul etti. Yeniden birliktesiniz.`, t: "iyi" }; } yakin(p, -5); return `${p.ad}: \"Geçmiş geçmişte kaldı.\"`; }) }));
     if (p.tip === "arkadas") e.push(satir({ a: "Arkadaşlığı bitir", cls: "tehlike", f: () => yap(() => { p.canli = false; p.tip = "eskiark"; return `${p.ad} ile arkadaşlığını bitirdin.`; }) }));
   }
-  const bilgi = [p.tip !== "pet" ? (p.meslek || (p.yas < 6 ? "" : p.yas < 18 ? "öğrenci" : "")) : p.tur === "kopek" ? "köpek" : "kedi", p.canli ? `${p.yas} yaşında` : `${p.olumYas || p.yas} yaşında vefat etti`].filter(Boolean).join(" · ");
+  const bilgi = p.tip === "cocuk" && p.canli && typeof cocukDurum === "function" ? `${p.yas} yaşında · ${cocukDurum(p)}` : [p.tip !== "pet" ? (p.meslek || (p.yas < 6 ? "" : p.yas < 18 ? "öğrenci" : "")) : p.tur === "kopek" ? "köpek" : "kedi", p.canli ? `${p.yas} yaşında` : `${p.olumYas || p.yas} yaşında vefat etti`].filter(Boolean).join(" · ");
   const h = `<div class="kisi"><span class="buyuk">${kisiAvatar(p)}</span><div><b>${esc(p.ad)} ${p.tip === "pet" ? "" : esc(p.soyad)}</b><span>${esc(iliskiAd(p))}</span><small>${esc(bilgi)}</small>${p.canli ? `<span class="etiket">Yakınlık</span>${bar(p.yakinlik, "yak")}` : ""}</div></div>` + bolum("Ne yapmak istersin?", e.join(""));
   return { b: p.ad, h };
 }
@@ -1125,6 +1113,7 @@ function etkinlikSayfasi() {
   const bos = !canli("sevgili").length && !canli("es").length;
   ekle("Aşk", y >= 15 && bos && { a: "Sevgili ara", f: () => sayfaAc(sevgiliSayfasi) });
 
+  ekle("Resmî işler", y >= 30 && canli("cocuk").length && typeof vasiyetSayfasi === "function" && { a: "Vasiyet", d: vasiyetOzet(), f: () => sayfaAc(vasiyetSayfasi) });
   ekle("Resmî işler", y >= 18 && !S.ehliyet && { a: "Sürücü kursuna yazıl", d: tl(fx(32000)), f: () => yap(() => { para(-fx(32000)); if (sans(0.55 + S.st.zeka / 260)) { S.ehliyet = true; return { m: "Direksiyon sınavını geçtin, ehliyetini aldın!", t: "iyi" }; } return "Direksiyon sınavında yokuşta geri kaydın. Kaldın."; }) });
   ekle("Resmî işler", y >= 18 && { a: S.gurbet ? "Türkiye'ye dön" : "Başka bir şehre taşın", d: S.gurbet ? "Bir şehir seç; gurbet biter" : null, f: () => sayfaAc(sehirSayfasi) });
   ekle("Resmî işler", y >= 18 && S.para > fx(5000) && { a: "Bağış yap", d: tl(fx(5000)), f: () => yap(() => { para(-fx(5000)); S.karma += 3; st("mutluluk", 3); return `${sec(["Bir köy okuluna", "Hayvan barınağına", "Afet bölgesine", "Bir öğrenci bursuna"])} bağış yaptın.`; }) });
@@ -1222,14 +1211,17 @@ function olumEkrani() {
 }
 function cocukSec() {
   const c = canli("cocuk");
-  sor({ b: "Kiminle devam edelim?", m: "Mirasın çocukların arasında paylaşılacak.", s: c.map((k) => ({ a: `${k.ad} ${k.soyad}`, d: `${k.yas} yaşında${k.meslek ? " · " + k.meslek : ""}`, direkt: true, f: () => devam(k) })).concat([{ a: "Vazgeç", direkt: true, f: () => olumEkrani() }]) });
+  const es = canli("es")[0], toplam = Math.max(0, Math.round(netServet() * (es ? 0.5 : 1)));
+  const vas = typeof vasiyetOzet === "function" ? vasiyetOzet() : "Eşit paylaşım";
+  sor({ b: "Kiminle devam edelim?", m: `Vasiyet: ${vas.toLocaleLowerCase("tr")}. Çocuğun eşi, çocukları ve işi seninle gelir.`, s: c.map((k) => ({ a: `${k.ad} ${k.soyad}`, d: `${k.yas} yaşında${typeof cocukDurum === "function" ? " · " + cocukDurum(k) : k.meslek ? " · " + k.meslek : ""}${typeof mirasPayi === "function" ? ` · miras ${kisaTL(mirasPayi(k, toplam))}` : ""}`, direkt: true, f: () => devam(k) })).concat([{ a: "Vazgeç", direkt: true, f: () => olumEkrani() }]) });
   $("olum").hidden = true; delete $("olum").dataset.acik;
 }
 function devam(c) {
   const eski = S;
   const n = canli("cocuk").length;
   const es = canli("es")[0];
-  const miras = Math.max(0, Math.round((netServet() * (es ? 0.5 : 1)) / n));
+  const toplam = Math.max(0, Math.round(netServet() * (es ? 0.5 : 1)));
+  const miras = typeof mirasPayi === "function" ? mirasPayi(c, toplam) : Math.round(toplam / n);
   const kardesler = canli("cocuk").filter((k) => k !== c);
   const eskiMeslek = sonMeslek();
   yeniHayatBos();
@@ -1257,6 +1249,7 @@ function devam(c) {
   kayit(`${S.dogum + S.yas}`, "baslik");
   kayit(`${eski.cins === "K" ? "Annen" : "Baban"} ${eski.ad} ${eski.soyad} ${eski.yas} yaşında hayatını kaybetti. Hayata ${S.ad} olarak devam ediyorsun.`, "sistem");
   if (miras) kayit(`Mirastan payına ${tl(miras)} düştü.`, "para");
+  if (typeof devamAktar === "function") devamAktar(c);
   rozetVer("nesil");
   kaydet();
   oyunAc();
