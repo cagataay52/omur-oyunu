@@ -83,11 +83,11 @@ function siyasetSayfasi() {
   const sy = S.siyaset, yil = S.dogum + S.yas;
   if (!sy) {
     if (S.yas < 18) return { b: "Siyaset", h: '<p class="not">Partiye üye olmak için 18 yaşını beklemelisin.</p>' };
-    return { b: "Siyaset", h: '<p class="not">Bir partiye üye ol; mahalle muhtarlığından bakanlığa uzanan yolda seçim kazan. Popülerliğin, karman ve sabıka kaydın sonucu belirler.</p>' + bolum("Hangi partiye katılacaksın?", PARTILER.map((p) => satir({ a: p, d: "Parti kurgudur", kapali: S.hapis ? "Cezaevindesin" : null, f: () => yap(() => siyasetGir(p)) })).join("")) };
+    return { b: "Siyaset", h: '<p class="not">Bir partiye üye ol; mahalle muhtarlığından belediye başkanlığına, başbakanlıktan cumhurbaşkanlığına uzanan yolda seçim kazan. Popülerliğin, karman ve sabıka kaydın sonucu belirler.</p>' + bolum("Hangi partiye katılacaksın?", PARTILER.map((p) => satir({ a: p, d: "Parti kurgudur", kapali: S.hapis ? "Cezaevindesin" : null, f: () => yap(() => siyasetGir(p)) })).join("")) };
   }
   const mk = MAKAM[sy.m];
-  let h = `<div class="ozet"><b>${esc(mk.ad)}</b><span>${esc(sy.parti)}${mk.maas ? ` · Aylık ödenek ${tl(fx(mk.maas))}` : ""}</span><span class="etiket">Popülerlik</span>${bar(sy.pop)}
-    <span>Yerel seçim: ${sonrakiSecim(yerelSecimYili)} · Genel seçim: ${sonrakiSecim(genelSecimYili)}${sy.aday != null ? ` · Bu yıl ${MAKAM[sy.aday].ad.toLocaleLowerCase("tr")} adayısın` : ""}</span></div>`;
+  let h = `<div class="ozet"><b>${esc(makamAd(sy.m))}</b><span>${esc(sy.parti)}${mk.maas ? ` · Aylık ödenek ${tl(fx(mk.maas))}` : ""}</span><span class="etiket">Popülerlik</span>${bar(sy.pop)}
+    <span>Yerel seçim: ${sonrakiSecim(yerelSecimYili)} · Genel seçim: ${sonrakiSecim(genelSecimYili)} · Cumhurbaşkanlığı seçimi: ${sonrakiSecim(cbSecimYili)}${sy.aday != null ? ` · Bu yıl ${MAKAM[sy.aday].ad.toLocaleLowerCase("tr")} adayısın` : ""}</span></div>`;
   const kamp = [
     satir({ a: "Mahalleyi gez, esnafı ziyaret et", d: "Ücretsiz; popülerlik artar", f: () => yap(() => { const f = azal("ziyaret"); if (!f) return "Bu yıl mahallede çay içmediğin kahvehane kalmadı."; popEkle(rnd(3, 6) * f); st("saglik", 1); return sec(["Pazarda tezgâh tezgâh dolaştın; elinde bir poşet maydanozla döndün.", "Kahvehanede okey masalarını tek tek gezdin.", "Esnafla çay içip dertlerini dinledin."]); }) }),
     satir({ a: "Miting düzenle", d: tl(fx(60000 * (1 + sy.m))), kapali: S.para < fx(60000 * (1 + sy.m)) ? "Paran yetmiyor" : null, f: () => yap(() => { const n = fx(60000 * (1 + sy.m)); if (S.para < n) return "Miting için paran yok."; para(-n); const f = azal("miting"); popEkle(rnd(5, 11) * (f || 0.3)); st("mutluluk", 3); return sans(0.15) ? "Miting meydanı yarı boş kaldı ama sahnede çok coştun." : "Meydan doldu taştı; konuşman haberlere çıktı."; }) }),
@@ -107,6 +107,7 @@ function siyasetSayfasi() {
   }
   if (sy.m === 4 || sy.m === 5) ad.push(satir({ a: "Genel başkanlığa aday ol", d: "Parti kongresinde yarış; popülerlik 70 üstü gerekir", kapali: sy.pop < 70 ? "Popülerliğin yetmiyor" : S.bu.kongre ? "Bu yıl kongreye girdin" : null, f: () => yap(() => { S.bu.kongre = 1; if (sans(0.15 + (sy.pop - 70) / 100)) { sy.m = 6; S.bayrak.makam = 6; rozetVer("genelbaskan"); st("mutluluk", 15); return { m: `Kongrede delegelerin çoğunluğunu aldın! Artık ${sy.parti} genel başkanısın.`, t: "iyi" }; } popEkle(-6); return "Kongrede kaybettin; parti içinde sana küsenler çoğaldı."; }) }));
   h += bolum("Adaylık", ad.join(""));
+  h += devletBolumu();
   h += bolum("Parti", satir({ a: sy.m ? "Görevi bırak ve partiden istifa et" : "Partiden istifa et", cls: "tehlike", f: () => sor({ b: "İstifa", m: "Siyaseti bırakmak istediğine emin misin?", s: [{ a: "İstifa et", f: () => { const p = sy.parti; S.siyaset = null; st("mutluluk", 2); return `${p}'nden istifa ettin. Akşamları artık haber izlemiyorsun.`; } }, { a: "Vazgeç" }] }) }));
   return { b: "Siyaset", h };
 }
@@ -127,17 +128,19 @@ function siyasetYili() {
     if (sans(p)) {
       sy.m = sy.aday; popEkle(5); st("mutluluk", 14);
       S.bayrak.makam = Math.max(S.bayrak.makam || 0, sy.m);
-      kayit(`Seçim gecesi: oyların %${Math.max(oy, 34)}'ünü alarak ${m.ad.toLocaleLowerCase("tr")} seçildin!`, "iyi");
+      kayit(`Seçim gecesi: oyların %${yuzdeEk(Math.max(oy, 34), "ini")} alarak ${(sy.m === 3 ? makamAd(3) : m.ad).toLocaleLowerCase("tr")} seçildin!`, "iyi");
       if (sy.m === 3) rozetVer("koltuk");
-      dlgEkle({ b: "Seçimi kazandın!", m: `${m.ad} seçildin. Kutlama otobüsü sokak sokak dolaşıyor.` });
+      dlgEkle({ b: "Seçimi kazandın!", m: `${sy.m === 3 ? makamAd(3) : m.ad} seçildin. Kutlama otobüsü sokak sokak dolaşıyor.` });
       ses("rozet");
     } else {
-      kayit(`Seçim gecesi: oyların %${Math.min(oy, 33)}'ünü aldın ve kaybettin.${gorevde ? ` ${m.ad} görevin sona erdi.` : ""}`, "kotu");
+      kayit(`Seçim gecesi: oyların %${yuzdeEk(Math.min(oy, 33), "ini")} aldın ve kaybettin.${gorevde ? ` ${m.ad} görevin sona erdi.` : ""}`, "kotu");
       if (gorevde) sy.m = 0;
       st("mutluluk", -10); popEkle(-4);
     }
     sy.aday = null;
   }
+  devletYili(yil);
+  if (!S.siyaset) return;
   // bakanlık ataması
   if (sy.m === 4 && sans(0.06 + sy.pop / 500)) {
     sor({ b: "Bakanlık teklifi", m: "Telefon çaldı: kabinede bir bakanlık için adın geçiyor. Kabul ediyor musun?", s: [

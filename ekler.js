@@ -199,7 +199,7 @@ function soruUret() {
   let s, d;
   if (y < 10) { const a = rnd(2, 19), b = rnd(2, 19); if (sans(0.5)) { s = `${a} + ${b} = ?`; d = a + b; } else { const [x, z] = a > b ? [a, b] : [b, a]; s = `${x} − ${z} = ?`; d = x - z; } }
   else if (y < 14) { const t = rnd(0, 2); if (t === 0) { const a = rnd(3, 12), b = rnd(3, 12); s = `${a} × ${b} = ?`; d = a * b; } else if (t === 1) { const a = rnd(12, 99), b = rnd(12, 99); s = `${a} + ${b} = ?`; d = a + b; } else { const b = rnd(2, 9), d0 = rnd(3, 12); s = `${b * d0} ÷ ${b} = ?`; d = d0; } }
-  else { const t = rnd(0, 2); if (t === 0) { const a = sec([10, 15, 20, 25, 40]), b = sec([80, 120, 200, 300, 400]); s = `${b} sayısının %${a}'i kaçtır?`; d = (a * b) / 100; } else if (t === 1) { const a = rnd(11, 19); s = `${a}² = ?`; d = a * a; } else { const a = rnd(12, 25), b = rnd(3, 9); s = `${a} × ${b} = ?`; d = a * b; } }
+  else { const t = rnd(0, 2); if (t === 0) { const a = sec([10, 15, 20, 25, 40]), b = sec([80, 120, 200, 300, 400]); s = `${b} sayısının %${yuzdeEk(a)} kaçtır?`; d = (a * b) / 100; } else if (t === 1) { const a = rnd(11, 19); s = `${a}² = ?`; d = a * a; } else { const a = rnd(12, 25), b = rnd(3, 9); s = `${a} × ${b} = ?`; d = a * b; } }
   const yanlis = new Set();
   while (yanlis.size < 3) { const v = d + sec([-10, -3, -2, -1, 1, 2, 3, 10, 5, -5]) * (d > 50 ? rnd(1, 2) : 1); if (v !== d && v >= 0) yanlis.add(v); }
   return { s, d: String(d), sec: [String(d), ...[...yanlis].map(String)] };

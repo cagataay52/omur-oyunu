@@ -55,6 +55,7 @@ Kayıt tarayıcının yerel deposunda tutulur.
 - `oyun.js` — oyun motoru ve arayüz
 - `ozellik.js` — banka, yetenek ve hobiler, hayat hedefleri, ses
 - `yasam.js` — sosyal medya, siyaset, lüks alışveriş, dünya turu, tavla
+- `devlet.js` — başbakanlık ve cumhurbaşkanlığı seçimleri, makam görevleri, yolsuzluk soruşturması; yurt dışı merkezi (Erasmus, Work and Travel, hafta sonu kaçamağı, memleket ziyareti)
 - `gorsel.js` — liste, günlük ve diyalog simgeleri; değer değişimi göstergeleri; yaş geçişi; hayat grafiği
 - `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır
 

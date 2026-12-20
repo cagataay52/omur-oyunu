@@ -205,6 +205,8 @@ const HEDEFLER = [
   { id: "yonetici", ad: "Kariyerinde üçüncü basamağa çık", k: () => S.is && S.is.sv >= 2 },
   { id: "gezgin", ad: "Beş farklı ülke gez", k: () => (S.ulkeler || []).length >= 5 },
   { id: "baskan", ad: "Belediye başkanı ol", k: () => (S.bayrak.makam || 0) >= 3 },
+  { id: "basbakan", ad: "Başbakan ol", k: () => (S.bayrak.makam || 0) >= 7 },
+  { id: "cb", ad: "Cumhurbaşkanı ol", k: () => (S.bayrak.makam || 0) >= 8 },
   { id: "fenomen", ad: "100 bin takipçiye ulaş", k: () => S.takipci >= 1e5 },
   { id: "gurbet", ad: "Bir süre yurt dışında yaşa", k: () => !!S.bayrak.gurbet },
   { id: "portfoy", ad: "Hisse portföyünü 5 milyon TL'ye çıkar", k: () => borsaDeger() / S.fiyat >= 5e6 },

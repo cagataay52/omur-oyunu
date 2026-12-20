@@ -134,6 +134,14 @@ function ek(ad, t) {
   return ad + "'" + ekler[t];
 }
 
+/* yüzde ekleri: yuzdeEk(60) → "60'ı", yuzdeEk(60, "ini") → "60'ını", yuzdeEk(20, "ini") → "20'sini" */
+function yuzdeEk(n, t = "i") {
+  const b = n % 10, o = Math.floor(n / 10) % 10;
+  const [v, unlu] = n && n % 100 === 0 ? ["ü", false] : b ? [["", "i", "i", "ü", "ü", "i", "ı", "i", "i", "u"][b], [2, 6, 7].includes(b)] : [["", "u", "i", "u", "ı", "i", "ı", "i", "i", "ı"][o], [2, 5].includes(o)];
+  const iy = (unlu ? "s" : "") + v;
+  return n + "'" + (t === "ini" ? iy + "n" + v : iy);
+}
+
 /* ================= Hesaplar ================= */
 function netServet() {
   return S.para + S.varlik.reduce((t, v) => t + v.deger * S.fiyat, 0) + S.altin * altinFiyat() + (S.mevduat || 0) + (S.fon || 0) - (S.krediler ? krediBorcu() : 0) + borsaDeger();
@@ -151,7 +159,7 @@ function hastalikEkle(id) {
 function durumMetni() {
   if (S.olu) return "Vefat etti";
   if (S.hapis) return `Cezaevinde · ${S.hapis.kalan} yıl kaldı`;
-  if (S.siyaset && S.siyaset.m >= 1) return MAKAM[S.siyaset.m].ad + (S.is && !S.is.yarim ? ` · ${S.is.unvan}` : "");
+  if (S.siyaset && S.siyaset.m >= 1) return makamAd(S.siyaset.m) + (S.is && !S.is.yarim ? ` · ${S.is.unvan}` : "");
   if (S.is && !S.is.yarim) return `${S.is.unvan} · ${S.is.kurum}`;
   const ok = S.okul;
   let s = "";
@@ -1160,6 +1168,7 @@ function etkinlikSayfasi() {
   ekle("Sağlık", y >= 10 && { a: "Psikoloğa git", d: tl(fx(3500)), f: () => yap(() => { para(-fx(3500)); const f = azal("psk"); st("mutluluk", Math.round(rnd(4, 9) * (f || 0.3))); const d = S.hastalik.find((h) => h.id === "depresyon"); if (d && sans(0.45)) { S.hastalik = S.hastalik.filter((h) => h !== d); return { m: "Terapi işe yaradı; depresyonun geride kaldı.", t: "iyi" }; } return "Psikoloğunla içini döktün. Kendini hafiflemiş hissediyorsun."; }) });
   ekle("Sağlık", y >= 18 && { a: "Estetik ameliyat", d: tl(fx(180000)), kapali: S.para < fx(180000) ? "Paran yetmiyor" : null, f: () => yap(() => { para(-fx(180000)); if (sans(0.1)) { st("gorunus", -10); st("saglik", -10); return "Ameliyat kötü geçti. Aynaya bakamıyorsun."; } st("gorunus", rnd(8, 15)); st("mutluluk", 4); return "Burun estetiği yaptırdın; sonuçtan çok memnunsun."; }) });
 
+  ekle("Yurt dışı", y >= 16 && { a: "Yurt dışı", d: S.gurbet ? `${ek(S.gurbet.ulke, "de")} yaşıyorsun · gez, oku, taşın` : "Gez, Erasmus'a git, göç et", f: () => sayfaAc(yurtdisiSayfasi) });
   ekle("Eğlence", y >= 18 && { a: "Yurt içinde tatile çık", f: () => sayfaAc(tatilSayfasi) });
   ekle("Eğlence", y >= 18 && { a: "Dünya turu", d: `${S.ulkeler.length} ülke gezdin`, f: () => sayfaAc(seyahatSayfasi) });
   ekle("Eğlence", y >= 7 && { a: "Tavla oyna", d: "Zarlar konuşsun", f: () => tavlaBasla() });
@@ -1178,7 +1187,6 @@ function etkinlikSayfasi() {
 
   ekle("Resmî işler", y >= 18 && !S.ehliyet && { a: "Sürücü kursuna yazıl", d: tl(fx(32000)), f: () => yap(() => { para(-fx(32000)); if (sans(0.55 + S.st.zeka / 260)) { S.ehliyet = true; return { m: "Direksiyon sınavını geçtin, ehliyetini aldın!", t: "iyi" }; } return "Direksiyon sınavında yokuşta geri kaydın. Kaldın."; }) });
   ekle("Resmî işler", y >= 18 && { a: S.gurbet ? "Türkiye'ye dön" : "Başka bir şehre taşın", d: S.gurbet ? "Bir şehir seç; gurbet biter" : null, f: () => sayfaAc(sehirSayfasi) });
-  ekle("Resmî işler", y >= 18 && { a: S.gurbet ? "Başka bir ülkeye taşın" : "Yurt dışına göç et", d: "Berlin'den New York'a", f: () => sayfaAc(gocSayfasi) });
   ekle("Resmî işler", y >= 18 && S.para > fx(5000) && { a: "Bağış yap", d: tl(fx(5000)), f: () => yap(() => { para(-fx(5000)); S.karma += 3; st("mutluluk", 3); return `${sec(["Bir köy okuluna", "Hayvan barınağına", "Afet bölgesine", "Bir öğrenci bursuna"])} bağış yaptın.`; }) });
 
   ekle("Şans oyunları", y >= 18 && { a: "Milli Piyango bileti al", d: tl(fx(200)), f: () => yap(piyango) });
