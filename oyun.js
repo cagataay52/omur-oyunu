@@ -1280,9 +1280,9 @@ function girisAc(yeniForm) {
     <h1>Ömür</h1>
     <p class="alt">Bir hayatı yıl yıl yaşa: doğ, büyü, LGS'ye ve YKS'ye gir, âşık ol, iş bul, ev al, torun sev. Her seçim bir iz bırakır.</p>
     <div class="tuslar">
-      ${devamVar ? `<button class="btn ana buyuk" id="g-devam" data-a="${act(() => { S = kayitli; S.bu = S.bu || {}; oyunAc(); })}">Devam et<small>${esc(kayitli.ad)} ${esc(kayitli.soyad)} · ${kayitli.yas} yaşında</small></button>` : ""}
-      <button class="btn ${devamVar ? "" : "ana"} buyuk" id="g-yeni" data-a="${act(formAc)}">Yeni hayat<small>Adını, şehrini sen seç</small></button>
-      <button class="btn buyuk" id="g-rastgele" data-a="${act(() => { yeniHayat(); kaydet(); oyunAc(); })}">Rastgele doğ<small>Kader seçsin</small></button>
+      ${typeof yuvaKartlari === "function" ? yuvaKartlari() : ""}${devamVar && typeof yuvaKartlari !== "function" ? `<button class="btn ana buyuk" id="g-devam" data-a="${act(() => { S = kayitli; S.bu = S.bu || {}; oyunAc(); })}">Devam et<small>${esc(kayitli.ad)} ${esc(kayitli.soyad)} · ${kayitli.yas} yaşında</small></button>` : ""}
+      <button class="btn ${devamVar ? "" : "ana"} buyuk" id="g-yeni" data-a="${act(() => (typeof yuvaliBasla === "function" ? yuvaliBasla(formAc) : formAc()))}">Yeni hayat<small>Adını, şehrini sen seç</small></button>
+      <button class="btn buyuk" id="g-rastgele" data-a="${act(() => { const f = () => { yeniHayat(); kaydet(); oyunAc(); }; typeof yuvaliBasla === "function" ? yuvaliBasla(f) : f(); })}">Rastgele doğ<small>Kader seçsin</small></button>
       <div class="ikili"><button class="btn" id="g-mezar" data-a="${act(mezarAc)}">Mezarlık</button><button class="btn" id="g-rozet" data-a="${act(rozetAc)}">Rozetler</button></div>
     </div>
     <p class="dipnot">Bir oyundur; kişiler, kurumlar ve olaylar kurgudur.</p>`;
@@ -1347,9 +1347,10 @@ function menuSayfasi() {
     typeof gundemSayfasi === "function" ? satir({ a: "Ülke gündemi", d: `${S.ulke && S.ulke.salgin ? "Salgın dönemi" : DURUM_AD[(S.ulke && S.ulke.durum) || "normal"]} · deprem hazırlığı`, f: () => sayfaAc(gundemSayfasi) }) : "",
     satir({ a: "Hedefler ve hayaller", d: `${hedefOzet()} hedef${S.hayal && typeof hayalBul === "function" && hayalBul() ? ` · hayal: ${hayalBul().ad.toLocaleLowerCase("tr")}` : ""}`, f: () => sayfaAc(hedefSayfasi) }),
     typeof rozetSayfasi === "function" ? satir({ a: "Rozetler", d: `${yukle(ROZET, []).length} / ${ROZETLER.length} açıldı`, f: () => sayfaAc(rozetSayfasi) }) : "",
+    typeof yuvaSayfasi === "function" ? satir({ a: "Kayıt yuvaları", d: `${yuvalar().filter((x) => x.s).length} / ${YUVA_SAYI} dolu${S._yuva ? ` · bu hayat ${S._yuva}. yuvada` : ""}`, f: () => sayfaAc(yuvaSayfasi) }) : "",
     satir({ a: "Ses efektleri", d: "Yıl geçişleri ve sonuçlar için kısa sesler", r: sesAcik() ? "Açık" : "Kapalı", ok: false, f: () => { yaz("omur_ses", !sesAcik()); ses("tik"); sayfaYenile(); } }),
     satir({ a: "Ana menüye dön", d: "Hayatın kayıtlı kalır", f: () => { sayfaKapat(); girisAc(); } }),
-    satir({ a: "Bu hayatı bitir", d: "Yeni bir hayata başla", cls: "tehlike", f: () => sor({ b: "Yeni hayat", m: "Bu hayat silinecek. Emin misin?", s: [{ a: "Evet, yeni hayat", direkt: true, f: () => { try { localStorage.removeItem(KAYIT); } catch (e) {} S = null; sayfaKapat(); girisAc(true); } }, { a: "Vazgeç" }] }) }),
+    satir({ a: "Bu hayatı bitir", d: "Yeni bir hayata başla", cls: "tehlike", f: () => sor({ b: "Yeni hayat", m: "Bu hayat silinecek. Emin misin?", s: [{ a: "Evet, yeni hayat", direkt: true, f: () => { try { localStorage.removeItem(KAYIT); } catch (e) {} if (S && S._yuva && typeof yuvaSil === "function") yuvaSil(S._yuva); S = null; sayfaKapat(); girisAc(true); } }, { a: "Vazgeç" }] }) }),
   ].join("")) + bolum("Hakkında", `<p class="not">Fiyatlar 2026 Türk lirasıyla sabittir; enflasyon yoktur. Kayıt bu tarayıcıda tutulur. Mezarlıkta ${mz.length} hayat var.</p>`) };
 }
 function ozetSayfasi() {
