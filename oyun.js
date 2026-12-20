@@ -640,7 +640,7 @@ function ekonomiYili() {
   if (gelir || gider) kayit(`Bu yıl ${tl(gelir)} gelir, ${tl(gider)} gider; ${net >= 0 ? "kenara " + tl(net) + " kaldı" : tl(-net) + " açık verdin"}.`, "para");
   notlar.forEach((n) => kayit(n, "para"));
   if (S.para < 0) {
-    S.para = Math.round(S.para * 1.08);
+    S.para = Math.round(S.para * (typeof borcFaizi === "function" ? borcFaizi() : 1.08));
     st("mutluluk", -6);
     kayit(`Borcun faiziyle birlikte ${tl(-S.para)} oldu. Kredi kartı ekstreleri uykunu kaçırıyor.`, "kotu");
     // icra: varlıklar borca karşılık satılır
