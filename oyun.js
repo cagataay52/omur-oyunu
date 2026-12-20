@@ -202,7 +202,7 @@ function dlgGoster() {
   const kapat = () => { kuyruk.shift(); dlgGoster(); };
   const sec2 = (x) => () => { kuyruk.shift(); if (x.direkt) x.f(); else if (x.f) yap(x.f, true); dlgGoster(); };
   const tuslar = d.s ? d.s.map((x) => `<button class="btn ${x.ana ? "ana" : ""}" data-a="${act(sec2(x))}" ${x.kapali ? 'aria-disabled="true"' : ""}>${esc(x.a)}${x.d ? `<small>${esc(x.d)}</small>` : ""}</button>`).join("") : `<button class="btn ana" data-a="${act(kapat)}">Tamam</button>`;
-  el.innerHTML = `<div class="kart" role="dialog" aria-modal="true" aria-labelledby="dlg-b">${diyalogSimgesi(d.b, d.m)}
+  el.innerHTML = `<div class="kart ${d.cls || ""}" role="dialog" aria-modal="true" aria-labelledby="dlg-b">${d.cls ? "" : diyalogSimgesi(d.b, d.m)}
     ${d.b ? `<h2 id="dlg-b">${esc(d.b)}</h2>` : ""}
     ${d.m ? `<p>${esc(d.m)}</p>` : ""}${d.h || ""}
     ${d.ch && d.ch.length ? `<div class="cips">${d.ch.join("")}</div>` : ""}
@@ -443,17 +443,41 @@ function yks(tekrar) {
   S.bayrak.yks = puan;
   if (puan >= 540) rozetVer("derece");
   kayit(`YKS'ye girdin ve ${NF1.format(puan)} puan aldın.`, puan > 450 ? "iyi" : "olay");
-  const sec2 = [];
-  for (const b of BOLUMLER) {
-    const u = UNILER.filter((u) => b.taban + u.t <= puan).sort((a, c) => c.t - a.t)[0];
-    if (u) sec2.push({ b, u });
+  sor(tercihDiyalogu(puan));
+}
+/* Üniversite tercihi: önce üniversite seçilir, sonra o üniversitenin bölümleri puanla karşılaştırılarak listelenir. */
+const uniKisa = (ad) => ad.replace(" Üniversitesi", "");
+function tercihDiyalogu(puan, ui = null, hepsi = false) {
+  const yeten = (u) => BOLUMLER.filter((b) => b.taban + u.t <= puan).length;
+  const herhangi = UNILER.some((u) => yeten(u));
+  const yenile = (d) => { kuyruk[0] = d; dlgGoster(); const l = $("dlg").querySelector(".tercih-liste"); if (l) l.scrollTop = 0; };
+  const s = [
+    { a: "Bir yıl daha hazırlan", d: "Mezuna kal, gelecek yıl yeniden gir", f: () => { S.okul = { tur: "hazirlik", ad: "Hazırlık" }; return "Mezuna kalmaya karar verdin. Bu yıl dershane ve deneme sınavlarıyla geçecek."; } },
+    { a: "Üniversiteye gitme", f: () => "Üniversiteye gitmemeye karar verdin. Artık iş hayatı seni bekliyor." },
+  ];
+  const yildiz = (p) => `<span class="t-prestij" title="Prestij">${"★".repeat(p)}${"☆".repeat(3 - p)}</span>`;
+  const puanKart = `<div class="t-puan"><span>YKS puanın</span><b>${NF1.format(puan)}</b><small>${herhangi ? `${UNILER.filter((u) => yeten(u)).length} üniversitede en az bir bölüme yetiyor` : "Hiçbir programa yetmedi"}</small></div>`;
+  let h;
+  if (ui == null) {
+    const liste = UNILER.map((u, i) => ({ u, i, n: yeten(u) })).filter((x) => hepsi || x.n || !herhangi).sort((a, b) => (b.n > 0) - (a.n > 0) || b.u.t - a.u.t);
+    const sekme = (ad, v) => `<button class="t-sekme ${hepsi === v ? "secili" : ""}" data-a="${act(() => yenile(tercihDiyalogu(puan, null, v)))}">${ad}</button>`;
+    h = puanKart + `<div class="t-sekmeler">${sekme("Puanımın yettikleri", false)}${sekme("Tüm üniversiteler", true)}</div>` +
+      `<div class="tercih-liste t-uniler">${liste.map(({ u, i, n }) => `<button class="t-uni ${n ? "" : "yok"}" data-a="${act(() => yenile(tercihDiyalogu(puan, i, hepsi)))}"><b>${esc(uniKisa(u.ad))}</b>${yildiz(u.p)}<small class="${n ? "var" : ""}">${n ? `${n} bölüm yetiyor` : "Puanın yetmiyor"}</small></button>`).join("")}</div>`;
+    return { b: "Üniversite tercihi", cls: "unitercih", h, s };
   }
-  sec2.sort((x, y) => (y.b.taban + y.u.t) - (x.b.taban + x.u.t));
-  const ilk = sec2.slice(0, 7);
-  const s = ilk.map(({ b, u }) => ({ a: `${u.ad}, ${b.ad}`, d: `${b.sure} yıl`, f: () => uniyeBasla(u, b) }));
-  s.push({ a: "Bir yıl daha hazırlan", d: "Mezuna kal, gelecek yıl yeniden gir", f: () => { S.okul = { tur: "hazirlik", ad: "Hazırlık" }; return "Mezuna kalmaya karar verdin. Bu yıl dershane ve deneme sınavlarıyla geçecek."; } });
-  s.push({ a: "Üniversiteye gitme", f: () => "Üniversiteye gitmemeye karar verdin. Artık iş hayatı seni bekliyor." });
-  sor({ b: "Üniversite tercihi", m: sec2.length ? `YKS puanın ${NF1.format(puan)}. Puanının yettiği en iyi tercihler:` : `YKS puanın ${NF1.format(puan)}. Ne yazık ki hiçbir programa yetmedi.`, s });
+  const u = UNILER[ui];
+  const satirB = (b) => {
+    const taban = b.taban + u.t, fark = puan - taban;
+    const dur = fark >= 20 ? ["rahat", "Rahat girersin"] : fark >= 0 ? ["sinir", "Sınırda, girersin"] : fark >= -25 ? ["yakin", `${Math.round(-fark)} puan eksik`] : ["uzak", `${Math.round(-fark)} puan eksik`];
+    const ok = fark >= 0;
+    return `<button class="t-bolum ${dur[0]}" ${ok ? `data-a="${act(() => { kuyruk.shift(); yap(() => uniyeBasla(u, b), true); dlgGoster(); })}"` : 'aria-disabled="true"'}><span class="t-b-ad"><b>${esc(b.ad.replace(" (ön lisans)", ""))}</b><small>${b.onlisans ? "Ön lisans · " : ""}${b.sure} yıl · taban ${taban}</small></span><span class="t-durum">${dur[1]}</span></button>`;
+  };
+  const sirali = [...BOLUMLER].sort((a, b) => b.taban - a.taban);
+  const yeterli = sirali.filter((b) => b.taban + u.t <= puan), eksik = sirali.filter((b) => b.taban + u.t > puan).reverse();
+  h = `<div class="t-ust"><button class="t-geri" data-a="${act(() => yenile(tercihDiyalogu(puan, null, hepsi)))}">‹ Üniversiteler</button><span>Puanın <b>${NF1.format(puan)}</b></span></div>` +
+    `<div class="t-uni-bas"><b>${esc(u.ad)}</b>${yildiz(u.p)}</div>` +
+    `<div class="tercih-liste t-bolumler">${yeterli.length ? `<h4>Puanının yettiği bölümler · ${yeterli.length}</h4>${yeterli.map(satirB).join("")}` : `<p class="t-bos">Bu üniversitede puanının yettiği bölüm yok.</p>`}${eksik.length ? `<h4>Puanının yetmediği bölümler · ${eksik.length}</h4>${eksik.map(satirB).join("")}` : ""}</div>`;
+  return { b: "Bölüm seç", cls: "unitercih yenile", h, s };
 }
 function uniyeBasla(u, b) {
   if (S.is && !S.is.yarim) { kayit(`${S.is.unvan} işinden ayrıldın.`); isBirak(); }
