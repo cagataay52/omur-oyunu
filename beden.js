@@ -44,6 +44,7 @@ function bedenYili() {
   if (canli("cocuk").some((c) => c.yas <= 1)) u -= 24;
   if (i && GECE_ISLERI.includes(i)) u -= 14;
   if (S.st.mutluluk < 35) u -= 10;
+  if (S.ruh && S.ruh.stres >= 65) u -= 8;
   if (b.alkol >= 40) u -= 10;
   if (b.spor) u += 8;
   if (y >= 65) u -= 8;

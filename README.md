@@ -64,6 +64,9 @@ Kayıt tarayıcının yerel deposunda tutulur.
 - `telefon.js` — telefon: yakınlardan, iş yerinden ve bankadan mesajlar; cevaplar yakınlığı etkiler, cevapsız mesajlar kırgınlık yaratır, sahte bağlantılı dolandırıcı mesajları
 - `beden.js` — beden ve alışkanlıklar: boy, kilo, beden kitle indeksi, uyku, alkol, sigara, spor üyeliği, diyet; kilo ve yorgunluk portreye yansır
 - `cocuk.js` — çocukların kendi hayatı: okul notu, ergenlik, üniversite, iş ve terfi, işsizlik, yurt dışı, evlilik ve boşanma, gerçek torunlar, yaşlılıkta ilgi ya da vefasızlık, vasiyet; çocukla devam edince eşi, çocukları ve işi taşınır
+- `sirket.js` — kendi işin: eleman, yönetici, şube, itibar, kalite, fiyat politikası, reklam, vergi; yıllık ciro ve kâr grafiği; satış, kapatma, çocuğa devir; işletme olayları
+- `ruh.js` — ruh sağlığı: stres ve kaynakları, tükenmişlik, kaygı bozukluğu, yas; terapi, ilaç, izin, kaçamak
+- `rapor.js` — ömür raporu: ömür puanı, grafikler, rakamlar, en önemli anlar, en iyi karar ve en büyük pişmanlık, kuşaklar
 - `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır
 
 Bir oyundur; kişiler, kurumlar ve olaylar kurgudur.

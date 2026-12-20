@@ -193,6 +193,7 @@ const ROZETLER = [
   { id: "hekim", ad: "Profesör doktor", acik: "Doktorlukta profesörlüğe yüksel" },
   { id: "yargic", ad: "Yüksek yargıç", acik: "Yargıtay üyesi ol" },
   { id: "patron", ad: "Patron", acik: "Kendi işini kur ve kâra geçir" },
+  { id: "zincir", ad: "Zincir", acik: "Üç şubeli, çok kârlı bir işletmen olsun" },
   { id: "kalabalik", ad: "Kalabalık sofra", acik: "Dört ya da daha fazla çocuk sahibi ol" },
   { id: "firari", ad: "Firari", acik: "Cezaevinden kaç" },
   { id: "piyango", ad: "Büyük ikramiye", acik: "Milli Piyango'dan büyük ikramiye kazan" },
