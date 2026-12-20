@@ -89,7 +89,7 @@ const OLAYLAR = [
     { a: "Bahane bul", f: () => (st("mutluluk", -1), "\"Şu an sıkışığım\" dedin. Bayramda biraz soğuk davrandı.") },
   ] },
   { id: "hediye-piyango", w: 0.6, k: (s) => s.yas >= 18, f: () => { const n = fx(rnd(2, 8) * 1000); para(n); return `Bir markette çekilişe katıldın ve ${tl(n)} değerinde alışveriş çeki kazandın.`; } },
-  { id: "spor-sakat", w: 1, k: (s) => s.yas >= 14 && s.yas <= 50 && s.bu.spor, f: () => { st("saglik", -6); return "Spor yaparken bileğini burktun. Bir ay alçıda kaldı."; } },
+  { id: "spor-sakat", w: 1, k: (s) => s.yas >= 14 && s.yas <= 50 && (s.bu.spor || (s.beden && s.beden.spor)), f: () => { st("saglik", -6); return "Spor yaparken bileğini burktun. Bir ay alçıda kaldı."; } },
   { id: "gurbet", w: 1, k: (s) => s.yas >= 20 && s.yas <= 40, b: "Yurt dışı teklifi", m: () => "Almanya'daki bir akraban, yanında iş olduğunu ve gelirsen kalacak yer verebileceğini söylüyor.", s: [
     { a: "Git, birkaç yıl çalış", f: () => { const n = fx(rnd(400, 900) * 1000); para(n); st("mutluluk", -6); if (S.is) { kayit(`${S.is.unvan} işinden ayrıldın.`); isBirak(); } return `İki yıl gurbette çalışıp ${tl(n)} biriktirdin ve memlekete döndün. Sılayı çok özledin.`; } },
     { a: "Memleketimde kalırım", f: () => (st("mutluluk", 2), "Teşekkür edip kalmaya karar verdin.") },

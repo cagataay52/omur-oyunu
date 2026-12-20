@@ -281,6 +281,7 @@ function yasamYili() {
   if (typeof gercekYili === "function") gercekYili();
   if (typeof meslekYili === "function") meslekYili();
   if (typeof telefonYili === "function") telefonYili();
+  if (typeof bedenYili === "function") bedenYili();
 }
 
 /* ================= Olaylar ================= */

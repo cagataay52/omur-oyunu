@@ -32,7 +32,10 @@ function avatar(g, yas, cins, o = {}) {
   const id = "p" + Math.random().toString(36).slice(2, 8);
   const bebek = yas < 3, cocuk = yas < 13, E = cins === "E";
   const f = yuzOlcu(yas, cins);
-  const { ust, cene, w, jaw, gy, ara, gw, by, ay, aw } = f;
+  let { ust, cene, w, jaw, gy, ara, gw, by, ay, aw } = f;
+  /* Kilo: beden kitle indeksine göre yüz ve gövde genişler ya da incelir. */
+  const kg = o.vki && yas >= 15 ? Math.max(-0.4, Math.min(1.2, (o.vki - 23) / 12)) : 0;
+  if (kg) { w += kg * (kg > 0 ? 3.2 : 2.6); jaw += kg * (kg > 0 ? 4.8 : 3.6); cene += kg * 1.4; }
   const ten = TENLER[g.ten] || TENLER[2];
   const tenK = renkKat(ten, "#5a2c18", 0.32), tenA = renkKat(ten, "#ffffff", 0.22), tenG = renkKat(ten, "#3a1a0e", 0.55);
   const yasliT = Math.max(0, Math.min(1, (yas - 30) / 50)); // yaşlanma 0..1
@@ -55,7 +58,7 @@ function avatar(g, yas, cins, o = {}) {
 
   /* --- gövde ve kıyafet --- */
   const omuz = bebek ? 84 : cocuk ? 82 : 80;
-  const genis = bebek ? 26 : cocuk ? 31 : E ? 38 : 34;
+  const genis = (bebek ? 26 : cocuk ? 31 : E ? 38 : 34) + kg * 6;
   const govdeD = `M${50 - genis},101 C${50 - genis},${omuz + 4} ${50 - genis + 8},${omuz - 1} ${50 - 13},${omuz - 2} L${50 + 13},${omuz - 2} C${50 + genis - 8},${omuz - 1} ${50 + genis},${omuz + 4} ${50 + genis},101 Z`;
   let kiyafet = bebek ? "#e9e4da" : KIYAFET_SADE[g.renk || 0];
   const tur = !cocuk && o.kiyafet ? o.kiyafet : null;
@@ -85,7 +88,7 @@ function avatar(g, yas, cins, o = {}) {
   const govde = `<path d="${govdeD}" fill="${kiyafet}"/><path d="${govdeD}" fill="url(#${id}kg)"/>${yaka}`;
 
   /* --- boyun --- */
-  const bw = bebek ? 6 : cocuk ? 5.6 : E ? 6.6 : 5.6;
+  const bw = (bebek ? 6 : cocuk ? 5.6 : E ? 6.6 : 5.6) + kg * 2.2;
   const boyun = `<path d="M${50 - bw},${cene - 8} L${50 - bw - 0.4},${boyunAlt} Q50,${boyunAlt + 3} ${50 + bw + 0.4},${boyunAlt} L${50 + bw},${cene - 8} Z" fill="${ten}"/><path d="M${50 - bw},${cene - 8} L${50 - bw - 0.4},${boyunAlt} Q50,${boyunAlt + 3} ${50 + bw + 0.4},${boyunAlt} L${50 + bw},${cene - 8} Z" fill="url(#${id}bg)"/>` +
     (yas >= 60 ? `<path d="M${50 - bw + 1.5},${cene + 4} q1.5,4 0.5,8 M${50 + bw - 1.5},${cene + 4} q-1.5,4 -0.5,8" stroke="${tenK}" stroke-width="0.6" opacity="${0.25 + kirT * 0.4}" fill="none"/>` : "") +
     (E && !cocuk ? `<path d="M49,${cene + 5} q1,1.2 2,0" stroke="${tenK}" stroke-width="0.6" opacity=".35" fill="none"/>` : "");
@@ -240,6 +243,9 @@ function avatar(g, yas, cins, o = {}) {
   const gozluk = g.gozluk && yas >= 28 ? `<g fill="rgba(200,220,255,.07)" stroke="#1d1d22" stroke-width="0.85"><rect x="${n1(50 - ara - gw - 2.2)}" y="${n1(gy - 3.6)}" width="${n1(gw * 2 + 4.4)}" height="7.2" rx="2.4"/><rect x="${n1(50 + ara - gw - 2.2)}" y="${n1(gy - 3.6)}" width="${n1(gw * 2 + 4.4)}" height="7.2" rx="2.4"/></g><path d="M${n1(50 - ara + gw + 2.2)},${gy - 1} Q50,${gy - 2.2} ${n1(50 + ara - gw - 2.2)},${gy - 1} M${n1(50 - ara - gw - 2.2)},${gy - 1.6} L${50 - w},${gy - 2.4} M${n1(50 + ara + gw + 2.2)},${gy - 1.6} L${50 + w},${gy - 2.4}" stroke="#1d1d22" stroke-width="0.85" fill="none"/><path d="M${n1(50 - ara - gw)},${gy - 2.4} l2.6,-0.6" stroke="#fff" stroke-width="0.6" opacity=".35" stroke-linecap="round"/>` : "";
 
   const yuz = `<path d="${yuzD}" fill="${ten}"/><g clip-path="url(#${id}y)">${golge}</g>`;
+  const beden = (kg > 0.45 ? `<path d="M${n1(50 - jaw * 0.62)},${n1(cene - 1.6)} Q50,${n1(cene + 3.2 + kg * 1.5)} ${n1(50 + jaw * 0.62)},${n1(cene - 1.6)}" stroke="${tenK}" stroke-width="0.8" opacity="${n1(0.25 + kg * 0.2)}" fill="none" stroke-linecap="round"/>` : "") +
+    (kg < -0.2 ? `<path d="M${n1(50 - w + 2.4)},${n1(by + 1)} q1.6,4 3.4,6.5 M${n1(50 + w - 2.4)},${n1(by + 1)} q-1.6,4 -3.4,6.5" stroke="${tenK}" stroke-width="1.6" opacity=".22" fill="none" stroke-linecap="round"/>` : "") +
+    (o.yorgun && !cocuk ? `<path d="M${n1(50 - ara - gw)},${n1(gy + 2.3)} q${n1(gw)},1.9 ${n1(gw * 2)},0 M${n1(50 + ara - gw)},${n1(gy + 2.3)} q${n1(gw)},1.9 ${n1(gw * 2)},0" stroke="#4a2a3a" stroke-width="1.1" opacity=".34" fill="none" stroke-linecap="round"/>` : "");
   const dikey = o.dikey;
   const kirpS = dikey ? `<rect x="0" y="0" width="100" height="100"/>` : `<circle cx="50" cy="50" r="50"/>`;
   const defs = `<defs><clipPath id="${id}"> ${kirpS}</clipPath><clipPath id="${id}y"><path d="${yuzD}"/></clipPath>
@@ -252,7 +258,7 @@ function avatar(g, yas, cins, o = {}) {
     <linearGradient id="${id}og" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
     <radialGradient id="${id}ir" cx="50%" cy="50%" r="50%"><stop offset=".35" stop-color="${renkKat(gr, "#ffffff", 0.18)}" stop-opacity=".6"/><stop offset="1" stop-color="${grK}" stop-opacity=".9"/></radialGradient></defs>`;
   const vb = dikey ? "18 13 64 80" : o.bg === false ? "0 0 100 100" : "12 14 76 76";
-  return `<svg viewBox="${vb}" class="av ${o.olu ? "gri" : ""}" aria-hidden="true"${dikey ? ' preserveAspectRatio="xMidYMid slice"' : ""}>${defs}<g clip-path="${o.kirp === false ? "" : `url(#${id})`}">${bg}${arka}${govde}${boyun}${kulak}${yuz}${kirisik}${on}${kas}${gozler}${burun}${agizKose}${agiz}${sakal}${gozluk}</g></svg>`;
+  return `<svg viewBox="${vb}" class="av ${o.olu ? "gri" : ""}" aria-hidden="true"${dikey ? ' preserveAspectRatio="xMidYMid slice"' : ""}>${defs}<g clip-path="${o.kirp === false ? "" : `url(#${id})`}">${bg}${arka}${govde}${boyun}${kulak}${yuz}${beden}${kirisik}${on}${kas}${gozler}${burun}${agizKose}${agiz}${sakal}${gozluk}</g></svg>`;
 }
 
 /* oyuncunun mesleğine göre kıyafet */

@@ -615,6 +615,8 @@ function ekonomiYili() {
   }
   gider += canli("cocuk").filter((c) => c.yas < 18).length * GIDER.cocuk * 12 * f;
   if (S.bayrak.sigara) gider += 1500 * 12 * f;
+  if (S.beden && S.beden.spor) gider += 15000 * f;
+  if (S.beden && S.beden.alkol >= 25) gider += (S.beden.alkol >= 50 ? 3000 : 1200) * 12 * f;
   // aile desteği
   if (S.yas >= 12 && S.yas < 18 && S.evde) {
     const destek = AILE_SINIF.find((x) => x.id === S.sinif).destek;
@@ -813,7 +815,7 @@ function sahneCiz() {
   if (!el || !S) return;
   const m = S.st.mutluluk;
   el.dataset.ruh = S.olu ? "olu" : m >= 70 ? "iyi" : m >= 35 ? "orta" : "kotu";
-  $("kahraman").innerHTML = avatar(S.gor, S.yas, S.cins, { mutluluk: m, olu: S.olu, bg: "#2a3146", kiyafet: typeof kiyafetTuru === "function" ? kiyafetTuru() : null });
+  $("kahraman").innerHTML = avatar(S.gor, S.yas, S.cins, { mutluluk: m, olu: S.olu, bg: "#2a3146", kiyafet: typeof kiyafetTuru === "function" ? kiyafetTuru() : null, ...(typeof bedenPortre === "function" ? bedenPortre() : {}) });
   const ob = $("omurBar");
   if (ob) ob.style.width = Math.min(100, Math.round((S.yas / 85) * 100)) + "%";
 }
@@ -1095,12 +1097,10 @@ function etkinlikSayfasi() {
     return etkinlikListesi(L);
   }
   ekle("Beden ve zihin", y >= 4 && { a: "Yürüyüşe çık", d: "Ücretsiz", f: () => yap(() => { const f = azal("yuru"); if (!f) return "Bu yıl ayakların su topladı; biraz dinlen."; st("saglik", Math.round(rnd(2, 4) * f)); st("mutluluk", Math.round(2 * f)); return sec(["Sahil boyunca yürüdün.", "Parkta uzun bir yürüyüş yaptın.", "Mahallenin dar sokaklarında kayboldun."]); }) });
-  ekle("Beden ve zihin", y >= 14 && { a: "Spor salonuna yazıl", d: `${tl(fx(15000))} yıllık`, kapali: S.bu.spor ? "Bu yıl üyesin" : null, f: () => yap(() => { para(-fx(15000)); S.bu.spor = 1; st("saglik", rnd(4, 7)); st("gorunus", rnd(2, 4)); st("mutluluk", 2); return "Spor salonuna yazıldın; aynada kas aramaya başladın."; }) });
+  ekle("Beden ve zihin", y >= 3 && S.beden && { a: "Beden ve alışkanlıklar", d: bedenOzet(), f: () => sayfaAc(bedenSayfasi) });
   ekle("Beden ve zihin", y >= 6 && { a: "Kitap oku", d: "Zekâ artar", f: () => yap(() => { const f = azal("kitap"); if (!f) return "Bu yıl gözlerin kitaplardan yoruldu."; st("zeka", Math.round(rnd(2, 3) * f)); return `${sec(y < 13 ? ["Küçük Prens", "Pinokyo", "Şeker Portakalı", "Define Adası", "Pal Sokağı Çocukları"] : ["İnce Memed", "Tutunamayanlar", "Saatleri Ayarlama Enstitüsü", "Kürk Mantolu Madonna", "Suç ve Ceza", "Yüzyıllık Yalnızlık", "Simyacı", "Beyaz Kale"])} okudun.`; }) });
   ekle("Beden ve zihin", y >= 5 && { a: "Hobiler", d: Object.keys(S.hobi).length ? Object.entries(S.hobi).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, v]) => `${YETENEKLER.find((x) => x.id === k).ad} ${HOBI_SEVIYE(v).toLocaleLowerCase("tr")}`).join(", ") : "Müzik, resim, yazı, yemek, satranç, futbol", f: () => sayfaAc(hobiSayfasi) });
   ekle("Beden ve zihin", y >= 12 && { a: "Meditasyon yap", f: () => yap(() => { const f = azal("med"); if (!f) return "Bu yıl zihnin zaten dupduru."; st("mutluluk", Math.round(rnd(3, 6) * f)); return "Derin nefes alıp verdin; dünya biraz yavaşladı."; }) });
-  ekle("Beden ve zihin", y >= 12 && { a: "Diyete başla", f: () => yap(() => { const f = azal("diyet"); if (!f) return "Bu yıl yeterince diyet yaptın; börek seni çağırıyor."; st("gorunus", Math.round(rnd(1, 3) * f)); st("saglik", 1); st("mutluluk", -2); return sec(["Ekmeği bıraktın. Üç gün dayandın.", "Akşam altıdan sonra yemedin.", "Salatayla dost oldun."]); }) });
-  ekle("Beden ve zihin", S.bayrak.sigara && { a: "Sigarayı bırak", f: () => yap(() => { if (S.bu.sigbirak) return "Bu yıl zaten denedin."; S.bu.sigbirak = 1; if (sans(0.35)) { S.bayrak.sigara = 0; st("saglik", 4); return { m: "Sigarayı bıraktın! Merdivenleri artık nefes nefese çıkmıyorsun.", t: "iyi" }; } st("mutluluk", -3); return "Üç hafta dayandın, sonra bir çay ocağında yeniden başladın."; }) });
   ekle("Beden ve zihin", y >= 18 && S.yas < 40 && !S.bayrak.dil && { a: "Yabancı dil kursu", d: tl(fx(30000)), f: () => yap(() => { para(-fx(30000)); if (sans(0.4 + S.st.zeka / 200)) { S.bayrak.dil = 1; st("zeka", 3); return { m: "İngilizcen ilerledi. Artık iş görüşmelerinde bir adım öndesin.", t: "iyi" }; } st("zeka", 1); return "Kursa gittin ama \"How are you?\"dan ileri gidemedin."; }) });
 
   const bilinen = S.hastalik.filter((h) => h.bilinen);

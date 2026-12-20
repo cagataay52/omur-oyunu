@@ -32,6 +32,7 @@ function eklerKur(s) {
   s.tel = s.tel || { m: [], nid: 0, alacak: [] };
   if (s.log) for (const l of s.log) if (l.m && typeof l.m === "object") { l.t = l.m.t || l.t; l.m = l.m.m || ""; }
   s.tel.alacak = s.tel.alacak || [];
+  if (!s.beden && typeof bedenUret === "function") s.beden = bedenUret(s);
   return s;
 }
 function kisilikYili() {
