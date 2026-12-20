@@ -807,3 +807,7 @@ button.soy-cip { cursor: pointer; }
 .ev-alt { display: flex; flex-direction: column; gap: 6px; padding: 12px 16px 14px; }
 .ev-alt .etiket { margin: 0; }
 .ev-alt > b { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+
+/* Ömür kartı */
+.kart-onizle { display: block; width: calc(100% - 44px); max-height: 62vh; object-fit: contain; border-radius: 16px; margin: 16px 22px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+.kart.kart-dlg { max-width: 440px; }
