@@ -1120,8 +1120,7 @@ function etkinlikSayfasi() {
   ekle("Resmî işler", y >= 18 && { a: S.gurbet ? "Türkiye'ye dön" : "Başka bir şehre taşın", d: S.gurbet ? "Bir şehir seç; gurbet biter" : null, f: () => sayfaAc(sehirSayfasi) });
   ekle("Resmî işler", y >= 18 && S.para > fx(5000) && { a: "Bağış yap", d: tl(fx(5000)), f: () => yap(() => { para(-fx(5000)); S.karma += 3; st("mutluluk", 3); return `${sec(["Bir köy okuluna", "Hayvan barınağına", "Afet bölgesine", "Bir öğrenci bursuna"])} bağış yaptın.`; }) });
 
-  ekle("Şans oyunları", y >= 18 && { a: "Milli Piyango bileti al", d: tl(fx(200)), f: () => yap(piyango) });
-  ekle("Şans oyunları", y >= 18 && { a: "İddaa kuponu yap", d: tl(fx(500)), f: () => yap(() => { const n = fx(500); para(-n); if (sans(kisilikVar("sansli") ? 0.27 : 0.17)) { const k = n * rnd(2, 14); para(k); return { m: `Son dakika golüyle kupon tuttu! ${tl(k)} kazandın.`, t: "iyi" }; } return `${sec(["Son maç yattı.", "Banko dediğin maç berabere bitti.", "Uzatmada yenen golle kupon yattı."])} ${tl(n)} gitti.`; }) });
+  ekle("Şans oyunları", y >= 18 && typeof kumarSayfasi === "function" && { a: "Şans oyunları", d: kumarOzet(), f: () => sayfaAc(kumarSayfasi) });
 
   ekle("Yasa dışı", y >= 14 && typeof sucSayfasi === "function" && { a: "Suç dünyası", d: sucOzet(), cls: "tehlike", f: () => sayfaAc(sucSayfasi) });
   return etkinlikListesi(L);

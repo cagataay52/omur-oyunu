@@ -705,3 +705,4 @@ h1, h2, h3 { font-family: var(--font); font-weight: 800; letter-spacing: -0.02em
 .mk-iki > div > span { font-size: 12px; color: #aab3cf; }
 .mk-iki > div > b { font-size: 16px; font-weight: 800; color: #fff; }
 .mk .cips { margin: 6px 0 0; }
+.mk-iki > div > b.art { color: var(--yesil); } .mk-iki > div > b.eks { color: var(--kirmizi); }
