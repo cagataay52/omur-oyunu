@@ -1,7 +1,8 @@
 # Ömür — hayat simülasyonu
 
 Tarayıcıda çalışan, Türkiye'de geçen ve yıl yıl ilerleyen bir hayat simülasyonu. Kurulum gerekmez:
-`index.html` dosyasını açman yeterli (GitHub Pages ile de yayınlanabilir).
+`index.html` dosyasını açman yeterli (GitHub Pages ile de yayınlanabilir). Bir web adresinden açılınca
+telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
 
 ## Neler var?
 
@@ -56,6 +57,21 @@ Tarayıcıda çalışan, Türkiye'de geçen ve yıl yıl ilerleyen bir hayat sim
 - **Emeklilik:** ikramiye ya da kıdem tazminatı, prim gününle sonradan başvuru ya da 65 yaş aylığı; torunlar,
   emekliler derneği, bahçe, anı kitabı, danışmanlık, gönüllülük, emekli turları; kasabaya yerleşme, huzurevi,
   bakıcı, yalnızlık, refah payı, dolandırıcı telefonları ve banka promosyonu.
+- **Borç sarmalı:** gecikme faizi, KKB notu, haciz ve icra, borç yapılandırma, tefeci, konkordato ve iflas.
+- **Sporcu kariyeri:** altyapı seçmeleri, kurgusal kulüpler, mevki ve form, transfer, sakatlık, milli takım,
+  menajer, jübile ve teknik direktörlük.
+- **Sanat ve sahne:** oyunculuk kursu, seçmeler, dizi, film, tiyatro ve reklam rolleri; şarkı, albüm, konser,
+  ödüller ve menajer.
+- **Okul hayatı:** sınıf arkadaşları, öğretmenler, kulüpler, sınıf başkanlığı, disiplin kurulu, okul gezisi,
+  balo ve mezuniyet yıllığı.
+- **Flört ve evlilik:** Kalp Kalbe tanışma uygulaması, buluşmalar, evlenme teklifi biçimleri, kız isteme, söz,
+  nişan, düğün planlayıcısı (mekân, davetli, müzik, balayı, takı), aldatma ve çift terapisi.
+- **Mahalle ve komşular:** kapı komşuları, apartman toplantısı, yöneticilik, aidat; aşure, bayram tatlısı,
+  hıdırellez, sokak iftarı; dedikodu, veresiye, asker uğurlama.
+- **Ev ve araç:** eşya ve kalite, temizlik, dekorasyon, tadilat ve evin değeri; aracın bakımı, lastik, kasko,
+  muayene, kaza, hırsızlık ve arıza.
+- **Ömür kartı:** ölümde ya da ömür raporunda hayatın paylaşılabilir bir görseli.
+- **Telefona kur:** ana ekrana eklenebilir, bir kez açıldıktan sonra internetsiz çalışır.
 - **Ölüm ve miras:** mezar taşı ekranı; çocuğun varsa mirasla onun hayatına devam edersin. Mezarlık ve rozetler
   bütün hayatlar boyunca saklanır.
 - **Sahne:** ömür bir gün gibi akar; bebeklikte şafak, yaşlılıkta gün batımı, ölümde gece.
@@ -93,6 +109,15 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `emekli.js` — emeklilik hayatı
 - `yuva.js` — kayıt yuvaları
 - `soy.js` — soy ağacı ve ata özetleri
+- `borc.js` — borç sarmalı, icra, yapılandırma, iflas
+- `spor.js` — sporcu kariyeri, kulüpler, transfer, milli takım
+- `sanat.js` — oyunculuk ve müzik kariyeri, seçmeler, ödüller
+- `okul.js` — sınıf arkadaşları, öğretmenler, kulüpler, disiplin, yıllık
+- `ask.js` — tanışma uygulaması, kız isteme, nişan, düğün planlayıcısı, aldatma, çift terapisi
+- `mahalle.js` — komşular, apartman yönetimi, gelenekler
+- `ev.js` — ev eşyaları, dekorasyon, tadilat, araç bakımı
+- `kart.js` — paylaşılabilir ömür kartı
+- `pwa.js`, `sw.js`, `manifest.json`, `ikon/` — telefona kurulum ve çevrimdışı çalışma
 - `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır
 
 Bir oyundur; kişiler, kurumlar ve olaylar kurgudur.

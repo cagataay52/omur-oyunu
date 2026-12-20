@@ -1,0 +1,91 @@
+/* Ömür: çevrimdışı çalışma için servis çalışanı.
+   Oyun dosyaları önbelleğe alınır; internet yokken önbellekten açılır.
+   Dosya eklenince veya değişince SURUM değerini artır. */
+const SURUM = "omur-v1";
+const DOSYALAR = [
+    "./",
+    "index.html",
+    "hayat.css",
+    "manifest.json",
+    "ikon/ikon.svg",
+    "ikon/ikon-192.png",
+    "ikon/ikon-512.png",
+    "ikon/ikon-maskable-512.png",
+    "ikon/apple-touch-icon.png",
+    "veri.js",
+    "olaylar.js",
+    "oyun.js",
+    "gorsel.js",
+    "portre.js",
+    "ozellik.js",
+    "yasam.js",
+    "devlet.js",
+    "gercek.js",
+    "meslek.js",
+    "telefon.js",
+    "beden.js",
+    "cocuk.js",
+    "sirket.js",
+    "ruh.js",
+    "rapor.js",
+    "suc.js",
+    "hayvan.js",
+    "sohret.js",
+    "kumar.js",
+    "ag.js",
+    "gundem.js",
+    "hedef.js",
+    "emekli.js",
+    "yuva.js",
+    "soy.js",
+    "borc.js",
+    "spor.js",
+    "sanat.js",
+    "okul.js",
+    "ask.js",
+    "mahalle.js",
+    "ev.js",
+    "kart.js",
+    "pwa.js",
+    "ekler.js"
+];
+const YAZI_TIPI = "omur-yazi-tipi";
+
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(SURUM).then((c) => c.addAll(DOSYALAR)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((adlar) => Promise.all(adlar.filter((a) => a !== SURUM && a !== YAZI_TIPI).map((a) => caches.delete(a))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (e) => {
+  const r = e.request;
+  if (r.method !== "GET") return;
+  const u = new URL(r.url);
+
+  // Google yazı tipleri: önce önbellek, yoksa ağdan alıp sakla.
+  if (u.hostname === "fonts.googleapis.com" || u.hostname === "fonts.gstatic.com") {
+    e.respondWith(
+      caches.open(YAZI_TIPI).then((c) =>
+        c.match(r).then((v) => v || fetch(r).then((y) => { if (y.ok || y.type === "opaque") c.put(r, y.clone()); return y; }).catch(() => v))
+      )
+    );
+    return;
+  }
+  if (u.origin !== self.location.origin) return;
+
+  // Oyun dosyaları: önbellekten hemen aç, arkada ağdan tazele.
+  e.respondWith(
+    caches.open(SURUM).then((c) =>
+      c.match(r, { ignoreSearch: true }).then((v) => {
+        const ag = fetch(r).then((y) => { if (y.ok) c.put(r, y.clone()); return y; }).catch(() => v || c.match("index.html"));
+        return v || ag;
+      })
+    )
+  );
+});
