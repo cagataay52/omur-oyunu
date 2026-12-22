@@ -115,10 +115,10 @@ function hisseSayfasi(x) {
   const deger = a * fy, kar = deger - (S.borsa.m[x.id] || 0);
   let h = `<div class="ozet iki"><div><span class="etiket">Hisse fiyatı</span><b>${tl(fy)}</b></div><div><span class="etiket">Geçen yıl</span><b>${yuzde(S.borsa.d[x.id])}</b></div>
     <span class="tam">${a ? `Elinde ${NF.format(a)} adet · değeri ${tl(deger)} · ${kar >= 0 ? "kâr" : "zarar"} ${tl(Math.abs(kar))}` : "Bu şirketten hissen yok."} Oynaklık: ${x.vol > 0.5 ? "çok yüksek" : x.vol > 0.25 ? "yüksek" : x.vol > 0.15 ? "orta" : "düşük"}.</span></div>`;
-  const al = (n, ad) => satir({ a: ad, r: tl(n), kapali: S.para < Math.max(n, fy) || n < fy ? "Nakdin yetmiyor" : null, f: () => yap(() => hisseAl(x.id, n)) });
+  const al = (n, ad) => satir({ a: ad, r: tl(n), kapali: S.para < Math.max(n, fy) ? "Nakdin yetmiyor" : n < fy ? "Bir hisseye yetmez" : null, f: () => yap(() => hisseAl(x.id, n)) });
   h += bolum("Al", [al(fx(10000), "Biraz al"), al(fx(100000), "Orta miktar al"), al(fx(1000000), "Çok al"), S.para > fx(20000) ? al(Math.round(S.para / 2), "Nakdin yarısıyla al") : ""].join(""));
   if (a) h += bolum("Sat", [satir({ a: "Yarısını sat", r: tl(Math.floor(a / 2) * fy), f: () => yap(() => hisseSat(x.id, 0.5)) }), satir({ a: "Hepsini sat", r: tl(deger), f: () => yap(() => hisseSat(x.id, 1)) })].join(""));
-  return { b: x.ad, h };
+  return { b: x.ad, h, giysi: "Hisse", hisse: x };
 }
 
 /* ================= Yurt dışına göç ================= */

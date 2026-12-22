@@ -1000,15 +1000,16 @@ function evSayfasi() {
   });
   return { b: "Ev satın al", h: `<p class="not">Ev sahibi olunca kira ödemezsin. İkinci evlerin kira geliri getirir.</p>` + bolum(`${S.sehir} ilanları (peşin)`, l.join("")) + konutKredisiListesi() };
 }
+function arabaAl(a, f, o = {}) {
+  if (S.para < f) return "Paran yetmiyor.";
+  para(-f); S.varlik.push({ tip: "araba", tur: a.id, ad: a.ad, deger: f / S.fiyat, yil: S.dogum + S.yas, ...o });
+  st("mutluluk", a.keyif);
+  return `${o.ad || a.ad} aldın. İlk gün arabayı üç kez yıkadın.`;
+}
 function arabaSayfasi() {
   return { b: "Araba satın al", h: bolum("Galeri", ARABALAR.map((a) => {
     const f = fx(a.fiyat);
-    return satir({ a: a.ad, r: tl(f), kapali: S.para < f ? `${tl(f - S.para)} eksiğin var` : null, f: () => yap(() => {
-      if (S.para < f) return "Paran yetmiyor.";
-      para(-f); S.varlik.push({ tip: "araba", tur: a.id, ad: a.ad, deger: f / S.fiyat, yil: S.dogum + S.yas });
-      st("mutluluk", a.keyif);
-      return `${a.ad} aldın. İlk gün arabayı üç kez yıkadın.`;
-    }) });
+    return satir({ a: a.ad, r: tl(f), kapali: S.para < f ? `${tl(f - S.para)} eksiğin var` : null, f: () => yap(() => arabaAl(a, f)) });
   }).join("")) + `<p class="not">Arabalar her yıl değer kaybeder; bakım ve sigorta gideri vardır.</p>` };
 }
 function altinSayfasi() {
