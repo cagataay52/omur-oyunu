@@ -45,7 +45,7 @@ function yeniDusman(neden, o = {}) {
 
 /* ---------- İlişkiler sayfası: kanka ve düşmanlarla ---------- */
 iliskiSayfasi = function () {
-  const grup = (b, ps) => bolum(b, ps.map((p) => satir({ sol: `<span class="mini">${kisiAvatar(p)}</span>`, a: `${p.ad}${p.tip === "pet" ? "" : " " + p.soyad}${p.kanka ? " ★" : ""}`, d: `${iliskiAd(p)} · ${p.canli ? (p.yas ? p.yas + " yaşında" : "birkaç aylık") : "vefat etti"}`, ek: p.canli ? bar(p.tip === "dusman" ? p.kin : p.yakinlik, p.tip === "dusman" ? "stres" : "yak") : "", cls: p.canli ? "" : "soluk", f: () => sayfaAc(() => kisiSayfasi(p)) })).join(""));
+  const grup = (b, ps) => bolum(b, ps.map((p) => satir({ sol: `<span class="mini">${kisiAvatar(p)}</span>`, a: `${p.ad}${p.tip === "pet" ? "" : " " + p.soyad}${p.kanka ? " ★" : ""}${p.tip === "arkadas" && p.gonul && (p.gonul.his || p.gonul.fwb) ? " ♥" : ""}`, d: `${iliskiAd(p)} · ${p.canli ? (p.yas ? p.yas + " yaşında" : "birkaç aylık") : "vefat etti"}`, ek: p.canli ? bar(p.tip === "dusman" ? p.kin : p.yakinlik, p.tip === "dusman" ? "stres" : "yak") : "", cls: p.canli ? "" : "soluk", f: () => sayfaAc(() => kisiSayfasi(p)) })).join(""));
   const ps = S.kisiler;
   let h = "";
   h += grup("Ailen", ps.filter((p) => ["anne", "baba", "kardes"].includes(p.tip)));

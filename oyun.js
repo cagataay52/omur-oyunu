@@ -188,6 +188,11 @@ function durumMetni() {
 const ACTS = {};
 let actN = 0;
 function act(fn) { const id = "a" + ++actN; ACTS[id] = fn; return id; }
+/* ekranda artık olmayan düğmelerin işlevlerini bırak; yılda bir çağrılır */
+function actTemizle() {
+  const canliAct = new Set([...document.querySelectorAll("[data-a]")].map((x) => x.dataset.a));
+  for (const id of Object.keys(ACTS)) if (!canliAct.has(id)) delete ACTS[id];
+}
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-a]");
   if (!b || b.disabled || b.getAttribute("aria-disabled") === "true") return;
@@ -281,6 +286,7 @@ const bar = (v, cls) => `<span class="bar ${cls || ""}"><i style="width:${kis(v)
 function yasIlerlet() {
   if (S.olu || kuyruk.length) return;
   sayfaKapat();
+  actTemizle();
   S.yas++;
   const yil = S.dogum + S.yas;
   kayit(`${yil}`, "baslik");

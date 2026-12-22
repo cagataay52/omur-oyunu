@@ -354,15 +354,21 @@ YIL_KANCA.push(() => {
 });
 
 /* ---------- olaylar ---------- */
+/* yasak ilişki bir arkadaşlaysa yeni kişi açılmaz, arkadaş sevgili olur */
+function yasakSevgili(y, yk) {
+  const p = y.pid && kisi(y.pid);
+  if (p && p.canli && p.tip === "arkadas") { gnSevgiliOl(p); return p; }
+  return kisiEkle({ tip: "sevgili", ad: y.ad, soyad: y.soyad, cins: y.cins, yas: y.yas, gor: y.gor, yakinlik: yk });
+}
 const askEs = () => canli("es")[0] || canli("sevgili")[0];
 OLAYLAR.push(
   { id: "ak-yakalandi", w: 40, k: () => !!S._akYakalandi && S.ask && S.ask.yasak, b: "Yakalandın", m: () => { S._akYakalandi = 0; const y = S.ask.yasak, p = kisi(y.kim); return `${p.ad} telefonunda ${ek(y.ad, "in")} mesajlarını buldu. Salonun ortasında telefonu sana uzatıp bekliyor.`; }, s: [
     { a: "Her şeyi itiraf et, af dile", f: () => { const A = S.ask, p = kisi(A.yasak.kim); A.yasak = null; yakin(p, -35); st("mutluluk", -10); if (p.yakinlik < 25 || sans(0.35)) { if (p.tip === "es") bosan(p, true); else { ayril(p); kayit(`${p.ad} seni terk etti.`, "kotu"); } return { m: `${p.ad} dinledi, ağladı ve gitti. ${p.tip === "eski" ? "Her şey bitti." : ""}`, t: "kotu" }; } return `${p.ad} bir hafta annesinde kaldı. Döndüğünde "Bir şans daha" dedi; ama güven kolay geri gelmeyecek.`; } },
     { a: "İnkâr et", f: () => { const A = S.ask, p = kisi(A.yasak.kim); yakin(p, -20); if (sans(0.6)) { A.yasak = null; if (p.tip === "es") bosan(p, true); else { ayril(p); kayit(`${p.ad} seni terk etti.`, "kotu"); } st("mutluluk", -12); return { m: `İnkâr ettin ama ekran görüntüleri ortadaydı. ${p.ad} kapıyı çarpıp gitti.`, t: "kotu" }; } return `"Sadece iş arkadaşım" dedin. ${p.ad} inanmak istedi; ama artık telefonuna her gün bakıyor.`; } },
-    { a: "İkisi arasında birini seçeceğini söyle", f: () => { const A = S.ask, p = kisi(A.yasak.kim), y = A.yasak; A.yasak = null; if (p.tip === "es") bosan(p, true); else ayril(p); const n = kisiEkle({ tip: "sevgili", ad: y.ad, soyad: y.soyad, cins: y.cins, yas: y.yas, gor: y.gor, yakinlik: 60 }); st("mutluluk", -6); return `${ek(p.ad, "den")} ayrıldın ve ${n.ad} ile yeni bir sayfa açtın. Herkes bir şey söyledi; sen kulaklarını kapattın.`; } },
+    { a: "İkisi arasında birini seçeceğini söyle", f: () => { const A = S.ask, p = kisi(A.yasak.kim), y = A.yasak; A.yasak = null; if (p.tip === "es") bosan(p, true); else ayril(p); const n = yasakSevgili(y, 60); st("mutluluk", -6); return `${ek(p.ad, "den")} ayrıldın ve ${n.ad} ile yeni bir sayfa açtın. Herkes bir şey söyledi; sen kulaklarını kapattın.`; } },
   ] },
   { id: "ak-ya-o-ya-ben", w: 30, k: () => !!S._akYaO && S.ask && S.ask.yasak, b: "Ya o ya ben", m: () => { S._akYaO = 0; const y = S.ask.yasak, p = kisi(y.kim); return `${y.ad} artık gizli kalmak istemiyor: "${ek(p.ad, "den")} ayrıl, yoksa ben giderim."`; }, s: [
-    { a: `Ayrıl ve onunla birlikte ol`, f: () => { const A = S.ask, p = kisi(A.yasak.kim), y = A.yasak; A.yasak = null; if (p.tip === "es") bosan(p); else ayril(p); kisiEkle({ tip: "sevgili", ad: y.ad, soyad: y.soyad, cins: y.cins, yas: y.yas, gor: y.gor, yakinlik: 65 }); st("mutluluk", -2); return `${ek(p.ad, "e")} her şeyi anlattın ve evden çıktın. ${y.ad} kapıda seni bekliyordu.`; } },
+    { a: `Ayrıl ve onunla birlikte ol`, f: () => { const A = S.ask, p = kisi(A.yasak.kim), y = A.yasak; A.yasak = null; if (p.tip === "es") bosan(p); else ayril(p); yasakSevgili(y, 65); st("mutluluk", -2); return `${ek(p.ad, "e")} her şeyi anlattın ve evden çıktın. ${y.ad} kapıda seni bekliyordu.`; } },
     { a: "Onu bırak", f: () => { const A = S.ask, y = A.yasak; A.yasak = null; st("mutluluk", -5); return `${y.ad} ile son kez konuştun. Ağladı, sonra numaranı sildi.`; } },
   ] },
   { id: "ak-nisan-baski", w: 20, k: () => !!S._akNisanBaski && kisi(S._akNisanBaski) && kisi(S._akNisanBaski).nisan, b: "Ne zaman evleniyoruz?", m: () => { const p = kisi(S._akNisanBaski); S._akNisanBaski = 0; S._akNB = p.id; return `${p.ad} sofrada çatalını bıraktı: "Üç yıldır nişanlıyız. Ailem her bayram soruyor. Ne zaman evleniyoruz?"`; }, s: [

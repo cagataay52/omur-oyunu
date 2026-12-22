@@ -121,7 +121,6 @@ const MESLEKLER = [
   { id: "muzisyen", ad: "Müzisyen", eg: 0, maas: 24000, un: ["Sahne müzisyeni", "Stüdyo müzisyeni", "Albüm sanatçısı", "Konser yıldızı"], kurum: ["Kendi grubun", "Bağımsız plak şirketi", "Gece Kuşu Sahnesi"], hobi: ["muzik", 45], carpan: 2.1, yasMin: 16 },
   { id: "ressam", ad: "Ressam", eg: 0, maas: 20000, un: ["Genç ressam", "Galeri sanatçısı", "Tanınmış ressam", "Usta ressam"], kurum: ["Kendi atölyen"], hobi: ["resim", 45], carpan: 2 },
   { id: "yazar", ad: "Yazar", eg: 0, maas: 21000, un: ["Genç yazar", "Köşe yazarı", "Çok satan yazar", "Ödüllü yazar"], kurum: ["Kendi masan"], hobi: ["yazi", 45], carpan: 2 },
-  { id: "asci", ad: "Aşçı", eg: 0, maas: 32000, un: ["Komi aşçı", "Aşçı", "Sous chef", "Şef", "Ünlü şef"], kurum: ["Boğaz Restoran", "Ege Mutfağı", "Antep Sofrası", "Lezzet Durağı"], hobi: ["yemek", 35] },
   { id: "icerik", ad: "İçerik üreticisi", eg: 0, maas: 9000, un: ["Yeni içerik üreticisi", "Mikro fenomen", "Popüler fenomen", "Ünlü fenomen"], kurum: ["Kendi kanalın"], carpan: 3, yasMin: 14 },
 ];
 

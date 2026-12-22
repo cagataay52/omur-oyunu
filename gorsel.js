@@ -62,7 +62,7 @@ const SIMGE_KURAL = [
   ["bayrak", "nar", ["başkan", "başbakan", "aday ol", "siyaset"]],
   ["ucak", "mavi", ["work and travel", "yurt dışı"]],
   ["parmaklik", "gri", ["hapis", "kefalet", "avukat", "suç"]],
-  ["kalp", "nar", ["evlen", "flört", "sevgili", "aşk", "sarıl", "öp", "randevu", "barış"]],
+  ["kalp", "nar", ["kalp kalbe", "duygularını", "hoşlan", "geceyi birlikte", "baş başa", "adını koyun", "aranızdaki şey", "evlen", "flört", "sevgili", "aşk", "sarıl", "öp", "randevu", "barış"]],
   ["yuzuk", "altin", ["teklif et", "nişan", "yüzük"]],
   ["bebek", "turk", ["çocuk", "evlat", "bebek"]],
   ["hediye", "mor", ["hediye", "harçlık"]],

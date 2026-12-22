@@ -66,6 +66,10 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
   balo ve mezuniyet yıllığı.
 - **Flört ve evlilik:** Kalp Kalbe tanışma uygulaması, buluşmalar, evlenme teklifi biçimleri, kız isteme, söz,
   nişan, düğün planlayıcısı (mekân, davetli, müzik, balayı, takı), aldatma ve çift terapisi.
+- **Arkadaşlıktan aşka:** arkadaşından, hatta en yakın arkadaşından hoşlanma, flört, açılma, sevgili olup evlenme;
+  yetişkinler arasında arkadaştan öte ilişki, baş başa geceler, beklenmedik bebek, kaçan aşk ve eski sevgiliyle
+  yeniden dost olma.
+- **Sekmeli menüler:** Etkinlikler, Kariyer, Varlıklar ve İlişkiler sekmelere ayrılır; şartları tutmayan iş ilanları katlanır.
 - **Mahalle ve komşular:** kapı komşuları, apartman toplantısı, yöneticilik, aidat; aşure, bayram tatlısı,
   hıdırellez, sokak iftarı; dedikodu, veresiye, asker uğurlama.
 - **Ev ve araç:** eşya ve kalite, temizlik, dekorasyon, tadilat ve evin değeri; aracın bakımı, lastik, kasko,
@@ -117,6 +121,8 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `mahalle.js` — komşular, apartman yönetimi, gelenekler
 - `ev.js` — ev eşyaları, dekorasyon, tadilat, araç bakımı
 - `kart.js` — paylaşılabilir ömür kartı
+- `gonul.js` — arkadaşlıktan aşka geçiş, açılma, arkadaştan öte ilişki
+- `duzen.js` — menüleri sekmelere ve başlıklara ayırır (sayfaları saran son dosya)
 - `pwa.js`, `sw.js`, `manifest.json`, `ikon/` — telefona kurulum ve çevrimdışı çalışma
 - `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır
 
