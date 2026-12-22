@@ -127,6 +127,8 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `gonul.js` — arkadaşlıktan aşka geçiş, açılma, arkadaştan öte ilişki
 - `cep.js` — telefon uygulamalarının oyun mantığı: Laklak, Kalp Kalbe sohbeti, Karecik, Meydan, telefon olayları
 - `cepos.js`, `cep.css` — telefonun görünümü: kilit ekranı, ana ekran, bildirim merkezi, uygulama arayüzleri, kaydırma ve arama ekranı
+- `cizim.js` — kodla çizilen görseller: evler, kat planları, arabalar, kartpostallar, vitrin ürünleri, hayvanlar, şehir haritası
+- `mekan.js`, `mekan.css` — menülerin gerçek hayattaki görünümü: ilan sitesi, oto galeri, karne, bordro, reçete, pasaport, tapu, oy pusulası, bankamatik
 - `duzen.js` — menüleri sekmelere ve başlıklara ayırır (sayfaları saran son dosya)
 - `pwa.js`, `sw.js`, `manifest.json`, `ikon/` — telefona kurulum ve çevrimdışı çalışma
 - `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır

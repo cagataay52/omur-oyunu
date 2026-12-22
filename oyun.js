@@ -260,13 +260,13 @@ function sayfaCiz(koru) {
   const el = $("sheet");
   const fn = yigin[yigin.length - 1];
   if (!fn) return sayfaKapat();
-  const v = fn();
+  const v = typeof giydir === "function" ? giydir(fn()) : fn();
   const eski = el.querySelector(".gov");
   const y = koru && eski ? eski.scrollTop : 0;
   el.innerHTML = `<div class="perde" data-a="${act(sayfaKapat)}"></div>
     <section class="panel ${v.cls || ""}" role="dialog" aria-modal="true" aria-labelledby="sh-b">
       <header>${yigin.length > 1 ? `<button class="ikon" aria-label="Geri" data-a="${act(sayfaGeri)}">${IK.geri}</button>` : '<span class="bos"></span>'}
-      <h2 id="sh-b">${esc(v.b)}</h2><button class="ikon" aria-label="Kapat" data-a="${act(sayfaKapat)}">${IK.kapat}</button></header>
+      ${v.tabela ? `<div class="yr-tabela"><i>${yrIk(v.tabela[2])}</i><h2 id="sh-b">${esc(v.tabela[0])}</h2><small>${esc(v.tabela[1])}</small></div>` : `<h2 id="sh-b">${esc(v.b)}</h2>`}<button class="ikon" aria-label="Kapat" data-a="${act(sayfaKapat)}">${IK.kapat}</button></header>
       <div class="gov">${v.h}</div></section>`;
   el.hidden = false;
   el.querySelector(".gov").scrollTop = y;
