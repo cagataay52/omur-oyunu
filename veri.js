@@ -143,6 +143,11 @@ const HASTALIKLAR = [
   { id: "diyabet", ad: "Diyabet", d: 4, m: 2, zor: 0.75, yas: 30 },
   { id: "kalp", ad: "Kalp hastalığı", d: 8, m: 4, zor: 0.6, yas: 45, olum: "kalp krizi" },
   { id: "kanser", ad: "Kanser", d: 14, m: 8, zor: 0.55, yas: 35, olum: "kanser" },
+  { id: "safra", ad: "Safra kesesi taşı", d: 2, m: 3, zor: 0.8, yas: 25, w: 0.5 },
+  { id: "katarakt", ad: "Katarakt", d: 1, m: 5, zor: 0.95, yas: 60, w: 1.2 },
+  { id: "diz", ad: "Diz kireçlenmesi", d: 2, m: 5, zor: 0.85, yas: 55, w: 0.9 },
+  { id: "bobrek", ad: "Böbrek yetmezliği", d: 11, m: 6, zor: 1, yas: 25, w: 0.06, nakil: true, olum: "böbrek yetmezliği" },
+  { id: "karaciger", ad: "Karaciğer yetmezliği", d: 14, m: 6, zor: 1, yas: 25, w: 0.05, nakil: true, olum: "karaciğer yetmezliği" },
 ];
 
 /* Varlıklar: konut fiyatı il çarpanıyla, araba sabit (2026 TL) */

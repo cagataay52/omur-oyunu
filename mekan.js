@@ -237,7 +237,7 @@ GIYSI["Okul"] = GIYSI["Kariyer"] = kariyerGiy;
 
 /* ================= Hastane ================= */
 const KAN = ["A Rh+", "A Rh+", "0 Rh+", "0 Rh+", "B Rh+", "AB Rh+", "0 Rh−", "A Rh−"];
-const POLIKLINIK = { grip: "Aile hekimliği", diyabet: "Dahiliye", tansiyon: "Kardiyoloji", kalp: "Kardiyoloji", kanser: "Onkoloji", depresyon: "Psikiyatri", belfitigi: "Fizik tedavi" };
+const POLIKLINIK = { grip: "Aile hekimliği", diyabet: "Dahiliye", tansiyon: "Kardiyoloji", kalp: "Kardiyoloji", kanser: "Onkoloji", depresyon: "Psikiyatri", belfitigi: "Fizik tedavi", safra: "Genel cerrahi", katarakt: "Göz", diz: "Ortopedi", migren: "Nöroloji", bobrek: "Nefroloji", karaciger: "Gastroenteroloji" };
 function tahlilCiz() {
   const v = (id) => S.hastalik.some((h) => h.bilinen && h.id === id), r = tohum(S.ad + yrYil() + "kan"), sg = S.st.saglik;
   const L = [["Hemoglobin", (11 + sg / 28 + r()).toFixed(1).replace(".", ","), "12–17", "g/dL", sg < 25], ["Açlık şekeri", v("diyabet") ? r.ara(148, 210) : r.ara(74, 98), "70–100", "mg/dL", v("diyabet")], ["Kolesterol", v("kalp") ? r.ara(228, 280) : r.ara(140, 195), "0–200", "mg/dL", v("kalp")], ["Tansiyon", v("tansiyon") ? "15/9" : "12/8", "12/8", "", v("tansiyon")], ["D vitamini", sg < 50 ? r.ara(9, 18) : r.ara(24, 48), "20–60", "ng/mL", sg < 50]];
@@ -360,7 +360,7 @@ GIYSI["İlişkiler"] = (K) => {
 const YERLER = {
   park: ["Şehir parkı", "yuru", "#4ade80", ["Beden ve zihin"]], kutuphane: ["Kütüphane", "kitap", "#60a5fa", ["Kendini geliştir"]], hastane: ["Hastane", "saglik", "#ff5c7a", ["Sağlık"]], havaalani: ["Havalimanı", "ucak", "#38bdf8", ["Gezi"]],
   eglence: ["Lunapark", "bilet", "#c084fc", ["Eğlence"]], kafe: ["Kafe", "kalp", "#ff8fb0", ["Aşk"]], mahalle: ["Mahallen", "ev", "#fbbf24", ["Çevren"]], sahne: ["Stadyum", "kupa", "#a3e635", ["Sanat ve spor"]], meydan: ["Meclis", "bayrak", "#93c5fd", ["Şöhret ve siyaset"]],
-  belediye: ["Belediye", "liste", "#f0d089", ["Resmî işler"]], sokak: ["Arka sokak", "parmaklik", "#fb7185", ["Yasa dışı"]], kahve: ["Kahvehane", "kum", "#fdba74", ["Emeklilik"]],
+  belediye: ["Belediye", "liste", "#f0d089", ["Resmî işler"]], sokak: ["Arka sokak", "parmaklik", "#fb7185", ["Yasa dışı"]], kahve: ["Kahvehane", "kum", "#fdba74", ["Emeklilik"]], carsi: ["Çarşı", "aski", "#ffa05c", ["Bakım ve giyim"]],
 };
 let yerSec = null;
 function yerAc(id) { yerSec = id; ses("tik"); sayfaCiz(true); }

@@ -10,7 +10,7 @@ const dvCocuk = (pid) => canli("cocuk").filter((c) => c.yas < 18 && (c.eb == nul
 /* evlilikte edinilen mallar (bugünün parasıyla). Evlilik öncesi mallar ve mal ayrılığı sözleşmesi dışarıda kalır */
 function dvMal(p) {
   if (p.sozlesme) return { nakit: 0, mallar: [], borc: 0, top: 0 };
-  const evY = p.evYil == null ? -1e9 : p.evYil, mallar = S.varlik.filter((v) => ["ev", "araba"].includes(v.tip) && v.yil >= evY);
+  const evY = p.evYil == null ? -1e9 : p.evYil, mallar = S.varlik.filter((v) => ["ev", "araba"].includes(v.tip) && v.yil >= evY && !v.miras);
   const nakit = Math.max(0, S.para) + Math.max(0, S.mevduat || 0) + Math.max(0, S.fon || 0), ev = mallar.reduce((t, v) => t + v.deger * S.fiyat, 0);
   const borc = mallar.length ? S.krediler.filter((k) => ["konut", "tasit"].includes(k.tur)).reduce((t, k) => t + krediKalan(k), 0) : 0;
   return { nakit, mallar, borc, top: Math.max(0, Math.round(nakit + ev - borc)) };

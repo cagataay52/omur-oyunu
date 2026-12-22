@@ -72,7 +72,7 @@ const OLAYLAR = [
     { a: "Biraz yatır", f: () => { const n = fx(5000); para(-n); if (sans(0.3)) { para(n * 3); return `${tl(n * 3)} kazandın, bir akşam yemeği ısmarladın.`; } return `${tl(n)} kaybettin ama ders aldın.`; } },
     { a: "Uzak dur", f: () => "Uzak durdun. Arkadaşın bir daha bu konuyu açmadı." },
   ] },
-  { id: "trafik", w: 1.4, k: (s) => s.yas >= 16, f: () => { const ag = sans(0.2); st("saglik", ag ? -rnd(15, 30) : -rnd(3, 8)); st("mutluluk", -4); return ag ? "Ağır bir trafik kazası geçirdin. Haftalarca hastanede kaldın." : "Hafif bir trafik kazası atlattın, boynun bir süre ağrıdı."; } },
+  { id: "trafik", w: 1.4, k: (s) => s.yas >= 16, f: () => { const ag = sans(0.2); st("saglik", ag ? -rnd(15, 30) : -rnd(3, 8)); st("mutluluk", -4); if (ag && typeof hsYat === "function") hsYat({ ad: "Trafik kazası", top: 8, iyi: 25, agri: 75 }); return ag ? "Ağır bir trafik kazası geçirdin ve hastaneye kaldırıldın." : "Hafif bir trafik kazası atlattın, boynun bir süre ağrıdı."; } },
   { id: "deprem", w: 0.5, k: (s) => s.yas >= 3, f: () => { if (sans(0.15)) { st("saglik", -rnd(10, 25)); st("mutluluk", -10); return "Şiddetli bir deprem oldu. Enkaz altından kurtarıldın; hayatta kalmak bir mucizeydi."; } st("mutluluk", -5); return "Bir deprem oldu. Gece sokakta, battaniyelere sarılı bekledin."; } },
   { id: "patron-mesai", w: 3, k: (s) => s.is && !s.is.yarim, b: "Fazla mesai", m: () => "Patronun hafta sonu ofise gelmeni istiyor. Ücreti \"sonra konuşulacak\".", s: [
     { a: "Git", f: () => (S.is.perf = kis(S.is.perf + 8), st("mutluluk", -4), "Hafta sonunu ofiste geçirdin. Patronun bunu not etti.") },

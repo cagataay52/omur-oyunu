@@ -50,6 +50,12 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
 - **Mini oyunlar:** deneme sınavı (matematik ve genel kültür soruları notunu yükseltir), penaltı atışları.
 - **Ses efektleri:** menüden açılıp kapatılabilir.
 - **Sağlık:** hastalıklar, devlet ya da özel hastanede tedavi, check-up, psikolog, spor, diyet.
+- **Hastane:** ameliyat onam formu (başarı ve hayati risk açıkça yazar), hastane ve refakatçi seçimi; odada gün gün iyileşme,
+  ziyaretçiler, oda arkadaşı. Organ nakli bekleme listesi, canlı verici, kan ve organ bağışı, tamamlayıcı sağlık sigortası.
+- **Gardırop ve kuaför:** saç kesimi, boya, sakal, başörtüsü, kıyafet, gözlük ve aksesuar; portren değişir, iş görüşmesini ve
+  buluşmaları etkiler.
+- **Miras paylaşımı:** anne babadan ev, tarla, para, borç ve yadigâr kalır; kardeşlerine teklif götürür, arabulucu tutar, dava
+  açar, payını bırakır ya da mirası reddedersin. Tarlayı ortakçıya verebilir veya kendin ekebilirsin.
 - **Suç ve cezaevi:** usta ve iz puanına göre riskli suçlar, gözaltı ve mahkeme (avukat seçimi, beraat, erteleme),
   cezaevinde spor, kütüphane, atölye, kurslar, açık lise, mektup, görüş, ağa ekibi, firar; denetimli serbestlik ve
   sabıkayla iş bulmak.

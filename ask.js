@@ -118,7 +118,7 @@ function buluşma(c, x) {
   c.bul++;
   if (c.catfish) { u.es = u.es.filter((y) => y !== c); st("mutluluk", -4); return { m: `Masaya oturan kişi fotoğraflardaki ${c.ad} değildi; en az on yaş büyük ve bambaşka biriydi. "Fotoğraflar biraz eski" dedi. Kahveni bitirmeden kalktın.`, t: "kotu" }; }
   if (c.dolan) { S._akDolan = c.uid; return `${c.ad} ${x.m} çok tatlıydı; ama konuşma bir ara sürekli "çok kazandıran bir yatırım fırsatına" döndü.`; }
-  const kim = c.kimya + x.b + c.yak * 0.3 + (S.st.gorunus - 50) / 5 + (S.st.mutluluk - 50) / 8 + c.bul * 5 + rnd(-15, 15);
+  const kim = c.kimya + x.b + c.yak * 0.3 + (S.st.gorunus - 50) / 5 + (S.st.mutluluk - 50) / 8 + c.bul * 5 + (typeof stilEt === "function" ? stilEt("bulus") * 2.5 : 0) + rnd(-15, 15);
   if (kim >= 72) {
     const p = kisiEkle({ tip: "sevgili", cins: c.cins, ad: c.ad, soyad: c.soyad, yas: c.yas, gor: c.gor, gorunus: c.gorunus, zeka: c.zeka, meslek: c.meslek, yakinlik: rnd(55, 72) });
     if (c.maasId) p.maas = meslekBul(c.maasId).maas;

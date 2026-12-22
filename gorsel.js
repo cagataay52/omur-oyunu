@@ -51,6 +51,11 @@ const SIMGE = {
 
 /* [simge, renk, anahtar kelimeler] — ilk eşleşen kazanır */
 const SIMGE_KURAL = [
+  ["liste", "altin", ["miras"]],
+  ["kalp", "nar", ["nakil merkezi", "organ bağış"]],
+  ["saglik", "nar", ["ameliyatı", "kan bağışı", "hastane oda", "diz protezi"]],
+  ["makas", "mor", ["kuaför", "saç ekimi", "saçını"]],
+  ["aski", "kahve", ["gardırop", "giyim mağazası", "kıyafet"]],
   ["telefon", "mavi", ["telefona kur", "uygulama kurulu", "telefonun", "duvar kâğıdı", "bildirimleri", "detoks", "ekranı tamir"]],
   ["kupa", "altin", ["devlet nişanı", "madalya"]],
   ["yildiz", "mor", ["tiyatro", "oyunculuk", "seçme", "sahnele"]],
@@ -130,6 +135,9 @@ Object.assign(SIMGE, {
   uyari: '<path d="M12 4L2.8 19.5h18.4z"/><path d="M12 10v4.2M12 17h.01"/>',
   bilgi: '<circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.5M12 7.8h.01"/>',
   kivilcim: '<path d="M12 3.5l1.6 5.4 5.4 1.6-5.4 1.6L12 17.5l-1.6-5.4L5 10.5l5.4-1.6zM18.5 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
+  aski: '<path d="M12 9.5V8a2.2 2.2 0 1 0-2.2-2.2M12 9.5l8.6 6.1a1.3 1.3 0 0 1-.8 2.4H4.200a1.300 1.300 0 0 1-.8-2.400z"/>',
+  ay: '<path d="M19.5 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/>',
+  makas: '<circle cx="6.500" cy="6.500" r="2.700"/><circle cx="6.500" cy="17.500" r="2.700"/><path d="M8.800 8l11 8.500M8.800 16l11-8.500"/>',
   lale: '<path d="M12 21v-8.5M12 12.5c-3 0-5-2.2-5-6.2l2.6 1.6L12 4.5l2.4 3.4L17 6.3c0 4-2 6.2-5 6.2zM12 17.5c-1.8 0-3.6-.9-4.4-2.6M12 17.5c1.8 0 3.6-.9 4.4-2.6"/>',
 });
 /* sözcük başıyla eşleşen kurallar; "=" ile biten sözcük tam eşleşir, boşluklu olanlar metinde aranır */

@@ -198,7 +198,7 @@ function haritaCiz(varlar) {
   const kt = (x, y, w, d, h, c, cam = 1) => isler.push([x + y + (w + d) / 2, () => hrKutu(x, y, w, d, h, c, { cam, r })]);
   const ek = (z, f) => isler.push([z, f]);
   // dolgu evler
-  for (const [x, y, h] of [[0.2, 0.2, 40], [1.4, 0.1, 54], [6.2, 0.2, 48], [7.6, 0.3, 62], [8.3, 1.6, 38], [0.1, 3.4, 30], [8.2, 3.5, 42], [0.2, 6.1, 22], [8.3, 6.1, 26], [3.4, 0.1, 36], [4.4, 0.2, 58]]) kt(x, y, 0.8, 0.8, h, r.sec([R.koyu, R.koyu, R.mavi, R.mor]));
+  for (const [x, y, h] of [[0.2, 0.2, 40], [1.4, 0.1, 54], [6.2, 0.2, 48], [8.3, 1.6, 38], [0.1, 3.4, 30], [8.2, 3.5, 42], [0.2, 6.1, 22], [8.3, 6.1, 26], [3.4, 0.1, 36], [4.4, 0.2, 58]]) kt(x, y, 0.8, 0.8, h, r.sec([R.koyu, R.koyu, R.mavi, R.mor]));
   for (const [x, y] of [[1.2, 1.5], [6.0, 1.9], [2.3, 4.6], [5.1, 6.7], [1.5, 6.8], [7.6, 5.0], [3.3, 6.9], [6.7, 7.0]]) ek(x + y, () => hrAgac(x, y));
   const V = {
     hastane: () => { kt(0.4, 1.4, 1.5, 0.9, 38, R.beyaz); ek(3, () => { const [a, b] = hrN(1.15, 1.85, 38); return `<path d="M${a - 6} ${b - 2}h12M${a} ${b - 6}v8" stroke="#ff3b56" stroke-width="4"/>`; }); },
@@ -212,6 +212,7 @@ function haritaCiz(varlar) {
     mahalle: () => { for (const [x, y, c] of [[0.8, 5.95, R.sari], [1.65, 5.9, R.kiremit], [1.3, 6.6, R.yesil]]) { kt(x, y, 0.62, 0.62, 13, c, 0); ek(x + y + 0.9, () => { const A = hrN(x - 0.06, y + 0.68, 13), B = hrN(x + 0.68, y + 0.68, 13), C = hrN(x + 0.68, y - 0.06, 13), T = hrN(x + 0.31, y + 0.31, 25); return `<polygon points="${hrP([A, B, T])}" fill="#c4573c"/><polygon points="${hrP([B, C, T])}" fill="#8f3a28"/>`; }); } },
     meydan: () => { kt(6, 0.25, 0, 0, 0, R.koyu, 0); kt(7.1, 3.3, 0.9, 1.2, 30, R.beyaz); ek(11.6, () => { const [a, b] = hrN(7.55, 3.9, 30); return `<path d="M${a - 13} ${b}a13 11 0 0 1 26 0z" fill="#7fb9ea"/><path d="M${a} ${b - 11}v-9" stroke="#fff" stroke-width="1.600"/>`; }); },
     sokak: () => { kt(8.1, 4.6, 0.7, 0.6, 24, ["#3a3150", "#1b1530", "#2a2140"], 0); ek(13.3, () => { const [a, b] = hrN(8.2, 5.24, 10); return `<rect x="${a - 5}" y="${b - 4}" width="13" height="6" fill="#ff3b6b"/><path d="M${a - 2} ${b - 1}h7" stroke="#fff" stroke-width="1.200"/>`; }); },
+    carsi: () => { kt(7.1, 0.2, 0.95, 0.7, 24, R.beyaz); kt(8.15, 0.25, 0.7, 0.65, 17, R.pembe, 0); for (const [x, w, c] of [[7.1, 0.95, "#ff8a3d"], [8.15, 0.7, "#8f6bff"]]) ek(10, () => { const A = hrN(x, 0.9, 11), B = hrN(x + w, 0.9, 11), C = hrN(x + w, 1.2, 6), D = hrN(x, 1.2, 6); return `<polygon points="${hrP([A, B, C, D])}" fill="${c}"/>`; }); },
     kahve: () => { kt(3.3, 5.8, 0, 0, 0, R.koyu, 0); kt(0.2, 4.7, 0.7, 0.5, 14, R.sari, 0); },
   };
   for (const v of Object.keys(V)) if (varlar.includes(v)) V[v]();
@@ -219,5 +220,5 @@ function haritaCiz(varlar) {
   return czSvg("0 0 400 330", s, "cz");
 }
 /* iğnelerin yeri: karo + yükseklik → yüzde */
-const HR_YER = { hastane: [1.15, 1.85, 44], kutuphane: [4.1, 1.85, 28], havaalani: [6.9, 1.4, 22], belediye: [1.3, 3.9, 66], park: [4.2, 4.2, 14], kafe: [6.35, 4.5, 24], sahne: [6.7, 6.3, 20], eglence: [4.0, 6.4, 26], mahalle: [1.4, 6.3, 28], meydan: [7.55, 3.9, 50], sokak: [8.4, 4.9, 30], kahve: [0.5, 4.9, 20] };
+const HR_YER = { hastane: [1.15, 1.85, 44], kutuphane: [4.1, 1.85, 28], havaalani: [6.9, 1.4, 22], belediye: [1.3, 3.9, 66], park: [4.2, 4.2, 14], kafe: [6.35, 4.5, 24], sahne: [6.7, 6.3, 20], eglence: [4.0, 6.4, 26], mahalle: [1.4, 6.3, 28], meydan: [7.55, 3.9, 50], sokak: [8.4, 4.9, 30], kahve: [0.5, 4.9, 20], carsi: [7.6, 0.55, 26] };
 const hrIgne = (id) => { const [x, y, z] = HR_YER[id], [a, b] = hrN(x, y, z); return [(a / HR.W * 100).toFixed(1), (b / HR.H * 100).toFixed(1)]; };
