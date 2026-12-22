@@ -1388,7 +1388,7 @@ function bagla() {
   $("nav-iliski").addEventListener("click", (e) => { navAc(e.currentTarget, iliskiSayfasi); });
   $("nav-etkinlik").addEventListener("click", (e) => { navAc(e.currentTarget, etkinlikSayfasi); });
   $("menuBtn").addEventListener("click", () => sayfaAc(menuSayfasi, true));
-  $("telBtn").addEventListener("click", () => { if (S && !S.olu) sayfaAc(telefonAna, true); });
+  $("telBtn").addEventListener("click", () => { if (S && !S.olu) cepAc(); });
   $("cuzdan").addEventListener("click", () => { if (!S.olu) navAc($("nav-varlik"), varlikSayfasi); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { if (!$("sheet").hidden && !kuyruk.length) sayfaGeri(); }

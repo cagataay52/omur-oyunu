@@ -16,7 +16,8 @@ function cepHazir() {
   return S.cep;
 }
 const cepModel = () => CEP_MODEL.find((x) => x.id === cepHazir().model) || CEP_MODEL[1];
-const cepKullan = () => { S.bu.ekran = (S.bu.ekran || 0) + 1; };
+let cepAktif = null;
+const cepKullan = () => { S.bu.ekran = (S.bu.ekran || 0) + 1; if (cepAktif) { const u = S.bu.uyg = S.bu.uyg || {}; u[cepAktif] = (u[cepAktif] || 0) + 1; } };
 const cepSaat = () => Math.min(11, Math.round((1.5 + (S.bu.ekran || 0) * 0.18) * 10) / 10);
 /* telefondaki küçük eylemler: günlüğe yazmaz, değişimi kısa bildirimle gösterir */
 function cepEylem(fn) {
@@ -29,62 +30,6 @@ function cepEylem(fn) {
   if (mesaj || fark.length) tost([mesaj, fark.join(" · ")].filter(Boolean).join(" · "), "sade");
   kaydet(); ciz(); sayfaYenile();
 }
-const cepSekme = {};
-function cepSekmeler(uyg, L) {
-  const s = L.some((x) => x[0] === cepSekme[uyg]) ? cepSekme[uyg] : L[0][0];
-  cepSekme[uyg] = s;
-  return `<div class="sekmeler" role="tablist">${L.map(([id, ad]) => `<button class="sekme${id === s ? " on" : ""}" role="tab" aria-selected="${id === s}" data-a="${act(() => { cepSekme[uyg] = id; sayfaCiz(); })}">${esc(ad)}</button>`).join("")}</div>`;
-}
-
-/* ================= Ana ekran ================= */
-const CEP_UYG = [
-  { id: "laklak", ad: "Laklak", ik: "sohbet", r: ["#2fd6a3", "#0b8f7a"], yas: 12, dok: 1, f: () => telefonSayfasi, n: () => okunmamis() + grupOkunmamis() },
-  { id: "karecik", ad: "Karecik", ik: "kare", r: ["#b79bff", "#6a3fd6"], yas: 13, dok: 1, f: () => karecikSayfasi, n: () => 0 },
-  { id: "kalp", ad: "Kalp Kalbe", ik: "kalp", r: ["#ff6f91", "#c2255c"], yas: 18, dok: 1, f: () => uygSayfasi, n: () => (S.ask && S.ask.uyg ? S.ask.uyg.es.filter((c) => !c.soh && !c.yak).length : 0) },
-  { id: "meydan", ad: "Meydan", ik: "megafon", r: ["#6f8cff", "#3446c4"], yas: 13, dok: 1, f: () => meydanSayfasi, n: () => 0 },
-  { id: "banka", ad: "Banka", ik: "banka", r: ["#f2c14e", "#b97a10"], yas: 18, f: () => bankaSayfasi },
-  { id: "borsa", ad: "Borsa", ik: "grafik", r: ["#4ade80", "#15803d"], yas: 18, f: () => borsaSayfasi },
-  { id: "haber", ad: "Haberler", ik: "liste", r: ["#94a3b8", "#475569"], yas: 12, f: () => gundemSayfasi },
-  { id: "is", ad: "İş Bul", ik: "canta", r: ["#38bdf8", "#0369a1"], yas: 15, f: () => { SEKME.kariyer = "ilan"; return kariyerSayfasi; } },
-  { id: "saglik", ad: "Sağlık", ik: "nabiz", r: ["#fb7185", "#be123c"], yas: 12, f: () => bedenSayfasi },
-  { id: "galeri", ad: "Galeri", ik: "resim", r: ["#4fd8e8", "#0e7490"], yas: 12, f: () => galeriSayfasi },
-  { id: "oyun", ad: "Oyunlar", ik: "zar", r: ["#fbbf24", "#d97706"], yas: 12, f: () => cepOyunSayfasi },
-  { id: "ayar", ad: "Ayarlar", ik: "disli", r: ["#a1a1aa", "#52525b"], yas: 12, f: () => cepAyarSayfasi },
-];
-Object.assign(SIMGE, {
-  megafon: '<path d="M4 10v4h3.5l8 4.5v-13L7.5 10zM18.5 9.5a4 4 0 0 1 0 5M8 14.5l1.4 5h2.4l-1-4"/>',
-  kare: '<rect x="4" y="4" width="9.4" height="9.4" rx="2"/><rect x="16.2" y="4" width="3.8" height="9.4" rx="1.5"/><rect x="4" y="16.2" width="9.4" height="3.8" rx="1.5"/><rect x="16.2" y="16.2" width="3.8" height="3.8" rx="1.5" fill="currentColor"/>',
-  nabiz: '<path d="M3.5 12.5h4l2-5 4 10 2.4-5h4.6"/>',
-  resim: '<rect x="3.8" y="4.8" width="16.4" height="14.4" rx="3"/><path d="M4.5 16.5l4.6-4.6 3.6 3.6 2.6-2.4 4.4 4"/><circle cx="15.4" cy="9" r="1.4"/>',
-  disli: '<circle cx="12" cy="12" r="3.2"/><path d="M12 3.8v2.6M12 17.6v2.6M3.8 12h2.6M17.6 12h2.6M6.2 6.2l1.9 1.9M15.9 15.9l1.9 1.9M17.8 6.2l-1.9 1.9M8.1 15.9l-1.9 1.9"/>',
-});
-const cepIk = (ad) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SIMGE[ad] || SIMGE.yildiz}</svg>`;
-function cepUygAc(u) {
-  if (S.yas < u.yas) { tost(`${u.ad} ${u.yas} yaşında açılır`, "sade"); return; }
-  cepKullan(); sayfaAc(u.f());
-}
-function cepDugme(u) {
-  const kilit = S.yas < u.yas, n = !kilit && u.n && !cepHazir().sessiz ? u.n() : 0;
-  return `<button class="cep-uyg${kilit ? " kilit" : ""}" data-a="${act(() => cepUygAc(u))}" aria-label="${esc(u.ad)}${n ? `, ${n} yeni` : ""}"><i style="background:linear-gradient(150deg,${u.r[0]},${u.r[1]})">${cepIk(u.ik)}${n ? `<em>${n > 9 ? "9+" : n}</em>` : ""}</i><span>${esc(u.ad)}</span></button>`;
-}
-function telefonAna() {
-  const c = cepHazir(), B = [];
-  if (!c.sessiz) {
-    const gor = new Set();
-    for (const m of S.tel.m.filter((x) => !x.ok).reverse()) { const k = sohbetAnahtar(m); if (gor.has(k) || B.length >= 3) continue; gor.add(k); const b = sohbetBaslik(k); B.push([b.ad, m.m, "laklak", () => { sayfaAc(telefonSayfasi); sayfaAc(() => sohbetSayfasi(k)); }]); }
-    for (const g of ["aile", "ark"]) if (B.length < 3 && c.gr[g] && c.gr[g].yeni) B.push([GRUP_AD[g], c.gr[g].L.slice(-1)[0].m, "laklak", () => { sayfaAc(telefonSayfasi); sayfaAc(() => grupSohbet(g)); }]);
-  }
-  const renk = (id) => { const u = CEP_UYG.find((x) => x.id === id); return `linear-gradient(150deg,${u.r[0]},${u.r[1]})`; };
-  const h = `<div class="cep-ekran${c.kirik ? " kirik" : ""}" style="background:${CEP_DUVAR[c.duvar][1]}">
-    <div class="cep-durum"><span>${S.dogum + S.yas}</span><span class="cep-pil" aria-hidden="true"><i style="width:${c.model === "eski" ? 24 : 78}%"></i></span></div>
-    <div class="cep-saat"><b>${S.yas} yaş</b><span>${esc(S.sehir)} · ekran süren günde ${String(cepSaat()).replace(".", ",")} saat</span></div>
-    <div class="cep-bild">${B.length ? B.map(([a, m, u, f]) => `<button class="cep-b" data-a="${act(f)}"><i style="background:${renk(u)}">${cepIk("sohbet")}</i><span><b>${esc(a)}</b><small>${esc(m)}</small></span></button>`).join("") : `<p>${c.sessiz ? "Bildirimler sessizde" : "Yeni bildirim yok"}</p>`}</div>
-    <div class="cep-izgara">${CEP_UYG.filter((u) => !u.dok).map(cepDugme).join("")}</div>
-    <div class="cep-dok">${CEP_UYG.filter((u) => u.dok).map(cepDugme).join("")}</div>
-  </div>${c.kirik ? `<p class="not">Ekranın çatlak. Ayarlar'dan tamir ettirebilirsin.</p>` : ""}`;
-  return { b: "Telefonun", h, cls: "cep" };
-}
-
 /* ================= Laklak ================= */
 const GRUP_AD = { aile: "Bizim Aile", ark: "Tayfa" };
 const grupUye = (g) => g === "aile" ? S.kisiler.filter((p) => p.canli && ["anne", "baba", "es", "kardes", "cocuk"].includes(p.tip) && p.yas >= 12) : canli("arkadas").filter((p) => p.yas >= 12).sort((a, b) => b.yakinlik - a.yakinlik).slice(0, 6);
@@ -135,25 +80,6 @@ function grupYili() {
     if (G.L.length > 40) G.L.splice(0, G.L.length - 40);
   }
 }
-function grupSohbet(g) {
-  const G = cepHazir().gr[g];
-  if (!G) return telefonSayfasi();
-  G.yeni = false;
-  let h = `<div class="sohbet-bas"><span class="grup-av">${grupUye(g).slice(0, 3).map((p) => `<span class="mini">${kisiAvatar(p)}</span>`).join("")}</span><div><b>${GRUP_AD[g]}</b><small>${esc(grupUye(g).map((p) => p.ad).join(", "))} ve sen</small></div></div><div class="balonlar">`, y = null;
-  for (const m of G.L) {
-    if (m.y !== y) { y = m.y; h += `<div class="tarih-ayr"><span>${y} yaş · ${S.dogum + y}</span></div>`; }
-    const p = m.k && kisi(m.k);
-    h += m.not ? `<div class="balon-not">${esc(m.m)}</div>` : `<div class="balon ${m.ben ? "giden" : "gelen"}">${m.ben ? "" : `<b class="kimden">${esc(p ? p.ad : "Eski üye")}</b>`}${esc(m.m)}</div>`;
-  }
-  h += "</div>";
-  const k = !G.c && GRUP_KONU.find((x) => x.id === G.konu);
-  const u = (G.u || []).map(kisi);
-  if (k && !S.olu && telefonVar() && u.every((p) => p && p.canli)) h += `<div class="cevaplar">${k.s.map((s) => `<button class="cevap" data-a="${act(() => { if (G.c) return; G.c = true; cepEylem(() => { G.L.push({ y: S.yas, ben: 1, m: s.a }); for (const [i, m] of s.f(u)) G.L.push({ y: S.yas, k: G.u[i], m }); }); })}">${esc(s.a)}</button>`).join("")}</div>`;
-  telRozet();
-  return { b: "Grup", h, cls: "laklak", bagla: altaKay };
-}
-const altaKay = (el) => { const g = el.querySelector(".gov"); if (g) g.scrollTop = g.scrollHeight; };
-
 /* sohbeti sen başlat: { a, k(p), f(p) → cevap metni } */
 const YAZ = [
   { a: "Nasılsın, iyi misin?", k: (p) => p.tip !== "eski", f: (p) => { yakin(p, rnd(2, 4)); return sec(["İyiyim, sen nasılsın? Sesin soluğun çıkmıyordu.", "Şimdi yazdın daha iyi oldum.", "Yoğunum ama iyiyim. Sen?", "İdare ediyoruz işte."]); } },
@@ -165,11 +91,13 @@ const YAZ = [
   { a: "Uzun zaman oldu. Nasılsın?", k: (p) => p.tip === "eski", f: (p) => { const es = canli("es")[0] || canli("sevgili")[0]; if (es && sans(0.3)) yakin(es, -8); if (sans(0.4 + p.yakinlik / 200)) { yakin(p, rnd(5, 10)); return sec(["Şaşırdım. İyiyim, sen?", "Ben de seni düşünüyordum geçen gün."]); } yakin(p, -2); return ""; } },
   { a: "Ne zaman geleceksin?", k: (p) => p.tip === "cocuk" && p.yas >= 18, f: (p) => { yakin(p, rnd(-1, 4)); return sec(["Bayramda oradayım, söz.", "Bu ay zor, ama görüntülü arayayım mı?"]); } },
 ];
-const yazHakki = (p) => 2 - (S.bu["tly" + p.id] || 0);
+/* yılda beş mesaj; ikinciden sonrası sohbeti sürdürür ama kazandırmaz */
+const yazHakki = (p) => 5 - (S.bu["tly" + p.id] || 0);
 function yazmaya(p, y) {
   if (yazHakki(p) <= 0) return;
   S.bu["tly" + p.id] = (S.bu["tly" + p.id] || 0) + 1;
-  cepEylem(() => { const d = y.f(p); S.tel.m.push({ id: ++S.tel.nid, sab: "", kim: p.id, y: S.yas, m: "", ben: y.a, ok: true, c: null, d: d || null, sessiz: !d, bitti: true }); if (S.tel.m.length > 300) S.tel.m.shift(); });
+  const doygun = S.bu["tly" + p.id] > 2;
+  cepEylem(() => { const y0 = p.yakinlik, m0 = S.st.mutluluk, g0 = p.gonul && p.gonul.kim; const d = y.f(p); if (doygun) { p.yakinlik = Math.min(p.yakinlik, y0 + 1); S.st.mutluluk = Math.min(S.st.mutluluk, m0); if (g0 != null) p.gonul.kim = Math.min(p.gonul.kim, g0 + 1); } S.tel.m.push({ id: ++S.tel.nid, sab: "", kim: p.id, y: S.yas, m: "", ben: y.a, ok: true, c: null, d: d || null, sessiz: !d, bitti: true }); if (S.tel.m.length > 300) S.tel.m.shift(); });
 }
 function sesliAra(p) {
   S.bu["tla" + p.id] = 1;
@@ -181,44 +109,6 @@ function sesliAra(p) {
 }
 const cepKisiler = () => S.kisiler.filter((p) => p.canli && p.yas >= 7 && ["anne", "baba", "kardes", "es", "sevgili", "cocuk", "arkadas", "eski"].includes(p.tip));
 const sonMetin = (m) => m.not || m.d || (m.ben ? `Sen: ${m.ben}` : m.c != null && m.sec ? `Sen: ${m.sec[m.c]}` : m.m);
-const cepYazi = (m) => `${m.ben ? `<div class="balon giden">${esc(m.ben)}</div>` : ""}${m.not ? `<div class="tarih-ayr"><span>${esc(m.not)}</span></div>` : ""}${m.m ? `<div class="balon gelen">${esc(m.m)}</div>` : ""}${m.c != null && m.sec ? `<div class="balon giden">${esc(m.sec[m.c])}</div>` : ""}${m.d ? `<div class="balon gelen">${esc(m.d)}</div>` : ""}${m.sessiz ? `<div class="balon-not">Görüldü</div>` : ""}${m.c == null && m.sec && m.bitti ? `<div class="balon-not">Cevap vermedin</div>` : ""}`;
-
-telefonSayfasi = function () {
-  const c = cepHazir();
-  let h = cepSekmeler("laklak", [["sohbet", "Sohbetler"], ["durum", "Durum"], ["kisi", "Kişiler"]]);
-  const sk = cepSekme.laklak;
-  if (sk === "durum") return { b: "Laklak", h: h + durumIc(), cls: "laklak" };
-  if (sk === "kisi") {
-    const L = cepKisiler().sort((a, b) => a.ad.localeCompare(b.ad, "tr"));
-    h += L.length ? `<div class="liste">${L.map((p) => satir({ sol: `<span class="mini">${kisiAvatar(p)}</span>`, a: `${p.ad} ${p.soyad}`, d: iliskiAd(p), ek: bar(p.yakinlik, "yak"), f: () => sayfaAc(() => sohbetSayfasi("p" + p.id)) })).join("")}</div>` : `<p class="not">Rehberin boş.</p>`;
-    return { b: "Laklak", h, cls: "laklak" };
-  }
-  const gr = new Map();
-  for (const m of S.tel.m) { const k = sohbetAnahtar(m); if (!gr.has(k)) gr.set(k, []); gr.get(k).push(m); }
-  const sira = [...gr.entries()].sort((a, b) => b[1][b[1].length - 1].id - a[1][a[1].length - 1].id);
-  const G = ["aile", "ark"].filter((g) => c.gr[g] && grupVar(g));
-  if (!sira.length && !G.length) return { b: "Laklak", h: h + `<p class="not">Henüz mesaj yok. Kişiler sekmesinden birine sen yazabilirsin.</p>`, cls: "laklak" };
-  h += `<p class="not">Cevapsız bıraktığın mesajlar seneye kırgınlık olarak döner.</p><div class="liste sohbetler">${G.map((g) => { const x = c.gr[g], s = x.L[x.L.length - 1], p = s.k && kisi(s.k); return satir({ sol: `<span class="grup-av">${grupUye(g).slice(0, 2).map((q) => `<span class="mini">${kisiAvatar(q)}</span>`).join("")}</span>`, ik: false, a: GRUP_AD[g], d: `${s.ben ? "Sen: " : p ? p.ad + ": " : ""}${s.m}`, r: x.yeni ? "1" : "Grup", cls: `sohbet${x.yeni ? " yeni" : ""}`, f: () => sayfaAc(() => grupSohbet(g)) }); }).join("")}${sira.map(([k, ms]) => {
-    const b = sohbetBaslik(k), son = ms[ms.length - 1], yeni = ms.filter((m) => !m.ok).length, bekl = ms.some((m) => !m.bitti && m.c == null && m.sec);
-    return satir({ sol: b.av, ik: false, a: b.ad, d: sonMetin(son), r: yeni ? String(yeni) : `${son.y} yaş`, cls: `sohbet${yeni ? " yeni" : ""}${bekl ? " bekliyor" : ""}`, f: () => sayfaAc(() => sohbetSayfasi(k)) });
-  }).join("")}</div>`;
-  return { b: "Laklak", h, cls: "laklak" };
-};
-sohbetSayfasi = function (k) {
-  const ms = S.tel.m.filter((m) => sohbetAnahtar(m) === k);
-  ms.forEach((m) => (m.ok = true));
-  const b = sohbetBaslik(k), p = b.p, yaz = p && p.canli && cepKisiler().includes(p) && telefonVar();
-  let h = `<div class="sohbet-bas">${b.av}<div><b>${esc(b.ad)}</b><small>${esc(b.alt)}</small></div>${yaz ? `<button class="btn kucuk ara" data-a="${act(() => sesliAra(p))}" ${S.bu["tla" + p.id] ? 'aria-disabled="true"' : ""}>${S.bu["tla" + p.id] ? "Arandı" : "Ara"}</button>` : ""}</div><div class="balonlar">`;
-  let y = null;
-  for (const m of ms) { if (m.y !== y) { y = m.y; h += `<div class="tarih-ayr"><span>${y} yaş · ${S.dogum + y}</span></div>`; } h += cepYazi(m); }
-  if (!ms.length) h += `<p class="not">Henüz yazışmadınız.</p>`;
-  h += "</div>";
-  const acik = ms.find((m) => !m.bitti && m.c == null && m.sec);
-  if (acik && !S.olu) h += `<div class="cevaplar">${acik.sec.map((a, i) => `<button class="cevap" data-a="${act(() => { cepKullan(); cevapla(acik, i); })}">${esc(a)}</button>`).join("")}</div>`;
-  else if (yaz) h += yazHakki(p) > 0 ? `<div class="cevaplar yaz">${YAZ.filter((x) => safe(() => x.k(p))).slice(0, 6).map((x) => `<button class="cevap" data-a="${act(() => yazmaya(p, x))}">${esc(x.a)}</button>`).join("")}</div>` : `<p class="not">Bu yıl ${esc(p.ad)} ile yeterince yazıştınız.</p>`;
-  kaydet(); ciz();
-  return { b: "Laklak", h, cls: "laklak", bagla: altaKay };
-};
 /* durumlar: bir yıl görünür */
 const DURUM_RENK = ["#7c3aed,#db2777", "#0ea5e9,#2563eb", "#f59e0b,#dc2626", "#10b981,#0f766e", "#475569,#1e293b"];
 const DURUM_SOZ = {
@@ -239,14 +129,6 @@ const DURUM_YAZ = [
   { a: "Güzel bir haber", m: "Bugün çok mutluyum", f: () => { st("mutluluk", 2); const L = cepKisiler().filter((x) => ["anne", "baba", "arkadas"].includes(x.tip)).slice(0, 2); L.forEach((p) => yakin(p, 2)); return "Herkes ne olduğunu soruyor"; } },
   { a: "Birine laf çarp", m: "Herkes kendini biliyor", f: () => { const L = canli("arkadas"), p = L.length && sec(L); const d = canli("dusman")[0]; if (d) d.kin = kis(d.kin + 4); if (p && sans(0.45)) { yakin(p, -6); return `${p.ad} üstüne alındı`; } st("mutluluk", 2); return "On iki kişi \"Bana mı?\" diye sordu"; } },
 ];
-function durumIc() {
-  const D = durumHazir();
-  const kart = (av, ad, m, r, dug) => `<div class="durum" style="background:linear-gradient(150deg,${DURUM_RENK[r]})"><div class="durum-kim"><span class="mini">${av}</span><b>${esc(ad)}</b></div><p>${esc(m)}</p>${dug}</div>`;
-  let h = D.ben ? kart(avatar(S.gor, S.yas, S.cins), "Senin durumun", D.ben, 1, "") : bolum("Durum paylaş", DURUM_YAZ.map((x) => satir({ a: x.a, d: `"${x.m}"`, ik: false, f: () => { if (D.ben) return; D.ben = x.m; cepEylem(x.f); } })).join(""));
-  h += `<h3>Son durumlar</h3>` + (D.L.map((x) => { const p = kisi(x.p); return p && p.canli ? kart(kisiAvatar(p), p.ad, x.m, x.r, `<button class="btn kucuk" data-a="${act(() => { if (x.k) return; x.k = 1; cepEylem(() => { yakin(p, 1); if (p.gonul && p.gonul.his) p.gonul.kim = kis(p.gonul.kim + 1); }); })}" ${x.k ? 'aria-disabled="true"' : ""}>${x.k ? "Kalp gönderdin" : "Kalp gönder"}</button>`) : ""; }).join("") || `<p class="not">Kimse durum paylaşmamış.</p>`);
-  return h;
-}
-
 /* ================= Karecik ================= */
 const KAREM = {
   deniz: ["#5cc8f0,#1d6fb8", '<circle cx="250" cy="55" r="26" fill="#ffe9a8"/><path d="M0 150q40-14 80 0t80 0 80 0 80 0v90H0z" fill="#0f4f8a"/><path d="M0 178q40-12 80 0t80 0 80 0 80 0v62H0z" fill="#0b3a69"/><path d="M118 146l34-62v62z" fill="#fff"/><path d="M104 150h70l-12 16h-44z" fill="#c2413b"/>'],
@@ -302,6 +184,12 @@ function kareYorum(x) {
     ["Pek olmamış sanki", () => { yakin(p, -7); if (p.tip === "dusman") p.kin = kis(p.kin + 8); st("mutluluk", 1); return `${p.ad} yorumunu sildi. Ortak tanıdıklar çoktan görmüştü.`; }],
   ].map(([a, f]) => ({ a, f: () => { x.y = a; cepKullan(); return f(); } })).concat([{ a: "Vazgeç" }]) });
 }
+const KARE_YORUM = { iyi: ["Çok iyi çıkmışsın!", "Bu nerede, ben de geliyorum", "Işık şahane", "Bunu çerçevelet"], aile: ["Maşallah kuzuma", "Üşümüyor musun orada?", "Çok güzel, babana da gösterdim"], es: ["Fotoğrafçıya teşekkür yok mu?", "Benim favorim bu"], eski: ["Güzel kare", "Seni böyle görmek iyi"], dusman: ["Filtre çok çalışmış", "Kalabalıkta daha iyiydin"] };
+function kareYorumUret() {
+  const tur = (p) => ["anne", "baba"].includes(p.tip) ? "aile" : ["es", "sevgili"].includes(p.tip) ? "es" : p.tip === "eski" ? "eski" : p.tip === "dusman" ? "dusman" : "iyi";
+  const var_ = new Set();
+  return cepKisiler().concat(canli("dusman")).filter((p) => p.yas >= 13).sort(() => Math.random() - 0.5).slice(0, 3).map((p) => { const m = sec(KARE_YORUM[tur(p)].filter((x) => !var_.has(x))) || "Harika"; var_.add(m); return { p: p.id, m }; });
+}
 function karePaylas() {
   const es = canli("es")[0] || canli("sevgili")[0], ufak = canli("cocuk").find((c) => c.yas <= 12);
   const S2 = [["yuz", "Özçekim"], es && ["cift", `${es.ad} ile bir fotoğraf`], ufak && ["cocuk", `${ufak.ad} ile bir fotoğraf`], ["deniz", "Deniz kenarı"], ["kahve", "Kahve molası"], ["yemek", "Sofra"], S.varlik.some((v) => v.tip === "araba") && ["araba", "Araban"]].filter(Boolean);
@@ -312,33 +200,12 @@ function karePaylas() {
     const n = Math.round(((40 + S.st.gorunus * (id === "yuz" || id === "cift" ? 4.5 : 3)) * (1 + Math.log10(1 + S.takipci) / 1.5) * f * rnd(6, 14)) / 10 * cepModel().kam * (c.kirik ? 0.7 : 1) + (S.takipci * rnd(4, 10) * f) / 100);
     const beg = Math.round(12 + n * 1.4 + S.takipci * 0.06 + cepKisiler().length * 2);
     s.paylas++; takipciEkle(n); st("mutluluk", 2);
-    c.gon.push({ y: S.yas, s: id, n: beg }); if (c.gon.length > 24) c.gon.shift();
+    c.gon.push({ y: S.yas, s: id, n: beg, yor: kareYorumUret(id) }); if (c.gon.length > 24) c.gon.shift();
     if (id === "cift") { yakin(es, 4); canli("eski").slice(0, 2).forEach((p) => yakin(p, -2)); return `${es.ad} ile fotoğrafınız ${binlik(beg)} beğeni aldı. ${es.ad} onu hemen profil resmi yaptı.`; }
     if (id === "cocuk") { yakin(ufak, 2); return `${ek(ufak.ad, "in")} fotoğrafı ${binlik(beg)} beğeni aldı. Bütün akrabalar "Kime benziyor?" tartışmasına girdi.`; }
     return `${a} fotoğrafın ${binlik(beg)} beğeni aldı; +${binlik(n)} takipçi.`;
   } })).concat([{ a: "Vazgeç" }]) });
 }
-function karecikSayfasi() {
-  if (S.yas < 13) return { b: "Karecik", h: `<p class="not">Karecik 13 yaşında açılır.</p>` };
-  let h = cepSekmeler("karecik", [["akis", "Akış"], ["profil", "Profilin"]]);
-  h += `<button class="btn ana kare-ekle" data-a="${act(karePaylas)}">Fotoğraf paylaş</button>`;
-  if (cepSekme.karecik === "akis") h += akisHazir().map((x) => {
-    const p = x.p && kisi(x.p);
-    if (x.p && (!p || !p.canli)) return "";
-    return `<article class="kp"><header>${p ? `<button class="kp-kim" data-a="${act(() => sayfaAc(() => kisiSayfasi(p)))}"><span class="mini">${kisiAvatar(p)}</span><span><b>${esc(p.ad)} ${esc(p.soyad)}</b><small>${esc(iliskiAd(p))}</small></span></button>` : `<div class="kp-kim"><span class="kp-sayfa">${esc(x.ad[0])}</span><span><b>${esc(x.ad)}</b><small>Takip ettiğin sayfa</small></span></div>`}</header>${karemSvg(x.s, p && x.s === "yuz" ? [p] : null)}
-      <div class="kp-alt"><button class="kp-beg${x.b ? " on" : ""}" aria-pressed="${!!x.b}" data-a="${act(() => kareBegen(x))}">${cepIk("kalp")}<span>${binlik(x.n)}</span></button>${p ? `<button class="kp-beg" ${x.y ? 'aria-disabled="true"' : ""} data-a="${act(() => kareYorum(x))}">${cepIk("sohbet")}<span>${x.y ? "Yorum yaptın" : "Yorum yap"}</span></button>` : ""}</div>
-      <p>${esc(x.m)}</p>${x.y ? `<p class="kp-y"><b>Sen</b> ${esc(x.y)}</p>` : ""}</article>`;
-  }).join("");
-  else {
-    const c = cepHazir(), es = canli("es")[0] || canli("sevgili")[0], uf = canli("cocuk").find((q) => q.yas <= 12), ben = { gor: S.gor, yas: S.yas, cins: S.cins };
-    const kimle = (s) => s === "yuz" ? [ben] : s === "cift" ? [ben, es].filter(Boolean) : s === "cocuk" ? [ben, uf].filter(Boolean) : null;
-    h += `<div class="kr-prof"><span class="buyuk">${avatar(S.gor, S.yas, S.cins)}</span><div><b>${esc(S.ad)} ${esc(S.soyad)}${sm().tik ? " ✓" : ""}</b><small>${esc(sohretAd())}</small><div class="kr-say"><span><b>${c.gon.length}</b>gönderi</span><span><b>${binlik(S.takipci)}</b>takipçi</span></div></div></div>`;
-    h += c.gon.length ? `<div class="kr-iz">${c.gon.slice().reverse().map((g) => `<div>${karemSvg(g.s, kimle(g.s))}<small>${g.y} yaş · ${binlik(g.n)}</small></div>`).join("")}</div>` : `<p class="not">Henüz bir şey paylaşmadın.</p>`;
-    h += bolum("Hesabın", satir({ a: "Kanalını yönet", d: "Videolar, canlı yayın, reklam, menajer", f: () => sayfaAc(sosyalSayfasi) }));
-  }
-  return { b: "Karecik", h, cls: "karecik" };
-}
-
 /* ================= Meydan ================= */
 const MEY_AD = ["Emekli Öğretmen", "Gececi", "Çaycı Kemal", "Metrobüs Şairi", "Bir Garip Memur", "Balkondaki Teyze", "Haftalık Hayal", "Sıradan Biri", "Kedi Hukuku", "Köşe Başı"];
 const MEY_YAZI = {
@@ -361,12 +228,12 @@ const MEY_YAZ = [
   { a: "Bir şikâyet", d: "Bazen gerçekten işe yarar", m: ["Üç haftadır kargo bekliyorum.", "Sokağımızın lambası altı aydır yanmıyor."], f: () => { if (S.ruh) S.ruh.stres = kis(S.ruh.stres - 3); if (sans(0.3)) { const n = fx(rnd(3, 15) * 100); para(n); return `Şikâyetin yayılınca şirket seni aradı, özür diledi ve ${tl(n)} iade etti.`; } return "Altına yetmiş kişi \"Bende de aynısı oldu\" yazdı. Yalnız değilmişsin."; } },
   { a: "Sert bir görüş", d: "Alkış ya da linç", cls: "tehlike", m: ["Bunu kimse söylemiyor ama ben söyleyeceğim."], f: () => { const r = paylasim("tartisma"); if (r && r.t === "kotu") sm().skandal = kis(sm().skandal + 12); return r; } },
 ];
-function meydanSayfasi() {
-  if (S.yas < 13) return { b: "Meydan", h: `<p class="not">Meydan 13 yaşında açılır.</p>` };
-  const L = meydanHazir(), hak = 3 - (S.bu.mey || 0);
-  let h = bolum("Bir şey yaz", MEY_YAZ.map((x) => satir({ a: x.a, d: x.d, ik: false, cls: x.cls, kapali: hak <= 0 ? "Bu yıl yeterince yazdın" : null, f: () => { S.bu.mey = (S.bu.mey || 0) + 1; const m = sec(x.m); yap(() => { cepKullan(); sm().paylas++; const r = x.f([1, 0.6, 0.3][S.bu.mey - 1] || 0.2); L.unshift({ ad: `${S.ad} ${S.soyad}`, m, n: rnd(5, 60) + Math.round(S.takipci * 0.02), r: 1, ben: 1 }); return r; }); } })).join(""));
-  h += `<h3>Meydanda konuşulanlar</h3>` + L.map((x) => `<article class="mey"><span class="mey-av" style="background:linear-gradient(150deg,${DURUM_RENK[x.r]})">${esc(x.ad[0])}</span><div><b>${esc(x.ad)}</b><p>${esc(x.m)}</p>${x.c ? `<p class="kp-y"><b>Sen</b> ${esc(x.c)}</p>` : ""}<div class="kp-alt"><button class="kp-beg${x.b ? " on" : ""}" aria-pressed="${!!x.b}" ${x.ben ? 'aria-disabled="true"' : ""} data-a="${act(() => { if (x.b) return; x.b = 1; x.n++; cepKullan(); kaydet(); sayfaYenile(); })}">${cepIk("kalp")}<span>${binlik(x.n)}</span></button>${x.ben ? "" : `<button class="kp-beg" ${x.c ? 'aria-disabled="true"' : ""} data-a="${act(() => meydanCevap(x))}">${cepIk("sohbet")}<span>${x.c ? "Cevapladın" : "Cevapla"}</span></button>`}</div></div></article>`).join("");
-  return { b: "Meydan", h, cls: "meydan" };
+const meydanHak = () => 3 - (S.bu.mey || 0);
+function meydanYaz(x, m) {
+  if (meydanHak() <= 0) return;
+  S.bu.mey = (S.bu.mey || 0) + 1;
+  const L = meydanHazir(), z = [1, 0.6, 0.3][S.bu.mey - 1];
+  yap(() => { cepKullan(); sm().paylas++; const r = x.f(z); L.unshift({ ad: `${S.ad} ${S.soyad}`, m, n: rnd(5, 60) + Math.round(S.takipci * 0.02), r: 1, ben: 1 }); return r; });
 }
 function meydanCevap(x) {
   sor({ b: `${ek(x.ad, "e")} cevap`, m: x.m, s: [
@@ -396,12 +263,12 @@ function kkSor(c) {
   c.soh = c.soh || [];
   if (c.q == null) { const g = new Set(c.sorulan || []), i = sec(KK_SORU.map((_, j) => j).filter((j) => !g.has(j))); c.q = i == null ? rnd(0, KK_SORU.length - 1) : i; c.sorulan = [...g, c.q].slice(-8); c.soh.push({ m: KK_SORU[c.q][0] }); }
 }
-function kkCevap(c, i) {
+function kkCevap(c, i, metin) {
   if (kkHak(c) <= 0 || c.q == null) return;
   const u = askD().uyg, q = KK_SORU[c.q], t = ["samimi", "esprili", "cesur"][i - 1];
   S.bu["kk" + c.uid] = (S.bu["kk" + c.uid] || 0) + 1;
   cepEylem(() => {
-    c.soh.push({ ben: 1, m: q[i] }); c.q = null;
+    c.soh.push({ ben: 1, m: metin || q[i] }); c.q = null;
     if (!c.dolan && !c.catfish && c.yak < 25 && sans(0.05)) { u.es = u.es.filter((x) => x !== c); sayfaGeri(); return `${c.ad} eşleşmeyi kaldırdı`; }
     const iyi = t === kkTarz(c) || c.dolan || sans(0.2);
     c.yak = kis(c.yak + (iyi ? rnd(9, 14) : rnd(-2, 4)));
@@ -410,38 +277,6 @@ function kkCevap(c, i) {
     if (c.dolan && c.yak >= 30) S._akDolan = c.uid;
   });
 }
-function kkSohbet(c) {
-  const u = askD().uyg;
-  if (!u || !u.es.includes(c)) return uygSayfasi();
-  if (kkHak(c) > 0) kkSor(c);
-  let h = `<div class="sohbet-bas"><span class="mini">${avatar(c.gor, c.yas, c.cins)}</span><div><b>${esc(c.ad)}, ${c.yas}</b><small>${c.yak >= 20 ? KK_TARZ[kkTarz(c)] : "Nasıl biri olduğunu henüz bilmiyorsun"}</small></div></div>${bar(c.yak, "yak")}<div class="balonlar">${(c.soh || []).map((m) => `<div class="balon ${m.ben ? "giden" : "gelen"}">${esc(m.m)}</div>`).join("")}</div>`;
-  if (kkHak(c) > 0 && c.q != null) h += `<div class="cevaplar">${[1, 2, 3].map((i) => `<button class="cevap" data-a="${act(() => kkCevap(c, i))}">${esc(KK_SORU[c.q][i])}</button>`).join("")}</div>`;
-  else h += `<p class="not">Bu yıl yeterince yazıştınız.${c.yak >= 20 ? " Buluşma teklif edebilirsin." : ""}</p>` + (c.yak >= 20 && !S.bu["ak-e" + c.uid + "b"] ? `<button class="btn ana kare-ekle" data-a="${act(() => buluşmaSor(c))}">Buluşma teklif et</button>` : "");
-  return { b: UYG_AD, h, cls: "kalp", bagla: altaKay };
-}
-
-/* ================= Galeri, oyunlar, ayarlar ================= */
-function galeriSayfasi() {
-  const A = onemliAnlar(12);
-  const h = A.length ? `<div class="galeri">${A.map((x) => `<figure><span>${olaySimgesi(x.m, x.t)}</span><figcaption><b>${x.y} yaş · ${S.dogum + x.y}</b>${esc(x.m)}</figcaption></figure>`).join("")}</div>` : `<p class="not">Galerin boş. Hayatının önemli anları burada birikecek.</p>`;
-  return { b: "Galeri", h };
-}
-function cepOyunSayfasi() {
-  return { b: "Oyunlar", h: bolum("Yüklü oyunlar", satir({ a: "Tavla oyna", d: "Zarlar konuşsun", f: () => tavlaBasla() }) + satir({ a: "Penaltı atışları", d: "Beş şut, beş kurtarış", kapali: S.bu.penalti ? "Bu yıl oynadın" : null, f: () => penaltiBasla() }) + satir({ a: "Renkli taş patlat", d: "Beş dakika diye başlar", f: () => yap(() => { const f = azal("cepoyun"); S.bu.ekran = (S.bu.ekran || 0) + 4; if (!f) { st("mutluluk", -1); return "Gözlerin yandı, parmağın ağrıdı. Bölüm 412'de kaldın."; } st("mutluluk", Math.round(3 * f)); return `Bir bakmışsın iki saat geçmiş. Bölüm ${rnd(20, 400)} geçildi.`; }) })) };
-}
-function cepAyarSayfasi() {
-  const c = cepHazir(), m = cepModel();
-  let h = `<div class="mk"><span class="etiket">Telefonun</span><b>${m.ad}</b><div class="mk-iki"><div><span>Ekran süresi</span><b>${String(cepSaat()).replace(".", ",")} saat</b></div><div><span>Ekran</span><b>${c.kirik ? "Çatlak" : "Sağlam"}</b></div></div><small>${m.d}</small></div>`;
-  h += bolum("Telefon", [
-    c.kirik ? satir({ a: "Ekranı tamir ettir", d: tl(fx(4000)), kapali: S.para < fx(4000) ? "Paran yetmiyor" : null, f: () => yap(() => { para(-fx(4000)); c.kirik = 0; return "Telefoncu ekranı yirmi dakikada değiştirdi ve sana bir kılıf daha sattı."; }) }) : "",
-    satir({ a: "Duvar kâğıdını değiştir", d: CEP_DUVAR[c.duvar][0], r: "", f: () => sor({ b: "Duvar kâğıdı", m: "Ana ekranında ne olsun?", s: Object.entries(CEP_DUVAR).map(([k, x]) => ({ a: x[0], direkt: true, f: () => { c.duvar = k; kaydet(); sayfaYenile(); } })) }) }),
-    satir({ a: "Bildirimleri sessize al", d: "Rozetler ve bildirimler görünmez", r: c.sessiz ? "Sessiz" : "Açık", ok: false, f: () => { c.sessiz = !c.sessiz; kaydet(); ciz(); sayfaYenile(); } }),
-    satir({ a: "Dijital detoks yap", d: "Telefonu bir hafta çekmeceye koy", kapali: S.bu.detoks ? "Bu yıl yaptın" : null, f: () => yap(() => { S.bu.detoks = 1; S.bu.ekran = 0; st("mutluluk", 4); st("saglik", 1); if (S.ruh) S.ruh.stres = kis(S.ruh.stres - 8); return "Telefonu bir hafta çekmecede tuttun. İlk gün elin boşluğa gitti; son gün pencereden kuşları tanıyordun."; }) }),
-  ].join(""));
-  h += bolum("Yeni telefon", CEP_MODEL.filter((x) => x.n && x.id !== c.model).map((x) => satir({ a: x.ad, d: x.d, ik: false, r: tl(fx(x.n)), kapali: S.para < fx(x.n) ? "Paran yetmiyor" : null, f: () => yap(() => { para(-fx(x.n)); c.model = x.id; c.kirik = 0; st("mutluluk", x.kam > 1.2 ? 5 : 3); return `${x.ad} aldın. Koruyucu filmi hava kabarcığı bırakmadan yapıştırmayı başardın.`; }) })).join(""));
-  return { b: "Ayarlar", h };
-}
-
 /* ================= Bağlantılar, yıl akışı, olaylar ================= */
 telRozet = function () {
   const b = $("telBtn");
@@ -454,10 +289,11 @@ telRozet = function () {
 const _etkinlikCep = etkinlikSayfasi;
 etkinlikSayfasi = function () {
   const r = _etkinlikCep();
-  if (telefonVar()) r.h += bolum("Çevren", satir({ a: "Telefonun", d: `Laklak, Karecik, Meydan${S.yas >= 18 ? `, ${UYG_AD}` : ""}`, f: () => sayfaAc(telefonAna) }));
+  if (telefonVar()) r.h += bolum("Çevren", satir({ a: "Telefonun", d: `Laklak, Karecik, Meydan${S.yas >= 18 ? `, ${UYG_AD}` : ""}`, f: () => cepAc() }));
   return r;
 };
 YIL_KANCA.push(() => {
+  if (S.borsa && S.yas >= 17) { const c = cepHazir(); c.hb = c.hb || {}; for (const h of HISSELER) { const L = c.hb[h.id] = c.hb[h.id] || []; L.push(Math.round(hisseFiyat(h.id) * 100) / 100); if (L.length > 24) L.shift(); } }
   if (!telefonVar()) return;
   const c = cepHazir(), saat = cepSaat();
   grupYili();

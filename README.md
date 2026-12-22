@@ -76,7 +76,8 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
   muayene, kaza, hırsızlık ve arıza.
 - **Ömür kartı:** ölümde ya da ömür raporunda hayatın paylaşılabilir bir görseli.
 - **Telefonun:** 12 yaşında açılan ana ekran. Laklak'ta yakınlarına sen yazarsın, gruplara cevap verir, durum paylaşırsın; Kalp Kalbe'de eşleşmelerinle
-  konuşursun; Karecik ve Meydan'da tanıdıklarının gönderilerini beğenir, yorumlar, kendin paylaşırsın. Bütün uygulama adları kurgusaldır.
+  konuşursun; Karecik ve Meydan'da tanıdıklarının gönderilerini beğenir, yorumlar, kendin paylaşırsın. Telefon gerçek bir cihaz gibi görünür: kilit ekranı,
+  bildirimler, pil, kaydırarak eşleşme, sesli arama. Mesajları ve gönderileri elle de yazabilirsin. Bütün uygulama adları kurgusaldır.
 - **Telefona kur:** ana ekrana eklenebilir, bir kez açıldıktan sonra internetsiz çalışır.
 - **Ölüm ve miras:** mezar taşı ekranı; çocuğun varsa mirasla onun hayatına devam edersin. Mezarlık ve rozetler
   bütün hayatlar boyunca saklanır.
@@ -124,7 +125,8 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `ev.js` — ev eşyaları, dekorasyon, tadilat, araç bakımı
 - `kart.js` — paylaşılabilir ömür kartı
 - `gonul.js` — arkadaşlıktan aşka geçiş, açılma, arkadaştan öte ilişki
-- `cep.js` — telefon ekranı: Laklak (sohbet, gruplar, durum, arama), Kalp Kalbe sohbeti, Karecik (fotoğraf akışı), Meydan (kısa yazılar), galeri, oyunlar, ayarlar
+- `cep.js` — telefon uygulamalarının oyun mantığı: Laklak, Kalp Kalbe sohbeti, Karecik, Meydan, telefon olayları
+- `cepos.js`, `cep.css` — telefonun görünümü: kilit ekranı, ana ekran, bildirim merkezi, uygulama arayüzleri, kaydırma ve arama ekranı
 - `duzen.js` — menüleri sekmelere ve başlıklara ayırır (sayfaları saran son dosya)
 - `pwa.js`, `sw.js`, `manifest.json`, `ikon/` — telefona kurulum ve çevrimdışı çalışma
 - `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır

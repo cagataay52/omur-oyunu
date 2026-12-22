@@ -35,6 +35,21 @@ function uygAday() {
 let uygKart = null;
 const uygHak = () => (askD().uyg && askD().uyg.premium ? 60 : 20);
 
+function uygProfilSatir() {
+  const A = askD(), u = A.uyg;
+  return [
+    satir({ a: "Profesyonel fotoğraf çektir", d: tl(fx(2500)), kapali: S.bu["ak-foto"] ? "Bu yıl çektirdin" : S.para < fx(2500) ? "Paran yetmiyor" : null, f: () => yap(() => { S.bu["ak-foto"] = 1; para(-fx(2500)); u.prof = kis(u.prof + rnd(8, 15)); return "Fotoğrafçı seni gün batımında, hafif yandan çekti. Profilin bambaşka oldu."; }) }),
+    satir({ a: "Biyografini yeniden yaz", kapali: S.bu["ak-bio"] ? "Bu yıl yazdın" : null, f: () => sor({ b: "Biyografi", m: "Profiline ne yazacaksın?", s: [
+      { a: "Esprili bir şey", f: () => { S.bu["ak-bio"] = 1; const d = rnd(-3, 12); u.prof = kis(u.prof + d); return d > 3 ? "Esprin tuttu; mesaj kutun doldu." : "Esprini kimse anlamadı. Belki de sorun espride değildir."; } },
+      { a: "Romantik bir şey", f: () => { S.bu["ak-bio"] = 1; u.prof = kis(u.prof + rnd(0, 8)); return "\"Gün batımlarını paylaşacak birini arıyorum\" yazdın. Klasik ama işe yarıyor."; } },
+      { a: "Dürüst ve kısa", f: () => { S.bu["ak-bio"] = 1; u.prof = kis(u.prof + rnd(2, 6)); return "Kendini üç cümleyle anlattın. Kimse yalan söylediğini düşünmedi."; } },
+    ] }) }),
+    u.premium
+      ? satir({ a: "Premium üyeliği iptal et", f: () => yap(() => { u.premium = false; return "Premium üyeliğini iptal ettin."; }) })
+      : satir({ a: "Premium'a geç", d: `Ayda ${tl(fx(350))} · üç kat kaydırma, daha görünür profil`, f: () => yap(() => { u.premium = true; return `${UYG_AD} Premium'a geçtin. Profilin artık daha çok kişiye gösteriliyor.`; }) }),
+    satir({ a: "Uygulamayı sil", cls: "tehlike", f: () => yap(() => { A.uyg = null; uygKart = null; return `${UYG_AD}'yi telefonundan sildin. İçin biraz rahatladı.`; }) }),
+  ].join("");
+}
 function uygSayfasi() {
   const A = askD(), u = A.uyg;
   if (S.yas < 18) return { b: UYG_AD, h: `<p class="not">${UYG_AD} 18 yaşından büyükler içindir.</p>` };
@@ -50,18 +65,7 @@ function uygSayfasi() {
       <button class="btn ana" data-a="${act(() => uygKaydir(true))}" ${kalan <= 0 ? 'aria-disabled="true"' : ""}>Beğen</button>
     </div><p class="not">${kalan > 0 ? `Bu yıl ${kalan} kaydırma hakkın kaldı.` : "Bu yılki kaydırma hakkın bitti."} Profil gücün ${Math.round(u.prof)}.</p>`;
   if (u.es.length) h += bolum(`Eşleşmeler (${u.es.length})`, u.es.map((c) => satir({ sol: `<span class="mini">${avatar(c.gor, c.yas, c.cins)}</span>`, a: `${c.ad}, ${c.yas}`, d: c.bul ? `${c.bul} kez buluştunuz` : c.yak ? "Mesajlaşıyorsunuz" : "Yeni eşleşme · ilk mesajı at", ek: bar(c.yak, "yak"), f: () => sayfaAc(() => eslesmeSayfasi(c)) })).join(""));
-  h += bolum("Profilin", [
-    satir({ a: "Profesyonel fotoğraf çektir", d: tl(fx(2500)), kapali: S.bu["ak-foto"] ? "Bu yıl çektirdin" : S.para < fx(2500) ? "Paran yetmiyor" : null, f: () => yap(() => { S.bu["ak-foto"] = 1; para(-fx(2500)); u.prof = kis(u.prof + rnd(8, 15)); return "Fotoğrafçı seni gün batımında, hafif yandan çekti. Profilin bambaşka oldu."; }) }),
-    satir({ a: "Biyografini yeniden yaz", kapali: S.bu["ak-bio"] ? "Bu yıl yazdın" : null, f: () => sor({ b: "Biyografi", m: "Profiline ne yazacaksın?", s: [
-      { a: "Esprili bir şey", f: () => { S.bu["ak-bio"] = 1; const d = rnd(-3, 12); u.prof = kis(u.prof + d); return d > 3 ? "Esprin tuttu; mesaj kutun doldu." : "Esprini kimse anlamadı. Belki de sorun espride değildir."; } },
-      { a: "Romantik bir şey", f: () => { S.bu["ak-bio"] = 1; u.prof = kis(u.prof + rnd(0, 8)); return "\"Gün batımlarını paylaşacak birini arıyorum\" yazdın. Klasik ama işe yarıyor."; } },
-      { a: "Dürüst ve kısa", f: () => { S.bu["ak-bio"] = 1; u.prof = kis(u.prof + rnd(2, 6)); return "Kendini üç cümleyle anlattın. Kimse yalan söylediğini düşünmedi."; } },
-    ] }) }),
-    u.premium
-      ? satir({ a: "Premium üyeliği iptal et", f: () => yap(() => { u.premium = false; return "Premium üyeliğini iptal ettin."; }) })
-      : satir({ a: "Premium'a geç", d: `Ayda ${tl(fx(350))} · üç kat kaydırma, daha görünür profil`, f: () => yap(() => { u.premium = true; return `${UYG_AD} Premium'a geçtin. Profilin artık daha çok kişiye gösteriliyor.`; }) }),
-    satir({ a: "Uygulamayı sil", cls: "tehlike", f: () => yap(() => { A.uyg = null; uygKart = null; return `${UYG_AD}'yi telefonundan sildin. İçin biraz rahatladı.`; }) }),
-  ].join(""));
+  h += bolum("Profilin", uygProfilSatir());
   return { b: UYG_AD, h };
 }
 
@@ -89,7 +93,7 @@ function eslesmeSayfasi(c) {
   const k = "ak-e" + c.uid;
   let h = `<div class="ka-kart kucuk"><span class="ka-av">${avatar(c.gor, c.yas, c.cins, { mutluluk: 70 })}</span><div class="ka-bilgi"><b>${esc(c.ad)}, ${c.yas}</b><span>${esc(c.meslek)}</span><p>"${esc(c.bio)}"</p><span class="etiket">Aranızdaki çekim</span>${bar(c.yak, "yak")}</div></div>`;
   const L = [
-    satir({ a: "Mesajlaş", d: c.soh && c.soh.length ? c.soh[c.soh.length - 1].m : "Bir merhaba de", kapali: kkHak(c) <= 0 ? "Bu yıl yeterince yazıştınız" : null, f: () => sayfaAc(() => kkSohbet(c)) }),
+    satir({ a: "Mesajlaş", d: c.soh && c.soh.length ? c.soh[c.soh.length - 1].m : "Bir merhaba de", kapali: kkHak(c) <= 0 ? "Bu yıl yeterince yazıştınız" : null, f: () => { if (telModu()) sayfaAc(() => kkSohbet(c)); else if (telefonVar()) { cepAc("kalp"); sayfaAc(() => kkSohbet(c)); } else tost("Telefonun yanında değil", "sade"); } }),
     satir({ a: "Buluşmaya çık", d: "Mekânı seç", kapali: c.yak < 20 ? "Önce biraz yazışın" : S.bu[k + "b"] ? "Bu yıl buluştunuz" : null, f: () => buluşmaSor(c) }),
     satir({ a: "Eşleşmeyi kaldır", cls: "tehlike", f: () => yap(() => { u.es = u.es.filter((x) => x !== c); sayfaGeri(); return `${c.ad} ile eşleşmeni kaldırdın.`; }) }),
   ];
@@ -307,7 +311,7 @@ etkinlikSayfasi = function () {
   const r = _etkinlikAsk();
   if (S.yas >= 18 && !S.hapis) {
     const u = askD().uyg;
-    const row = satir({ a: UYG_AD, d: u ? `${u.es.length} eşleşme${u.premium ? " · Premium" : ""}` : "Tanışma uygulaması", f: () => sayfaAc(uygSayfasi) });
+    const row = satir({ a: UYG_AD, d: u ? `${u.es.length} eşleşme${u.premium ? " · Premium" : ""}` : "Tanışma uygulaması", f: () => (telefonVar() ? cepAc("kalp") : sayfaAc(uygSayfasi)) });
     const i = r.h.indexOf("Sevgili ara");
     if (i >= 0) { const j = r.h.indexOf("</button>", i) + 9; r.h = r.h.slice(0, j) + row + r.h.slice(j); }
     else r.h += bolum("Aşk", row);

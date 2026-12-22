@@ -108,7 +108,7 @@ iliskiSayfasi = function () {
   const gizli = canli("arkadas").filter((p) => p.gonul && (p.gonul.his || p.gonul.fwb));
   let h = r.h;
   if (gizli.length) h += bolum("Kalbinden geçenler", gizli.map(kart).join(""));
-  if (S.yas >= 15 && !canli("es").length && !canli("sevgili").length) h += bolum("Yeni biriyle tanış", satir({ a: "Sevgili ara", d: "Çevrendeki insanlar", f: () => sayfaAc(sevgiliSayfasi) }) + (S.yas >= 18 && typeof uygSayfasi === "function" ? satir({ a: UYG_AD, d: "Tanışma uygulaması", f: () => sayfaAc(uygSayfasi) }) : ""));
+  if (S.yas >= 15 && !canli("es").length && !canli("sevgili").length) h += bolum("Yeni biriyle tanış", satir({ a: "Sevgili ara", d: "Çevrendeki insanlar", f: () => sayfaAc(sevgiliSayfasi) }) + (S.yas >= 18 && typeof uygSayfasi === "function" ? satir({ a: UYG_AD, d: "Tanışma uygulaması", f: () => (telefonVar() ? cepAc("kalp") : sayfaAc(uygSayfasi)) }) : ""));
   r.h = yenidenDiz("iliski", h, [["aile", "Aile"], ["ask", "Aşk"], ["ark", "Arkadaşlar"], ["diger", "Diğer"]],
     (b, s) => b === "Ailen" || b === "Çocukların" ? ["aile", s.soluk ? "Kaybettiklerin" : b] : ["Aşk", "Kalbinden geçenler", "Yeni biriyle tanış", "Eskiler"].includes(b) ? ["ask", b === "Aşk" ? "Hayatındaki kişi" : b] : b.startsWith("Arkadaş") ? ["ark", s.soluk ? "Kaybettiğin dostlar" : b] : ["diger"],
     ["Çocukların", "Ailen", "Kaybettiklerin", "Hayatındaki kişi", "Kalbinden geçenler", "Yeni biriyle tanış", "Eskiler", "Arkadaş grubun", "Arkadaşların", "Kaybettiğin dostlar"]).html;
