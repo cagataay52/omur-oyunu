@@ -195,7 +195,7 @@ GIDER_KANCA.push(() => {
   if (e.bakici && !e.huzur) g += 25000 * 12;
   if (e.huzur) {
     const yasam = GIDER.yasam * 12 * (canli("es").length ? 1.6 : 1);
-    const kira = !evSahibi() && !S.evde ? GIDER.kira * sehirBul(S.sehir).k * 12 : 0;
+    const kira = !evSahibi() && !S.evde ? kiraTutar() * 12 : 0;
     const ucret = e.huzur === 2 ? 50000 * 12 : e.maas * 12 * 0.4;
     g += ucret - yasam * 0.75 - kira;
   } else if (e.koy) g -= GIDER.yasam * 12 * 0.2;

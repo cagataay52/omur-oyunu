@@ -11,12 +11,19 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
 - **Dört gösterge ve para:** sağlık, mutluluk, zekâ, görünüş. Fiyatlar 2026 Türk lirasıyla sabittir; enflasyon yoktur.
 - **Eğitim:** ilkokul (6), ortaokul (10), LGS ile lise tercihi (fen, Anadolu, imam hatip, meslek), YKS ile
   üniversite ve bölüm tercihi ya da mezuna kalma, ön lisans, yüksek lisans, doktora, açık lise.
-- **Askerlik:** erkek karakterlere 20 yaşından sonra çağrı gelir: askere git, bedelli öde ya da ertele.
+- **Askerlik:** erkek karakterlere 20 yaşından sonra çağrı gelir: askere git, bedelli öde ya da ertele. Askere gidersen
+  şafak sayarsın: acemi ve usta birliği, koğuş arkadaşları, komutan, nöbet, çarşı izni, takdir belgesi. Asker arkadaşların
+  tezkereden sonra da arar. Astsubaylık ve subaylık kadın erkek herkese açık bir meslektir.
 - **Kariyer:** 30'dan fazla meslek; diploma, KPSS, ehliyet, askerlik ve sabıka koşulları; terfi, zam, kovulma,
   emeklilik. Öğrenciler yarı zamanlı çalışabilir.
 - **İlişkiler:** anne, baba, kardeşler, arkadaşlar, sevgili, eş, çocuklar, evcil hayvanlar; düğün (takılar
   dahil), çocuk sahibi olma, evlat edinme, boşanma.
 - **Varlıklar:** şehre göre ev fiyatları, araba, gram altın, kendi işini kurma; kira, yaşam gideri, borç, icra.
+- **Pazarlık ve ilanlar:** araba ve ev satıcılarıyla yazışıp fiyat kırarsın; bazı arabalarda ekspertizde çıkan gizli kusur
+  vardır. Kendi arabanı ilana koyar, alıcıların tekliflerini görürsün. Her yıl satılık ve kiralık ev ilanları yenilenir;
+  ikinci evine kiracı seçer, kira ödemeyenle uğraşırsın. Taşıt kredisi ödenmezse banka arabayı geri alır.
+- **Boşanma davası:** avukat, üç duruşma, anlaşma teklifi; evlilikte edinilen malların paylaşımı, nafaka, velayet ve
+  hafta sonu görüşmeleri. İstersen evliyken mal ayrılığı sözleşmesi yaparsın.
 - **Banka:** %4 faizli vadeli mevduat, inişli çıkışlı borsa fonu, %9 faizli konut kredisi (%20 peşinat, 10 yıl)
   ve %18 faizli ihtiyaç kredisi; erken kapama. Nakit açığın önce bankadaki paradan kapanır.
 - **Yetenek ve hobiler:** her karakterin gizli bir doğal yeteneği olabilir (müzik, resim, yazı, yemek, satranç,
@@ -130,6 +137,9 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `cizim.js` — kodla çizilen görseller: evler, kat planları, arabalar, kartpostallar, vitrin ürünleri, hayvanlar, şehir haritası
 - `mekan.js`, `mekan.css` — menülerin gerçek hayattaki görünümü: emlak ve araba ilan siteleri, karne, bordro, reçete, pasaport, tapu, oy pusulası, bankamatik
 - `piyasa.js` — borsa ekranı: endeks, portföy, mum grafiği, alış ve satış emirleri
+- `pazar.js` — pazarlık, gizli kusur, araba satışı, taşıt kredisi, ev ilanları ve kiracılar
+- `asker.js` — birlik sayfası, askerlik olayları, astsubaylık ve subaylık
+- `dava.js` — boşanma davası, mal paylaşımı, nafaka, velayet
 - `duzen.js` — menüleri sekmelere ve başlıklara ayırır (sayfaları saran son dosya)
 - `pwa.js`, `sw.js`, `manifest.json`, `ikon/` — telefona kurulum ve çevrimdışı çalışma
 - `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır

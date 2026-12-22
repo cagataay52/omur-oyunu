@@ -127,17 +127,7 @@ function konutKredisiListesi() {
     const f = fx(k.fiyat * sh.e), pes = Math.round(f * 0.2), tutar = f - pes;
     const taksit = taksitHesap("konut", tutar, 10);
     const neden = S.para < pes ? `Peşinat için ${tl(pes - S.para)} eksiğin var` : krediUygun(taksit);
-    return satir({ a: k.ad, d: `Peşinat ${tl(pes)} · yıllık taksit ${tl(taksit)}`, r: tl(f), kapali: neden, f: () => yap(() => {
-      const n = S.para < pes ? "Peşinat için paran yetmiyor." : krediUygun(taksit);
-      if (n) return n;
-      para(-pes);
-      krediAc("konut", `${k.ad} konut kredisi`, tutar, 10);
-      S.varlik.push({ tip: "ev", tur: k.id, ad: k.ad, deger: f / S.fiyat, sehir: S.sehir, yil: S.dogum + S.yas });
-      const ilk = S.varlik.filter((v) => v.tip === "ev").length === 1;
-      if (ilk) S.evde = false;
-      st("mutluluk", 9);
-      return { m: `Konut kredisiyle ${ek(S.sehir, "de")} bir ${k.ad.toLocaleLowerCase("tr")} aldın. On yıl boyunca bankaya çalışacaksın ama artık ev sahibisin!`, t: "iyi" };
-    }) });
+    return satir({ a: k.ad, d: `Peşinat ${tl(pes)} · yıllık taksit ${tl(taksit)}`, r: tl(f), kapali: neden, f: () => yap(() => evAl(k, f, { kredi: true })) });
   }).join(""));
 }
 

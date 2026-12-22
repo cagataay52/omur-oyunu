@@ -119,7 +119,7 @@ const MESAJ_SABLON = [
 
   /* ---------- bildirimler (cevapsız) ---------- */
   { id: "maas", kim: ["banka"], w: 3, bilgi: true, k: () => S.is && S.is.maas > 0 && !S.hapis, m: () => `Hesabınıza ${tl(Math.round(S.is.maas * S.fiyat))} maaş ödemesi yapılmıştır.` },
-  { id: "kira", kim: ["banka"], w: 2, bilgi: true, k: () => !S.evde && !evSahibi() && S.yas >= 18 && !S.gurbet, m: () => `Kira ödemeniz ${tl(Math.round(GIDER.kira * sehirBul(S.sehir).k * S.fiyat))} olarak hesabınızdan çekilmiştir.` },
+  { id: "kira", kim: ["banka"], w: 2, bilgi: true, k: () => !S.evde && !evSahibi() && S.yas >= 18 && !S.gurbet, m: () => `Kira ödemeniz ${tl(Math.round(kiraTutar() * S.fiyat))} olarak hesabınızdan çekilmiştir.` },
   { id: "kart", kim: ["banka"], w: 3, bilgi: true, k: () => S.para < 0, m: () => `Kredi kartı son ödeme tarihiniz yaklaşıyor. Dönem borcunuz ${tl(-S.para)}.` },
   { id: "dolandirici", kim: ["bilinmeyen"], w: 0.35, k: () => S.yas >= 18 && S.para > fx(5000), m: () => sec(["Tebrikler! Çekilişte 50.000 TL kazandınız. Hediyenizi almak için bağlantıya tıklayın: bit.ly/hd-kz", "Kargonuz adres eksikliği nedeniyle teslim edilemedi. Bilgilerinizi güncelleyin: kargo-takip.top", "Hesabınızda şüpheli işlem tespit edildi. Hemen doğrulayın: guvenli-giris.xyz"]), s: [
     { a: "Bağlantıya tıkla", f: () => { const n = Math.min(Math.max(S.para, 0), fx(rnd(5, 30) * 1000)); para(-n); kayit(`Telefonuna gelen sahte bir bağlantıya tıkladın; hesabından ${tl(n)} çekildi.`, "kotu"); st("mutluluk", -6); return null; } },

@@ -42,7 +42,8 @@ const EV_TABAN = { "1+1": 10, "2+1": 15, "3+1": 20, mustakil: 28, villa: 40 };
 function evinV() {
   if (S.evde) return null;
   const L = S.varlik.filter((v) => v.tip === "ev");
-  return L.find((v) => v.sehir === S.sehir) || L[0] || null;
+  const bos = (v) => !(v.kir && v.kir.ad); // kiracılı eve oturulmaz
+  return L.find((v) => v.sehir === S.sehir && bos(v)) || L.find(bos) || L[0] || null;
 }
 function evAnahtar() {
   if (S.hapis) return "hapis";
@@ -60,7 +61,7 @@ const evTur = () => (S.evde ? "aile" : evinV() ? "sahip" : S.okul && S.okul.tur 
 const esyaGor = (x) => evTur() === "sahip" || evTur() === "kira" || x.oda;
 function evKonfor() {
   const E = evimHazir(), t = evTur(), v = evinV();
-  let k = t === "aile" ? 22 : t === "yurt" ? 12 : v ? EV_TABAN[v.tur] || 15 : 12;
+  let k = t === "aile" ? 22 : t === "yurt" ? 12 : v ? EV_TABAN[v.tur] || 15 : S.kiraEv ? (EV_TABAN[S.kiraEv.tur] || 15) - 1 + (S.kiraEv.esyali ? 10 : 0) : 12;
   for (const x of ESYA) { const e = E.esya[x.id]; if (e && esyaGor(x)) k += x.p[e.q] * (0.4 + 0.6 * e.d / 100); }
   if (v && v.tad) for (const id of v.tad) { const t2 = TADILAT.find((y) => y.id === id); if (t2) k += t2.p; }
   if (E.tema && t !== "aile" && t !== "yurt") k += 4;

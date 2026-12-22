@@ -55,35 +55,7 @@ const yrAdS = () => `${S.ad} ${S.soyad}`;
 const EMLAKCI = ["Anahtar Emlak", "Çatı Gayrimenkul", "Sıcak Yuva Emlak", "Köşebaşı Emlak", "Deniz Feneri Gayrimenkul"];
 const MAHALLE_AD = ["Çınarlı Mah.", "Bahçeler Mah.", "Yıldıztepe Mah.", "Gültepe Mah.", "Pınarbaşı Mah.", "Yeni Mah.", "Kestanelik Mah."];
 const EV_OLCU = { "1+1": [52, 68], "2+1": [84, 105], "3+1": [118, 148], mustakil: [160, 210], villa: [290, 420] };
-function evIlan(k) {
-  const r = tohum(`${k.id}${S.sehir}${yrYil()}`), m = r.ara(...EV_OLCU[k.id]), tek = k.id === "mustakil" || k.id === "villa";
-  return { r, m, net: Math.round(m * 0.86), kat: tek ? "2 katlı" : `${r.ara(1, 6)}. kat`, yas: k.id === "3+1" ? r.ara(0, 3) : r.ara(4, 24), isit: tek ? "Yerden ısıtma" : r.sec(["Kombi", "Kombi", "Merkezi"]), aidat: tek ? 0 : r.ara(6, 28) * 100, mah: r.sec(MAHALLE_AD), kim: r.sec(EMLAKCI), no: yrNo(`${k.id}${S.sehir}${yrYil()}no`, 9), oda: k.id === "mustakil" ? "4+1" : k.id === "villa" ? "6+2" : k.id, foto: evCiz(k.id, tohum(`${k.id}${S.sehir}${yrYil()}f`)), gun: r.ara(1, 28) };
-}
-const evBaslik = (k, i) => ({ "1+1": `Yatırımlık ${i.oda}, ulaşımı kolay`, "2+1": `Aile için ferah ${i.oda}`, "3+1": `Site içinde ${i.oda}, asansörlü`, mustakil: "Meyve ağaçlı bahçede müstakil", villa: "Havuzlu, deniz manzaralı villa" }[k.id]);
-GIYSI["Ev satın al"] = (K) => {
-  const P = yrBol(K, /ilanları/), KR = yrBol(K, /krediyle|kredisiyle/i);
-  if (!P) return null;
-  const h = P.L.map((o) => {
-    const k = KONUTLAR.find((x) => x.ad === o.a); if (!k) return "";
-    const i = evIlan(k), kr = KR && KR.L.find((x) => x.a === o.a), ol = !o.kapali ? "" : kr && !kr.kapali ? "Krediyle alabilirsin" : o.n;
-    return yrGit(() => evDetay(k), "yr-ilan", `<span class="yr-gor">${i.foto}<em>${NF.format(i.gun)} gün önce</em></span><span class="yr-ic"><strong>${esc(o.r)}</strong><b>${esc(evBaslik(k, i))}</b><small>${esc(o.a)}</small><span class="yr-olcu"><i>${i.oda}</i><i>${i.m} m²</i><i>${i.kat}</i><i>${i.yas ? i.yas + " yaşında" : "Sıfır bina"}</i></span><small class="yr-yer">${yrIk("konum")}${esc(S.sehir)}, ${i.mah}</small>${ol ? `<small class="${kr && !kr.kapali ? "yr-olur" : "neden"}">${esc(ol)}</small>` : ""}</span>`);
-  }).join("");
-  if (KR) { KR.h3.remove(); KR.liste.remove(); }
-  P.h3.textContent = `${S.sehir} için ${P.L.length} ilan`;
-  yrDegis(P.liste, `<div class="yr-ilanlar">${h}</div>`);
-  return { cls: "yr-emlak", tabela: ["Yuvacık", "Satılık konut ilanları", "ev"] };
-};
-function evDetay(k) {
-  const n0 = S.varlik.length, t = document.createElement("template"); t.innerHTML = evSayfasi().h;
-  const P = yrBol(t.content, /ilanları/), KR = yrBol(t.content, /krediyle|kredisiyle/i), o = P.L.find((x) => x.a === k.ad), kr = KR && KR.L.find((x) => x.a === k.ad), i = evIlan(k);
-  const bizim = S.varlik.some((v) => v.tip === "ev" && v.tur === k.id && v.yil === yrYil() && v.sehir === S.sehir);
-  const d = (x, ad, cls, alt) => x ? yrDug(x, cls, `<span class="st-m"><b>${ad}</b><small>${esc(x.kapali ? x.n : alt)}</small></span>`) : "";
-  return { b: k.ad, cls: "yr yr-emlak yr-detay", tabela: ["Yuvacık", `İlan no ${i.no}`, "ev"], h: `<div class="yr-galeri"><div>${i.foto}</div><div>${planCiz(k.id)}</div></div><p class="yr-kaydir">Fotoğraf ve kat planı için kaydır</p>
-    <div class="yr-fiyat"><strong>${esc(o.r)}</strong><b>${esc(evBaslik(k, i))}</b><small>${esc(S.sehir)}, ${i.mah}</small></div>${bizim ? '<p class="yr-satildi">Bu yıl bu evlerden birini aldın. Hayırlı olsun!</p>' : ""}
-    ${yrKunye([["Tür", k.ad], ["Oda sayısı", i.oda], ["Brüt / net", `${i.m} / ${i.net} m²`], ["Kat", i.kat], ["Bina yaşı", i.yas || "Sıfır"], ["Isıtma", i.isit], ["Aidat", i.aidat ? tl(i.aidat) : "Yok"], ["Tapu", "Kat mülkiyetli"]])}
-    <div class="yr-satici"><span>${esc(i.kim.split(" ").map((x) => x[0]).join(""))}</span><div><b>${esc(i.kim)}</b><small>Yetkili emlak ofisi · ilanlar kurgudur</small></div></div>
-    <div class="yr-karar">${d(o, "Peşin satın al", "yr-ana", `Tek ödeme ${o.r}`)}${d(kr, "Konut kredisiyle al", "yr-iki", kr ? kr.d : "")}</div>` };
-}
+/* ilan listesi ve ev sayfası: pazar.js */
 
 /* ================= Araba ilanları ================= */
 /* tür: [model, motor, yakıt, vites] seçenekleri. Marka ve modeller uydurmadır. */
@@ -110,7 +82,8 @@ function aracIlanlari() {
     const oran = !j ? 1 : sifir ? 1 + r.ara(0, 4) / 100 : eski ? 1 + (orta[0] - yas) * 0.04 + (orta[1] - km) / orta[1] * 0.2 - boya * 0.015 - degisen * 0.035 + r.ara(-3, 3) / 100 : Math.pow(0.9, yas) - km / 2500 - boya * 0.015 - degisen * 0.04;
     const galeri = sifir || r() < 0.4, renk = id === "spor" ? r.sec([ARABA_RENK[0], ARABA_RENK[4], ARABA_RENK[6], ARABA_RENK[2]]) : r.sec(ARABA_RENK), ay = r.ara(1, 28);
     const kosul = sifir ? r.sec(["Sıfır kilometre, hemen teslim", "Bayiden sıfır, stokta"]) : !boya && !degisen ? r.sec(["Hatasız, boyasız", "Değişensiz, boyasız, tertemiz"]) : !degisen ? `${boya} parça boyalı, değişen yok` : r.sec(["Masrafsız, bakımlı", "Uygun fiyata, muayenesi yeni", "Aile aracı, bakımları tam"]);
-    L.push({ a, no: yrNo(`${id}${j}${S.sehir}${yrYil()}no`, 10).replace(/^0/, "1"), model, motor, yakit, vites, yil: yrYil() - yas, yas, km: km * 1000, sifir, renk, fiyat: fx(Math.max(a.fiyat * 0.45, a.fiyat * oran)), boyali: new Set(parca.slice(0, boya)), degisen: new Set(parca.slice(boya, boya + degisen)), galeri, kim: galeri ? r.sec(OTO_GALERI) : r.sec(OTO_KISI), uye: yrYil() - r.ara(1, 12), mah: r.sec(MAHALLE_AD), gun: ay, zemin: sifir || galeri ? r.sec([1, 1, 3]) : r.sec([2, 2, 3, 4]), ters: r() < 0.5, takas: r() < 0.4, baslik: `${model}, ${kosul.toLocaleLowerCase("tr")}`, ad: id === "eski" ? `${yas} yıllık sedan` : a.ad });
+    const no = yrNo(`${id}${j}${S.sehir}${yrYil()}no`, 10).replace(/^0/, "1");
+    L.push({ a, no, kusur: sifir ? null : pzKusur(no, galeri), model, motor, yakit, vites, yil: yrYil() - yas, yas, km: km * 1000, sifir, renk, fiyat: fx(Math.max(a.fiyat * 0.45, a.fiyat * oran)), boyali: new Set(parca.slice(0, boya)), degisen: new Set(parca.slice(boya, boya + degisen)), galeri, kim: galeri ? r.sec(OTO_GALERI) : r.sec(OTO_KISI), uye: yrYil() - r.ara(1, 12), mah: r.sec(MAHALLE_AD), gun: ay, zemin: sifir || galeri ? r.sec([1, 1, 3]) : r.sec([2, 2, 3, 4]), ters: r() < 0.5, takas: r() < 0.4, baslik: `${model}, ${kosul.toLocaleLowerCase("tr")}`, ad: id === "eski" ? `${yas} yıllık sedan` : a.ad });
   }
   const s = tohum(`${S.sehir}${yrYil()}sira`); return L.map((x) => [s(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
 }
@@ -119,7 +92,7 @@ const otoTarih = (i) => { const g = (yrYil() * 7 + i.gun * 13) % 28 + 1; return 
 const otoResim = (i, zemin = i.zemin) => `<span class="oto-r${i.ters ? " ters" : ""}">${arabaFoto(i.a.id, i.renk[1], zemin)}</span>`;
 const otoAlindi = (i) => (S.bu.otoAlinan || []).includes(i.no);
 let otoSuz = "tum", otoSira = "oneri";
-const OTO_SUZ = { tum: ["Tümü", () => true], ikinci: ["İkinci el", (i) => !i.sifir], sifir: ["Sıfır", (i) => i.sifir], ucuz: ["Bütçeme uygun", (i) => i.fiyat <= S.para], elektrik: ["Elektrikli", (i) => i.yakit === "Elektrik"], suv: ["SUV", (i) => ARAC_KASA[i.a.id] === "SUV"], spor: ["Spor", (i) => i.a.id === "spor"], sahip: ["Araç sahibinden", (i) => !i.galeri] };
+const OTO_SUZ = { tum: ["Tümü", () => true], ikinci: ["İkinci el", (i) => !i.sifir], sifir: ["Sıfır", (i) => i.sifir], ucuz: ["Bütçeme uygun", (i) => pzFiyat(i) <= S.para || !tasitHesap(pzFiyat(i)).neden], elektrik: ["Elektrikli", (i) => i.yakit === "Elektrik"], suv: ["SUV", (i) => ARAC_KASA[i.a.id] === "SUV"], spor: ["Spor", (i) => i.a.id === "spor"], sahip: ["Araç sahibinden", (i) => !i.galeri] };
 const OTO_SIRA = { oneri: ["Önerilen sıralama", () => 0], ucuz: ["Önce en ucuz", (a, b) => a.fiyat - b.fiyat], pahali: ["Önce en pahalı", (a, b) => b.fiyat - a.fiyat], km: ["Önce en az kilometre", (a, b) => a.km - b.km], yeni: ["Önce en yeni model", (a, b) => b.yil - a.yil] };
 GIYSI["Araba satın al"] = (K) => {
   const P = yrBol(K, /Galeri/); if (!P) return null;
@@ -128,7 +101,7 @@ GIYSI["Araba satın al"] = (K) => {
   yrDegis(P.liste, `<nav class="oto-yol" aria-label="Kategori">Vasıta <i>›</i> Otomobil <i>›</i> <b>${esc(S.sehir)}</b></nav>
     <div class="oto-suz">${Object.entries(OTO_SUZ).map(([k, [ad, f]]) => `<button class="${k === otoSuz ? "sec" : ""}" aria-pressed="${k === otoSuz}" data-a="${act(() => { otoSuz = k; sayfaYenile(); })}">${ad} <i>${T.filter(f).length}</i></button>`).join("")}</div>
     <div class="oto-ust"><span><b>${L.length}</b> ilan bulundu</span><label><span class="gizli">Sıralama</span><select class="oto-sira">${Object.entries(OTO_SIRA).map(([k, [ad]]) => `<option value="${k}"${k === otoSira ? " selected" : ""}>${ad}</option>`).join("")}</select></label></div>
-    <div class="oto-l">${L.map((i) => yrGit(() => arabaDetay(i.no), `oto-s${otoAlindi(i) ? " alindi" : ""}`, `<span class="oto-f">${otoResim(i)}${otoAlindi(i) ? "<em>Satıldı</em>" : i.sifir ? '<em class="yeni">Sıfır</em>' : ""}</span><span class="oto-m"><b>${esc(i.baslik)}</b><small>${esc(i.ad)}</small><span class="oto-o"><i>${i.yil}</i><i>${kmYaz(i)}</i><i>${i.renk[0]}</i></span><span class="oto-a"><strong>${tl(i.fiyat)}</strong><small>${esc(i.mah)}<br>${otoTarih(i)}</small></span></span>`)).join("") || '<p class="oto-bos">Bu süzgeçte ilan yok. Başka bir süzgeç dene ya da seneye yeniden bak.</p>'}</div>
+    <div class="oto-l">${L.map((i) => yrGit(() => arabaDetay(i.no), `oto-s${otoAlindi(i) ? " alindi" : ""}`, `<span class="oto-f">${otoResim(i)}${otoAlindi(i) ? "<em>Satıldı</em>" : i.sifir ? '<em class="yeni">Sıfır</em>' : ""}</span><span class="oto-m"><b>${esc(i.baslik)}</b><small>${esc(i.ad)}</small><span class="oto-o"><i>${i.yil}</i><i>${kmYaz(i)}</i><i>${i.renk[0]}</i></span><span class="oto-a"><strong>${tl(pzFiyat(i))}</strong><small>${esc(i.mah)}<br>${otoTarih(i)}</small></span></span>`)).join("") || '<p class="oto-bos">Bu süzgeçte ilan yok. Başka bir süzgeç dene ya da seneye yeniden bak.</p>'}</div>
     <p class="not">İlanlar her yıl yenilenir. Arabalar her yıl değer kaybeder; bakım ve sigorta gideri vardır.</p>`);
   return { cls: "yr-oto", tabela: ["Elden Ele", "Vasıta ilanları", "araba"], bagla: (el) => { const s = el.querySelector(".oto-sira"); if (s) s.addEventListener("change", () => { otoSira = s.value; sayfaYenile(); }); } };
 };
@@ -145,20 +118,22 @@ function otoAciklama(i) {
 function arabaDetay(no) {
   const i = aracIlanlari().find((x) => x.no === no);
   if (!i) return arabaSayfasi();
-  const bizim = otoAlindi(i), eksik = i.fiyat - S.para, kapali = bizim ? "Bu araç artık senin" : eksik > 0 ? `${tl(eksik)} eksiğin var` : null;
-  const o = { act: act(() => yap(() => { if (otoAlindi(i)) return "Bu aracı zaten aldın."; const n = S.varlik.length, m = arabaAl(i.a, i.fiyat, { ad: i.ad, renk: i.renk[1], km: i.km }); if (S.varlik.length > n) (S.bu.otoAlinan = S.bu.otoAlinan || []).push(i.no); return m; })), kapali };
-  const tablo = [["İlan no", i.no], ["İlan tarihi", `${otoTarih(i)} ${yrYil()}`], ["Model", i.model], ["Yıl", i.yil], ["Yakıt", i.yakit], ["Vites", i.vites], ["Kilometre", kmYaz(i)], ["Kasa tipi", ARAC_KASA[i.a.id]], [i.yakit === "Elektrik" ? "Motor gücü" : "Motor", i.motor], ["Renk", i.renk[0]], ["Garanti", i.sifir ? "3 yıl" : "Yok"], ["Ağır hasar kaydı", "Yok"], ["Kimden", i.galeri ? "Galeriden" : "Araç sahibinden"], ["Takas", i.takas ? "Olur" : "Olmaz"]];
+  const f = pzFiyat(i), pz = pzOku(i.no) || {}, kr = tasitHesap(f), bizim = otoAlindi(i), eksik = f - S.para, engel = bizim ? "Bu araç artık senin" : pz.kapali ? "Satıcı seninle görüşmüyor" : null, kapali = engel ? engel : eksik > 0 ? `${tl(eksik)} eksiğin var` : null;
+  const o = { act: act(() => yap(() => otoSatinAl(i))), kapali };
+  const tablo = [["İlan no", i.no], ["İlan tarihi", `${otoTarih(i)} ${yrYil()}`], ["Model", i.model], ["Yıl", i.yil], ["Yakıt", i.yakit], ["Vites", i.vites], ["Kilometre", kmYaz(i)], ["Kasa tipi", ARAC_KASA[i.a.id]], [i.yakit === "Elektrik" ? "Motor gücü" : "Motor", i.motor], ["Renk", i.renk[0]], ["Garanti", i.sifir ? "3 yıl" : "Yok"], ["Ağır hasar kaydı", pz.bil && i.kusur === "hasar" ? "Var (ekspertiz)" : "Yok"], ["Kimden", i.galeri ? "Galeriden" : "Araç sahibinden"], ["Takas", i.takas ? "Olur" : "Olmaz"]];
   const say = (S2) => [...S2].map((n) => ARAC_PARCA[n]).join(", ");
   return { b: i.model, cls: "yr yr-oto yr-detay", tabela: ["Elden Ele", `İlan no ${i.no}`, "araba"], h: `<h3 class="oto-bas">${esc(i.baslik)}</h3>
     <div class="yr-galeri oto-g"><div>${otoResim(i)}<em>1/3</em></div><div>${otoResim({ ...i, ters: !i.ters }, i.zemin === 1 ? 3 : i.zemin === 2 ? 4 : 1)}<em>2/3</em></div><div>${kokpitCiz(i.km, i.yakit === "Elektrik", i.vites === "Düz", i.no)}<em>3/3</em></div></div>
     ${bizim ? '<p class="yr-satildi">Bu aracı sen aldın. Hayırlı olsun!</p>' : ""}
-    <div class="oto-p"><strong>${tl(i.fiyat)}</strong><small>${yrIk("konum")}${esc(S.sehir)}, ${esc(i.mah)}</small></div>
+    <div class="oto-p"><strong>${f < i.fiyat ? `<s>${tl(i.fiyat)}</s> ` : ""}${tl(f)}</strong><small>${yrIk("konum")}${esc(S.sehir)}, ${esc(i.mah)}</small></div>
+    ${bizim ? "" : yrGit(() => pzSayfasi(() => { const x = aracIlanlari().find((y) => y.no === i.no); return x && otoKonu(x); }, arabaSayfasi), "pz-git", `${yrIk("sohbet")}<span><b>${esc(i.kim)} ile yazış</b><small>${pz.kapali ? "Konuşma bitti" : pz.tamam ? "Fiyatta anlaştınız" : "Soru sor, pazarlık et"}</small></span>`)}
+    ${pz.bil && i.kusur ? `<p class="pz-son eks">${PZ_KUSUR[i.kusur].ad}. ${PZ_KUSUR[i.kusur].d}</p>` : ""}
     <h3>İlan bilgileri</h3><dl class="oto-t">${tablo.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
     <h3>Açıklama</h3><p class="oto-ac">${esc(otoAciklama(i))}</p>
     <h3>Boya ve değişen</h3><div class="oto-k">${semaCiz(i.boyali, i.degisen)}<ul><li class="or">Orijinal<b>${11 - i.boyali.size - i.degisen.size} parça</b></li><li class="bo">Boyalı<b>${esc(say(i.boyali)) || "Yok"}</b></li><li class="de">Değişen<b>${esc(say(i.degisen)) || "Yok"}</b></li></ul></div>
     <div class="yr-satici"><span>${esc(i.kim.split(" ").map((x) => x[0]).join(""))}</span><div><b>${esc(i.kim)}</b><small>${i.galeri ? "Oto galeri" : "Araç sahibi"}, ${i.uye} yılından beri üye</small></div></div>
     <p class="not">İlanlar, markalar ve satıcılar kurgudur.</p>
-    <div class="yr-karar">${yrDug(o, "yr-ana", `<span class="st-m"><b>${bizim ? "Satın alındı" : "Satın al"}</b><small>${esc(kapali || `${tl(i.fiyat)} öde, noterde devral`)}</small></span>`)}</div>` };
+    <div class="yr-karar">${yrDug(o, "yr-ana", `<span class="st-m"><b>${bizim ? "Satın alındı" : "Satın al"}</b><small>${esc(kapali || `${tl(f)} öde, noterde devral`)}</small></span>`)}${bizim ? "" : yrDug({ act: act(() => yap(() => otoSatinAl(i, 1))), kapali: engel || kr.neden }, "yr-iki", `<span class="st-m"><b>Taşıt kredisiyle al</b><small>${esc(engel || kr.neden || `Peşinat ${tl(kr.pes)}, 4 yıl, yılda ${tl(kr.taksit)}`)}</small></span>`)}</div>` };
 }
 
 /* ================= Varlıklar ================= */
@@ -174,7 +149,7 @@ GIYSI["Varlıklar"] = (K) => {
     for (const o of SH.L) {
       const v = S.varlik.find((x) => !kul.has(x) && x.ad === o.a && o.d.includes(String(x.yil)) && (x.tip !== "ev" || o.d.includes(x.sehir)));
       if (v) kul.add(v);
-      if (v && v.tip === "ev") { const r = tohum(v.ad + v.yil + v.sehir); html.push(yrDug(o, "yr-tapu", `<span class="yr-tapu-b">Tapu senedi</span><span class="yr-tapu-g">${evCiz(v.tur, tohum(v.ad + v.sehir + v.yil + "f"))}</span><span class="yr-tapu-d"><b>${esc(o.a)}</b><small>${esc(v.sehir)} · ${evler[0] === v ? "Oturduğun ev" : "Kirada"}</small><small>Ada ${r.ara(100, 999)}, parsel ${r.ara(1, 60)}</small><small>Malik: ${esc(yrAdS())}</small><strong>${esc(o.r)}</strong></span>${yrMuhur("Tapu Müdürlüğü", String(v.yil), "#a03232")}`)); }
+      if (v && v.tip === "ev") { const r = tohum(v.ad + v.yil + v.sehir); html.push(yrDug(o, "yr-tapu", `<span class="yr-tapu-b">Tapu senedi</span><span class="yr-tapu-g">${evCiz(v.tur, tohum(v.ad + v.sehir + v.yil + "f"))}</span><span class="yr-tapu-d"><b>${esc(o.a)}</b><small>${esc(v.sehir)} · ${evinV() === v ? "Oturduğun ev" : v.kir === "bos" ? "Boş" : "Kirada"}</small><small>Ada ${r.ara(100, 999)}, parsel ${r.ara(1, 60)}</small><small>Malik: ${esc(yrAdS())}</small><strong>${esc(o.r)}</strong></span>${yrMuhur("Tapu Müdürlüğü", String(v.yil), "#a03232")}`)); }
       else if (v && v.tip === "luks") html.push(yrDug(o, "yr-parca", `<span class="yr-kutu">${urunCiz(v.tur)}</span>${yrAd(o)}<span class="st-r">${esc(o.r)}</span>`));
       else if (v && v.tip === "araba") html.push(yrDug(o, "yr-parca", `<span class="yr-kutu yr-genis">${arabaCiz(v.tur, v.renk || "#7f8994", 0)}</span>${yrAd(o)}<span class="st-r">${esc(o.r)}</span>`));
       else kalan.push(o.el.outerHTML);

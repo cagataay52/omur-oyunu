@@ -65,6 +65,7 @@ function avatar(g, yas, cins, o = {}) {
   if (tur === "takim") kiyafet = E ? "#22283a" : "#2b2f45";
   if (tur === "onluk") kiyafet = "#e8ebef";
   if (tur === "uniforma") kiyafet = "#1f2c48";
+  if (tur === "asker") kiyafet = "#5f6b45";
   const kumasK = renkKat(kiyafet, "#000000", 0.35);
   let yaka = "";
   const boyunAlt = omuz - 1;
@@ -76,6 +77,8 @@ function avatar(g, yas, cins, o = {}) {
       (E || tur === "uniforma" ? `<path d="M48.6,${omuz + 1} L51.4,${omuz + 1} L52.4,${omuz + 14} L50,${omuz + 18} L47.6,${omuz + 14} Z" fill="${tur === "uniforma" ? "#1a2238" : "#6e2433"}"/><path d="M48.4,${omuz} L51.6,${omuz} L51,${omuz + 2.2} L49,${omuz + 2.2} Z" fill="${tur === "uniforma" ? "#141b2e" : "#561a27"}"/>` : "") +
       `<path d="M43.5,${omuz - 2.5} L50,${omuz + 16} L44,101 L33,101 L37,${omuz + 2} Z M56.5,${omuz - 2.5} L50,${omuz + 16} L56,101 L67,101 L63,${omuz + 2} Z" fill="${kiyafet}"/><path d="M43.5,${omuz - 2.5} L50,${omuz + 16} M56.5,${omuz - 2.5} L50,${omuz + 16}" stroke="${kumasK}" stroke-width="0.8" fill="none"/>` +
       (tur === "uniforma" ? `<rect x="28" y="${omuz + 1}" width="9" height="2.2" rx="1" fill="#c9a44a" opacity=".85"/><rect x="63" y="${omuz + 1}" width="9" height="2.2" rx="1" fill="#c9a44a" opacity=".85"/>` : "");
+  } else if (tur === "asker") {
+    yaka = `<path d="M42,${omuz - 2.6} L50,${omuz + 6} L58,${omuz - 2.6} L55,${omuz + 10} L50,${omuz + 7} L45,${omuz + 10} Z" fill="#4b5636"/><path d="M50,${omuz + 7} V101" stroke="#4b5636" stroke-width="1.2"/><path d="M26,${omuz + 9} q7,-4 12,0 q-3,6 -12,5z M62,${omuz + 12} q8,-5 13,1 q-6,5 -13,-1z" fill="#747f56"/>`;
   } else if (tur === "onluk") {
     yaka = `<path d="M44,${omuz - 2.5} L50,${omuz + 6} L56,${omuz - 2.5} Z" fill="${E ? "#9fb3c8" : "#7fa6b8"}"/><path d="M44,${omuz - 2.5} L50,${omuz + 18} L43,101 M56,${omuz - 2.5} L50,${omuz + 18} L57,101" stroke="#b9c0c9" stroke-width="0.9" fill="none"/><path d="M58,${omuz + 9} q4,6 1,12" stroke="#5b6573" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
   } else if (E && yas >= 20) {
@@ -268,7 +271,7 @@ function kiyafetTuru() {
   if (m >= 1) return "takim";
   const id = S.is && S.is.id;
   if (["doktor", "dishekimi", "eczaci", "hemsire", "anestezi"].includes(id)) return "onluk";
-  if (["polis", "guvenlik"].includes(id)) return "uniforma";
+  if (["polis", "guvenlik", "astsubay", "subay"].includes(id)) return "uniforma";
   if (["avukat", "hakim", "bankaci", "muhasebe", "yonetici", "akademisyen", "mimar"].includes(id) || S.varlik.some((v) => v.tip === "isletme")) return "takim";
   return null;
 }
