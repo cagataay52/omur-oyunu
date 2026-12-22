@@ -59,7 +59,7 @@ const ETK_KURAL = [
   [/^(Yurt dışı|Yurt içinde|Dünya turu)/, "eglence", "Gezi"],
   [/^(Geceye çık|Tavla|Penaltı|Şans oyunları)/, "eglence", "Eğlence"],
   [/^(Sevgili ara|Kalp Kalbe)/, "cevre", "Aşk"],
-  [/^(Arkadaş edin|Evcil hayvan|Mahalle)/, "cevre", "Çevren"],
+  [/^(Telefonun|Arkadaş edin|Evcil hayvan|Mahalle)/, "cevre", "Çevren"],
   [/^(Sosyal medya|Siyaset)/, "sahne", "Şöhret ve siyaset"],
   [/^(Sanat ve sahne|Spor )/, "sahne", "Sanat ve spor"],
   [/^Suç dünyası/, "isler", "Yasa dışı"],

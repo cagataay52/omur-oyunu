@@ -264,7 +264,7 @@ function sayfaCiz(koru) {
   const eski = el.querySelector(".gov");
   const y = koru && eski ? eski.scrollTop : 0;
   el.innerHTML = `<div class="perde" data-a="${act(sayfaKapat)}"></div>
-    <section class="panel" role="dialog" aria-modal="true" aria-labelledby="sh-b">
+    <section class="panel ${v.cls || ""}" role="dialog" aria-modal="true" aria-labelledby="sh-b">
       <header>${yigin.length > 1 ? `<button class="ikon" aria-label="Geri" data-a="${act(sayfaGeri)}">${IK.geri}</button>` : '<span class="bos"></span>'}
       <h2 id="sh-b">${esc(v.b)}</h2><button class="ikon" aria-label="Kapat" data-a="${act(sayfaKapat)}">${IK.kapat}</button></header>
       <div class="gov">${v.h}</div></section>`;
@@ -1388,7 +1388,7 @@ function bagla() {
   $("nav-iliski").addEventListener("click", (e) => { navAc(e.currentTarget, iliskiSayfasi); });
   $("nav-etkinlik").addEventListener("click", (e) => { navAc(e.currentTarget, etkinlikSayfasi); });
   $("menuBtn").addEventListener("click", () => sayfaAc(menuSayfasi, true));
-  $("telBtn").addEventListener("click", () => { if (S && !S.olu) sayfaAc(telefonSayfasi, true); });
+  $("telBtn").addEventListener("click", () => { if (S && !S.olu) sayfaAc(telefonAna, true); });
   $("cuzdan").addEventListener("click", () => { if (!S.olu) navAc($("nav-varlik"), varlikSayfasi); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { if (!$("sheet").hidden && !kuyruk.length) sayfaGeri(); }

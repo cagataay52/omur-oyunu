@@ -51,7 +51,7 @@ const SIMGE = {
 
 /* [simge, renk, anahtar kelimeler] — ilk eşleşen kazanır */
 const SIMGE_KURAL = [
-  ["telefon", "mavi", ["telefona kur", "uygulama kurulu"]],
+  ["telefon", "mavi", ["telefona kur", "uygulama kurulu", "telefonun", "duvar kâğıdı", "bildirimleri", "detoks", "ekranı tamir"]],
   ["kupa", "altin", ["devlet nişanı", "madalya"]],
   ["yildiz", "mor", ["tiyatro", "oyunculuk", "seçme", "sahnele"]],
   ["sohbet", "mavi", ["selamlaş", "hatır sor"]],

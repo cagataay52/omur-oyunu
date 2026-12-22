@@ -89,13 +89,7 @@ function eslesmeSayfasi(c) {
   const k = "ak-e" + c.uid;
   let h = `<div class="ka-kart kucuk"><span class="ka-av">${avatar(c.gor, c.yas, c.cins, { mutluluk: 70 })}</span><div class="ka-bilgi"><b>${esc(c.ad)}, ${c.yas}</b><span>${esc(c.meslek)}</span><p>"${esc(c.bio)}"</p><span class="etiket">Aranızdaki çekim</span>${bar(c.yak, "yak")}</div></div>`;
   const L = [
-    satir({ a: "Mesajlaş", kapali: S.bu[k + "m"] ? "Bu yıl yeterince yazıştınız" : null, f: () => yap(() => {
-      S.bu[k + "m"] = 1;
-      if (sans(0.15) && !c.dolan) { u.es = u.es.filter((x) => x !== c); return `${c.ad} mesajını gördü ama cevap vermedi. Birkaç gün sonra eşleşme kayboldu.`; }
-      c.yak = kis(c.yak + rnd(12, 25));
-      if (c.dolan && c.yak >= 30) S._akDolan = c.uid;
-      return sec([`${c.ad} ile gece yarısına kadar en sevdiğiniz filmleri konuştunuz.`, `${c.ad} sana ${sec(c.ilgi)} hakkında uzun bir mesaj attı. Sen de cevapladın.`, `${c.ad} ile ortak bir arkadaşınız olduğunu fark ettiniz. Dünya küçük.`, `${c.ad} bir sesli mesaj attı; sesi düşündüğünden de güzelmiş.`]);
-    }) }),
+    satir({ a: "Mesajlaş", d: c.soh && c.soh.length ? c.soh[c.soh.length - 1].m : "Bir merhaba de", kapali: kkHak(c) <= 0 ? "Bu yıl yeterince yazıştınız" : null, f: () => sayfaAc(() => kkSohbet(c)) }),
     satir({ a: "Buluşmaya çık", d: "Mekânı seç", kapali: c.yak < 20 ? "Önce biraz yazışın" : S.bu[k + "b"] ? "Bu yıl buluştunuz" : null, f: () => buluşmaSor(c) }),
     satir({ a: "Eşleşmeyi kaldır", cls: "tehlike", f: () => yap(() => { u.es = u.es.filter((x) => x !== c); sayfaGeri(); return `${c.ad} ile eşleşmeni kaldırdın.`; }) }),
   ];
