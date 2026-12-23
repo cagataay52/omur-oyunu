@@ -54,6 +54,10 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
   oluşan direksiyon sınavı. Ders alabilir, istersen sınavı oynamadan şansına bırakabilirsin.
 - **Kafe ve restoran:** tabela adı ve konsept seçimi, yemek yemek menü ve fiyat, isim isim çalışanlar (ustalık, huy, maaş), menüden,
   servisten ve fiyattan doğan müşteri yorumları, yılda bir gün tezgâha geçip sipariş alma.
+- **Üniversite hayatı:** yurt, özel yurt, öğrenci evi ya da aile yanı; huyu olan oda arkadaşları, vize ve final haftasını dilim dilim
+  çalışarak oynama, harf notlu karne, kulüp panosu, staj görüşmesi ve iş teklifi, aylık öğrenci bütçesi.
+- **Ülkeyi yönetmek:** başbakan ya da cumhurbaşkanı olunca bütçeyi altı alana böl, vergiyi belirle, yedi bakanı adaylar arasından seç,
+  yasaları meclis oylamasına sun. Halkın tepkisi gazete manşetlerinde ve altı grubun anketinde görünür. Bazı yasalar kendi hayatını da etkiler.
 - **Fotoğraf albümü:** doğum, okul, mezuniyet, düğün, bebek, ilk ev gibi anlar o yaştaki portrelerle kendiliğinden albüme girer. Yılda bir
   fotoğraf çekebilir, altına not yazabilir, resim olarak indirebilirsin. Sevdiklerin sonraki kuşağın albümüne geçer.
 - **Hastane:** ameliyat onam formu (başarı ve hayati risk açıkça yazar), hastane ve refakatçi seçimi; odada gün gün iyileşme,
@@ -154,6 +158,14 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `dava.js` — boşanma davası, mal paylaşımı, nafaka, velayet
 - `duzen.js` — menüleri sekmelere ve başlıklara ayırır (sayfaları saran son dosya)
 - `pwa.js`, `sw.js`, `manifest.json`, `ikon/` — telefona kurulum ve çevrimdışı çalışma
+- `stil.js` — gardırop, kombin puanı, kuaför
+- `hastane.js` — ameliyat, yatış, organ nakli, tamamlayıcı sigorta
+- `miras.js` — kardeşlerle miras paylaşımı
+- `ehliyet.js` — trafik levhalı yazılı sınav ve direksiyon sınavı
+- `lokanta.js` — kafe ve restoran işletmeciliği
+- `album.js` — fotoğraf albümü
+- `uni.js` — üniversite hayatı: barınma, sınav haftası, kulüp, staj, bütçe
+- `hukumet.js` — ülke yönetimi: bütçe, kabine, meclis, gazete
 - `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır
 
 Bir oyundur; kişiler, kurumlar ve olaylar kurgudur.

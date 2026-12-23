@@ -512,7 +512,7 @@ function mezuniyet() {
   else { S.egitim = 7; kayit("Doktoranı tamamladın. Artık adının önünde \"Dr.\" var.", "iyi"); }
   st("mutluluk", 10);
   S.okul = null;
-  if (!evSahibi() && (canli("anne").length || canli("baba").length) && !canli("es").length) { S.evde = true; kayit("Mezuniyetten sonra ailenin yanına döndün."); }
+  if (!evSahibi() && (canli("anne").length || canli("baba").length) && !canli("es").length && !S.evde) { S.evde = true; kayit("Mezuniyetten sonra ailenin yanına döndün."); }
 }
 function askerlikYili() {
   if (S.cins !== "E" || S.askerlik !== "yok" || S.asker || S.yas < 20) return;
@@ -901,8 +901,8 @@ function kariyerSayfasi() {
     h += `<div class="ozet"><b>${esc(o.ad)}</b><span>${o.tur === "uni" ? esc(bolumAd(o.bolum)) + " · " : ""}${o.sinif ? o.sinif + ". sınıf" : ""}${o.notu != null ? " · Not ortalaman" : ""}</span>${o.notu != null ? bar(o.notu, "not") : ""}</div>`;
     if (ogr) h += bolum("Okul", [
       satir({ a: "Ders çalış", d: "Notların ve zekân artar", f: () => yap(() => { const f = azal("ders"); if (!f) return "Bu yıl zaten çok çalıştın; kafan doldu."; o._ders = (o._ders || 0) + 1; o.notu = kis((o.notu || 50) + 4 * f); st("zeka", rnd(1, 2) * f); st("mutluluk", -1); return sec(["Kütüphanede saatlerce çalıştın.", "Konuları tekrar ettin, soru bankası bitirdin.", "Arkadaşınla ders çalıştınız; çoğunlukla çalıştınız."]); }) }),
-      satir({ a: "Öğretmenle konuş", d: "Belki not ortalamana yardımı olur", f: () => yap(() => { if (S.bu.ogrt) return "Öğretmenin seni bu yıl yeterince dinledi."; S.bu.ogrt = 1; if (sans(0.55)) { o.notu = kis(o.notu + 4); return "Öğretmenin sana ekstra ödev verdi; notun yükseldi."; } return "Öğretmenin \"daha çok çalış\" dedi, o kadar."; }) }),
-      satir({ a: "Okulu as", d: "Mutluluk artar, notlar düşer", f: () => yap(() => { S.bu.as = (S.bu.as || 0) + 1; o.notu = kis(o.notu - 6); st("mutluluk", 3); return sans(0.25) ? (st("mutluluk", -6), "Okulu astın ama müdür yardımcısı veliye haber verdi.") : sec(["Okulu asıp sahilde çekirdek çitledin.", "Okulu asıp internet kafeye gittin.", "Okulu asıp parkta oturdun; saatler geçmedi."]); }) }),
+      o.tur === "uni" ? "" : satir({ a: "Öğretmenle konuş", d: "Belki not ortalamana yardımı olur", f: () => yap(() => { if (S.bu.ogrt) return "Öğretmenin seni bu yıl yeterince dinledi."; S.bu.ogrt = 1; if (sans(0.55)) { o.notu = kis(o.notu + 4); return "Öğretmenin sana ekstra ödev verdi; notun yükseldi."; } return "Öğretmenin \"daha çok çalış\" dedi, o kadar."; }) }),
+      satir({ a: o.tur === "uni" ? "Dersi as" : "Okulu as", d: "Mutluluk artar, notlar düşer", f: () => yap(() => { S.bu.as = (S.bu.as || 0) + 1; o.notu = kis(o.notu - 6); st("mutluluk", 3); if (o.tur === "uni") return sec(["Dersi asıp sahilde yürüdün. O gün yoklama alınmamış.", "Dersi asıp yatakta kaldın. Hoca tam o gün sınav sorusunu söylemiş.", "Dersi asıp sinemaya gittin. Salonda bölümden üç kişi daha vardı."]); return sans(0.25) ? (st("mutluluk", -6), "Okulu astın ama müdür yardımcısı veliye haber verdi.") : sec(["Okulu asıp sahilde çekirdek çitledin.", "Okulu asıp internet kafeye gittin.", "Okulu asıp parkta oturdun; saatler geçmedi."]); }) }),
       satir({ a: "Deneme sınavı çöz", d: "Beş soru; doğruların notunu yükseltir", kapali: S.bu.deneme ? "Bu yıl çözdün" : null, f: () => denemeBasla() }),
       o.tur === "lise" ? satir({ a: "Dershaneye yazıl", d: `${tl(fx(70000))} · YKS hazırlığına katkı`, kapali: S.bu.dershane ? "Bu yıl zaten kayıtlısın" : null, f: () => yap(() => { const n = fx(70000); para(-n); S.bu.dershane = 1; o._dershane = 1; st("mutluluk", -2); return `Dershaneye yazıldın. ${S.para < 0 ? "Ailen borç harç ödedi." : ""}`; }) }) : "",
       ["lise", "uni"].includes(o.tur) && S.yas >= 16 ? satir({ a: "Okulu bırak", d: "Geri dönüşü zor bir karar", cls: "tehlike", f: () => sor({ b: "Okulu bırakmak", m: "Okulu bırakırsan diploma alamazsın. Emin misin?", s: [{ a: "Evet, bırak", f: () => { S.okul = null; st("mutluluk", 2); return `${o.ad}'nı bıraktın.`; } }, { a: "Vazgeç" }] }) }) : "",
@@ -921,7 +921,7 @@ function kariyerSayfasi() {
     const e = [];
     if (S.egitim < 3) e.push(satir({ a: "Açık liseye kaydol", d: "İki yılda lise diploması", f: () => yap(() => { S.okul = { tur: "acik", ad: "Açık Öğretim Lisesi", kalan: 2 }; return "Açık liseye kaydoldun."; }) }));
     if (S.egitim === 3 && S.yas < 40) e.push(satir({ a: "YKS'ye gir", d: "Üniversiteye yeniden başvur", kapali: S.bu.yks ? "Bu yıl sınava girdin" : null, f: () => yap(() => { S.bu.yks = 1; yks(); return null; }) }));
-    if (S.egitim === 5) e.push(satir({ a: "Yüksek lisansa başvur", d: "ALES ve mülakat; 2 yıl", kapali: S.bu.yl ? "Bu yıl başvurdun" : null, f: () => yap(() => { S.bu.yl = 1; if (sans(0.25 + S.st.zeka / 130)) { S.okul = { tur: "yl", ad: "Yüksek lisans", kalan: 2, sinif: 1, notu: 60 }; if (S.is) { kayit(`${S.is.unvan} işinden ayrıldın.`); isBirak(); } return { m: "Yüksek lisans programına kabul edildin.", t: "iyi" }; } return "ALES puanın yetmedi; başvurun kabul edilmedi."; }) }));
+    if (S.egitim === 5) e.push(satir({ a: "Yüksek lisansa başvur", d: "ALES ve mülakat; 2 yıl", kapali: S.bu.yl ? "Bu yıl başvurdun" : null, f: () => yap(() => { S.bu.yl = 1; if (sans(0.25 + S.st.zeka / 130 + (S.bayrak.unRef ? 0.2 : 0))) { S.okul = { tur: "yl", ad: "Yüksek lisans", kalan: 2, sinif: 1, notu: 60 }; if (S.is) { kayit(`${S.is.unvan} işinden ayrıldın.`); isBirak(); } return { m: "Yüksek lisans programına kabul edildin.", t: "iyi" }; } return "ALES puanın yetmedi; başvurun kabul edilmedi."; }) }));
     if (S.egitim === 6) e.push(satir({ a: "Doktoraya başvur", d: "4 yıl; akademik kariyerin kapısı", kapali: S.bu.yl ? "Bu yıl başvurdun" : null, f: () => yap(() => { S.bu.yl = 1; if (sans(0.2 + S.st.zeka / 150)) { S.okul = { tur: "dr", ad: "Doktora", kalan: 4, sinif: 1, notu: 60 }; if (S.is && S.is.id !== "akademisyen") { kayit(`${S.is.unvan} işinden ayrıldın.`); isBirak(); } return { m: "Doktora programına kabul edildin.", t: "iyi" }; } return "Doktora başvurun reddedildi."; }) }));
     h += bolum("Eğitim", e.join(""));
   }
@@ -954,7 +954,7 @@ function azal(k) { const n = (S.bu["z-" + k] = (S.bu["z-" + k] || 0) + 1); retur
 
 function varlikSayfasi() {
   const sh = sehirBul(S.sehir);
-  const konut = evSahibi() ? "Kendi evinde" : S.evde && (canli("anne").length || canli("baba").length) ? "Ailenle yaşıyorsun" : S.okul && S.okul.tur === "uni" ? "Yurtta kalıyorsun" : "Kirada oturuyorsun";
+  const konut = evSahibi() ? "Kendi evinde" : S.evde && (canli("anne").length || canli("baba").length) ? "Ailenle yaşıyorsun" : S.okul && S.okul.tur === "uni" ? (S.okul.un ? { yurt: "Devlet yurdunda kalıyorsun", ozel: "Özel yurtta kalıyorsun", ev: "Öğrenci evinde kalıyorsun", aile: "Ailenle yaşıyorsun" }[S.okul.un.kal] : "Yurtta kalıyorsun") : "Kirada oturuyorsun";
   let h = `<div class="ozet iki"><div><span class="etiket">Nakit</span><b class="${S.para < 0 ? "eksi" : ""}">${tl(S.para)}</b></div><div><span class="etiket">Net servet</span><b>${tl(netServet())}</b></div><span class="tam">${konut}</span></div>`;
   if (S.yas < 18) { h += `<p class="not">Varlık alıp satmak için 18 yaşını beklemelisin.</p>`; return { b: "Varlıklar", h }; }
   const sahip = S.varlik.map((v) => v.tip === "isletme" && typeof isletmeYonet === "function" ? satir({ a: v.ad, d: `İşletme · ${(v.sube || 1)} şube${v.kar != null ? ` · son yıl ${v.kar >= 0 ? "kâr" : "zarar"} ${kisaTL(Math.abs(v.kar) * S.fiyat)}` : ""}`, r: tl(v.deger * S.fiyat), f: () => sayfaAc(() => isletmeYonet(v)) }) : satir({ a: v.ad, d: `${v.tip === "ev" ? v.sehir : v.tip === "isletme" ? "İşletme" : v.tip === "luks" ? "Lüks eşya" : v.tip === "tarla" ? `Tarla, ${v.sehir}` : "Araç"} · ${v.yil} yılında ${v.miras ? "miras kaldı" : "alındı"}`, r: tl(v.deger * S.fiyat), f: () => v.tip === "tarla" ? sayfaAc(() => tarlaSayfasi(v)) : v.tip === "ev" ? sayfaAc(() => evYonetSayfasi(v)) : v.tip === "araba" ? sayfaAc(() => arabamSayfasi(v)) : sor({ b: v.ad, m: `${v.ad} bugün ${tl(v.deger * S.fiyat)} ediyor. Satmak ister misin?`, s: [{ a: "Sat", f: () => { const n = Math.round(v.deger * S.fiyat * (v.tip === "isletme" ? 0.8 : 0.97)); para(n); S.varlik = S.varlik.filter((x) => x !== v); if (v.tip === "ev" && !evSahibi() && !S.evde) kayit("Artık kirada oturuyorsun."); return `${v.ad} satıldı: ${tl(n)}.`; } }, { a: "Vazgeç" }] }) }));
@@ -1192,6 +1192,7 @@ function olumEkrani() {
     ["Meslek", sonMeslek()], ["Eğitim", EGITIM_AD[S.egitim] + (S.bolum ? `, ${bolumAd(S.bolum)}` : "")], ["Servet", tl(netServet())],
     ["Eş", es ? `${es.ad} ${es.soyad}` : aile("eski").some((p) => p.eskiEs) ? "Boşanmış" : "Hiç evlenmedi"], ["Çocuk", aile("cocuk").length ? aile("cocuk").map((c) => c.ad).join(", ") : "Yok"],
     ...(S.bayrak.makam ? [["Makam", MAKAM[S.bayrak.makam].ad]] : []),
+    ...(S.ynGec && S.ynGec.yasa ? [["Çıkardığın yasa", S.ynGec.yasa]] : []),
     ...(S.takipci >= 1e4 ? [["Takipçi", binlik(S.takipci)]] : []),
     ["Hedefler", (S.hedefler || []).map((h) => (h.tamam ? "✓ " : "✗ ") + ((HEDEFLER.find((x) => x.id === h.id) || {}).ad || "")).join(" · ") || "—"],
   ];

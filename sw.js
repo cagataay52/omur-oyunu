@@ -1,7 +1,7 @@
 /* Ömür: çevrimdışı çalışma için servis çalışanı.
    Oyun dosyaları önbelleğe alınır; internet yokken önbellekten açılır.
    Dosya eklenince veya değişince SURUM değerini artır. */
-const SURUM = "omur-v9";
+const SURUM = "omur-v10";
 const DOSYALAR = [
     "./",
     "index.html",
@@ -57,6 +57,8 @@ const DOSYALAR = [
     "ehliyet.js",
     "lokanta.js",
     "album.js",
+    "uni.js",
+    "hukumet.js",
     "ekler.js"
 ];
 const YAZI_TIPI = "omur-yazi-tipi";

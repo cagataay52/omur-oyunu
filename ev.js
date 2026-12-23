@@ -39,6 +39,9 @@ const TADILAT = [
 ];
 const EV_TABAN = { "1+1": 10, "2+1": 15, "3+1": 20, mustakil: 28, villa: 40 };
 
+/* üniversitede öğrenci evinde kalıyor mu? */
+const uniEvde = () => !!(S.okul && S.okul.un && S.okul.un.kal === "ev");
+
 function evinV() {
   if (S.evde) return null;
   const L = S.varlik.filter((v) => v.tip === "ev");
@@ -50,14 +53,14 @@ function evAnahtar() {
   if (S.evde) return "aile";
   const v = evinV();
   if (v) { if (!v.vid) v.vid = Math.random().toString(36).slice(2, 8); return "ev:" + v.vid; }
-  if (S.okul && S.okul.tur === "uni") return "yurt";
+  if (S.okul && S.okul.tur === "uni") return uniEvde() ? "kira:uni" : "yurt";
   return "kira:" + S.sehir + ":" + (S._kiraNo || 0);
 }
 function evimHazir() {
   if (!S.evim) S.evim = { anahtar: evAnahtar(), esya: {}, tema: null, temiz: 70 };
   return S.evim;
 }
-const evTur = () => (S.evde ? "aile" : evinV() ? "sahip" : S.okul && S.okul.tur === "uni" ? "yurt" : "kira");
+const evTur = () => (S.evde ? "aile" : evinV() ? "sahip" : S.okul && S.okul.tur === "uni" && !uniEvde() ? "yurt" : "kira");
 const esyaGor = (x) => evTur() === "sahip" || evTur() === "kira" || x.oda;
 function evKonfor() {
   const E = evimHazir(), t = evTur(), v = evinV();

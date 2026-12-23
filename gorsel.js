@@ -52,6 +52,7 @@ const SIMGE = {
 
 /* [simge, renk, anahtar kelimeler] — ilk eşleşen kazanır */
 const SIMGE_KURAL = [
+  ["agac", "yesil", ["çimlerde otur"]], ["nota", "nar", ["bahar şenliği"]], ["kitap", "mavi", ["hoca'nın odasına", "ders notlarını sat"]], ["sohbet", "altin", ["annenle babanla akşam"]], ["liste", "mor", ["temizlik listesi"]], ["simsek", "turk", ["bulaşıkları yıka"]], ["ev", "turk", ["taşın"]],
   ["liste", "altin", ["miras"]],
   ["kamera", "mavi", ["fotoğraf", "gülümse"]],
   ["araba", "mavi", ["sürücü kurs", "ehliyet", "direksiyon", "yazılı sınav", "yazılıyı geç"]],
