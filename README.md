@@ -84,6 +84,9 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
 - **Futbol kulübü başkanlığı:** kendi kulübünü kur (ad, renk, forma, arma) ya da satılık üç kulüpten birini al. Dört lig, 48 kurgu takım,
   yükselme ve düşme, kadro ve pazarlıklı transfer, teknik direktör, tesis ve stat büyütme, bilet fiyatı, sponsor, ayrı kulüp kasası.
   Maçlar locadan canlı izlenir: tribünü coştur, hocaya haber yolla, devre arasında prim sözü ver.
+- **Kendi otelin:** Kapadokya, Uludağ, Girne, Bodrum ya da İstanbul'da otel aç. Binayı kesitten görür, kat çıkar, on beş çeşit oda ve tesisi
+  yerleştirir, ekibini, fiyatını ve kurallarını seçersin. Dört mevsim, bir ile beş arası yıldız, gürültü komşuluğu, misafir yorumları,
+  elle yönetilen yoğun günler. Kumarhanen de varsa iki yer birbirine müşteri yollar.
 - **Arkadaş ağı ve düşmanlar:** okul, iş, mahalle çevreleri, en yakın arkadaş, sır ve borç; dedikodu, ihanet,
   zorbalık ve kin tutan düşmanlar.
 - **Ülke gündemi:** ekonomik kriz ve büyüme dönemleri, salgın, şehrine göre deprem riski, DASK, güçlendirme ve
@@ -191,6 +194,10 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `fkcizim.js`, `fkulup.css` — futbol kulübün: arma, forma, stat ve futbolcu çizimleri; görünüş
 - `fkveri.js` — futbol kulübün: takımlar, kadro, lig, taraftar, kasa ve sezon sonu hesabı
 - `fkmac.js`, `fkekran.js` — futbol kulübün: canlı maç; yönetim ekranları ve olaylar
+- `otcizim.js`, `otel.css` — kendi otelin: oda, tesis ve manzara çizimleri; görünüş
+- `otveri.js` — kendi otelin: bölümler, yerler, yıldız şartları, memnuniyet ve para hesabı, yıl sonu
+- `otsahne.js` — kendi otelinin canlı binası: asansör, misafirler, gökyüzü, mevsimler
+- `otekran.js`, `otgun.js` — kendi otelin: yönetim ekranları; yoğun gün ve olaylar
 - `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır
 
 Bir oyundur; kişiler, kurumlar ve olaylar kurgudur.

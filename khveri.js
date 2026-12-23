@@ -118,7 +118,7 @@ function khHesap(v) {
   const cek = cekN ? cekT / cekN : 0.6, ortP = kis(22 + (or / (9 + v.boy * 8)) * 62, 0, 100);
   const cekim = 0.4 * (v.itibar / 100) + 0.38 * (v.mem / 100) + 0.12 * (ortP / 100) + 0.1 * kis(cek - 0.8, 0, 1) * 1.6;
   const u = typeof ulke === "function" ? ulke() : null, dunya = (u && u.talep ? u.talep : 1) * (u && u.salgin ? 0.6 : 1), reklam = v.reklam === S.yas ? 1.16 : 1;
-  const talep = B.mus * (0.05 + 1.25 * Math.pow(cekim, 1.15)) * reklam * dunya * (A.limit === 0 ? 1.06 : A.limit === 2 ? 0.93 : 1), vz = vezne ? Math.min(1, 0.7 + ((vezne * 130) / B.mus) * 0.3) : 0.35;
+  const talep = B.mus * (0.05 + 1.25 * Math.pow(cekim, 1.15)) * reklam * dunya * (typeof otKumarhaneye === "function" ? otKumarhaneye() : 1) * (A.limit === 0 ? 1.06 : A.limit === 2 ? 0.93 : 1), vz = vezne ? Math.min(1, 0.7 + ((vezne * 130) / B.mus) * 0.3) : 0.35;
   const comert = khAra(A.rtp, KH_COMERT), N = Math.min(B.mus, talep * (0.72 + comert * 0.0044)) * vz, akan = N / KH_DEVIR, dol = kol ? akan / kol : 0, o = Math.min(0.95, dol);
   const F = {
     oyun: kis(Math.pow(cesit / 7, 0.65) * 72 + (cek - 0.9) * 55, 0, 100), odeme: comert,
