@@ -1,13 +1,13 @@
 "use strict";
 /* Gardırop ve kuaför: saç, sakal, boya, kıyafet, gözlük ve aksesuar. Seçimler portreye işlenir (portre.js).
    Durum: S.stil = { dolap: [{ t, r, y, m }], aks: [], uz, boyaY, duzenli, gunluk, asOnce }, görünüm S.gor içinde:
-   tip, boya, ekim, bicim, gz, giy: { t, r }, aks */
+   tip, boya, ekim, bicim, gz, giy: { t, r } (üst ya da tek parça), alt: { t, r }, ayk: { t, r }, aks */
 
 const stil = () => S.stil || (S.stil = { dolap: [], aks: [], uz: 0 });
 /* [tip, ad, saç uzunluğu 0-3] */
 const KESIM = {
-  E: [[0, "Yandan ayrık", 0], [1, "Klasik", 0], [7, "Geriye taranmış", 1], [2, "Kıvırcık", 1], [3, "Üç numara", 0], [6, "Kazıtılmış", 0], [5, "Topuz", 2], [4, "Uzun", 3]],
-  K: [[0, "Uzun düz", 3], [6, "Kâküllü uzun", 3], [2, "Küt", 1], [3, "Kıvırcık", 2], [1, "Topuz", 2], [4, "At kuyruğu", 3], [5, "İki örgü", 3], [7, "Kısacık", 0]],
+  E: [[0, "Yandan ayrık", 0], [1, "Klasik", 0], [7, "Geriye taranmış", 1], [2, "Kıvırcık", 1], [3, "Üç numara", 0], [6, "Kazıtılmış", 0], [5, "Topuz", 2], [4, "Uzun", 3], [8, "Perçemli", 1], [9, "Omuz boyu", 2]],
+  K: [[0, "Uzun düz", 3], [6, "Kâküllü uzun", 3], [2, "Küt", 1], [3, "Kıvırcık", 2], [1, "Topuz", 2], [4, "At kuyruğu", 3], [5, "İki örgü", 3], [7, "Kısacık", 0], [8, "İpek düz", 3], [9, "Asimetrik", 1], [10, "Yana perçem", 1]],
 };
 const BOYALAR = [["#17120f", "Siyah"], ["#4a2c1c", "Kestane"], ["#7d4a26", "Karamel"], ["#a8452a", "Bakır"], ["#c79a55", "Bal köpüğü"], ["#e3cf9f", "Platin"], ["#7a2338", "Vişne"], ["#3c5fa8", "Mavi"], ["#c6527f", "Pembe"], ["#5e4397", "Mor"], ["#2f7d62", "Yeşil"]];
 const SAKALLAR = [["yok", "Sinekkaydı"], ["kirli", "Kirli sakal"], ["tam", "Kısa sakal"], ["keci", "Keçi sakalı"], ["biyik", "Bıyık"], ["uzun", "Uzun sakal"]];
@@ -27,22 +27,55 @@ const GIYIM = [
   { t: "takim", ad: "Takım elbise", n: 12000, is: 3, bulus: 1, gece: 1, r: ["#22283a", "#3b3f47", "#4a3a30", "#2b4a5c"] },
   { t: "elbise", ad: "Desenli elbise", n: 4200, cins: "K", is: 1, bulus: 3, gece: 2, r: ["#2f6f62", "#a33b45", "#d08a3a", "#33467a"] },
   { t: "abiye", ad: "Abiye", n: 14000, cins: "K", is: -2, bulus: 2, gece: 3, r: ["#7b1e3a", "#1d1f2b", "#1f5a52", "#54307a"] },
+  { t: "tunik", yer: "tek", ad: "Düz elbise", n: 3200, cins: "K", is: 2, bulus: 2, gece: 1, r: ["#2f6f62", "#26282e", "#6e2c38", "#2d4466", "#b98a3c"] },
+  { t: "yazlik", yer: "tek", ad: "Çiçekli yazlık elbise", n: 4600, cins: "K", is: 0, bulus: 3, gece: 1, r: ["#f0dcd6", "#b9d2ea", "#dfe3a8"] },
+  { t: "kokteyl", yer: "tek", ad: "Kokteyl elbisesi", n: 7800, cins: "K", yas: 18, is: -1, bulus: 3, gece: 3, r: ["#1d1f2b", "#6e1f33", "#23504a", "#3a3f6b"] },
+  { t: "salopet", yer: "tek", ad: "Kot salopet", n: 3900, is: -2, bulus: 1, gece: 0, r: ["#4a6d94", "#2b3c55", "#33363d"] },
+  { t: "sabahlik", yer: "tek", ad: "Sabahlık", n: 1600, cins: "K", is: -3, bulus: -3, gece: -3, r: ["#d9b8b0", "#e9e4da", "#8fb0d0"] },
+  { t: "pantolonKot", yer: "alt", ad: "Kot pantolon", n: 2200, is: 0, bulus: 1, gece: 1, r: ["#3b5a80", "#2b3c55", "#7f9cbc", "#26282e"] },
+  { t: "kumas", yer: "alt", ad: "Kumaş pantolon", n: 2900, is: 2, bulus: 1, gece: 1, r: ["#33363d", "#22283a", "#5c5346", "#8b8f97", "#3f4a3c"] },
+  { t: "esofman", yer: "alt", ad: "Eşofman altı", n: 1300, is: -3, bulus: -2, gece: -2, r: ["#3a3e46", "#26282e", "#28407a", "#6b7078"] },
+  { t: "etek", yer: "alt", ad: "Kalem etek", n: 2400, cins: "K", is: 2, bulus: 2, gece: 1, r: ["#33363d", "#6e2c38", "#2d4466", "#8a7a5e"] },
+  { t: "tayt", yer: "alt", ad: "Tayt", n: 900, cins: "K", yas: 18, is: -2, bulus: 0, gece: 0, r: ["#26282e", "#3a3e46", "#2d3a55"] },
+  { t: "sort", yer: "alt", ad: "Bermuda şort", n: 1200, is: -3, bulus: 0, gece: -1, r: ["#8a7a5e", "#2d4466", "#33363d", "#7d8a5c"] },
+  { t: "sporA", yer: "ayak", ad: "Spor ayakkabı", n: 3600, is: 0, bulus: 0, gece: 0, r: ["#f0f0ee", "#2b2e35", "#7a2f3a", "#2f5a7a", "#c98a2e"] },
+  { t: "klasik", yer: "ayak", ad: "Bağcıklı klasik", n: 5200, is: 2, bulus: 1, gece: 2, r: ["#1c1a1a", "#4a2c1e", "#7a4a32"] },
+  { t: "loafer", yer: "ayak", ad: "Deri loafer", n: 4800, is: 2, bulus: 2, gece: 1, r: ["#3a2419", "#1c1a1a", "#6b3a2e", "#b08a5a"] },
+  { t: "bot", yer: "ayak", ad: "Deri bot", n: 5600, is: 0, bulus: 1, gece: 2, r: ["#4a3224", "#1d1d20", "#7a5636"] },
 ];
+for (const g of GIYIM) if (!g.yer) g.yer = ["elbise", "abiye"].includes(g.t) ? "tek" : "ust";
 /* mağaza: [ad, açıklama, fiyat çarpanı, dayanma yılı, şıklık eki] */
 const MAGAZA = [["Salı Pazarı", "Ucuz, iki yılda eskir", 0.3, 2, -1], ["Dolap Dolusu", "Her yerde şubesi var", 1, 5, 0], ["Maison Lâl", "Özel dikim, yıllarca giyilir", 5, 10, 1]];
 const AKSESUAR = [["kolye", "Kolye", 5500], ["kupe", "Küpe", 1800], ["atki", "Atkı", 900], ["bere", "Bere", 500], ["kasket", "Kasket", 800], ["gz-kemik", "Kemik çerçeve gözlük", 3200], ["gz-yuvarlak", "Yuvarlak gözlük", 3800], ["gz-gunes", "Güneş gözlüğü", 4500]];
 
 const giyimBul = (t) => GIYIM.find((x) => x.t === t);
+/* giysinin bedendeki yeri: üst ve tek parçalar S.gor.giy, altlar .alt, ayakkabılar .ayk içinde durur */
+const giyYuva = (t) => ({ alt: "alt", ayak: "ayk" })[(giyimBul(t) || {}).yer] || "giy";
+const giyili = (x) => { const g = S.gor[giyYuva(x.t)]; return !!g && g.t === x.t && g.r === x.r; };
+const yuvaDolap = (k) => { const g = S.gor[k]; return g ? stil().dolap.find((x) => x.t === g.t && x.r === g.r) : null; };
+const giyimUygun = (g) => (!g.cins || g.cins === S.cins) && (!g.yas || S.yas >= g.yas);
 const dolapUst = () => { const g = S.gor.giy; return g ? stil().dolap.find((x) => x.t === g.t && x.r === g.r) : null; };
 const eskidi = (x) => S.yas - x.y >= MAGAZA[x.m][3];
 /* üstündeki kıyafetin bir ortama uygunluğu: is, bulus, gece */
 function stilEt(k) {
   const x = S && S.gor && dolapUst(); if (!x) return 0;
-  return kis(giyimBul(x.t)[k] + MAGAZA[x.m][4] - (eskidi(x) ? 2 : 0), -3, 4);
+  /* çok uygun ya da çok aykırı alt ve ayakkabı puanı bir oynatır */
+  const ek_ = [giyimBul(x.t).yer === "tek" ? null : yuvaDolap("alt"), yuvaDolap("ayk")].reduce((a, y) => { if (!y) return a; const v = giyimBul(y.t)[k] - (eskidi(y) ? 2 : 0); return a + (v >= 2 ? 1 : v <= -2 ? -1 : 0); }, 0);
+  return kis(giyimBul(x.t)[k] + MAGAZA[x.m][4] - (eskidi(x) ? 2 : 0) + ek_, -3, 4);
 }
 const stilAd = (v) => (v >= 3 ? "çok uygun" : v >= 1 ? "uygun" : v >= 0 ? "idare eder" : "uygunsuz");
 const stilPortre = (g, o = {}) => avatar(g, S.yas, S.cins, { mutluluk: 68, kirp: false, vb: "8 12 84 89", bg: "#3a3148", ...o });
-const askida = (t, r) => avatar({ ten: 2, sac: 0, tip: 1, goz: 0, renk: 0, giy: { t, r } }, 26, ["elbise", "abiye"].includes(t) ? "K" : "E", { askida: 1 });
+const askida = (t, r) => (typeof b3Var === "function" && b3Var() ? b3Askida(t, r, S.cins) : giyimCiz(t, r) || avatar({ ten: 2, sac: 0, tip: 1, goz: 0, renk: 0, giy: { t, r } }, 26, ["elbise", "abiye"].includes(t) ? "K" : "E", { askida: 1 }));
+/* 3B çalışmayan aygıtta yeni parçaların düz çizimi */
+function giyimCiz(t, r) {
+  const k = renkKat(r, "#0b0d14", 0.3), a = renkKat(r, "#ffffff", 0.3), sv = (h) => `<svg viewBox="0 0 80 60" class="av" aria-hidden="true">${h}</svg>`, bas = (uz, gen) => `<path d="M24 8h32l${gen} ${uz}H42l-2-${uz - 12}-2 ${uz - 12}H${24 - gen}z" fill="${r}"/><path d="M24 8h32v4H24z" fill="${k}"/><path d="M40 12v10" stroke="${k}"/>`;
+  if (["pantolonKot", "kumas", "esofman", "tayt"].includes(t)) return sv(bas(46, t === "tayt" ? -2 : 3) + (t === "pantolonKot" ? `<path d="M27 13q1 6 7 6M53 13q-1 6-7 6" stroke="${a}" fill="none"/>` : t === "esofman" ? `<path d="M38 12v7M42 12v7" stroke="${a}"/>` : ""));
+  if (t === "sort") return sv(bas(26, 4)); if (t === "etek") return sv(`<path d="M27 8h26l5 40H22z" fill="${r}"/><path d="M27 8h26v4H27z" fill="${k}"/><path d="M44 12l3 36" stroke="${k}"/>`);
+  if (["sporA", "klasik", "loafer", "bot"].includes(t)) { const ay = (x) => `<g transform="translate(${x} 0)"><path d="M4 ${t === "bot" ? 14 : 27}h12l3 11q12 2 14 8v2H4z" fill="${r}"/><path d="M3 46h31v4H3z" fill="${t === "sporA" ? "#f4f4f2" : k}"/>${t === "loafer" ? `<path d="M17 36l7 3" stroke="${a}" stroke-width="2"/>` : `<path d="M16 32l6 2M18 36l6 2" stroke="${a}" stroke-width="1.500"/>`}</g>`; return sv(ay(3) + ay(41)); }
+  if (t === "salopet") return sv(`<path d="M30 4l3 14M50 4l-3 14" stroke="${k}" stroke-width="3"/><path d="M31 16h18l3 14 2 26H42l-2-18-2 18H26l2-26z" fill="${r}"/><path d="M35 20h10v7H35z" fill="${k}"/>`);
+  if (["tunik", "yazlik", "kokteyl", "sabahlik"].includes(t)) return sv(`<path d="M32 5q8 6 16 0l${t === "kokteyl" ? "2 6-3 12" : "10 7-4 8-6-3v9"} 9 26H22l9-26${t === "kokteyl" ? "-3-12" : "v-9l-6 3-4-8"}z" fill="${r}"/>${t === "yazlik" ? [[34, 20], [44, 28], [32, 38], [48, 42], [40, 48]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.200" fill="#c4527a"/>`).join("") : ""}${t === "sabahlik" ? `<path d="M31 29h18" stroke="${k}" stroke-width="3"/>` : ""}`);
+  return "";
+}
 
 /* iş üniforması yalnız "iş kıyafeti" seçiliyken görünür */
 const _kiyafetStil = kiyafetTuru;
@@ -93,7 +126,7 @@ function kuaforSayfasi() {
     : `<div class="kf-r">${[[false, null, "Açık"], ...ORTULER.map(([r, ad]) => [true, r, ad])].map(([o, r, ad]) => { const on = T.ortu === o && (!o || T.ortuR === r); return `<button class="${on ? "on" : ""}" aria-pressed="${on}" data-a="${kr({ ortu: o, ortuR: r, acik: 0 })}"><i style="background:${o ? r || KIYAFET_SADE[(S.gor.renk + 3) % KIYAFET_SADE.length] : "transparent"}"></i><span>${ad}</span></button>`; }).join("")}</div><p class="not">Bu senin tercihin. Ücretsizdir ve oyunda başka bir şeyi etkilemez.</p>`;
   const ortuDegis = T.ortu !== !!S.gor.ortu || (T.ortu && (T.ortuR || null) !== (S.gor.ortuR || null));
   const bit = act(() => { if (ortuDegis && !H.degis) { S.gor.ortu = T.ortu; if (T.ortuR) S.gor.ortuR = T.ortuR; else delete S.gor.ortuR; kfT = null; kayit(T.ortu ? "Aynanın karşısında örtünü bağladın." : "Saçlarını açık bırakmaya karar verdin."); kaydet(); ciz(); sayfaYenile(); return; } yap(kfUygula); });
-  const h = `<div class="kf-ayna"><div>${stilPortre(kfGor(T))}</div></div>
+  const h = `${b3SahneYa("kuafor", { gor: kfGor(T), yas: S.yas, cins: S.cins, kad: "yuz", dekor: "salon", et: "Aynadaki görüntün", yedek: `<div class="kf-ayna"><div>${stilPortre(kfGor(T))}</div></div>` })}
     <div class="kf-salon" role="group" aria-label="Kuaför seç">${[["Mahalle " + (e ? "berberi" : "kuaförü"), "Uygun fiyat, risk var"], ["Makas Sanat", "4 kat fiyat, hata yapmaz"]].map(([a, d], i) => `<button class="${kfSalon === i ? "on" : ""}" aria-pressed="${kfSalon === i}" data-a="${act(() => { kfSalon = i; sayfaCiz(true); })}"><b>${a}</b><small>${d}</small></button>`).join("")}</div>
     <div class="kf-sek" role="tablist">${SEK.map(([k, ad]) => `<button role="tab" aria-selected="${kfSek === k}" class="${kfSek === k ? "on" : ""}" data-a="${act(() => { kfSek = k; sayfaCiz(true); })}">${ad}</button>`).join("")}</div>${ic}
     <div class="kf-fis">${H.L.length ? H.L.map(([a, n]) => `<div><span>${a}</span><b>${tl(n)}</b></div>`).join("") : `<p>${ortuDegis ? "Örtü tercihin değişecek." : "Bir model seç, aynada kendini gör."}</p>`}<button class="kf-tamam" data-a="${bit}"${(!H.degis && !ortuDegis) || S.para < H.n ? ' aria-disabled="true"' : ""}>${S.para < H.n ? `Paran yetmiyor (${tl(H.n)})` : H.degis ? `Koltuğa otur · ${tl(H.n)}` : ortuDegis ? "Böyle olsun" : "Seçim yap"}</button></div>`;
@@ -101,41 +134,75 @@ function kuaforSayfasi() {
 }
 
 /* ================= Gardırop ================= */
-function giy(x) { S.gor.giy = { t: x.t, r: x.r }; stil().gunluk = 1; }
+const b3SahneYa = (ad, o) => (typeof b3Sahne === "function" ? b3Sahne(ad, o) : o.yedek);
+/* takım elbise ve eşofman takımı kendi pantolonuyla gelir */
+function giy(x) { const k = giyYuva(x.t); S.gor[k] = { t: x.t, r: x.r }; if (["takim", "spor"].includes(x.t)) delete S.gor.alt; stil().gunluk = 1; }
+let gdSuz = "hep", gdSec = null;
+const GD_SUZ = [["hep", "Hepsi"], ["ust", "Üst"], ["tek", "Elbise ve tulum"], ["alt", "Alt"], ["ayak", "Ayakkabı"]];
+const gdPuan = (v) => `<div class="gd-puan">${[["is", "İş görüşmesi"], ["bulus", "Buluşma"], ["gece", "Gece"]].map(([k, ad]) => { const n = v(k); return `<div class="${n >= 1 ? "iy" : n < 0 ? "kt" : ""}"><small>${ad}</small><b>${stilAd(n)}</b></div>`; }).join("")}</div>`;
+const gdSuzgec = (L, on, f) => `<div class="gd-sz" role="group" aria-label="Parça türü">${L.map(([k, ad]) => `<button class="${on === k ? "on" : ""}" aria-pressed="${on === k}" data-a="${act(() => { f(k); ses("tik"); sayfaCiz(true); })}">${ad}</button>`).join("")}</div>`;
 function gardiropSayfasi() {
   const D = stil(), u = dolapUst(), is = _kiyafetStil(), yen = (f) => act(() => { f(); ses("tik"); kaydet(); ciz(); sayfaYenile(); });
   const isGor = is && !(D.gunluk && S.gor.giy), aksAd = (k) => AKSESUAR.find((a) => a[0] === k)[1], takili = (k) => (k.startsWith("gz-") ? S.gor.gz === k.slice(3) : (S.gor.aks || []).includes(k));
   const tak = (k) => yen(() => { if (k.startsWith("gz-")) S.gor.gz = takili(k) ? "yok" : k.slice(3); else { let A = S.gor.aks || []; if (A.includes(k)) A = A.filter((x) => x !== k); else { if (["bere", "kasket"].includes(k)) A = A.filter((x) => !["bere", "kasket"].includes(x)); A = A.concat(k); } S.gor.aks = A; } });
-  const h = `<div class="gd-boy"><div class="gd-p">${stilPortre(S.gor, { kiyafet: isGor ? is : null })}</div><div class="gd-y"><b>${isGor ? "İş kıyafetin" : u ? giyimBul(u.t).ad : "Her zamanki kıyafetin"}</b>${u && !isGor ? `<small>${MAGAZA[u.m][0]}${eskidi(u) ? ", eskidi" : ""}</small>` : ""}${u ? [["is", "İş görüşmesi"], ["bulus", "Buluşma"], ["gece", "Gece"]].map(([k, ad]) => { const v = stilEt(k); return `<span class="${v >= 1 ? "iy" : v < 0 ? "kt" : ""}">${ad}<em>${stilAd(v)}</em></span>`; }).join("") : "<small>Dolabından bir şey giyince iş görüşmelerinde ve buluşmalarda etkisi olur.</small>"}</div></div>
+  const ad = isGor ? "İş kıyafetin" : u ? giyimBul(u.t).ad : "Her zamanki kıyafetin", var3 = typeof b3Var === "function" && b3Var(), suz = GD_SUZ.filter(([k]) => k === "hep" || D.dolap.some((x) => giyimBul(x.t).yer === k)); if (!suz.some(([k]) => k === gdSuz)) gdSuz = "hep"; const G = D.dolap.filter((x) => gdSuz === "hep" || giyimBul(x.t).yer === gdSuz); if (!D.dolap.includes(gdSec)) gdSec = null;
+  const eski = `<div class="gd-boy"><div class="gd-p">${var3 ? "" : stilPortre(S.gor, { kiyafet: isGor ? is : null })}</div><div class="gd-y"><b>${ad}</b>${u && !isGor ? `<small>${MAGAZA[u.m][0]}${eskidi(u) ? ", eskidi" : ""}</small>` : ""}${u ? [["is", "İş görüşmesi"], ["bulus", "Buluşma"], ["gece", "Gece"]].map(([k, a]) => { const v = stilEt(k); return `<span class="${v >= 1 ? "iy" : v < 0 ? "kt" : ""}">${a}<em>${stilAd(v)}</em></span>`; }).join("") : "<small>Dolabından bir şey giyince iş görüşmelerinde ve buluşmalarda etkisi olur.</small>"}</div></div>`;
+  const h = `${b3SahneYa("dolap", { gor: S.gor, yas: S.yas, cins: S.cins, av: { kiyafet: isGor ? is : null, ...(typeof bedenPortre === "function" ? bedenPortre() : {}), mutluluk: 68 }, kad: "boy", dekor: "dolap", doner: 1, et: "Üzerindekiler", ust: `<div class="b3-et"><b>${ad}</b>${u && !isGor ? `<small>${MAGAZA[u.m][0]}${eskidi(u) ? ", eskidi" : ""}</small>` : ""}</div>`, yedek: eski })}${var3 ? (u && !isGor ? gdPuan(stilEt) : '<p class="not">Dolabından bir şey giyince iş görüşmelerinde ve buluşmalarda etkisi olur.</p>') : ""}
     ${is && S.gor.giy ? `<div class="kf-salon" role="group" aria-label="Ana ekranda görünen">${[[0, "İş kıyafeti"], [1, "Kendi kıyafetin"]].map(([v, a]) => `<button class="${(D.gunluk ? 1 : 0) === v ? "on" : ""}" aria-pressed="${(D.gunluk ? 1 : 0) === v}" data-a="${yen(() => { D.gunluk = v; })}"><b>${a}</b></button>`).join("")}</div>` : ""}
-    <h3>Dolabın</h3>${D.dolap.length ? `<div class="gd-g">${D.dolap.map((x) => { const on = u === x; return `<button class="gd-a${on ? " on" : ""}" aria-pressed="${on}" data-a="${act(() => sayfaAc(() => parcaSayfasi(x)))}"><span>${askida(x.t, x.r)}</span><b>${giyimBul(x.t).ad}</b><small>${on ? "Üzerinde" : eskidi(x) ? "Eskidi" : MAGAZA[x.m][0]}</small></button>`; }).join("")}</div>` : '<p class="gd-bos">Askılar boş. İlk parçanı mağazadan seç.</p>'}
+    <h3>Dolabın</h3>${D.dolap.length ? `${suz.length > 2 ? gdSuzgec(suz, gdSuz, (k) => { gdSuz = k; }) : ""}<div class="gd-g">${G.map((x) => { const on = giyili(x); return `<button class="gd-a${on ? " on" : ""}" aria-pressed="${on}" data-a="${var3 ? yen(() => { gdSec = x; if (on) delete S.gor[giyYuva(x.t)]; else giy(x); }) : act(() => sayfaAc(() => parcaSayfasi(x)))}"><span>${askida(x.t, x.r)}</span><b>${giyimBul(x.t).ad}</b><small>${on ? "Üzerinde" : eskidi(x) ? "Eskidi" : MAGAZA[x.m][0]}</small></button>`; }).join("")}</div>${gdSec ? `<div class="gd-sc"><span><b>${giyimBul(gdSec.t).ad}</b><small>${eskidi(gdSec) ? "Eskidi, eskisi kadar iyi durmuyor" : `Yaklaşık ${MAGAZA[gdSec.m][3] - (S.yas - gdSec.y)} yıl daha giyilir`}</small></span><button data-a="${act(() => sayfaAc(((x) => () => parcaSayfasi(x))(gdSec)))}">Ayrıntı</button></div>` : ""}` : '<p class="gd-bos">Askılar boş. İlk parçanı mağazadan seç.</p>'}
     ${D.aks.length ? `<h3>Aksesuarların</h3><div class="kf-r gd-aks">${D.aks.map((k) => `<button class="${takili(k) ? "on" : ""}" aria-pressed="${takili(k)}" data-a="${tak(k)}"><span>${aksAd(k)}</span></button>`).join("")}</div>` : ""}
-    <div class="yr-karar">${S.gor.giy ? `<button class="satir yr-b yr-iki" data-a="${yen(() => { delete S.gor.giy; })}"><span class="st-m"><b>Eski kıyafetine dön</b></span></button>` : ""}<button class="satir yr-b yr-ana" data-a="${act(() => sayfaAc(magazaSayfasi))}"><span class="st-m"><b>Mağazaya git</b><small>${S.para < fx(300) ? "Cebinde çok az para var" : "Kıyafet, gözlük ve aksesuar"}</small></span></button></div>`;
+    <div class="yr-karar">${S.gor.giy || S.gor.alt || S.gor.ayk ? `<button class="satir yr-b yr-iki" data-a="${yen(() => { delete S.gor.giy; delete S.gor.alt; delete S.gor.ayk; })}"><span class="st-m"><b>Eski kıyafetine dön</b></span></button>` : ""}<button class="satir yr-b yr-ana" data-a="${act(() => sayfaAc(magazaSayfasi))}"><span class="st-m"><b>Mağazaya git</b><small>${S.para < fx(300) ? "Cebinde çok az para var" : "Kıyafet, ayakkabı ve aksesuar"}</small></span></button></div>`;
   return { b: "Gardırop", cls: "yr yr-gardirop", tabela: ["Gardırop", `${D.dolap.length} parça kıyafet`, "aski"], h };
 }
 function parcaSayfasi(x) {
   const D = stil(); if (!D.dolap.includes(x)) return gardiropSayfasi();
-  const g = giyimBul(x.t), on = dolapUst() === x, son = (f) => act(() => { f(); kaydet(); ciz(); sayfaGeri(); }), v = (k) => kis(g[k] + MAGAZA[x.m][4] - (eskidi(x) ? 2 : 0), -3, 4);
-  return { b: g.ad, cls: "yr yr-gardirop", tabela: [g.ad, MAGAZA[x.m][0], "aski"], h: `<div class="gd-dene">${stilPortre({ ...S.gor, giy: { t: x.t, r: x.r } })}</div><div class="gd-puan">${[["is", "İş görüşmesi"], ["bulus", "Buluşma"], ["gece", "Gece"]].map(([k, ad]) => `<div class="${v(k) >= 1 ? "iy" : v(k) < 0 ? "kt" : ""}"><small>${ad}</small><b>${stilAd(v(k))}</b></div>`).join("")}</div><p class="not">${S.dogum + x.y} yılında aldın. ${eskidi(x) ? "Artık eskidi, eskisi kadar iyi durmuyor." : `Yaklaşık ${MAGAZA[x.m][3] - (S.yas - x.y)} yıl daha giyilir.`}</p>
-    <div class="yr-karar"><button class="satir yr-b yr-iki" data-a="${act(() => yap(() => { D.dolap = D.dolap.filter((k) => k !== x); if (on) delete S.gor.giy; S.karma += 1; sayfaGeri(); return `${g.ad} parçasını yıkayıp giysi kumbarasına bıraktın.`; }))}"><span class="st-m"><b>Giysi kumbarasına bırak</b><small>Bir başkası giysin</small></span></button><button class="satir yr-b yr-ana" data-a="${son(() => (on ? delete S.gor.giy : giy(x)))}"><span class="st-m"><b>${on ? "Çıkar" : "Giy"}</b></span></button></div>` };
+  const g = giyimBul(x.t), k = giyYuva(x.t), on = giyili(x), son = (f) => act(() => { f(); kaydet(); ciz(); sayfaGeri(); }), v = (q) => kis(g[q] + MAGAZA[x.m][4] - (eskidi(x) ? 2 : 0), -3, 4), gr = { ...S.gor, [k]: { t: x.t, r: x.r } }; if (["takim", "spor"].includes(x.t)) delete gr.alt;
+  return { b: g.ad, cls: "yr yr-gardirop", tabela: [g.ad, MAGAZA[x.m][0], "aski"], h: `${b3SahneYa("dolap", { gor: gr, yas: S.yas, cins: S.cins, kad: "boy", dekor: "dolap", et: g.ad, yedek: `<div class="gd-dene">${stilPortre(gr)}</div>` })}${gdPuan(v)}<p class="not">${S.dogum + x.y} yılında aldın. ${eskidi(x) ? "Artık eskidi, eskisi kadar iyi durmuyor." : `Yaklaşık ${MAGAZA[x.m][3] - (S.yas - x.y)} yıl daha giyilir.`}</p>
+    <div class="yr-karar"><button class="satir yr-b yr-iki" data-a="${act(() => yap(() => { D.dolap = D.dolap.filter((q) => q !== x); if (on) delete S.gor[k]; S.karma += 1; sayfaGeri(); return `${g.ad} parçasını yıkayıp giysi kumbarasına bıraktın.`; }))}"><span class="st-m"><b>Giysi kumbarasına bırak</b><small>Bir başkası giysin</small></span></button><button class="satir yr-b yr-ana" data-a="${son(() => (on ? delete S.gor[k] : giy(x)))}"><span class="st-m"><b>${on ? "Çıkar" : "Giy"}</b></span></button></div>` };
 }
-let mgSec = 1, mgT = null;
+/* ================= Mağaza ve deneme kabini =================
+   mgD: kabinde üstünde duranlar. Satın alınana kadar S.gor'a dokunulmaz. */
+let mgSec = 1, mgKat = "ust", mgD = null;
+const MG_DOLAP = 40, MG_KAT = [["ust", "Üst"], ["tek", "Elbise ve tulum"], ["alt", "Alt"], ["ayak", "Ayakkabı"], ["aks", "Aksesuar"]];
 const mgIndirim = (t) => tohum(`${t}${yrYil()}ind`)() < 0.2;
 const mgFiyat = (g, m) => fx(g.n * MAGAZA[m][2] * (mgIndirim(g.t) ? 0.6 : 1));
+const mgTas = () => { const k = `${S.id}-${S.yas}`; if (!mgD || mgD.sahip !== k) { const g = S.gor; mgD = { sahip: k, giy: g.giy || null, alt: g.alt || null, ayk: g.ayk || null, aks: (g.aks || []).slice(), gz: g.gz, sec: null }; } return mgD; };
+const mgVar = (x) => stil().dolap.some((y) => y.t === x.t && y.r === x.r);
+const mgGor = (D) => { const g = { ...S.gor, aks: D.aks, gz: D.gz }; for (const k of ["giy", "alt", "ayk"]) if (D[k]) g[k] = { t: D[k].t, r: D[k].r }; else delete g[k]; if (!D.gz) delete g.gz; return g; };
+/* kabinde olup henüz alınmamış parçalar */
+const mgSepet = (D) => [...["giy", "alt", "ayk"].filter((k) => D[k] && D[k].yeni && !mgVar(D[k])).map((k) => ({ k, x: D[k], ad: giyimBul(D[k].t).ad, f: mgFiyat(giyimBul(D[k].t), D[k].m), at: () => { D[k] = S.gor[k] || null; if (k === "giy" && !D.alt) D.alt = S.gor.alt || null; } })), ...AKSESUAR.filter(([k]) => !stil().aks.includes(k) && (k.startsWith("gz-") ? D.gz === k.slice(3) : D.aks.includes(k))).map(([k, ad, n]) => ({ k: "aks", x: k, ad, f: fx(n), at: () => { if (k.startsWith("gz-")) D.gz = S.gor.gz; else D.aks = D.aks.filter((y) => y !== k); } }))];
+const mgGiy = (D, t, r) => { D[giyYuva(t)] = { t, r, m: mgSec, yeni: 1 }; if (["takim", "spor"].includes(t)) D.alt = null; D.sec = { t, r }; };
+const mgTak = (D, k) => { if (k.startsWith("gz-")) D.gz = D.gz === k.slice(3) ? "yok" : k.slice(3); else if (D.aks.includes(k)) D.aks = D.aks.filter((y) => y !== k); else D.aks = D.aks.filter((y) => !(["bere", "kasket"].includes(k) && ["bere", "kasket"].includes(y))).concat(k); D.sec = { aks: k }; };
+const mgListe = (kat) => GIYIM.filter((g) => g.yer === kat && giyimUygun(g));
+const mgIlkRenk = (g) => g.r[tohum(g.t + yrYil() + mgSec).ara(0, g.r.length - 1)];
+const aksCizim = (k) => `<svg viewBox="0 0 80 60" class="av" aria-hidden="true" fill="none" stroke-linecap="round">${{ kolye: '<path d="M18 8q2 34 22 36 20-2 22-36" stroke="#e5bd63" stroke-width="2.500"/><circle cx="40" cy="49" r="5" fill="#e5bd63"/><circle cx="38.500" cy="47.500" r="1.500" fill="#fff"/>', kupe: '<circle cx="26" cy="34" r="12" stroke="#e5bd63" stroke-width="3"/><circle cx="54" cy="34" r="12" stroke="#e5bd63" stroke-width="3"/><circle cx="26" cy="20" r="3" fill="#f5dc9c"/><circle cx="54" cy="20" r="3" fill="#f5dc9c"/>', atki: '<path d="M16 18q24-14 48 0-4 16-24 16T16 18z" fill="#b5474a"/><path d="M40 32l14-3 4 24H44z" fill="#9c383c"/><path d="M45 53v4M49 53v4M53 53v4M57 53v4" stroke="#b5474a" stroke-width="1.500"/>', bere: '<path d="M18 40q0-30 22-30t22 30z" fill="#46566e"/><rect x="15" y="37" width="50" height="11" rx="5" fill="#5b6d88"/><path d="M24 39v7M31 39v7M38 39v7M45 39v7M52 39v7M58 39v7" stroke="#46566e"/>', kasket: '<path d="M16 36q0-24 24-24 20 0 22 24z" fill="#3e5a4a"/><path d="M44 35q22-2 28 8-14-3-30-2z" fill="#2c4236"/><circle cx="40" cy="12" r="2" fill="#2c4236"/>', "gz-kemik": '<rect x="10" y="22" width="25" height="19" rx="6" stroke="#2a2422" stroke-width="4"/><rect x="45" y="22" width="25" height="19" rx="6" stroke="#2a2422" stroke-width="4"/><path d="M35 28h10" stroke="#2a2422" stroke-width="4"/>', "gz-yuvarlak": '<circle cx="24" cy="32" r="12" stroke="#d2ac5b" stroke-width="2.500"/><circle cx="56" cy="32" r="12" stroke="#d2ac5b" stroke-width="2.500"/><path d="M36 30q4-3 8 0" stroke="#d2ac5b" stroke-width="2.500"/>', "gz-gunes": '<path d="M9 23h27q1 20-13 20T9 23zM44 23h27q0 20-14 20T44 23z" fill="#15171c" stroke="#0a0b0e" stroke-width="2.500"/><path d="M36 25h8" stroke="#0a0b0e" stroke-width="3"/><path d="M14 27l8 10M49 27l8 10" stroke="#3b4150" stroke-width="2"/>' }[k] || ""}</svg>`;
 function magazaSayfasi() {
-  const L = GIYIM.filter((g) => !g.cins || g.cins === S.cins), D = stil();
-  const h = `<div class="kf-sek" role="tablist">${MAGAZA.map(([ad], i) => `<button role="tab" aria-selected="${mgSec === i}" class="${mgSec === i ? "on" : ""}" data-a="${act(() => { mgSec = i; sayfaCiz(true); })}">${ad}</button>`).join("")}</div><p class="gd-ack">${MAGAZA[mgSec][1]}. Cebinde ${tl(S.para)} var.</p>
-    <div class="gd-g">${L.map((g) => { const f = mgFiyat(g, mgSec), i = mgIndirim(g.t); return `<button class="gd-a" data-a="${act(() => { mgT = { t: g.t, r: g.r[0] }; sayfaAc(deneSayfasi); })}">${i ? "<em>İndirim</em>" : ""}<span>${askida(g.t, g.r[tohum(g.t + yrYil() + mgSec).ara(0, g.r.length - 1)])}</span><b>${g.ad}</b><small${S.para < f ? ' class="neden"' : ""}>${tl(f)}</small></button>`; }).join("")}</div>
-    <h3>Aksesuar ve gözlük</h3><div class="dv-l">${AKSESUAR.map(([k, ad, n]) => { const f = fx(n), var_ = D.aks.includes(k); return `<button class="satir yr-b" data-a="${act(() => yap(() => { para(-f); D.aks.push(k); if (k.startsWith("gz-")) S.gor.gz = k.slice(3); else S.gor.aks = (S.gor.aks || []).filter((x) => !(["bere", "kasket"].includes(k) && ["bere", "kasket"].includes(x))).concat(k); if (!S.bu.aks) { S.bu.aks = 1; st("mutluluk", 1); } return `${ad} aldın ve hemen taktın.`; }))}"${var_ || S.para < f ? ' aria-disabled="true"' : ""}><span class="st-m"><b>${ad}</b><small>${var_ ? "Dolabında var" : S.para < f ? "Paran yetmiyor" : "Alınca takılır, gardıroptan çıkarabilirsin"}</small></span><strong>${tl(f)}</strong></button>`; }).join("")}</div>`;
+  const D = stil(), kat = MG_KAT.some(([k]) => k === mgKat) ? mgKat : "ust", kabin = (f) => act(() => { mgD = null; f(mgTas()); sayfaAc(deneSayfasi); });
+  const h = `<div class="kf-sek" role="tablist">${MAGAZA.map(([ad], i) => `<button role="tab" aria-selected="${mgSec === i}" class="${mgSec === i ? "on" : ""}" data-a="${act(() => { mgSec = i; sayfaCiz(true); })}">${ad}</button>`).join("")}</div><p class="gd-ack">${MAGAZA[mgSec][1]}. Cebinde ${tl(S.para)} var.</p>${gdSuzgec(MG_KAT, kat, (k) => { mgKat = k; })}
+    <div class="gd-g">${kat === "aks" ? AKSESUAR.map(([k, ad, n]) => { const f = fx(n), v = D.aks.includes(k); return `<button class="gd-a" data-a="${kabin((T) => { if (k.startsWith("gz-")) T.gz = null; else T.aks = T.aks.filter((y) => y !== k); mgTak(T, k); })}"><span>${aksCizim(k)}</span><b>${ad}</b><small${!v && S.para < f ? ' class="neden"' : ""}>${v ? "Dolabında var" : tl(f)}</small></button>`; }).join("") : mgListe(kat).map((g) => { const f = mgFiyat(g, mgSec), i = mgIndirim(g.t), rk = mgIlkRenk(g); return `<button class="gd-a" data-a="${kabin((T) => mgGiy(T, g.t, rk))}">${i ? "<em>İndirim</em>" : ""}<span>${askida(g.t, rk)}</span><b>${g.ad}</b><small${S.para < f ? ' class="neden"' : ""}>${tl(f)}</small></button>`; }).join("")}</div>
+    <p class="not">Beğendiğine dokun, deneme kabininde üstünde gör. İstediğin kadar parçayı birlikte deneyebilirsin.</p>`;
   return { b: "Giyim mağazası", cls: "yr yr-gardirop", tabela: [MAGAZA[mgSec][0], "Yeni sezon askılarda", "aski"], h };
 }
+function mgAl(D) {
+  const P = mgSepet(D), n = P.reduce((a, p) => a + p.f, 0), K = stil(); if (!P.length || S.para < n) return null; para(-n);
+  for (const p of P) { if (p.k === "aks") { K.aks.push(p.x); continue; } K.dolap.push({ t: p.x.t, r: p.x.r, y: S.yas, m: p.x.m }); }
+  for (const k of ["giy", "alt", "ayk"]) if (D[k]) S.gor[k] = { t: D[k].t, r: D[k].r }; else delete S.gor[k]; S.gor.aks = D.aks.filter((k) => K.aks.includes(k)); if (D.gz && (D.gz === "yok" || K.aks.includes("gz-" + D.gz))) S.gor.gz = D.gz; if (P.some((p) => p.k !== "aks")) K.gunluk = 1;
+  if (!S.bu.giysi) { S.bu.giysi = 1; const l = P.some((p) => p.x.m === 2); st("mutluluk", l ? 5 : 3); if (l) st("gorunus", 1); }
+  mgD = null; sayfaGeri(); return P.length === 1 ? `${P[0].ad} aldın ve üstünden çıkarmadan mağazadan ayrıldın.` : `${P.slice(0, -1).map((p) => p.ad).join(", ")} ve ${P[P.length - 1].ad.toLocaleLowerCase("tr")} aldın. Elinde torbalarla mağazadan ayrıldın.`;
+}
 function deneSayfasi() {
-  const T = mgT, g = T && giyimBul(T.t); if (!g) return magazaSayfasi();
-  const f = mgFiyat(g, mgSec), D = stil(), var_ = D.dolap.some((x) => x.t === T.t && x.r === T.r), v = (k) => kis(g[k] + MAGAZA[mgSec][4], -3, 4), dolu = D.dolap.length >= 24;
-  return { b: "Deneme kabini", cls: "yr yr-gardirop", tabela: [MAGAZA[mgSec][0], "Deneme kabini", "aski"], h: `<div class="gd-dene">${stilPortre({ ...S.gor, giy: T })}</div>
-    <div class="gd-renk" role="group" aria-label="Renk">${g.r.map((r) => `<button class="${T.r === r ? "on" : ""}" aria-pressed="${T.r === r}" aria-label="Renk seçeneği" style="background:${r}" data-a="${act(() => { T.r = r; ses("tik"); sayfaCiz(true); })}"></button>`).join("")}</div>
-    <div class="gd-ad"><b>${g.ad}</b><strong>${tl(f)}</strong></div><div class="gd-puan">${[["is", "İş görüşmesi"], ["bulus", "Buluşma"], ["gece", "Gece"]].map(([k, ad]) => `<div class="${v(k) >= 1 ? "iy" : v(k) < 0 ? "kt" : ""}"><small>${ad}</small><b>${stilAd(v(k))}</b></div>`).join("")}</div>
-    <div class="yr-karar"><button class="satir yr-b yr-ana" data-a="${act(() => yap(() => { para(-f); const x = { t: T.t, r: T.r, y: S.yas, m: mgSec }; D.dolap.push(x); giy(x); if (!S.bu.giysi) { S.bu.giysi = 1; st("mutluluk", mgSec === 2 ? 5 : 3); if (mgSec === 2) st("gorunus", 1); } sayfaGeri(); return `${g.ad} aldın ve üstünden çıkarmadan mağazadan ayrıldın.`; }))}"${var_ || dolu || S.para < f ? ' aria-disabled="true"' : ""}><span class="st-m"><b>${var_ ? "Bu zaten dolabında" : dolu ? "Dolabında yer kalmadı" : S.para < f ? "Paran yetmiyor" : "Satın al ve giy"}</b></span></button></div>` };
+  if (!mgD || !mgD.sec || mgD.sahip !== `${S.id}-${S.yas}`) return magazaSayfasi();
+  const D = mgTas(), sc = D.sec, g = sc.t && giyimBul(sc.t), ax = sc.aks && AKSESUAR.find((a) => a[0] === sc.aks), P = mgSepet(D), top = P.reduce((a, p) => a + p.f, 0), dolu = stil().dolap.length + P.filter((p) => p.k !== "aks").length > MG_DOLAP, yn = (f) => act(() => { f(); ses("tik"); sayfaCiz(true); });
+  const kat = g ? g.yer : "aks", v = (k) => kis(g[k] + MAGAZA[mgSec][4], -3, 4), f = g ? mgFiyat(g, mgSec) : fx(ax[2]), vr = g ? mgVar(sc) : stil().aks.includes(sc.aks), tkl = ax && (sc.aks.startsWith("gz-") ? D.gz === sc.aks.slice(3) : D.aks.includes(sc.aks));
+  const serit = kat === "aks" ? AKSESUAR.map(([k, ad]) => { const on = k.startsWith("gz-") ? D.gz === k.slice(3) : D.aks.includes(k); return `<button class="${on ? "on" : ""}" aria-pressed="${on}" data-a="${yn(() => mgTak(D, k))}"><span>${aksCizim(k)}</span><small>${ad}</small></button>`; }) : mgListe(kat).map((x) => { const y = D[giyYuva(x.t)], on = !!y && y.t === x.t; return `<button class="${on ? "on" : ""}" aria-pressed="${on}" data-a="${yn(() => { const e = S.gor[giyYuva(x.t)]; if (on && y.yeni) { D[giyYuva(x.t)] = e && e.t !== x.t ? e : null; } else mgGiy(D, x.t, mgIlkRenk(x)); D.sec = { t: x.t, r: (D[giyYuva(x.t)] && D[giyYuva(x.t)].t === x.t ? D[giyYuva(x.t)].r : mgIlkRenk(x)) }; })}"><span>${askida(x.t, on ? y.r : mgIlkRenk(x))}</span><small>${x.ad}</small></button>`; });
+  const kad = kat === "aks" ? "yuz" : "boy"; if (D.kad !== kad) { D.kad = kad; D.kadY = 1; }
+  const gor = mgGor(D), o = { gor, yas: S.yas, cins: S.cins, av: { ...(typeof bedenPortre === "function" ? bedenPortre() : {}), mutluluk: 72 }, kad, dekor: "kabin", doner: 1, et: "Aynadaki sen", yedek: `<div class="gd-dene">${stilPortre(gor)}</div>` }; if (D.kadY) { o.kadH = kad; D.kadY = 0; }
+  const git = (k) => { const L = mgListe(k), x = D[k === "alt" ? "alt" : k === "ayak" ? "ayk" : "giy"]; if (k === "aks") D.sec = { aks: D.gz && D.gz !== "yok" ? "gz-" + D.gz : D.aks[0] || AKSESUAR[0][0] }; else { const y = x && L.find((q) => q.t === x.t); D.sec = y ? { t: x.t, r: x.r } : { t: L[0].t, r: mgIlkRenk(L[0]) }; } };
+  return { b: "Deneme kabini", cls: "yr yr-gardirop yr-kabin", tabela: [MAGAZA[mgSec][0], "Deneme kabini", "aski"], h: `${b3SahneYa("kabin", o)}
+    ${gdSuzgec(MG_KAT, kat, git)}<div class="gd-serit" role="group" aria-label="Askıdakiler">${serit.join("")}</div>
+    <div class="gd-ad"><b>${g ? g.ad : ax[1]}</b><strong>${vr ? "Dolabında var" : tl(f)}</strong></div>${g ? `<div class="gd-renk" role="group" aria-label="Renk">${g.r.map((r) => `<button class="${sc.r === r ? "on" : ""}" aria-pressed="${sc.r === r}" aria-label="Renk seçeneği" style="background:${r}" data-a="${yn(() => mgGiy(D, sc.t, r))}"></button>`).join("")}</div>${gdPuan(v)}` : `<p class="not">${tkl ? "Üstünde duruyor." : "Şu an takılı değil."} Aynada yakından bakabilirsin.</p>`}
+    ${P.length ? `<div class="gd-sp"><h4>Alacakların</h4>${P.map((p) => `<div>${p.k === "aks" ? "" : `<i style="background:${p.x.r}"></i>`}<span>${p.ad}</span><b>${tl(p.f)}</b><button aria-label="${esc(p.ad)} vazgeç" data-a="${yn(() => { p.at(); })}">×</button></div>`).join("")}</div>` : ""}
+    <div class="yr-karar"><button class="satir yr-b yr-ana" data-a="${act(() => yap(() => mgAl(D)))}"${!P.length || dolu || S.para < top ? ' aria-disabled="true"' : ""}><span class="st-m"><b>${!P.length ? "Üstündekilerin hepsi zaten senin" : dolu ? "Dolabında yer kalmadı" : S.para < top ? `Paran yetmiyor, ${tl(top)}` : `Satın al ve giy · ${tl(top)}`}</b></span></button></div>` };
 }
 
 /* ---------- menü ve yıllık işleyiş ---------- */
@@ -168,11 +235,11 @@ OLAYLAR.push(
     { a: "\"Benim saçım\" de", f: () => { yakin(canli("anne")[0], -7); return "Kapıyı biraz sert kapattın. Annen iki gün seninle az konuştu."; } },
   ] },
   { id: "st-isyeri", w: 4, k: (s) => !!s.is && !s.is.yarim && !s.hapis && stilEt("is") <= -2 && !!s.stil.gunluk && !_kiyafetStil(), b: "Kıyafet uyarısı", m: () => `Müdürün seni kenara çekti: "Yarın müşteri geliyor, üstündeki ${giyimBul(dolapUst().t).ad.toLocaleLowerCase("tr")} pek olmaz."`, s: [
-    { a: "Yarın düzgün giyin", f: () => { const L = S.stil.dolap.filter((x) => giyimBul(x.t).is >= 2 && !eskidi(x)); if (L.length) { giy(L[0]); perf(6); return `Ertesi gün ${giyimBul(L[0].t).ad.toLocaleLowerCase("tr")} ile geldin. Müdürün başparmağını kaldırdı.`; } para(-fx(1500)); perf(3); return "Akşam alelacele bir gömlek aldın. Etiketi gün boyu ensene battı."; } },
+    { a: "Yarın düzgün giyin", f: () => { const L = S.stil.dolap.filter((x) => ["ust", "tek"].includes(giyimBul(x.t).yer) && giyimBul(x.t).is >= 2 && !eskidi(x)); if (L.length) { giy(L[0]); perf(6); return `Ertesi gün ${giyimBul(L[0].t).ad.toLocaleLowerCase("tr")} ile geldin. Müdürün başparmağını kaldırdı.`; } para(-fx(1500)); perf(3); return "Akşam alelacele bir gömlek aldın. Etiketi gün boyu ensene battı."; } },
     { a: "Rahatına bak", f: () => { perf(-7); st("mutluluk", 3); return "Ertesi gün aynı kıyafetle geldin. Toplantıya seni çağırmadılar."; } },
   ] },
   { id: "st-iltifat", w: 2, k: (s) => !s.hapis && s.yas >= 15 && stU() && stilEt("bulus") >= 2, f: () => { st("mutluluk", 3); const p = sec(canli("arkadas").concat(canli("es"), canli("sevgili"))); if (p) yakin(p, 3); return p ? `${p.ad} seni görünce durdu: "Bu sana çok yakışmış."` : "Yolda tanımadığın biri kıyafetini nereden aldığını sordu."; } },
-  { id: "st-ayni", w: 2, k: (s) => !s.hapis && s.yas >= 18 && stU("elbise", "abiye", "takim", "blazer", "kazak"), b: "Aynı kıyafet", m: () => `Bir davette kapıdan girer girmez aynı ${giyimBul(dolapUst().t).ad.toLocaleLowerCase("tr")} ile birini gördün. O da seni gördü.`, s: [
+  { id: "st-ayni", w: 2, k: (s) => !s.hapis && s.yas >= 18 && stU("elbise", "abiye", "takim", "blazer", "kazak", "tunik", "yazlik", "kokteyl"), b: "Aynı kıyafet", m: () => `Bir davette kapıdan girer girmez aynı ${giyimBul(dolapUst().t).ad.toLocaleLowerCase("tr")} ile birini gördün. O da seni gördü.`, s: [
     { a: "Yanına gidip fotoğraf çektir", f: () => { st("mutluluk", 6); if (sans(0.45)) { const p = arkadasEkle(); return `Bütün gece "ikizler" diye anıldınız. ${p.ad} artık arkadaşın.`; } return "Fotoğraf gecenin en çok beğenilen karesi oldu."; } },
     { a: "Bütün gece ondan kaç", f: () => { st("mutluluk", -3); return "Gece boyunca sütunların arkasında durdun. Yine de aynı karede çıktınız."; } },
   ] },

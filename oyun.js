@@ -812,7 +812,7 @@ function cocukSahibi(es) {
 function bebekDogdu(es, evlat) {
   const cins = sec(["E", "K"]);
   const soyad = S.cins === "K" && es && es.cins === "E" ? es.soyad : S.soyad;
-  const c = kisiEkle({ tip: "cocuk", cins, soyad, yas: evlat ? rnd(0, 6) : 0, yakinlik: 90, ebeveyn: S.gor, gorunus: Math.round((S.st.gorunus + (es ? es.gorunus : 50)) / 2 + rnd(-20, 20)), zeka: kis(Math.round((S.st.zeka + (es ? es.zeka : 50)) / 2 + rnd(-20, 20))) });
+  const c = kisiEkle({ tip: "cocuk", cins, soyad, yas: evlat ? rnd(0, 6) : 0, yakinlik: 90, ebeveyn: S.gor, ...(evlat ? { evlat: 1 } : {}), gorunus: Math.round((S.st.gorunus + (es ? es.gorunus : 50)) / 2 + rnd(-20, 20)), zeka: kis(Math.round((S.st.zeka + (es ? es.zeka : 50)) / 2 + rnd(-20, 20))) });
   c.gorunus = kis(c.gorunus);
   st("mutluluk", 15);
   return c;
@@ -1059,7 +1059,8 @@ function kisiSayfasi(p) {
     if (p.tip === "arkadas") e.push(satir({ a: "Arkadaşlığı bitir", cls: "tehlike", f: () => yap(() => { p.canli = false; p.tip = "eskiark"; return `${p.ad} ile arkadaşlığını bitirdin.`; }) }));
   }
   const bilgi = p.tip === "cocuk" && p.canli && typeof cocukDurum === "function" ? `${p.yas} yaşında · ${cocukDurum(p)}` : [p.tip !== "pet" ? (p.meslek || (p.yas < 6 ? "" : p.yas < 18 ? "öğrenci" : "")) : p.tur === "kopek" ? "köpek" : "kedi", p.canli ? `${p.yas} yaşında` : `${p.olumYas || p.yas} yaşında vefat etti`].filter(Boolean).join(" · ");
-  const h = `<div class="kisi"><span class="buyuk">${kisiAvatar(p)}</span><div><b>${esc(p.ad)} ${p.tip === "pet" ? "" : esc(p.soyad)}</b><span>${esc(iliskiAd(p))}</span><small>${esc(bilgi)}</small>${p.canli ? `<span class="etiket">Yakınlık</span>${bar(p.yakinlik, "yak")}` : ""}</div></div>` + bolum("Ne yapmak istersin?", e.join(""));
+  const uc = p.tip !== "pet" && p.canli && typeof b3Var === "function" && b3Var();
+  const h = `<div class="kisi"><span class="buyuk"${uc ? ` role="button" tabindex="0" aria-label="${esc(p.ad)}, yakından gör" data-a="${act(() => b3Kisi(p))}"` : ""}>${kisiAvatar(p)}</span><div><b>${esc(p.ad)} ${p.tip === "pet" ? "" : esc(p.soyad)}</b><span>${esc(iliskiAd(p))}</span><small>${esc(bilgi)}</small>${p.canli ? `<span class="etiket">Yakınlık</span>${bar(p.yakinlik, "yak")}` : ""}</div></div>` + bolum("Ne yapmak istersin?", e.join(""));
   return { b: p.ad, h };
 }
 function evlenmeTeklifi(p) {

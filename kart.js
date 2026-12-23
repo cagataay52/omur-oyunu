@@ -50,7 +50,7 @@ async function omurKartiCiz() {
   c.beginPath(); c.arc(cx, cy, r + 14, 0, Math.PI * 2); c.fillStyle = ring; c.fill();
   c.beginPath(); c.arc(cx, cy, r + 4, 0, Math.PI * 2); c.fillStyle = "#0e1326"; c.fill();
   c.save(); c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.clip(); c.fillStyle = "#2a3146"; c.fillRect(cx - r, cy - r, r * 2, r * 2);
-  try { const img = await svgResim(avatar(S.gor, S.yas, S.cins, { bg: "#2a3146" })); c.drawImage(img, cx - r, cy - r, r * 2, r * 2); } catch (e) {}
+  try { const img = await svgResim(await b3SvgHazir(() => avatar(S.gor, S.yas, S.cins, { bg: "#2a3146" }))); c.drawImage(img, cx - r, cy - r, r * 2, r * 2); } catch (e) {}
   c.restore();
   // puan
   const px = 790, py = 330;

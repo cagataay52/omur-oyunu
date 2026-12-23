@@ -120,7 +120,7 @@ function albFotoSayfasi(f) {
 }
 async function albPaylas(f) {
   const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1060; const c = cv.getContext("2d"); c.fillStyle = "#fbf9f4"; c.fillRect(0, 0, 1080, 1060);
-  try { c.drawImage(await svgResim(albCiz(f, 960)), 60, 60, 960, 720); } catch (e) { return sor({ b: "Resim hazırlanamadı", m: "Tarayıcın bu fotoğrafı resme çeviremedi.", s: [{ a: "Tamam", direkt: true, f: () => {} }] }); }
+  try { c.drawImage(await svgResim(await b3SvgHazir(() => albCiz(f, 960))), 60, 60, 960, 720); } catch (e) { return sor({ b: "Resim hazırlanamadı", m: "Tarayıcın bu fotoğrafı resme çeviremedi.", s: [{ a: "Tamam", direkt: true, f: () => {} }] }); }
   c.fillStyle = "#2a2520"; c.textAlign = "center"; let fs = 58; const ad = f.not || f.t; do { c.font = `800 ${fs}px ${KART_FONT}`; fs -= 2; } while (c.measureText(ad).width > 940 && fs > 26);
   c.fillText(ad, 540, 880); c.fillStyle = "#6b6157"; c.font = `600 34px ${KART_FONT}`; c.fillText(`${f.sahip || `${S.ad} ${S.soyad}`}, ${f.yil || S.dogum + f.y}`, 540, 940); c.font = `700 26px ${KART_FONT}`; c.fillText("Ömür", 540, 1006);
   const dosya = `omur-${f.yil || S.dogum + f.y}-${f.i}.png`, url = cv.toDataURL("image/png"), indir = () => { const a = document.createElement("a"); a.href = url; a.download = dosya; document.body.appendChild(a); a.click(); a.remove(); };

@@ -62,8 +62,12 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
   fotoğraf çekebilir, altına not yazabilir, resim olarak indirebilirsin. Sevdiklerin sonraki kuşağın albümüne geçer.
 - **Hastane:** ameliyat onam formu (başarı ve hayati risk açıkça yazar), hastane ve refakatçi seçimi; odada gün gün iyileşme,
   ziyaretçiler, oda arkadaşı. Organ nakli bekleme listesi, canlı verici, kan ve organ bağışı, tamamlayıcı sağlık sigortası.
-- **Gardırop ve kuaför:** saç kesimi, boya, sakal, başörtüsü, kıyafet, gözlük ve aksesuar; portren değişir, iş görüşmesini ve
-  buluşmaları etkiler.
+- **Gerçekçi 3B insanlar:** sen, ailen, eşin, arkadaşların; herkesin kendine özgü bir yüzü var. Çocuklar anne babasına benzer,
+  yaşla birlikte boy, yüz, cilt ve saç değişir. Kişi kartındaki portrene dokununca kendini boydan görür, parmağınla döndürür,
+  yakınlaştırır, bebekliğine ya da yaşlılığına bakarsın. 3B çizemeyen aygıtlarda eski çizimler gelir.
+- **Mağaza, deneme kabini, gardırop, kuaför:** üst, elbise, alt, ayakkabı ve aksesuarları kabinde üstünde dene, rengini değiştir, aynada
+  dön, beğendiklerini birlikte satın al. Gardırobunda parçaları karıştır; kombinin iş görüşmesini, buluşmayı ve geceyi etkiler.
+  Saç kesimi, boya, sakal ve başörtüsü kuaförde aynada anında görünür.
 - **Miras paylaşımı:** anne babadan ev, tarla, para, borç ve yadigâr kalır; kardeşlerine teklif götürür, arabulucu tutar, dava
   açar, payını bırakır ya da mirası reddedersin. Tarlayı ortakçıya verebilir veya kendin ekebilirsin.
 - **Suç ve cezaevi:** usta ve iz puanına göre riskli suçlar, gözaltı ve mahkeme (avukat seçimi, beraat, erteleme),
@@ -175,7 +179,7 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `dava.js` — boşanma davası, mal paylaşımı, nafaka, velayet
 - `duzen.js` — menüleri sekmelere ve başlıklara ayırır (sayfaları saran son dosya)
 - `pwa.js`, `sw.js`, `manifest.json`, `ikon/` — telefona kurulum ve çevrimdışı çalışma
-- `stil.js` — gardırop, kombin puanı, kuaför
+- `stil.js` — gardırop, mağaza, deneme kabini, kombin puanı, kuaför
 - `hastane.js` — ameliyat, yatış, organ nakli, tamamlayıcı sigorta
 - `miras.js` — kardeşlerle miras paylaşımı
 - `ehliyet.js` — trafik levhalı yazılı sınav ve direksiyon sınavı
@@ -206,6 +210,18 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `yvoyun.js` — yayıncılık: yayında oynanan dört mini oyun
 - `yvsohbet.js`, `yvyayin.js` — yayıncılık: sohbet metinleri ve olaylar; canlı yayının kendisi
 - `yves.js`, `yvekran.js` — yayıncılık: espor maçları; yönetim ekranları
+- `b3motor.js` — 3B çizim motoru (WebGL2): cilt, göz, saç, kumaş, ışık, gölge
+- `b3insan.js`, `b3kisi.js` — gövde, iskelet, duruş ve yüz ifadesi; bir kişinin yüzünü, saçını ve kıyafetini belirleyen tarif
+- `b3giydir.js`, `b3aks.js` — kıyafetlerin bedene oturtulması; başörtüsü, gözlük, bere, kasket, atkı, takı
+- `b3portre.js` — oyundaki bütün portreler ve kıyafet resimleri; sıraya koyma ve saklama
+- `b3sahne.js`, `insan.css` — döndürülen canlı sahne, karakter sayfası; görünüş
+- `insan/` — gövde, cilt, saç ve kıyafet modelleri; yalnızca gerekenler, gerektiğinde iner
 - `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır
+
+## 3B modellerin kaynağı
+
+`insan/` klasöründeki gövde, cilt, saç ve kıyafetler MakeHuman topluluğunun CC0 (kamu malı) modellerinden küçültülüp yeniden
+paketlendi: Data Collection AB, Joel Palmius, Jonas Hauquier; topluluk paketleri: Margaret Toigo, Elvaerwyn, culturalibre,
+RehmanPolanski, aethelraed, mindfront, wdg. Yüzler rastgele üretilir, gerçek bir kişiyi göstermez.
 
 Bir oyundur; kişiler, kurumlar ve olaylar kurgudur.

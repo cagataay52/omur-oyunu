@@ -1,0 +1,57 @@
+"use strict";
+/* Oyundaki görünüm bilgisinden (S.gor vb.) 3B insan tarifi çıkarır: yüz hatları tohumdan, saç/sakal/giysi seçimlerden gelir. */
+
+/* her insanın kendi yüz tohumu: ilk görüldüğünde görünümünden türetilir ve kayda yazılır */
+function b3Yz(g) { if (g.yz == null) { let h = 2166136261; for (const c of [g.ten, g.sac, g.tip, g.goz, g.renk, g.sakal ? 1 : 0, g.gozluk ? 1 : 0, g.ortu ? 1 : 0].join("|")) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; g.yz = h % 1e9; } return g.yz; }
+/* [ad, genlik] : -1..1 arası rastgele değer çarpı genlik; işaretine göre ad- ya da ad+ hedefi */
+const B3_HAT = [["head-fat", 0.35], ["head-scale-horiz", 0.45], ["head-scale-vert", 0.4], ["forehead-scale-vert", 0.5], ["forehead-trans-z", 0.4], ["forehead-temple", 0.5], ["eyebrows-angle", 0.35], ["eyebrows-trans", 0.6], ["eyebrows-trans-z", 0.5], ["eye-scale", 0.45], ["eye-trans", 0.4], ["eye-height2", 0.4], ["eye-corner1", 0.55], ["eye-corner2", 0.4], ["eye-epicanthus", 0.25], ["eye-eyefold", 0.5], ["eye-push1", 0.4], ["nose-width1", 0.5], ["nose-width2", 0.5], ["nose-width3", 0.5], ["nose-hump", 0.65], ["nose-curve", 0.5], ["nose-base", 0.45], ["nose-point", 0.5], ["nose-point-width", 0.5], ["nose-nostrils-width", 0.4], ["nose-flaring", 0.4], ["nose-scale-depth", 0.4], ["nose-scale-vert", 0.45], ["nose-volume", 0.4], ["nose-septumangle", 0.4], ["mouth-scale-horiz", 0.5], ["mouth-trans", 0.4], ["mouth-upperlip-height", 0.5], ["mouth-lowerlip-height", 0.5], ["mouth-upperlip-volume", 0.55], ["mouth-lowerlip-volume", 0.55], ["mouth-cupidsbow", 0.6], ["mouth-angles", 0.35], ["mouth-philtrum-volume", 0.4], ["cheek-bones", 0.6], ["cheek-volume", 0.45], ["cheek-inner", 0.4], ["chin-width", 0.55], ["chin-height", 0.45], ["chin-prominent", 0.5], ["chin-bones", 0.55], ["chin-prognathism", 0.25], ["ear-scale", 0.4], ["ear-wing", 0.45], ["ear-lobe", 0.5], ["neck-scale-horiz", 0.3]];
+const B3_SEKIL = ["head-oval+", "head-round+", "head-rectangular+", "head-square+", "head-triangular+", "head-invertedtriangular+", "head-diamond+"];
+function b3Hat(yz) { const T = tohum("yuz" + yz), H = {}, gs = () => (T() + T() + T() - 1.5) / 1.1; for (const [ad, g] of B3_HAT) H[ad] = Math.max(-1, Math.min(1, gs())) * g * 1.25; const s = Math.floor(T() * 7); H.sekil = [B3_SEKIL[s], 0.25 + T() * 0.45]; H.kas = Math.floor(T() * 8); H.kasGuc = 0.8 + T() * 0.2; H.kg = T() * 0.55 - 0.2; H.kasl = T(); H.boy = T(); return H; }
+function b3Yuzu(g, yas, cins) {
+  const H = b3Hat(b3Yz(g)); if (g.eb && g.eb.length) { const E = g.eb.map(b3Hat); for (const [ad] of B3_HAT) H[ad] = H[ad] * 0.45 + (E.reduce((s, e) => s + e[ad], 0) / E.length) * 0.75; if (g.yz % 3) H.sekil = E[g.yz % E.length].sekil; }
+  const Y = {}, ko = yas < 13 ? 0.7 : 1; for (const [ad] of B3_HAT) { const v = H[ad] * ko; if (Math.abs(v) > 0.03) Y[ad + (v < 0 ? "-" : "+")] = Math.abs(v); } Y[H.sekil[0]] = H.sekil[1] * ko;
+  const art = (ad, v) => { Y[ad] = (Y[ad] || 0) + v; };
+  if (g.ten >= 4) { art("nose-width3+", 0.35); art("nose-nostrils-width+", 0.3); art("mouth-upperlip-volume+", 0.35); art("mouth-lowerlip-volume+", 0.3); art("nose-hump-", 0.2); if (g.ten === 5) art("forehead-nubian+", 0.3); }
+  if (cins === "K") { for (const k in Y) Y[k] *= 0.72; art("eye-scale+", 0.28); art("chin-width-", 0.3); art("chin-bones-", 0.35); art("chin-height-", 0.12); art("eyebrows-trans+", 0.18); art("eyebrows-angle+", 0.12); art("eyebrows-trans-z-", 0.2); art("forehead-trans-z+", 0.12); art("nose-scale-vert-", 0.15); art("nose-width2-", 0.2); art("nose-width3-", 0.25); art("nose-volume-", 0.2); art("nose-flaring-", 0.2); art("nose-point-width-", 0.2); art("nose-scale-depth-", 0.1); art("mouth-upperlip-volume+", 0.25); art("mouth-lowerlip-volume+", 0.2); art("cheek-bones+", 0.12); art("head-oval+", 0.2); art("neck-scale-horiz-", 0.25); } else { art("chin-bones+", 0.15); }
+  if (yas < 13) { art("eye-scale+", 0.35); art("cheek-volume+", 0.3); art("nose-scale-depth-", 0.15); art("head-round+", 0.2); }
+  if (yas > 58) { const y = Math.min(1, (yas - 58) / 25); art("eye-bag+", 0.35 * y); art("mouth-laugh-lines+", 0.4 * y); art("ear-scale+", 0.25 * y); art("mouth-upperlip-volume-", 0.3 * y); }
+  return [Y, H];
+}
+/* kesim → saç paketi */
+const B3_SAC = { E: { 0: "yan", 1: "klasik", 7: "geri", 2: "kivircik", 5: "topuz", 4: "uzun", 8: "percem", 9: "kut" }, K: { 0: "uzun", 6: "kakul", 2: "kut", 3: "kivircik", 1: "topuz", 4: "atk", 5: "orgu", 7: "kisa", 8: "duz", 9: "asim", 10: "percem" } };
+const b3Sec1 = (T, L) => L[Math.floor(T() * L.length)];
+const B3_KOTR = ["#3b5a80", "#2b3c55", "#5d7ea3", "#26282e"], B3_KUMR = ["#2e3138", "#3f4657", "#5c5346", "#6b6f78", "#22283a"];
+/* üst giysiye yakışan alt ve ayakkabı; kişi kendi altını/ayakkabısını seçtiyse o kalır */
+function b3Kombin(ust, g, yas, cins, T) {
+  const r = ust.r, K = cins === "K", kot = b3Sec1(T, B3_KOTR), ku = b3Sec1(T, B3_KUMR), L = [ust];
+  if (B3_KALIP[ust.t] && B3_KALIP[ust.t].yer === "tek") { L.push(ust.t === "salopet" ? { t: "bot", r: b3Sec1(T, ["#4a3224", "#2a2422", "#6b4a30"]) } : ust.t === "sabahlik" ? { t: "sporA", r: "#e9e4da" } : { t: "loafer", r: b3Sec1(T, ["#1c1a1a", "#6b3a2e", "#8a7a5e"]) }); }
+  else {
+    const a = { takim: { t: "kumas", r }, blazer: { t: "kumas", r: ku }, spor: { t: "esofman", r }, kapson: T() < 0.5 ? { t: "esofman", r: "#3a3e46" } : { t: "pantolonKot", r: kot }, deri: { t: "pantolonKot", r: "#26282e" }, kot: { t: "pantolonKot", r: "#2b3c55" }, gomlek: T() < 0.55 ? { t: "kumas", r: ku } : { t: "pantolonKot", r: kot }, triko: { t: "kumas", r: ku } }[ust.t] || { t: "pantolonKot", r: kot };
+    const y = { takim: { t: "klasik", r: "#1c1a1a" }, blazer: { t: K ? "loafer" : "klasik", r: "#3a2419" }, deri: { t: "bot", r: b3Sec1(T, ["#4a3224", "#2a2422", "#6b4a30"]) }, triko: { t: "bot", r: b3Sec1(T, ["#4a3224", "#2a2422", "#6b4a30"]) }, gomlek: { t: T() < 0.5 ? "klasik" : "loafer", r: "#3a2419" }, kazak: { t: "bot", r: b3Sec1(T, ["#4a3224", "#2a2422", "#6b4a30"]) } }[ust.t] || { t: "sporA", r: b3Sec1(T, ["#f0f0ee", "#f0f0ee", "#2b2e35", "#7a2f3a"]) };
+    L.push(a, y);
+  }
+  if (yas < 14) L.forEach((x) => { if (["klasik", "loafer"].includes(x.t)) { x.t = "sporA"; x.r = "#f0f0ee"; } });
+  return L;
+}
+function b3Tarif(g, yas, cins, o = {}) {
+  const [yuz, H] = b3Yuzu(g, yas, cins), T = tohum("ks" + g.yz), K = cins === "K", bebek = yas < 3, cocuk = yas < 13;
+  const griT = yas < 38 ? 0 : Math.min(1, (yas - 38) / 34), ana = SACLAR[g.sac] || SACLAR[0], sr = g.boya || renkKat(ana, "#cfccc6", griT), kr = renkKat(renkKat(ana, "#000000", 0.35), "#a19c94", griT * 0.75), ortu = g.ortu && K && yas >= 14;
+  const kel = !K && !bebek && !g.ekim && g.tip !== 6 && ((g.tip === 0 && yas >= 48) || yas >= 72), vki = o.vki, t = { cins, yas, ten: g.ten, goz: g.goz, yuz, kas_: (K ? [5, 6, 1, 0, 5, 6, 0, 1] : [0, 3, 4, 0, 5, 0, 3, 4])[H.kas], kasGuc: H.kasGuc * (cocuk ? 0.75 : 1), kasRenk: kr, tohum: g.yz, kas: yas < 15 ? 0 : (K ? 0.12 : 0.3) + H.kasl * 0.3, kilo: vki && yas >= 13 ? Math.max(-1, Math.min(1.35, (vki - 22.5) / 11)) : yas < 13 ? H.kg * 0.6 : H.kg + (yas > 40 ? 0.2 : 0) };
+  /* saç */
+  const uc = !K && (g.tip === 3 || g.tip === 6); let sac = B3_SAC[cins][g.tip] || (K ? "uzun" : "klasik"); if (cocuk && !K && g.giy == null && ["geri", "topuz", "uzun"].includes(sac)) sac = "percem"; if (yas < 1.5) sac = null;
+  if (ortu) { t.ortu = { r: g.ortuR || KIYAFET_SADE[((g.renk || 0) + 3) % KIYAFET_SADE.length] }; t.kazi = 0; } else if (bebek) { t.kazi = yas < 1 ? 0.22 : 0.45; t.kisa = { r: sr, boy: 0.05 + yas * 0.05 }; t.sac = { ad: null, renk: sr }; if (yas >= 2) t.sac.ad = K ? "kisa" : "percem"; } else if (kel) { t.kelTac = 1; t.kisa = { r: sr, boy: 0.09, tac: 1 }; t.sac = { ad: null, renk: sr }; } else if (uc) { t.kazi = g.tip === 3 ? 0.95 : 0.55; if (g.tip === 3) t.kisa = { r: sr, boy: 0.075 }; t.sac = { ad: null, renk: sr }; } else if (sac === "kivircik") { t.kazi = 0.95; t.kisa = { r: sr, boy: K ? 0.52 : 0.30, kiv: 1, cek: K ? -0.30 : -0.10 }; t.sac = { ad: null, renk: sr }; } else t.sac = { ad: sac, renk: sr };
+  /* sakal */
+  if (!K && yas >= 17) { const b = g.sakal ? g.bicim || "tam" : "yok"; t.sakal = { tur: yas < 20 && b !== "yok" ? "kirli" : b, renk: renkKat(renkKat(ana, "#000000", 0.15), "#c9c6c0", griT) }; t.golge = b === "yok" ? 0.16 : 0.3; }
+  /* giysi */
+  const is = yas >= 13 ? o.kiyafet : null; let L; const def = KIYAFET_SADE[(g.renk || 0) % KIYAFET_SADE.length], ust = !bebek && !o.olu && g.giy;
+  if (is === "takim") L = b3Kombin({ t: "takim", r: K ? "#2b2f45" : "#22283a" }, g, yas, cins, T); else if (is === "onluk") L = [{ t: "takim", r: "#eef1f4" }, { t: "kumas", r: "#4a5263" }, { t: "loafer", r: "#e9e6df" }]; else if (is === "uniforma") L = [{ t: "mont", r: "#1f2c48" }, { t: "kumas", r: "#1a2238" }, { t: "bot", r: "#1d1d20" }]; else if (is === "asker") L = [{ t: "mont", r: "#5f6b45", desen: "kamuflaj" }, { t: "kumas", r: "#5f6b45", desen: "kamuflaj" }, { t: "bot", r: "#1d1d20" }];
+  else if (ust) L = b3Kombin({ t: ust.t, r: ust.r }, g, yas, cins, T);
+  else if (bebek) L = [{ t: "spor", r: renkKat(def, "#fff6ea", 0.62) }, { t: "esofman", r: renkKat(def, "#fff6ea", 0.62) }, { t: "sporA", r: "#f0ece4" }];
+  else if (cocuk) L = b3Kombin(b3Sec1(T, [{ t: "tisort", r: def }, { t: "kapson", r: def }, { t: "baskili", r: def }, { t: "kazak", r: def }]), g, yas, cins, T);
+  else L = b3Kombin(b3Sec1(T, K ? (yas > 60 ? [{ t: "triko", r: def }, { t: "gomlek", r: def }] : [{ t: "gomlek", r: def }, { t: "tisort", r: def }, { t: "triko", r: def }, { t: "blazer", r: def }]) : yas > 60 ? [{ t: "gomlek", r: def }, { t: "triko", r: def }, { t: "blazer", r: def }] : [{ t: "tisort", r: def }, { t: "gomlek", r: def }, { t: "gomlek", r: def }, { t: "kapson", r: def }]), g, yas, cins, T);
+  if (!is && !bebek) { if (g.alt && !["tek"].includes((B3_KALIP[L[0].t] || {}).yer)) L[1] = { ...g.alt }; if (g.ayk) L[L.length - 1] = { ...g.ayk }; }
+  t.giysi = L; t.aks = []; const gz = g.gz ? g.gz : g.gozluk && yas >= 8 ? (g.yz % 2 ? "kemik" : "yuvarlak") : null; if (gz && gz !== "yok") t.aks.push({ ad: "gz-" + gz }); if (!bebek && !o.olu) for (const a of g.aks || []) t.aks.push({ ad: a });
+  if (t.kisa && t.aks.some((a) => a.ad === "bere" || a.ad === "kasket")) { t.kisa.boy = Math.min(t.kisa.boy, 0.05); t.kisa.kiv = 0; }
+  const m = o.mutluluk == null ? 62 : o.mutluluk; t.gulus = m < 35 ? 0 : Math.min(1, 0.12 + (m - 35) / 70); if (m < 35) t.ifade = { uzul: ((35 - m) / 35) * 0.7, kascat: 0.2 };
+  return t;
+}

@@ -1,11 +1,11 @@
 /* Ömür: çevrimdışı çalışma için servis çalışanı.
    Oyun dosyaları önbelleğe alınır; internet yokken önbellekten açılır.
    Dosya eklenince veya değişince SURUM değerini artır. */
-const SURUM = "omur-v13";
+const SURUM = "omur-v14";
 const DOSYALAR = [
     "./",
     "index.html",
-    "hayat.css", "cep.css", "mekan.css", "salon.css", "khsalon.css", "fkulup.css", "otel.css", "yayin.css",
+    "hayat.css", "cep.css", "mekan.css", "salon.css", "khsalon.css", "fkulup.css", "otel.css", "yayin.css", "insan.css",
     "manifest.json",
     "ikon/ikon.svg",
     "ikon/ikon-192.png",
@@ -67,9 +67,12 @@ const DOSYALAR = [
     "yvyayin.js",
     "yves.js",
     "yvekran.js",
+    "b3motor.js", "b3insan.js", "b3giydir.js", "b3aks.js", "b3kisi.js", "b3portre.js", "b3sahne.js",
     "ekler.js"
 ];
 const YAZI_TIPI = "omur-yazi-tipi";
+/* 3B insan modelleri büyük; bir kez iner ve sürüm değişse de yerinde kalır. Modeller değişirse adı artır. */
+const MODEL = "omur-insan-1";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(SURUM).then((c) => c.addAll(DOSYALAR)).then(() => self.skipWaiting()));
@@ -78,7 +81,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((adlar) => Promise.all(adlar.filter((a) => a !== SURUM && a !== YAZI_TIPI).map((a) => caches.delete(a))))
+      .then((adlar) => Promise.all(adlar.filter((a) => a !== SURUM && a !== YAZI_TIPI && a !== MODEL).map((a) => caches.delete(a))))
       .then(() => self.clients.claim())
   );
 });
@@ -98,6 +101,12 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   if (u.origin !== self.location.origin) return;
+
+  // 3B modeller: ilk görüldüğünde iner, sonra hep önbellekten.
+  if (u.pathname.includes("/insan/")) {
+    e.respondWith(caches.open(MODEL).then((c) => c.match(r, { ignoreSearch: true }).then((v) => v || fetch(r).then((y) => { if (y.ok) c.put(r, y.clone()); return y; }))));
+    return;
+  }
 
   // Oyun dosyaları: önbellekten hemen aç, arkada ağdan tazele.
   e.respondWith(
