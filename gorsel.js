@@ -35,6 +35,7 @@ const SIMGE = {
   konum: '<path d="M12 21s-7-6.2-7-11.4a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.5"/>',
   kupa: '<path d="M8 4h8v5.4a4 4 0 0 1-8 0zM8 6H4.8a3.2 3.2 0 0 0 3.4 4.2M16 6h3.2a3.2 3.2 0 0 1-3.4 4.2M12 13.4v3.6M8 20.5h8M9.5 17h5v3.5h-5z"/>',
   nota: '<path d="M9 18V5.5l11-2.2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+  kamera: '<path d="M4 7.5h3.2L9 5h6l1.800 2.500H20a1.500 1.500 0 0 1 1.500 1.500v9a1.500 1.500 0 0 1-1.500 1.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500z"/><circle cx="12" cy="13" r="3.800"/>',
   tencere: '<path d="M4 10h16v6.5a3.5 3.5 0 0 1-3.5 3.5h-9A3.5 3.5 0 0 1 4 16.5zM2 10h20M10 6.5h4M12 6.5V10"/>',
   pati: '<circle cx="7" cy="9.5" r="1.8"/><circle cx="11" cy="6.5" r="1.8"/><circle cx="15.5" cy="7" r="1.8"/><circle cx="18" cy="11" r="1.8"/><path d="M12 12.5c-3 0-5.5 3.6-5.5 5.5 0 1.6 1.6 2 3 1.6 1-.3 1.6-.6 2.5-.6s1.5.3 2.5.6c1.4.4 3-.1 3-1.6 0-1.9-2.5-5.5-5.5-5.5z"/>',
   parmaklik: '<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M9.3 3.5v17M14.7 3.5v17"/>',
@@ -52,6 +53,8 @@ const SIMGE = {
 /* [simge, renk, anahtar kelimeler] — ilk eşleşen kazanır */
 const SIMGE_KURAL = [
   ["liste", "altin", ["miras"]],
+  ["kamera", "mavi", ["fotoğraf", "gülümse"]],
+  ["araba", "mavi", ["sürücü kurs", "ehliyet", "direksiyon", "yazılı sınav", "yazılıyı geç"]],
   ["kalp", "nar", ["nakil merkezi", "organ bağış"]],
   ["saglik", "nar", ["ameliyatı", "kan bağışı", "hastane oda", "diz protezi"]],
   ["makas", "mor", ["kuaför", "saç ekimi", "saçını"]],

@@ -51,12 +51,13 @@ function isletmeYili(f) {
   const notlar = [];
   isletmeler().forEach((v, i) => {
     isletmeKur(v);
+    if (lokMu(v)) lokEs(v);
     const h = isletmeHesap(v, i === 0);
-    const { t } = h;
+    const { t } = h, L = lokMu(v) ? lokEtki(v) : { ciro: 1, marj: 0, maas: 0, di: 0 };
     const sok = 1 + (Math.random() * 2 - 1) * t.risk;
-    const ciro = t.ciro * v.sube * h.talep * Math.min(1, h.kapasite) ** 0.7 * sok * (typeof gundemTalep === "function" ? gundemTalep(v) : 1);
-    const marj = Math.max(0.03, t.marj + h.fp.marj + (v.kalite - 55) / 900);
-    const maliyet = ciro * (1 - marj) + v.calisan * t.maas * 12 + v.sube * t.kira * 12 + (v.yonetici ? yoneticiMaas(v) * 12 : 0);
+    const ciro = t.ciro * v.sube * h.talep * Math.min(1, h.kapasite) ** 0.7 * sok * (typeof gundemTalep === "function" ? gundemTalep(v) : 1) * L.ciro;
+    const marj = Math.max(0.03, t.marj + h.fp.marj + L.marj + (v.kalite - 55) / 900);
+    const maliyet = ciro * (1 - marj) + v.calisan * t.maas * 12 + L.maas + v.sube * t.kira * 12 + (v.yonetici ? yoneticiMaas(v) * 12 : 0);
     let kar = ciro - maliyet;
     const vergi = kar > 0 ? kar * 0.22 : 0;
     kar -= vergi;
@@ -64,11 +65,13 @@ function isletmeYili(f) {
     let di = (v.kalite - 55) / 15 + (h.kapasite < 0.8 ? -6 : h.kapasite >= 1 ? 2 : -1) + rnd(-3, 3);
     if (!h.sahip && !v.yonetici && i === 0) di -= 3;
     if (v.fiyatP === "ucuz") di += 1;
+    di += L.di;
     v.itibar = kis(Math.round(v.itibar + di));
     v.kalite = kis(Math.round(v.kalite - 2));
     v.ciro = Math.round(ciro / 1) / 1; v.kar = Math.round(kar);
     v.gecmis = [...(v.gecmis || []), { y: S.dogum + S.yas, ciro: Math.round(ciro), kar: Math.round(kar) }].slice(-12);
     v.toplamKar = (v.toplamKar || 0) + kar;
+    if (lokMu(v)) notlar.push(...lokYilSonu(v));
     v.deger = Math.max(islFiyat(v) * 0.3 * v.sube, Math.max(0, kar) * 3.5 + islFiyat(v) * 0.5 * v.sube) / 1;
     if (kar >= 0) { gelir += kar * f; v.zararYil = 0; rozetVer("patron"); }
     else { gider += -kar * f; v.zararYil = (v.zararYil || 0) + 1; }
@@ -112,13 +115,13 @@ function isletmeYonet(v) {
   if (!h.sahip && !v.yonetici && ilk) x += `<p class="not"><b>İşinin başında değilsin.</b> ${S.is && !S.is.yarim ? "Tam zamanlı çalıştığın için" : "Şu an"} işletmeyle ilgilenemiyorsun; itibar düşüyor. Bir yönetici tutmayı düşün.</p>`;
   else x += `<p class="not">Bu kadro için ${h.gereken} kişi gerekir${h.sahip ? " (sen de tezgâhtasın)" : ""}. Eksik kadro müşteri kaçırır, fazlası maaş yükü olur.</p>`;
   const L = [];
-  L.push(satir({ a: "Eleman al", d: `Aylık ${tl(fx(t.maas))}`, f: () => yap(() => { v.calisan++; return `${v.ad} için yeni bir eleman işe aldın: ${adSec(sec(["E", "K"]))}.`; }) }));
-  if (v.calisan > 0) L.push(satir({ a: "Eleman çıkar", d: "Tazminat öder, maaş yükünden kurtulursun", f: () => yap(() => { v.calisan--; para(-fx(t.maas * 3)); v.itibar = kis(v.itibar - 2); return `Bir elemanı işten çıkardın; ${tl(fx(t.maas * 3))} tazminat ödedin.`; }) }));
+  if (!v.lok) L.push(satir({ a: "Eleman al", d: `Aylık ${tl(fx(t.maas))}`, f: () => yap(() => { v.calisan++; return `${v.ad} için yeni bir eleman işe aldın: ${adSec(sec(["E", "K"]))}.`; }) }));
+  if (!v.lok && v.calisan > 0) L.push(satir({ a: "Eleman çıkar", d: "Tazminat öder, maaş yükünden kurtulursun", f: () => yap(() => { v.calisan--; para(-fx(t.maas * 3)); v.itibar = kis(v.itibar - 2); return `Bir elemanı işten çıkardın; ${tl(fx(t.maas * 3))} tazminat ödedin.`; }) }));
   L.push(v.yonetici
     ? satir({ a: "Yöneticiyi çıkar", d: "İşin başına kendin geçersin", f: () => yap(() => { v.yonetici = false; return "Yöneticiyle yollarınızı ayırdın."; }) })
     : satir({ a: "Yönetici tut", d: `Aylık ${tl(fx(yoneticiMaas(v)))} · sen olmadan da işler yürür`, f: () => yap(() => { v.yonetici = true; return `${v.ad} için deneyimli bir müdür tuttun.`; }) }));
   const fpAd = { ucuz: "Ucuz · daha çok müşteri, düşük kâr", normal: "Piyasa fiyatı", pahali: "Pahalı · az müşteri, yüksek kâr (itibar yüksekse iyi çalışır)" };
-  for (const k of ["ucuz", "normal", "pahali"]) L.push(satir({ a: `Fiyat: ${{ ucuz: "ucuz", normal: "normal", pahali: "pahalı" }[k]}`, d: fpAd[k], kapali: v.fiyatP === k ? "Şu anki fiyat politikan" : null, f: () => yap(() => { v.fiyatP = k; return `${v.ad} fiyat listesini değiştirdin.`; }) }));
+  if (!v.lok) for (const k of ["ucuz", "normal", "pahali"]) L.push(satir({ a: `Fiyat: ${{ ucuz: "ucuz", normal: "normal", pahali: "pahalı" }[k]}`, d: fpAd[k], kapali: v.fiyatP === k ? "Şu anki fiyat politikan" : null, f: () => yap(() => { v.fiyatP = k; return `${v.ad} fiyat listesini değiştirdin.`; }) }));
   L.push(satir({ a: "Reklam ver", d: `${tl(fx(t.reklam * v.sube))} · bu yıl müşteri artar`, kapali: v.reklamYil === S.yas ? "Bu yıl reklam verdin" : S.para < fx(t.reklam * v.sube) ? "Paran yetmiyor" : null, f: () => yap(() => { para(-fx(t.reklam * v.sube)); v.reklamYil = S.yas; v.itibar = kis(v.itibar + 3); return sec([`${v.ad} için sosyal medyada reklam verdin.`, `Mahalleye ${v.ad} broşürleri dağıttırdın.`, `Yerel radyoda ${v.ad} reklamı çıktı.`]); }) }));
   const yenileme = fx(islFiyat(v) * 0.2 * v.sube);
   L.push(satir({ a: "Dükkânı yenile", d: `${tl(yenileme)} · kalite artar`, kapali: v.yenileYil && S.yas - v.yenileYil < 3 ? "Yakın zamanda yeniledin" : S.para < yenileme ? "Paran yetmiyor" : null, f: () => yap(() => { para(-yenileme); v.yenileYil = S.yas; v.kalite = kis(v.kalite + 30); v.itibar = kis(v.itibar + 4); return `${v.ad} baştan aşağı yenilendi; yeni tabelası uzaktan görünüyor.`; }) }));
@@ -150,6 +153,7 @@ function isletmeSayfasi() {
       const ad = `${sec([S.soyad, S.ad, "Yıldız", "Bereket", "Anadolu", "Güven", "Lezzet", "Kardelen"])} ${x.ad}`;
       const v = isletmeKur({ tip: "isletme", tur: x.id, ad, deger: f / S.fiyat, yil: S.dogum + S.yas });
       S.varlik.push(v);
+      if (lokMu(v)) lokKur(v, true);
       st("mutluluk", 6);
       sayfaKapat();
       setTimeout(() => sayfaAc(() => isletmeYonet(v)), 0);

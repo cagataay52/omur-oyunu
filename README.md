@@ -50,6 +50,12 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
 - **Mini oyunlar:** deneme sınavı (matematik ve genel kültür soruları notunu yükseltir), penaltı atışları.
 - **Ses efektleri:** menüden açılıp kapatılabilir.
 - **Sağlık:** hastalıklar, devlet ya da özel hastanede tedavi, check-up, psikolog, spor, diyet.
+- **Sürücü kursu:** trafik levhalı on soruluk yazılı sınav; ardından trafik durumları, yokuşta kalkış ve hamle hamle paralel parktan
+  oluşan direksiyon sınavı. Ders alabilir, istersen sınavı oynamadan şansına bırakabilirsin.
+- **Kafe ve restoran:** tabela adı ve konsept seçimi, yemek yemek menü ve fiyat, isim isim çalışanlar (ustalık, huy, maaş), menüden,
+  servisten ve fiyattan doğan müşteri yorumları, yılda bir gün tezgâha geçip sipariş alma.
+- **Fotoğraf albümü:** doğum, okul, mezuniyet, düğün, bebek, ilk ev gibi anlar o yaştaki portrelerle kendiliğinden albüme girer. Yılda bir
+  fotoğraf çekebilir, altına not yazabilir, resim olarak indirebilirsin. Sevdiklerin sonraki kuşağın albümüne geçer.
 - **Hastane:** ameliyat onam formu (başarı ve hayati risk açıkça yazar), hastane ve refakatçi seçimi; odada gün gün iyileşme,
   ziyaretçiler, oda arkadaşı. Organ nakli bekleme listesi, canlı verici, kan ve organ bağışı, tamamlayıcı sağlık sigortası.
 - **Gardırop ve kuaför:** saç kesimi, boya, sakal, başörtüsü, kıyafet, gözlük ve aksesuar; portren değişir, iş görüşmesini ve

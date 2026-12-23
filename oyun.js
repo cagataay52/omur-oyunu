@@ -1114,7 +1114,7 @@ function etkinlikSayfasi() {
   ekle("Aşk", y >= 15 && bos && { a: "Sevgili ara", f: () => sayfaAc(sevgiliSayfasi) });
 
   ekle("Resmî işler", y >= 30 && canli("cocuk").length && typeof vasiyetSayfasi === "function" && { a: "Vasiyet", d: vasiyetOzet(), f: () => sayfaAc(vasiyetSayfasi) });
-  ekle("Resmî işler", y >= 18 && !S.ehliyet && { a: "Sürücü kursuna yazıl", d: tl(fx(32000)), f: () => yap(() => { para(-fx(32000)); if (sans(0.55 + S.st.zeka / 260)) { S.ehliyet = true; return { m: "Direksiyon sınavını geçtin, ehliyetini aldın!", t: "iyi" }; } return "Direksiyon sınavında yokuşta geri kaydın. Kaldın."; }) });
+  ekle("Resmî işler", y >= 18 && !S.ehliyet && { a: S.surucu ? "Sürücü kursu" : "Sürücü kursuna yazıl", d: S.surucu ? (S.surucu.yazili ? "Direksiyon sınavı seni bekliyor" : "Yazılı sınav seni bekliyor") : tl(fx(32000)), f: () => sayfaAc(kursSayfasi) });
   ekle("Resmî işler", y >= 18 && { a: S.gurbet ? "Türkiye'ye dön" : "Başka bir şehre taşın", d: S.gurbet ? "Bir şehir seç; gurbet biter" : null, f: () => sayfaAc(sehirSayfasi) });
   ekle("Resmî işler", y >= 18 && S.para > fx(5000) && { a: "Bağış yap", d: tl(fx(5000)), f: () => yap(() => { para(-fx(5000)); S.karma += 3; st("mutluluk", 3); return `${sec(["Bir köy okuluna", "Hayvan barınağına", "Afet bölgesine", "Bir öğrenci bursuna"])} bağış yaptın.`; }) });
 
@@ -1190,7 +1190,7 @@ function olumEkrani() {
   const es = aile("es").slice(-1)[0];
   const sat = [
     ["Meslek", sonMeslek()], ["Eğitim", EGITIM_AD[S.egitim] + (S.bolum ? `, ${bolumAd(S.bolum)}` : "")], ["Servet", tl(netServet())],
-    ["Eş", es ? `${es.ad} ${es.soyad}` : "Hiç evlenmedi"], ["Çocuk", aile("cocuk").length ? aile("cocuk").map((c) => c.ad).join(", ") : "Yok"],
+    ["Eş", es ? `${es.ad} ${es.soyad}` : aile("eski").some((p) => p.eskiEs) ? "Boşanmış" : "Hiç evlenmedi"], ["Çocuk", aile("cocuk").length ? aile("cocuk").map((c) => c.ad).join(", ") : "Yok"],
     ...(S.bayrak.makam ? [["Makam", MAKAM[S.bayrak.makam].ad]] : []),
     ...(S.takipci >= 1e4 ? [["Takipçi", binlik(S.takipci)]] : []),
     ["Hedefler", (S.hedefler || []).map((h) => (h.tamam ? "✓ " : "✗ ") + ((HEDEFLER.find((x) => x.id === h.id) || {}).ad || "")).join(" · ") || "—"],
