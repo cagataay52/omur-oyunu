@@ -31,6 +31,8 @@ function otHudYaz(m) {
   q("#ot-dl", `${[...m.od.values()].filter((x) => x.hal === "dolu").length} / ${m.od.size}`); q("#ot-st", `${String(Math.floor(m.saat) % 24).padStart(2, "0")}:${String(Math.floor((m.saat % 1) * 6) * 10).padStart(2, "0")}`);
 }
 const otHv = (m, n) => { m.hava = kis(m.hava + n); };
+/* işten gelen hava: yükseldikçe zorlaşır, son adımı oyuncunun atması gerekir */
+const otIyi = (m, n) => otHv(m, n * kis((102 - m.hava) / 34, 0, 1));
 
 function otGunAdim(m, dt) {
   const v = m.v; m.gz += dt; const z = m.gz / OT_SURE; m.saat = 7 + 17 * Math.min(1, z); m.zt -= dt; if (m.zt <= 0) { m.zt = 0.5; otKarar(m); otHudYaz(m); Object.assign(v.acik, { kasa: m.kasa, hava: m.hava, itb: m.itb, oran: Math.min(1, z) }); }
@@ -52,7 +54,7 @@ const otBosOda = (m) => [...m.od].filter(([, q]) => q.hal === "bos").map(([o]) =
 function otSiraDiz(m) { m.sira.forEach((p, i) => { otGit(m, p, 0, otX(m.v.oda.find((o) => o.t === "lobi").x) + 80 + i * 13, () => {}); if (p.es) otGit(m, p.es, 0, p.hx + 6, () => {}); }); }
 function otKayit(m) {
   const o = otBosOda(m), p = m.sira[0]; if (!o || !p) return false; m.sira.shift(); m.resT = 0; const q = m.od.get(o), hizli = p.sab > 12; q.hal = "dolu"; q.p = [p]; Object.assign(p, { oda: o, sno: 0, kiz: 0, yolcu: 0 }); if (p.es) { Object.assign(p.es, { oda: o, sno: 1 }); q.p.push(p.es); }
-  const n = Math.round((otGece(o) * m.H.yF * 1.5) / 50) * 50; m.kasa += n; m.gelen++; otYz(m, p.x, -50, `+${khTL(n)}`); kzSes("para"); otHv(m, hizli ? 1.1 : -0.4); if (hizli) m.mutlu++; for (const x of q.p) otGit(m, x, o.k, otOdaX(x), (y) => { y.valiz = 0; y.yerde = "oda"; y.z = 3 + Math.random() * 4; }); if (Math.random() < 0.4 && m.H.G.belboy) otGorevAc(m, "valiz", null); otSiraDiz(m); return true;
+  const n = Math.round((otGece(o) * m.H.yF * 1.5) / 50) * 50; m.kasa += n; m.gelen++; otYz(m, p.x, -50, `+${khTL(n)}`); kzSes("para"); if (hizli) otIyi(m, 0.5); else otHv(m, -0.4); if (hizli) m.mutlu++; for (const x of q.p) otGit(m, x, o.k, otOdaX(x), (y) => { y.valiz = 0; y.yerde = "oda"; y.z = 3 + Math.random() * 4; }); if (Math.random() < 0.4 && m.H.G.belboy) otGorevAc(m, "valiz", null); otSiraDiz(m); return true;
 }
 
 /* ---------- İşler ---------- */
@@ -72,7 +74,7 @@ function otGorevAdim(m, g, dt) {
 }
 function otGorevBit(m, g, s) {
   m.gorev = m.gorev.filter((x) => x !== g); const p = g.at; if (p) { p.gv = null; p.calis = 0; p.acele = 0; if (p.ev) otGit(m, p, p.ev[0], p.ev[1], () => {}); }
-  if (s > 0) { m.isN++; const y = -(g.k * OT_K) - 34; if (g.t === "kirli") { const q = m.od.get(g.o); if (q) q.hal = "bos"; g.o.dur = Math.min(100, g.o.dur + 0.3); otHv(m, 0.35); otYz(m, g.x, y, "Tertemiz", "#a8f0ff", 13); } else if (g.t === "kayit") { otKayit(m); m.bekle(500).then(() => { if (m.canli) otKayit(m); }); otHv(m, 1); } else { const iyi = g.kalan / g.sab > 0.45, b = Math.round((m.E * (iyi ? 0.007 : 0.003)) / 50) * 50; m.kasa += b; otHv(m, iyi ? 1.4 : 0.4); if (iyi) m.mutlu++; otYz(m, g.x, y, iyi ? `Bahşiş ${khTL(b)}` : "Hallettik", iyi ? "#8dffb4" : "#ffe9a8", 13); } kzSes("tik"); }
+  if (s > 0) { m.isN++; const y = -(g.k * OT_K) - 34; if (g.t === "kirli") { const q = m.od.get(g.o); if (q) q.hal = "bos"; g.o.dur = Math.min(100, g.o.dur + 0.3); otIyi(m, g.el ? 0.9 : 0.15); otYz(m, g.x, y, "Tertemiz", "#a8f0ff", 13); } else if (g.t === "kayit") { otKayit(m); m.bekle(500).then(() => { if (m.canli) otKayit(m); }); otIyi(m, 1.6); } else { const iyi = g.kalan / g.sab > 0.45, b = Math.round((m.E * (iyi && g.el ? 0.007 : 0.003)) / 50) * 50; m.kasa += b; otIyi(m, g.el ? (iyi ? 2 : 0.8) : iyi ? 0.3 : 0.1); if (iyi) m.mutlu++; otYz(m, g.x, y, iyi ? `Bahşiş ${khTL(b)}` : "Hallettik", iyi ? "#8dffb4" : "#ffe9a8", 13); } kzSes("tik"); }
   else if (s < 0) { otHv(m, -3.2); m.kizan++; otYz(m, g.x, -(g.k * OT_K) - 34, "Şikâyet yazıldı", "#ff9d8c", 13); kzSes("yok"); }
 }
 function otGorevYer(m, g) { const [X, Y] = m.R.ek(g.x, -(g.k * OT_K) - (g.t === "kayit" ? 58 : 44)); return [kis(X, 24, m.R.w - 24), Math.max(24, Y)]; }
@@ -83,7 +85,7 @@ function otGorevCiz(m, c) {
     c.strokeStyle = g.at ? "#ffffff" : renkKat(T[3], "#000000", 0.28); c.lineWidth = 1.9; c.lineCap = c.lineJoin = "round"; c.scale(0.86, 0.86); c.stroke(new Path2D(T[5])); c.restore();
   }
 }
-function otGunDokun(m, X, Y) { let en = null, u = 34; for (const g of m.gorev) { const [a, b] = otGorevYer(m, g), d = Math.hypot(a - X, b - Y); if (d < u && !g.at) { u = d; en = g; } } if (en) { if (otYolla(m, en)) { kzSes("tik"); const p = en.at; khSoyle(m, p === m.ben ? `${OT_IS[en.t][1]}: sen koşuyorsun` : `${OT_IS[en.t][1]}: ${p.ki.ad} yolda`); } } }
+function otGunDokun(m, X, Y) { let en = null, u = 34; for (const g of m.gorev) { const [a, b] = otGorevYer(m, g), d = Math.hypot(a - X, b - Y); if (d < u && !g.at) { u = d; en = g; } } if (en) { en.el = 1; if (otYolla(m, en)) { kzSes("tik"); const p = en.at; khSoyle(m, p === m.ben ? `${OT_IS[en.t][1]}: sen koşuyorsun` : `${OT_IS[en.t][1]}: ${p.ki.ad} yolda`); } } }
 function otGunTus(m, k, d) { if (k === "hiz") { m.hz = +d; m.q("#kh-alt").querySelectorAll("[data-k=hiz]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === d)); return kzSes("tik"); } if (k === "bit") { m.dur = 1; const p = kzPano(m.sahne, "Günü erken bitir", "<p>Işıkları söndürüp odana mı çıkıyorsun? Kasada ne varsa o kalır.</p>", [["Devam et", () => { m.dur = 0; }], ["Bitir", () => otGunBitir(m), "ana"]]); return p; } }
 
 /* ---------- Günün olayları ---------- [metin, (m, v, E) => ({t, p: kasa, h: hava, i: ün, yag})] */
