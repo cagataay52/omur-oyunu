@@ -1111,6 +1111,7 @@ function etkinlikSayfasi() {
   ekle("Eğlence", y >= 7 && { a: "Tavla oyna", d: "Zarlar konuşsun", f: () => tavlaBasla() });
   ekle("Eğlence", y >= 6 && { a: "Penaltı atışları", d: "Beş şut, beş kurtarış", kapali: S.bu.penalti ? "Bu yıl oynadın" : null, f: () => penaltiBasla() });
   ekle("Şöhret ve siyaset", y >= 13 && { a: "Sosyal medya", d: `${binlik(S.takipci)} takipçi · ${sohretAd()}`, f: () => sayfaAc(sosyalSayfasi) });
+  ekle("Şöhret ve siyaset", y >= 13 && yvSatirB());
   ekle("Şöhret ve siyaset", y >= 18 && { a: "Siyaset", d: S.siyaset ? `${MAKAM[S.siyaset.m].ad} · ${S.siyaset.parti}` : "Partiye katıl, seçim kazan", f: () => sayfaAc(siyasetSayfasi) });
   ekle("Eğlence", y >= 18 && { a: "Geceye çık", f: () => yap(() => { const f = azal("gece"); st("mutluluk", Math.round(rnd(4, 8) * (f || 0.2))); st("saglik", -rnd(1, 3)); if (!canli("sevgili").length && !canli("es").length && sans(0.25)) { setTimeout(() => sayfaAc(sevgiliSayfasi), 0); return "Bir barda biriyle göz göze geldin..."; } return sec(["Arkadaşlarla sabaha kadar dans ettin.", "Bir türkü barında sesin kısılana kadar eşlik ettin.", "Bir konsere gittin; kulakların hâlâ çınlıyor."]); }) });
   ekle("Eğlence", y >= 5 && { a: "Arkadaş edin", f: () => yap(() => { if (S.bu.ark) return "Bu yıl yeterince yeni insanla tanıştın."; S.bu.ark = 1; if (sans(0.6 + S.st.mutluluk / 300 + (kisilikVar("sosyal") ? 0.25 : 0))) { const p = arkadasEkle(); return `${p.ad} ile tanıştın ve hemen kaynaştınız.`; } return "Kimseyle tam kaynaşamadın."; }) });

@@ -15,6 +15,7 @@ const UYG_IK = {
   saglik: '<path d="M12 20.800S2.5 15.3 2.5 8.900A5 5 0 0 1 12 6.500a5 5 0 0 1 9.5 2.400c0 6.4-9.5 11.9-9.5 11.900z"/><path d="M4.5 12.300h3.800l1.5-3 2.5 5.6 1.7-3.4 1 .8h4.5" fill="none" stroke="#d91c4a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>',
   galeri: '<circle cx="16.5" cy="7.5" r="2.7" opacity=".8"/><path d="M2.5 18.500l6-9a1.2 1.2 0 0 1 2 0l3.7 5.5 1.6-2a1.2 1.2 0 0 1 1.9 0l3.8 5.500a1.3 1.3 0 0 1-1.1 2H3.600a1.3 1.3 0 0 1-1.1-2z"/>',
   oyun: '<path d="M7.5 6.500h9A5.5 5.5 0 0 1 22 12.200l-.3 3.900a2.6 2.6 0 0 1-4.6 1.400l-1.9-2.300H8.800l-1.9 2.300a2.6 2.6 0 0 1-4.6-1.400L2 12.200a5.5 5.5 0 0 1 5.5-5.700z"/><path d="M7.6 9v4M5.6 11h4" stroke="#b45309" stroke-width="1.7" stroke-linecap="round"/><circle cx="15.3" cy="12.3" r="1.15" fill="#b45309"/><circle cx="17.9" cy="9.8" r="1.15" fill="#b45309"/>',
+  pervane: '<path d="M11.300 11.500C9.500 5.500 4.500 3.500 2.600 5.200c-1.600 1.500-.6 5.600 3.200 7-2.600 1.400-2.900 4.600-1.300 5.700 2.200 1.500 5.600-1.200 6.800-5.200z"/><path d="M12.700 11.500c1.800-6 6.800-8 8.700-6.300 1.600 1.500.6 5.600-3.200 7 2.600 1.400 2.900 4.600 1.300 5.700-2.200 1.500-5.600-1.200-6.800-5.200z" opacity=".8"/><rect x="11.200" y="8" width="1.600" height="11.500" rx=".8"/>',
   ayar: '<g>' + [0, 45, 90, 135].map((a) => `<rect x="10.1" y="1.8" width="3.8" height="20.4" rx="1.3" transform="rotate(${a} 12 12)"/>`).join("") + '<circle cx="12" cy="12" r="7.4"/></g><circle cx="12" cy="12" r="3.2" fill="#5b6070"/>',
 };
 const OI = {
@@ -110,6 +111,7 @@ const CEP_UYG = [
   { id: "saglik", ad: "Sağlık", r: ["#ffffff", "#f3dfe6"], yas: 12, f: () => cepSaglik },
   { id: "galeri", ad: "Galeri", r: ["#58dcea", "#0c7490"], yas: 12, f: () => galeriSayfasi },
   { id: "oyun", ad: "Oyunlar", r: ["#ffc94d", "#e07a0a"], yas: 12, f: () => cepOyunSayfasi },
+  { id: "pervane", ad: "Pervane", r: ["#ff9a5c", "#d9252b"], yas: 13, buyuk: 1, f: () => yvSayfasi },
   { id: "ayar", ad: "Ayarlar", r: ["#a9afbf", "#5b6070"], yas: 12, f: () => cepAyarSayfasi },
 ];
 const cepUyg = (id) => CEP_UYG.find((u) => u.id === id);
@@ -117,6 +119,7 @@ function cepUygAc(u, dugme) {
   if (S.yas < u.yas) { tost(`${u.ad} ${u.yas} yaşında açılır`, "sade"); return; }
   const cam = document.querySelector(".tf-cam");
   if (dugme && cam) { const a = dugme.getBoundingClientRect(), b = cam.getBoundingClientRect(); cepKok = [Math.round((a.left + a.width / 2 - b.left) / b.width * 100), Math.round((a.top + a.height * 0.4 - b.top) / b.height * 100)]; }
+  if (u.buyuk) { cepKullan(); sayfaKapat(); return sayfaAc(u.f(), true); } // tam ekran isteyen uygulama telefon çerçevesinden çıkar
   cepAktif = u.id; cepKullan(); sayfaAc(u.f());
 }
 /* okunmamış bildirimler: { ad, m, u, av, f } */
@@ -139,7 +142,7 @@ function anaEkran() {
   const hava = [["Güneşli", 27], ["Parçalı bulutlu", 19], ["Yağmurlu", 12], ["Karlı", -2], ["Açık", 23]][Math.floor(cepTohum(S.yas) * 5)], sic = hava[1] + Math.round(cepTohum(S.yas + 40) * 6 - 3);
   const dug = (u) => { const kilit = S.yas < u.yas, n = !kilit && u.n && !cepHazir().sessiz ? u.n() : 0; return `<button class="cep-uyg${kilit ? " kilit" : ""}" data-a="${act((b) => cepUygAc(u, b))}" aria-label="${esc(u.ad)}${n ? `, ${n} yeni` : kilit ? `, ${u.yas} yaşında açılır` : ""}">${uygIk(u)}${n ? `<em>${n > 9 ? "9+" : n}</em>` : ""}<span>${esc(u.ad)}</span></button>`; };
   const pil = cepPil(), son = cepHazir().gon[cepHazir().gon.length - 1];
-  const w2 = S.yas >= 18 ? `<button class="wd wd-para" data-a="${act((b) => cepUygAc(cepUyg("banka"), b))}"><small>Hesabın</small><b>${tl(S.para)}</b><span>Birikim ${tl(S.mevduat || 0)}</span></button>`
+  const w2 = S.yas >= 18 ? `<button class="wd wd-para" data-a="${act((b) => cepUygAc(cepUyg("banka"), b))}"><small>Hesabın</small><b>${Math.abs(S.para) >= 1e5 ? kisaTL(S.para) : tl(S.para)}</b><span>Birikim ${(S.mevduat || 0) >= 1e5 ? kisaTL(S.mevduat) : tl(S.mevduat || 0)}</span></button>`
     : `<button class="wd wd-pil" data-a="${act((b) => cepUygAc(cepUyg("ayar"), b))}"><small>Ekran süresi</small><b>${String(cepSaat()).replace(".", ",")} sa</b><span>günlük ortalama</span></button>`;
   return { b: "", tam: 1, h: `<div class="anaek"><div class="wdler"><button class="wd wd-hava h${Math.floor(cepTohum(S.yas) * 5)}" data-a="${act((b) => cepUygAc(cepUyg("haber"), b))}"><small>${esc(S.sehir)}</small><b>${sic}°</b><span>${hava[0]}</span><i></i></button>${w2}</div>
     <button class="wd-genis" data-a="${act((b) => cepUygAc(cepUyg(son && S.yas >= 13 ? "karecik" : "galeri"), b))}">${ov(avatar(S.gor, S.yas, S.cins), 44)}<span><b>${esc(S.ad)}, ${S.yas} yaşında</b><small>${son ? `Son fotoğrafın ${binlik(son.n)} beğeni aldı` : esc(S.is ? `${S.is.unvan} · ${S.is.kurum}` : S.okul ? S.okul.ad : S.sehir)}</small></span></button>

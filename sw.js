@@ -5,7 +5,7 @@ const SURUM = "omur-v13";
 const DOSYALAR = [
     "./",
     "index.html",
-    "hayat.css", "cep.css", "mekan.css", "salon.css", "khsalon.css", "fkulup.css", "otel.css",
+    "hayat.css", "cep.css", "mekan.css", "salon.css", "khsalon.css", "fkulup.css", "otel.css", "yayin.css",
     "manifest.json",
     "ikon/ikon.svg",
     "ikon/ikon-192.png",
@@ -60,6 +60,13 @@ const DOSYALAR = [
     "uni.js",
     "hukumet.js",
     "salon.js", "sekercizim.js", "seker.js", "simsekcizim.js", "simsek.js", "masa.js", "rulet.js", "makine.js", "lobi.js", "khcizim.js", "khveri.js", "khsahne.js", "khekran.js", "khgece.js", "fkcizim.js", "fkveri.js", "fkmac.js", "fkekran.js", "otcizim.js", "otveri.js", "otsahne.js", "otekran.js", "otgun.js",
+    "yvcizim.js",
+    "yvveri.js",
+    "yvoyun.js",
+    "yvsohbet.js",
+    "yvyayin.js",
+    "yves.js",
+    "yvekran.js",
     "ekler.js"
 ];
 const YAZI_TIPI = "omur-yazi-tipi";

@@ -87,6 +87,9 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
 - **Kendi otelin:** Kapadokya, Uludağ, Girne, Bodrum ya da İstanbul'da otel aç. Binayı kesitten görür, kat çıkar, on beş çeşit oda ve tesisi
   yerleştirir, ekibini, fiyatını ve kurallarını seçersin. Dört mevsim, bir ile beş arası yıldız, gürültü komşuluğu, misafir yorumları,
   elle yönetilen yoğun günler. Kumarhanen de varsa iki yer birbirine müşteri yollar.
+- **Yayıncılık:** 13 yaşından sonra oyun yayını kanalı aç. Odanı parça parça kur, haftalık programını yap, canlı yayında dört mini oyunu
+  (nişan, koşu, yarış, kule) kendin oyna ya da sohbet et. Sohbet akar, bağış ve abone gelir, troller susturulur, yayın ortasında olaylar çıkar.
+  Marka anlaşmaları, plaketler, moderatörler, menajer; seçmelerle girilen üç espor takımı ve elle oynanan turnuvalar.
 - **Arkadaş ağı ve düşmanlar:** okul, iş, mahalle çevreleri, en yakın arkadaş, sır ve borç; dedikodu, ihanet,
   zorbalık ve kin tutan düşmanlar.
 - **Ülke gündemi:** ekonomik kriz ve büyüme dönemleri, salgın, şehrine göre deprem riski, DASK, güçlendirme ve
@@ -198,6 +201,11 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `otveri.js` — kendi otelin: bölümler, yerler, yıldız şartları, memnuniyet ve para hesabı, yıl sonu
 - `otsahne.js` — kendi otelinin canlı binası: asansör, misafirler, gökyüzü, mevsimler
 - `otekran.js`, `otgun.js` — kendi otelin: yönetim ekranları; yoğun gün ve olaylar
+- `yvcizim.js`, `yayin.css` — yayıncılık: oda, kamera, kapak ve ifade çizimleri; görünüş
+- `yvveri.js` — yayıncılık: ekipman, büyüme ve para hesabı, espor takımları, yıl sonu
+- `yvoyun.js` — yayıncılık: yayında oynanan dört mini oyun
+- `yvsohbet.js`, `yvyayin.js` — yayıncılık: sohbet metinleri ve olaylar; canlı yayının kendisi
+- `yves.js`, `yvekran.js` — yayıncılık: espor maçları; yönetim ekranları
 - `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır
 
 Bir oyundur; kişiler, kurumlar ve olaylar kurgudur.
