@@ -109,8 +109,8 @@ function kzSes(ad, n) {
 const KZ_LIL = '"Rammetto One", "Plus Jakarta Sans", system-ui, sans-serif', KZ_ART = '"Limelight", Georgia, "Times New Roman", serif';
 function kzYazi() {
   if (document.getElementById("kz-yazi")) return;
-  const l = document.createElement("link"); l.id = "kz-yazi"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Limelight&family=Rammetto+One&display=swap"; document.head.append(l);
-  l.onload = () => { try { document.fonts.load(`20px "Rammetto One"`, "Şeker ×09"); document.fonts.load(`20px "Limelight"`, "Şeker 09"); } catch (e) {} };
+  const l = document.createElement("link"); l.id = "kz-yazi"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Cinzel:wght@900&family=Limelight&family=Rammetto+One&display=swap"; document.head.append(l);
+  l.onload = () => { try { document.fonts.load(`20px "Rammetto One"`, "Şeker ×09"); document.fonts.load(`20px "Limelight"`, "Şeker 09"); document.fonts.load(`900 20px "Cinzel"`, "Şğı ×09"); } catch (e) {} };
 }
 const kzSayi = (n) => (Math.abs(n) >= 1e9 ? NF1.format(n / 1e9) + " milyar" : NF.format(Math.round(n)));
 const kzTL = (n) => (n < 0 ? "−" : "") + "₺" + kzSayi(Math.abs(n));
