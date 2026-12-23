@@ -1,11 +1,11 @@
 /* Ömür: çevrimdışı çalışma için servis çalışanı.
    Oyun dosyaları önbelleğe alınır; internet yokken önbellekten açılır.
    Dosya eklenince veya değişince SURUM değerini artır. */
-const SURUM = "omur-v12";
+const SURUM = "omur-v13";
 const DOSYALAR = [
     "./",
     "index.html",
-    "hayat.css", "cep.css", "mekan.css", "salon.css", "khsalon.css",
+    "hayat.css", "cep.css", "mekan.css", "salon.css", "khsalon.css", "fkulup.css",
     "manifest.json",
     "ikon/ikon.svg",
     "ikon/ikon-192.png",
@@ -59,7 +59,7 @@ const DOSYALAR = [
     "album.js",
     "uni.js",
     "hukumet.js",
-    "salon.js", "sekercizim.js", "seker.js", "simsekcizim.js", "simsek.js", "masa.js", "rulet.js", "makine.js", "lobi.js", "khcizim.js", "khveri.js", "khsahne.js", "khekran.js", "khgece.js",
+    "salon.js", "sekercizim.js", "seker.js", "simsekcizim.js", "simsek.js", "masa.js", "rulet.js", "makine.js", "lobi.js", "khcizim.js", "khveri.js", "khsahne.js", "khekran.js", "khgece.js", "fkcizim.js", "fkveri.js", "fkmac.js", "fkekran.js",
     "ekler.js"
 ];
 const YAZI_TIPI = "omur-yazi-tipi";

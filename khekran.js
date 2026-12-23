@@ -7,7 +7,7 @@ const KH_IK = {
 const khIk = (a) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${KH_IK[a]}</svg>`;
 const khRenkM = (n) => (n >= 68 ? "#4fd88a" : n >= 50 ? "#ffd23d" : n >= 35 ? "#ff9d4a" : "#ff6b5e");
 const khYuz = (n) => { const a = n >= 68 ? "M8 14q4 4.500 8 0" : n >= 50 ? "M8 15q4 1.800 8 0" : n >= 35 ? "M8.500 15.500h7" : "M8 16.500q4-4 8 0"; return `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.500" fill="${khRenkM(n)}"/><g stroke="#1a0a20" stroke-width="2" stroke-linecap="round" fill="none"><path d="${a}"/><path d="M8.500 9.200v.1M15.500 9.200v.1" stroke-width="2.800"/></g></svg>`; };
-const khTL = (n) => kisaTL(n * S.fiyat);
+const khTL = (n) => kisaTL(n * S.fiyat).replaceAll(" ", "\u00a0"); // sayı ile birimi satır sonunda ayrılmasın
 const khCubuk = (n) => `<i class="kh-cb"><i style="width:${Math.round(n)}%;background:${khRenkM(n)}"></i></i>`;
 const khResimS = (t) => kzVeri(kiSvg(t));
 /* geceyi yarıda bırakan için: o ana kadarki kasa sayılır */

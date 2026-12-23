@@ -123,7 +123,7 @@ function kzSaat(kok) {
   let son = performance.now();
   const kare = (z) => {
     if (!kok.isConnected) { m.olu = true; for (const i of [...m.is]) i.bit(); m.is.clear(); return; }
-    const d = Math.min(60, z - son); son = z; m.t += d;
+    const d = Math.max(0, Math.min(60, z - son)); son = z; m.t += d;
     for (const i of [...m.is]) { i.g += d * (i.sabit ? 1 : m.hiz); const o = Math.min(1, i.g / i.ms); if (i.f && i.g >= 0) i.f(Math.max(0, o)); if (o >= 1) { m.is.delete(i); i.bit(); } }
     if (m.her) m.her(d, m.t);
     requestAnimationFrame(kare);

@@ -81,6 +81,9 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
   bar, sahne ve süsleri salona elinle yerleştir, yükselt, bakımını yaptır, salonu dört boya kadar büyüt. Müşteri
   memnuniyeti sekiz kalemden oluşur (çeşit, ödeme oranı, servis, temizlik, ortam, bekleme, güven, krupiye) ve müşteriler
   yorum yazar. Ekip kur, kuralları belirle, denetimlere hazırlan. Yılda dört gala gecesinde salonu canlı yönetirsin.
+- **Futbol kulübü başkanlığı:** kendi kulübünü kur (ad, renk, forma, arma) ya da satılık üç kulüpten birini al. Dört lig, 48 kurgu takım,
+  yükselme ve düşme, kadro ve pazarlıklı transfer, teknik direktör, tesis ve stat büyütme, bilet fiyatı, sponsor, ayrı kulüp kasası.
+  Maçlar locadan canlı izlenir: tribünü coştur, hocaya haber yolla, devre arasında prim sözü ver.
 - **Arkadaş ağı ve düşmanlar:** okul, iş, mahalle çevreleri, en yakın arkadaş, sır ve borç; dedikodu, ihanet,
   zorbalık ve kin tutan düşmanlar.
 - **Ülke gündemi:** ekonomik kriz ve büyüme dönemleri, salgın, şehrine göre deprem riski, DASK, güçlendirme ve
@@ -185,6 +188,9 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `khveri.js` — kendi kumarhanen: eşyalar, ekip, memnuniyet ve para hesabı, yıl sonu
 - `khsahne.js` — kendi kumarhanen: canlı salon (müşteriler, yol bulma, çizim)
 - `khekran.js`, `khgece.js` — kendi kumarhanen: yönetim ekranları; gala gecesi ve olaylar
+- `fkcizim.js`, `fkulup.css` — futbol kulübün: arma, forma, stat ve futbolcu çizimleri; görünüş
+- `fkveri.js` — futbol kulübün: takımlar, kadro, lig, taraftar, kasa ve sezon sonu hesabı
+- `fkmac.js`, `fkekran.js` — futbol kulübün: canlı maç; yönetim ekranları ve olaylar
 - `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır
 
 Bir oyundur; kişiler, kurumlar ve olaylar kurgudur.
