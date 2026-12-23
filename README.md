@@ -68,6 +68,13 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
 - **Mağaza, deneme kabini, gardırop, kuaför:** üst, elbise, alt, ayakkabı ve aksesuarları kabinde üstünde dene, rengini değiştir, aynada
   dön, beğendiklerini birlikte satın al. Gardırobunda parçaları karıştır; kombinin iş görüşmesini, buluşmayı ve geceyi etkiler.
   Saç kesimi, boya, sakal ve başörtüsü kuaförde aynada anında görünür.
+- **Kendi karakterini yarat:** yeni hayata başlarken yüz şekli, burun, göz, kaş, ağız, saç, ten, boy ve yapıyı kaydırıcılarla ayarla,
+  kendini bebek, çocuk ve yaşlı hâlinle gör, yüzünü sakla. Ailen tasarladığın yüze benzer.
+- **Gezilebilen 3B ev:** evinin odalarında dolaş, eşyalara dokunup kullan, taşı, döndür, rengini değiştir; duvar ve zemini seç.
+  Eşin, çocukların ve evcil hayvanların evin içinde kendi işlerine bakar; konuşur, sarılır, dans eder, bebeğini kucağına alırsın.
+- **Canlı sahneler:** ilk buluşma, evlenme teklifi, kız isteme, düğün, doğum, mezuniyet ve kavga 3B sahne olarak oynar. Ne
+  söyleyeceğini sen seçersin; buluşmada ve kavgada sözün sonucu etkiler, doğumda bebeğinin adını koyarsın. "Geç" ile atlanır,
+  ayarlardan kapatılabilir. 3B çizemeyen aygıtlarda bu anlar eskisi gibi yazıyla anlatılır.
 - **Miras paylaşımı:** anne babadan ev, tarla, para, borç ve yadigâr kalır; kardeşlerine teklif götürür, arabulucu tutar, dava
   açar, payını bırakır ya da mirası reddedersin. Tarlayı ortakçıya verebilir veya kendin ekebilirsin.
 - **Suç ve cezaevi:** usta ve iz puanına göre riskli suçlar, gözaltı ve mahkeme (avukat seçimi, beraat, erteleme),
@@ -215,6 +222,11 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `b3giydir.js`, `b3aks.js` — kıyafetlerin bedene oturtulması; başörtüsü, gözlük, bere, kasket, atkı, takı
 - `b3portre.js` — oyundaki bütün portreler ve kıyafet resimleri; sıraya koyma ve saklama
 - `b3sahne.js`, `insan.css` — döndürülen canlı sahne, karakter sayfası; görünüş
+- `yarat.js` — karakter yaratma ekranı ve oyun içinde yüz düzenleme
+- `b3mekan.js`, `b3durus.js` — 3B mekân: birden çok kişi, yürüme, kamera, ışık; oturma, sarılma, dans gibi duruşlar
+- `b3esya.js`, `b3oda.js` — kodla çizilen eşyalar; duvar, kapı, pencere ve zemin
+- `ev3b.js`, `ev3ekran.js` — gezilebilen ev: oda planı ve yerleşim; dokunma, düzenleme, evdekiler
+- `canli.js`, `canliset.js`, `canlioyun.js` — canlı sahneler: oynatıcı, konuşma, ses; mekânlar; sahnelerin kendisi
 - `insan/` — gövde, cilt, saç ve kıyafet modelleri; yalnızca gerekenler, gerektiğinde iner
 - `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır
 

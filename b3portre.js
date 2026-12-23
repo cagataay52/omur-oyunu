@@ -10,7 +10,7 @@ const b3Var = () => { if (b3PKapali) return false; if (b3PM === undefined) { try
 const b3Dilim = (yas) => (yas < 3 ? Math.floor(yas * 2) / 2 : yas < 20 ? yas : Math.floor(yas / 3) * 3 + 1);
 function b3Anahtar(g, yas, cins, o) {
   const m = o.mutluluk == null ? 62 : o.mutluluk, v = o.vki && yas >= 13 ? Math.round(o.vki / 2.5) * 2.5 : 0;
-  return JSON.stringify([B3_PSURUM, b3Yz(g), g.eb || 0, g.ten, g.sac, g.tip, g.goz, g.ortu ? g.ortuR || 1 : 0, g.sakal ? g.bicim || 1 : 0, g.gz || (g.gozluk ? 1 : 0), g.boya || 0, g.ekim || 0, o.olu ? 0 : g.giy ? [g.giy.t, g.giy.r] : 0, g.aks && !o.olu ? g.aks : 0, g.renk, b3Dilim(yas), cins, o.kiyafet || 0, v, m < 20 ? 0 : m < 35 ? 1 : m < 55 ? 2 : m < 80 ? 3 : 4, o.olu ? 1 : 0]);
+  return JSON.stringify([B3_PSURUM, b3Yz(g), g.eb || 0, g.ten, g.sac, g.tip, g.goz, g.ortu ? g.ortuR || 1 : 0, g.sakal ? g.bicim || 1 : 0, g.gz || (g.gozluk ? 1 : 0), g.boya || 0, g.ekim || 0, o.olu ? 0 : g.giy ? [g.giy.t, g.giy.r] : 0, g.aks && !o.olu ? g.aks : 0, g.renk, b3Dilim(yas), cins, o.kiyafet || 0, v, m < 20 ? 0 : m < 35 ? 1 : m < 55 ? 2 : m < 80 ? 3 : 4, o.olu ? 1 : 0, ...(g.yo ? [g.yo] : [])]);
 }
 /* tarayıcı deposu (yoksa sessizce atlanır) */
 const b3Depo = (() => { let d; const ac = () => d || (d = new Promise((ok) => { try { const r = indexedDB.open("omur-portre", 1); r.onupgradeneeded = () => r.result.createObjectStore("p"); r.onsuccess = () => ok(r.result); r.onerror = r.onblocked = () => ok(null); setTimeout(() => ok(null), 1500); } catch (e) { ok(null); } })); const is = async (kip, f) => { const b = await ac(); if (!b) return null; return new Promise((ok) => { try { const t = b.transaction("p", kip), r = f(t.objectStore("p")); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); t.onabort = () => ok(null); } catch (e) { ok(null); } }); }; return { al: (k) => is("readonly", (s) => s.get(k)), yaz: async (k, v) => { const n = await is("readonly", (s) => s.count()); if (n > 500) await is("readwrite", (s) => s.clear()); return is("readwrite", (s) => s.put(v, k)); } }; })();
@@ -80,8 +80,8 @@ const _gorunusB3 = gorunusUret;
 gorunusUret = function (cins, ebeveyn) { const g = _gorunusB3(cins, ebeveyn); g.yz = Math.floor(Math.random() * 1e9); return g; };
 /* çocuklar anne babasına, kardeşler birbirine benzer; eski kayıtlarda da ilk bakışta kurulur */
 function b3Soy() {
-  if (!S || !S.gor) return; b3Yz(S.gor); const bul = (t) => S.kisiler.find((p) => p.tip === t && p.gor), a = bul("anne"), b = bul("baba"); if (!S.gor.eb && a && b) S.gor.eb = [b3Yz(a.gor), b3Yz(b.gor)];
-  for (const p of S.kisiler) if (p.gor && !p.gor.eb) { if (p.tip === "kardes" && S.gor.eb) p.gor.eb = S.gor.eb; else if (p.tip === "cocuk" && !p.evlat) { const e = S.kisiler.find((q) => ["es", "sevgili"].includes(q.tip) && q.canli && q.gor) || S.kisiler.find((q) => q.tip === "eski" && q.gor); p.gor.eb = e ? [b3Yz(S.gor), b3Yz(e.gor)] : [b3Yz(S.gor)]; } }
+  if (!S || !S.gor) return; b3Yz(S.gor); const bul = (t) => S.kisiler.find((p) => p.tip === t && p.gor), a = bul("anne"), b = bul("baba"); if (!S.gor.eb && a && b) S.gor.eb = [b3Soyu(a.gor), b3Soyu(b.gor)];
+  for (const p of S.kisiler) if (p.gor && !p.gor.eb) { if (p.tip === "kardes" && S.gor.eb) p.gor.eb = S.gor.eb; else if (p.tip === "cocuk" && !p.evlat) { const e = S.kisiler.find((q) => ["es", "sevgili"].includes(q.tip) && q.canli && q.gor) || S.kisiler.find((q) => q.tip === "eski" && q.gor); p.gor.eb = e ? [b3Soyu(S.gor), b3Soyu(e.gor)] : [b3Soyu(S.gor)]; } }
 }
 const _sahneCizB3 = sahneCiz;
 sahneCiz = function () { b3Soy(); return _sahneCizB3.apply(this, arguments); };

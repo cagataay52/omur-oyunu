@@ -118,7 +118,7 @@ function buluşma(c, x) {
   c.bul++;
   if (c.catfish) { u.es = u.es.filter((y) => y !== c); st("mutluluk", -4); return { m: `Masaya oturan kişi fotoğraflardaki ${c.ad} değildi; en az on yaş büyük ve bambaşka biriydi. "Fotoğraflar biraz eski" dedi. Kahveni bitirmeden kalktın.`, t: "kotu" }; }
   if (c.dolan) { S._akDolan = c.uid; return `${c.ad} ${x.m} çok tatlıydı; ama konuşma bir ara sürekli "çok kazandıran bir yatırım fırsatına" döndü.`; }
-  const kim = c.kimya + x.b + c.yak * 0.3 + (S.st.gorunus - 50) / 5 + (S.st.mutluluk - 50) / 8 + c.bul * 5 + (typeof stilEt === "function" ? stilEt("bulus") * 2.5 : 0) + rnd(-15, 15);
+  const kim = c.kimya + x.b + c.yak * 0.3 + (S.st.gorunus - 50) / 5 + (S.st.mutluluk - 50) / 8 + c.bul * 5 + (typeof stilEt === "function" ? stilEt("bulus") * 2.5 : 0) + (c.cnB || 0) + rnd(-15, 15);
   if (kim >= 72) {
     const p = kisiEkle({ tip: "sevgili", cins: c.cins, ad: c.ad, soyad: c.soyad, yas: c.yas, gor: c.gor, gorunus: c.gorunus, zeka: c.zeka, meslek: c.meslek, yakinlik: rnd(55, 72) });
     if (c.maasId) p.maas = meslekBul(c.maasId).maas;
@@ -149,10 +149,10 @@ evlenmeTeklifi = function (p) {
     para(-fx(t.n));
     const sans0 = 0.1 + p.yakinlik / 120 + t.b + (t.risk ? (p.yakinlik >= 70 ? 0.12 : -0.15) : 0);
     if (!sans(kis(sans0 * 100, 3, 95) / 100)) {
-      yakin(p, -10); st("mutluluk", t.risk ? -14 : -8);
+      yakin(p, -10); st("mutluluk", t.risk ? -14 : -8); canliSahne("teklif", { p, tur: TEKLIF_TUR.indexOf(t), evet: 0 });
       return t.risk ? `${t.m} ${p.ad} herkesin önünde "Konuşmamız lazım" dedi. Video bir hafta internette dolaştı.` : `${t.m} ${p.ad} "Henüz hazır değilim" dedi. Yüzük cebinde kaldı.`;
     }
-    p.nisan = { asama: 0, yil: S.yas };
+    p.nisan = { asama: 0, yil: S.yas }; canliSahne("teklif", { p, tur: TEKLIF_TUR.indexOf(t), evet: 1 });
     yakin(p, 12); st("mutluluk", 10);
     return { m: `${t.m} ${p.ad} gözyaşları içinde "Evet!" dedi. ${p.cins === "K" ? "Sıra kız istemeye geldi." : "Şimdi aileler tanışmalı."}`, t: "iyi" };
   } })) });
@@ -167,8 +167,8 @@ function kizIste(p) {
     { a: "Rahat ve samimi", f: () => kizIsteSonuc(p, 0) },
     { a: "Pahalı hediyelerle", d: tl(fx(20000)), kapali: S.para < fx(20000), f: () => { para(-fx(20000)); return kizIsteSonuc(p, 0.08); } },
   ] : [
-    { a: "Damadın kahvesine tuz koy", f: () => { const r = sans(0.65); N.asama = 1; yakin(p, r ? 8 : -4); st("mutluluk", 6); return r ? `${p.ad} tuzlu kahveyi yüzünü bile buruşturmadan içti. Babası "Allah'ın emri, peygamberin kavliyle" diye başladı; söz kesildi.` : `${p.ad} kahveyi püskürttü; salon kahkahaya boğuldu. Yine de söz kesildi.`; } },
-    { a: "Kahveyi güzelce yap", f: () => { N.asama = 1; yakin(p, 5); st("mutluluk", 6); return "Köpüklü kahveleri ikram ettin. Büyükler konuştu, yüzükler kırmızı kurdeleyle takıldı. Artık sözlüsünüz."; } },
+    { a: "Damadın kahvesine tuz koy", f: () => { const r = sans(0.65); N.asama = 1; yakin(p, r ? 8 : -4); st("mutluluk", 6); canliSahne("isteme", { p, tuz: 1, oldu: 1 }); return r ? `${p.ad} tuzlu kahveyi yüzünü bile buruşturmadan içti. Babası "Allah'ın emri, peygamberin kavliyle" diye başladı; söz kesildi.` : `${p.ad} kahveyi püskürttü; salon kahkahaya boğuldu. Yine de söz kesildi.`; } },
+    { a: "Kahveyi güzelce yap", f: () => { N.asama = 1; yakin(p, 5); st("mutluluk", 6); canliSahne("isteme", { p, tuz: 0, oldu: 1 }); return "Köpüklü kahveleri ikram ettin. Büyükler konuştu, yüzükler kırmızı kurdeleyle takıldı. Artık sözlüsünüz."; } },
   ] });
   return null;
 }
@@ -178,10 +178,10 @@ function kizIsteSonuc(p, b) {
   const puan = 0.45 + b + (S.is && !S.is.yarim ? 0.18 : -0.1) + (S.egitim >= 5 ? 0.08 : 0) + (S.para > fx(300000) ? 0.06 : 0) + (S.sabika ? -0.2 : 0) + p.yakinlik / 400;
   const kahve = sans(0.5) ? " Kahven tuzluydu; bir dikişte içip gülümsedin." : "";
   if (sans(kis(puan * 100, 10, 95) / 100)) {
-    N.asama = 1; yakin(p, 6); st("mutluluk", 7);
+    N.asama = 1; yakin(p, 6); st("mutluluk", 7); canliSahne("isteme", { p, tuz: kahve ? 1 : 0, oldu: 1, rahat: !b });
     return { m: `${ek(p.ad, "in")} babası uzun uzun baktı, sonra "Allah'ın emri, peygamberin kavliyle…" dedi.${kahve} Söz yüzükleri takıldı; artık sözlüsünüz.`, t: "iyi" };
   }
-  st("mutluluk", -6);
+  st("mutluluk", -6); canliSahne("isteme", { p, tuz: kahve ? 1 : 0, oldu: 0, issiz: !S.is, rahat: !b });
   return `${ek(p.ad, "in")} babası "${S.is ? "Biraz daha düşünelim" : "Önce bir iş güç sahibi ol, sonra gel"}" dedi.${kahve} Seneye yeniden denersiniz.`;
 }
 function nisanYap(p) {
@@ -263,7 +263,7 @@ function dugunYap(p) {
   A.dugun = { yas: S.yas, mekan: me.a, davetli: m.dv, pid: p.id };
   A.plan = null;
   const metin = `${p.ad} ile evlendiniz! ${me.a} için ${m.dv} kişi toplandı. ${olay.join(" ")} Takılan altın ve paralarla ${tl(taki)} toplandı.`;
-  kayit(metin, "iyi");
+  kayit(metin, "iyi"); canliSahne("dugun", { p, mekan: pl.mekan, olay: olay.filter((x) => !/^Balay/.test(x)) });
   return { m: metin, t: "iyi" };
 }
 

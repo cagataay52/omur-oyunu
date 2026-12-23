@@ -68,6 +68,7 @@ function evKonfor() {
   for (const x of ESYA) { const e = E.esya[x.id]; if (e && esyaGor(x)) k += x.p[e.q] * (0.4 + 0.6 * e.d / 100); }
   if (v && v.tad) for (const id of v.tad) { const t2 = TADILAT.find((y) => y.id === id); if (t2) k += t2.p; }
   if (E.tema && t !== "aile" && t !== "yurt") k += 4;
+  if (E.ek && typeof EV3_EK !== "undefined") k += Math.min(18, E.ek.reduce((t2, e) => t2 + ((EV3_EK.find((y) => y.t === e.t) || {}).p || 0), 0));
   k += (E.temiz - 50) / 8;
   return Math.round(kis(k));
 }
@@ -112,7 +113,7 @@ function evGorseli() {
 function evimSayfasi() {
   const E = evimHazir(), t = evTur(), v = evinV(), k = konforAd(evKonfor());
   const yerAd = t === "aile" ? "Ailenin evindeki odan" : t === "yurt" ? "Yurt odan" : v ? `${v.ad} · ${v.sehir}` : `${ek(S.sehir, "de")} kiralık daire`;
-  let h = `<div class="ev-kart">${evGorseli()}<div class="ev-alt"><span class="etiket">${esc(yerAd)}</span><b>${k}</b>
+  let h = `<div class="ev-kart">${typeof ev3Kapak === "function" ? ev3Kapak() : evGorseli()}<div class="ev-alt"><span class="etiket">${esc(yerAd)}</span><b>${k}</b>
     <div class="mk-iki"><div><span>Konfor</span><b>${evKonfor()}</b></div><div><span>Temizlik</span><b class="${E.temiz < 35 ? "eks" : ""}">${Math.round(E.temiz)}</b></div>
     <div><span>Tarz</span><b>${E.tema && t !== "aile" ? TEMALAR.find((x) => x.id === E.tema).ad : "Henüz yok"}</b></div><div><span>${v ? "Değeri" : "Eşya"}</span><b>${v ? kisaTL(v.deger * S.fiyat) : Object.keys(E.esya).length + " parça"}</b></div></div></div></div>`;
   if (S.yas < 14) return { b: "Evin", h: h + `<p class="not">Odanı düzenlemek için biraz büyümelisin. Şimdilik annenle baban karar veriyor.</p>` };
@@ -134,13 +135,16 @@ function evimSayfasi() {
   }
   return { b: "Evin", h };
 }
+function esyaAl(x, q) {
+  para(-fx(x.k[q]));
+  evimHazir().esya[x.id] = { q, d: 100 };
+  st("mutluluk", 1 + q * 2);
+  return `${x.ad} aldın: ${KALITE[q].toLocaleLowerCase("tr")}. ${q === 2 ? "Montajcı \"Bunu ilk kez görüyorum\" dedi." : q === 1 ? "Kargo iki hafta gecikti ama değdi." : "Kutudan çıkan vidaların üçü fazla geldi."}`;
+}
 function esyaSor(x) {
   const E = evimHazir(), e = E.esya[x.id];
   const s = KALITE.map((ad, q) => ({ a: `${ad}${e && e.q === q ? " (yenile)" : ""}`, d: tl(fx(x.k[q])), kapali: S.para < fx(x.k[q]) || S.yas < 18 && q > 0, f: () => {
-    para(-fx(x.k[q]));
-    E.esya[x.id] = { q, d: 100 };
-    st("mutluluk", 1 + q * 2);
-    return `${x.ad} aldın: ${ad.toLocaleLowerCase("tr")}. ${q === 2 ? "Montajcı \"Bunu ilk kez görüyorum\" dedi." : q === 1 ? "Kargo iki hafta gecikti ama değdi." : "Kutudan çıkan vidaların üçü fazla geldi."}`;
+    return esyaAl(x, q);
   } }));
   if (e) s.push({ a: "Elden çıkar", f: () => { const n = Math.round(fx(x.k[e.q]) * 0.25 * e.d / 100); para(n); delete E.esya[x.id]; return n ? `${ek(x.ad, "i")} ikinci el sitesinden ${tl(n)} karşılığında sattın.` : `${ek(x.ad, "i")} çöpe çıkardın.`; } });
   s.push({ a: "Vazgeç" });
