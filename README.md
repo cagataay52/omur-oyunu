@@ -73,10 +73,14 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
   eğitim, yavrular, yaşlılık ve veda.
 - **Şans oyunları:** loto, iddaa, at yarışı, arka sokak pokeri; bağımlılık, gizli kayıplar, tefeci, kendini kumardan
   men ettirme ve tedavi.
-- **Kumarhane:** Girne'deki kurgu salon Altın Martı ve altı oyunu. Şeker Şöleni (düşen şekerli slot, çarpan topları,
-  bedava dönüş), blackjack (altı deste, böl, katla, sigorta), kumarhane pokeri, tek sıfırlı rulet (157 ayrı bahis),
+- **Kumarhane:** Girne'deki kurgu salon Altın Martı ve yedi oyunu. Şeker Şöleni (düşen şekerli slot, çarpan topları,
+  bedava dönüş), Şimşek Dağı (Zeus temalı, biriken çarpanlı slot), blackjack (altı deste, böl, katla, sigorta), kumarhane pokeri, tek sıfırlı rulet (157 ayrı bahis),
   kollu makine ve Uçurtma. Üyelik kartı, bar, teras ve kumarhaneyle ilgili olaylar. Her oyunda kasanın payı gerçektekine
   yakındır; uzun vadede kasa kazanır.
+- **Kendi kumarhanen:** Girne'de tek başına ya da ortakla kendi salonunu aç; adını, neonunu ve dekorunu seç. Makine, masa,
+  bar, sahne ve süsleri salona elinle yerleştir, yükselt, bakımını yaptır, salonu dört boya kadar büyüt. Müşteri
+  memnuniyeti sekiz kalemden oluşur (çeşit, ödeme oranı, servis, temizlik, ortam, bekleme, güven, krupiye) ve müşteriler
+  yorum yazar. Ekip kur, kuralları belirle, denetimlere hazırlan. Yılda dört gala gecesinde salonu canlı yönetirsin.
 - **Arkadaş ağı ve düşmanlar:** okul, iş, mahalle çevreleri, en yakın arkadaş, sır ve borç; dedikodu, ihanet,
   zorbalık ve kin tutan düşmanlar.
 - **Ülke gündemi:** ekonomik kriz ve büyüme dönemleri, salgın, şehrine göre deprem riski, DASK, güçlendirme ve
@@ -172,10 +176,15 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `hukumet.js` — ülke yönetimi: bütçe, kabine, meclis, gazete
 - `salon.js`, `salon.css` — kumarhanenin ortak parçaları: kasa hesabı, sesler, fişler, iskambil kâğıtları
 - `sekercizim.js`, `seker.js` — Şeker Şöleni: çizimler, oyunun hesabı ve ekranı
+- `simsekcizim.js`, `simsek.js` — Şimşek Dağı: çizimler ve oyunun kuralları (motor `seker.js` ile ortak)
 - `masa.js` — blackjack ve kumarhane pokeri
 - `rulet.js` — rulet çarkı ve bahis örtüsü
 - `makine.js` — Yedi Yıldız kollu makinesi ve Uçurtma
 - `lobi.js` — kumarhane salonu, üyelik kartı, kumarhane olayları ve rozetleri
+- `khcizim.js`, `khsalon.css` — kendi kumarhanen: eşya, insan, salon ve liman çizimleri; görünüş
+- `khveri.js` — kendi kumarhanen: eşyalar, ekip, memnuniyet ve para hesabı, yıl sonu
+- `khsahne.js` — kendi kumarhanen: canlı salon (müşteriler, yol bulma, çizim)
+- `khekran.js`, `khgece.js` — kendi kumarhanen: yönetim ekranları; gala gecesi ve olaylar
 - `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır
 
 Bir oyundur; kişiler, kurumlar ve olaylar kurgudur.

@@ -1,7 +1,7 @@
 /* ÖMÜR: "Şimşek Dağı" slot makinesi. Şeker Şöleni'nin motorunu kendi temasıyla çalıştırır. Farkı: kanatlı çarpan
    küreleri ana oyunda da düşer (2 ile 500 arası) ve bedava dönüşlerde küreler toplam çarpanda birikir. */
 
-/* ---------- Hesap: ödeme oranı yaklaşık %96,5 (zdsim ile ölçüldü) ---------- */
+/* ---------- Hesap: ödeme oranı yaklaşık %96,2 (zdsim ile ölçüldü) ---------- */
 const ZD_AGIR = SK_AGIR, ZD_CARP = [[2, 26], [3, 20], [4, 14], [5, 11], [6, 8], [8, 7], [10, 6], [12, 4], [15, 3], [20, 2.2], [25, 1.5], [50, 0.6], [100, 0.2], [250, 0.05], [500, 0.02]];
 const ZDT = {
   ode: SK_ODE, agir: ZD_AGIR, obek: SK_OBEK, hak: 15, birik: 1, carp: ZD_CARP,
@@ -57,7 +57,7 @@ Object.assign(ZDT, {
     for (const [h, x, y] of T) { zdSim(m, zdYer(m, x, y), zdEl(m, "#zd-top"), 0.8); kzSes("kure", n++); c += h.x; zdLevha(m, c); await m.bekle(330); if (m.olu) return; }
   },
   kural: (m, o) => [`<img src="${skKucuk(m, 9)}" alt=""> Dört Zeus madalyonu ${o(3)}, beşi ${o(5)}, altısı ${o(100)} öder ve 15 bedava dönüş açar. Bedava dönüşte üç madalyon 5 dönüş daha ekler.`, `<img src="${skKucuk(m, 11)}" alt=""> Çarpan küresi her an düşebilir, 2 ile 500 arası. Kazançlı çevirmede kürelerin toplamı kazancı çarpar.`, `<img src="${skKucuk(m, 13)}" alt=""> Bedava dönüşlerde küreler toplam çarpanda birikir. Yeni küre düşen her kazançlı dönüş, biriken toplamla çarpılır.`, "Aynı taştan 8 tane nerede olursa olsun öder. Kazananlar kırılır, üsttekiler düşer."],
-  geri: "96,5",
+  geri: "96,2",
 });
 const simsekSayfasi = () => skSayfa(ZDT);
 ROZETLER.push({ id: "simsekci", ad: "Zeus'un eli", acik: "Şimşek Dağı'nda bir turda bahsinin 100 katını kazan" });

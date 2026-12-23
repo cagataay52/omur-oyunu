@@ -56,6 +56,7 @@ function salonSayfasi() {
   }
   h += `<h3 class="sl-b">${icerde ? "Salonda" : "İçeride seni bekleyenler"}</h3>` + kzAfisler(icerde ? "" : kp || "Önce Girne'ye git");
   if (icerde) h += `<h3 class="sl-b">Molada</h3><div class="sl-mola">${[["Barda otur", kzDuzey() ? "İçkiler salondan" : tl(fx(800)), S.bu.kzBar ? "Bu gece barda yeterince oturdun" : !kzDuzey() && S.para < fx(800) ? "Paran yetmiyor" : "", kzBar, '<path d="M8 6h32L24 26zM24 26v15M15 42h18" /><circle cx="31" cy="9" r="4" fill="currentColor"/>'], ["Terasta hava al", "Denize karşı on dakika", S.bu.kzTeras ? "Biraz önce çıktın" : "", kzTeras, '<path d="M4 34c5-5 9-5 14 0s9 5 14 0 9-5 13 0M4 42c5-5 9-5 14 0s9 5 14 0 9-5 13 0"/><path d="M33 8a10 10 0 1 0 8 15A9 9 0 0 1 33 8z" fill="currentColor"/>']].map(([a, d, n, f, i]) => `<button class="sl-mo" data-a="${act(() => (n ? null : yap(f)))}" ${n ? 'aria-disabled="true"' : ""}><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${i}</svg><span><b>${a}</b><small>${esc(n || d)}</small></span></button>`).join("")}</div>`;
+  h += khKapiKart();
   h += '<p class="sl-not">Kasa uzun vadede her zaman kazanır. Buradaki para oyun parasıdır; gerçek hayatta kumar bağımlılık yapar, ücretsiz destek hatları vardır.</p>';
   return { b: "Altın Martı", cls: "yr yr-kz kz-sl", h: `<div class="sl-ic">${h}</div>` };
 }

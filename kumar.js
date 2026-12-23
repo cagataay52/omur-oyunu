@@ -47,7 +47,7 @@ function kumarSayfasi() {
   L.push(satir({ a: "At yarışında ganyan oyna", d: "Bir at seç, birinci gelsin", kapali: kp, f: () => atYarisi() }));
   h += bolum("Oyna", L.join(""));
   const K = [];
-  K.push(satir({ a: "Altın Martı kumarhanesi", d: salonOzet(), kapali: kp, f: () => sayfaAc(salonSayfasi) }));
+  K.push(satir({ a: "Altın Martı kumarhanesi", d: salonOzet(), kapali: kp, f: () => sayfaAc(salonSayfasi) }), khSatirM());
   if (S.yas >= 18) K.push(satir({ a: "Arka sokakta poker masası", d: "Yasa dışı · zekâ işe yarar · baskın olabilir", cls: "tehlike", kapali: kp, f: () => tutarSec("Poker masası", "Dumanlı bir bodrum katı, beş kişi ve bir deste kart. Masaya ne kadar koyacaksın?", (n) => poker(n)) }));
   if (K.length) h += bolum("Kumarhane ve masa oyunları", K.join(""));
   const Y = [];

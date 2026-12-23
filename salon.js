@@ -61,7 +61,7 @@ sayfaCiz = function (koru) { _kzSayfaCiz(koru); if (kzAcik && !document.querySel
 
 /* telefon dönünce oyun yeni boya göre baştan kurulur; elin sonucu zaten kasaya yazılmıştır */
 let kzEn = window.innerWidth, kzBoySaat = 0;
-window.addEventListener("resize", () => { clearTimeout(kzBoySaat); kzBoySaat = setTimeout(() => { if (window.innerWidth === kzEn) return; kzEn = window.innerWidth; const y = yigin[yigin.length - 1], g = document.querySelector("#sheet .yr-kz:not(.kz-sl)"); if (y && g && !document.querySelector("#sheet .kz-pano")) sayfaCiz(true); }, 260); });
+window.addEventListener("resize", () => { clearTimeout(kzBoySaat); kzBoySaat = setTimeout(() => { if (window.innerWidth === kzEn) return; kzEn = window.innerWidth; const y = yigin[yigin.length - 1], g = document.querySelector("#sheet .yr-kz:not(.kz-sl):not(.kz-kh)"); if (y && g && !document.querySelector("#sheet .kz-pano")) sayfaCiz(true); }, 260); });
 
 /* ================= Ses ================= */
 const kzAc = () => { SES_AC = SES_AC || new (window.AudioContext || window.webkitAudioContext)(); if (SES_AC.state === "suspended") SES_AC.resume(); return SES_AC; };
