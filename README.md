@@ -71,8 +71,12 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
   sabıkayla iş bulmak.
 - **Evcil hayvanlar:** kedi, köpek, kuş, papağan, tavşan, balık; barınak ya da pet shop, ırk, mama, veteriner,
   eğitim, yavrular, yaşlılık ve veda.
-- **Şans oyunları:** loto, iddaa, at yarışı, rulet, slot, poker, Kıbrıs gezisi; bağımlılık, gizli kayıplar,
-  tefeci, kendini kumardan men ettirme ve tedavi.
+- **Şans oyunları:** loto, iddaa, at yarışı, arka sokak pokeri; bağımlılık, gizli kayıplar, tefeci, kendini kumardan
+  men ettirme ve tedavi.
+- **Kumarhane:** Girne'deki kurgu salon Altın Martı ve altı oyunu. Şeker Şöleni (düşen şekerli slot, çarpan topları,
+  bedava dönüş), blackjack (altı deste, böl, katla, sigorta), kumarhane pokeri, tek sıfırlı rulet (157 ayrı bahis),
+  kollu makine ve Uçurtma. Üyelik kartı, bar, teras ve kumarhaneyle ilgili olaylar. Her oyunda kasanın payı gerçektekine
+  yakındır; uzun vadede kasa kazanır.
 - **Arkadaş ağı ve düşmanlar:** okul, iş, mahalle çevreleri, en yakın arkadaş, sır ve borç; dedikodu, ihanet,
   zorbalık ve kin tutan düşmanlar.
 - **Ülke gündemi:** ekonomik kriz ve büyüme dönemleri, salgın, şehrine göre deprem riski, DASK, güçlendirme ve
@@ -166,6 +170,12 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `album.js` — fotoğraf albümü
 - `uni.js` — üniversite hayatı: barınma, sınav haftası, kulüp, staj, bütçe
 - `hukumet.js` — ülke yönetimi: bütçe, kabine, meclis, gazete
+- `salon.js`, `salon.css` — kumarhanenin ortak parçaları: kasa hesabı, sesler, fişler, iskambil kâğıtları
+- `sekercizim.js`, `seker.js` — Şeker Şöleni: çizimler, oyunun hesabı ve ekranı
+- `masa.js` — blackjack ve kumarhane pokeri
+- `rulet.js` — rulet çarkı ve bahis örtüsü
+- `makine.js` — Yedi Yıldız kollu makinesi ve Uçurtma
+- `lobi.js` — kumarhane salonu, üyelik kartı, kumarhane olayları ve rozetleri
 - `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır
 
 Bir oyundur; kişiler, kurumlar ve olaylar kurgudur.

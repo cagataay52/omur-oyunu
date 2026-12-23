@@ -360,7 +360,7 @@ GIYSI["İlişkiler"] = (K) => {
 const YERLER = {
   park: ["Şehir parkı", "yuru", "#4ade80", ["Beden ve zihin"]], kutuphane: ["Kütüphane", "kitap", "#60a5fa", ["Kendini geliştir"]], hastane: ["Hastane", "saglik", "#ff5c7a", ["Sağlık"]], havaalani: ["Havalimanı", "ucak", "#38bdf8", ["Gezi"]],
   eglence: ["Lunapark", "bilet", "#c084fc", ["Eğlence"]], kafe: ["Kafe", "kalp", "#ff8fb0", ["Aşk"]], mahalle: ["Mahallen", "ev", "#fbbf24", ["Çevren"]], sahne: ["Stadyum", "kupa", "#a3e635", ["Sanat ve spor"]], meydan: ["Meclis", "bayrak", "#93c5fd", ["Şöhret ve siyaset"]],
-  belediye: ["Belediye", "liste", "#f0d089", ["Resmî işler"]], sokak: ["Arka sokak", "parmaklik", "#fb7185", ["Yasa dışı"]], kahve: ["Kahvehane", "kum", "#fdba74", ["Emeklilik"]], carsi: ["Çarşı", "aski", "#ffa05c", ["Bakım ve giyim"]],
+  belediye: ["Belediye", "liste", "#f0d089", ["Resmî işler"]], sokak: ["Arka sokak", "parmaklik", "#fb7185", ["Yasa dışı"]], kahve: ["Kahvehane", "kum", "#fdba74", ["Emeklilik"]], carsi: ["Çarşı", "aski", "#ffa05c", ["Bakım ve giyim"]], kumarhane: ["Kumarhane", "zar", "#ffd36a", ["Şans oyunları"]],
 };
 let yerSec = null;
 function yerAc(id) { yerSec = id; ses("tik"); sayfaCiz(true); }

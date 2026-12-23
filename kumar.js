@@ -47,12 +47,7 @@ function kumarSayfasi() {
   L.push(satir({ a: "At yarışında ganyan oyna", d: "Bir at seç, birinci gelsin", kapali: kp, f: () => atYarisi() }));
   h += bolum("Oyna", L.join(""));
   const K = [];
-  const kibris = S.bu.kibris;
-  if (!kibris) K.push(satir({ a: "Kıbrıs'ta bir kumarhaneye git", d: `${tl(fx(25000))} · uçak ve otel`, kapali: kp || (S.para < fx(25000) ? "Paran yetmiyor" : null), f: () => yap(() => { para(-fx(25000)); S.bu.kibris = 1; st("mutluluk", 3); return "Girne'de denize bakan bir otele yerleştin. Lobide rulet masalarının sesi geliyor."; }) }));
-  else {
-    K.push(satir({ a: "Rulet", d: "Kırmızı, siyah ya da tek sayı", f: () => rulet() }));
-    K.push(satir({ a: "Slot makinesi", d: `${tl(fx(1000))} · kolu çek`, kapali: S.para < fx(1000) ? "Paran yetmiyor" : null, f: () => yap(() => slot()) }));
-  }
+  K.push(satir({ a: "Altın Martı kumarhanesi", d: salonOzet(), kapali: kp, f: () => sayfaAc(salonSayfasi) }));
   if (S.yas >= 18) K.push(satir({ a: "Arka sokakta poker masası", d: "Yasa dışı · zekâ işe yarar · baskın olabilir", cls: "tehlike", kapali: kp, f: () => tutarSec("Poker masası", "Dumanlı bir bodrum katı, beş kişi ve bir deste kart. Masaya ne kadar koyacaksın?", (n) => poker(n)) }));
   if (K.length) h += bolum("Kumarhane ve masa oyunları", K.join(""));
   const Y = [];
@@ -122,39 +117,6 @@ function atYarisi() {
       return { b: "Koşu bitti", m: `Koşuyu ${kazanan.ad} kazandı; ${x.ad} ${sec(["dördüncü", "sonuncu", "ikinci, burun farkıyla", "üçüncü"])} geldi. ${tl(n)} gitti.` };
     });
   } })), { a: "Vazgeç" }] });
-}
-function rulet() {
-  const sayi = rnd(1, 36);
-  sor({ b: "Rulet", m: "Krupiye topu çevirmeye hazırlanıyor. Nereye oynuyorsun?", s: [
-    { a: "Kırmızı", d: "2 katı", f: () => tutarSec("Kırmızı", "Ne kadar koyuyorsun?", (n) => ruletCevir(n, (x) => x > 0 && x % 2 === 1, 2, "kırmızı")) },
-    { a: "Siyah", d: "2 katı", f: () => tutarSec("Siyah", "Ne kadar koyuyorsun?", (n) => ruletCevir(n, (x) => x > 0 && x % 2 === 0, 2, "siyah")) },
-    { a: "İlk 12", d: "3 katı", f: () => tutarSec("İlk 12", "Ne kadar koyuyorsun?", (n) => ruletCevir(n, (x) => x >= 1 && x <= 12, 3, "ilk on iki")) },
-    { a: `Tek sayı: ${sayi}`, d: "36 katı", f: () => tutarSec(`${sayi}`, "Ne kadar koyuyorsun?", (n) => ruletCevir(n, (x) => x === sayi, 36, `${sayi}`)) },
-    { a: "Vazgeç" },
-  ] });
-}
-function ruletCevir(n, kosul, kat, ad) {
-  const x = rnd(0, 36);
-  const renk = x === 0 ? "yeşil" : x % 2 ? "kırmızı" : "siyah";
-  const tut = kosul(x);
-  bahis(n, tut ? n * kat : 0);
-  if (tut) { st("mutluluk", kat > 3 ? 15 : 4); return { b: "Kazandın!", m: `Top ${x} ${renk} üzerinde durdu! ${ad[0].toLocaleUpperCase("tr") + ad.slice(1)} kazandı: ${tl(n * kat)}.`, t: "iyi" }; }
-  return { b: "Rulet", m: `Top ${x} ${renk} üzerinde durdu. ${tl(n)} kasaya gitti.${x === 0 ? " Sıfır geldi; kasa her zaman kazanır." : ""}` };
-}
-function slot() {
-  const n = fx(1000);
-  const S3 = ["🍒", "🍋", "🔔", "⭐", "7"];
-  const r = Math.random();
-  let a, kaz = 0;
-  if (r < 0.002) { a = ["7", "7", "7"]; kaz = n * 200; }
-  else if (r < 0.022) { const s = sec(["🍒", "🍋", "🔔", "⭐"]); a = [s, s, s]; kaz = n * 10; }
-  else if (r < 0.222) { const s = sec(S3); a = [s, s, sec(S3.filter((x) => x !== s))]; kaz = n * 1.5; }
-  else { a = [sec(S3), sec(S3), sec(S3)]; if (a[0] === a[1] || a[1] === a[2]) a[2] = sec(S3.filter((x) => x !== a[1] && x !== a[0])); }
-  bahis(n, kaz);
-  const m = `[ ${a.join(" | ")} ]`;
-  if (kaz >= n * 100) { st("mutluluk", 20); return { b: "JACKPOT!", m: `${m} Işıklar yandı, zil çaldı: ${tl(kaz)}!`, t: "iyi" }; }
-  if (kaz > n) return { b: "Slot", m: `${m} ${tl(kaz)} kazandın.`, t: "iyi" };
-  return { b: "Slot", m: `${m} ${kaz ? `${tl(kaz)} geri geldi.` : "Hiçbir şey."}` };
 }
 function poker(n) {
   S.karma -= 1;

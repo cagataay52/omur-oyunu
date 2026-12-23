@@ -95,7 +95,7 @@ ROZETLER.push(
   { id: "beraat", ad: "Masum", acik: "Mahkemeden beraat et" },
   { id: "yuva", ad: "Sıcak yuva", acik: "Barınaktan üç hayvan sahiplen" },
   { id: "kanka", ad: "Can dostu", acik: "Kırk yıllık bir dostun olsun" },
-  { id: "jackpot", ad: "Jackpot", acik: "Slot makinesinde büyük ikramiyeyi vur" },
+  { id: "jackpot", ad: "Jackpot", acik: "Yedi Yıldız'da büyük ikramiyeyi vur" },
   { id: "gonullu", ad: "Gönüllü", acik: "Bir afet bölgesinde gönüllü çalış" },
   { id: "onayli", ad: "Onaylı hesap", acik: "Sosyal medyada mavi tik al" },
 );
@@ -105,8 +105,6 @@ const _mahkemeEski = mahkeme;
 mahkeme = function () { const r = _mahkemeEski.apply(this, arguments); if (r && r.t === "iyi") rozetVer("beraat"); return r; };
 const _hayvanEkleEski = hayvanEkle;
 hayvanEkle = function (tur, irk, ad, yas, o) { const p = _hayvanEkleEski(tur, irk, ad, yas, o); if (/Sokak|melez/.test(irk || "") || (o && o.yak >= 70)) { S.bayrak.barinak = (S.bayrak.barinak || 0) + 1; if (S.bayrak.barinak >= 3) rozetVer("yuva"); } return p; };
-const _slotEski = slot;
-slot = function () { const r = _slotEski(); if (r && r.b === "JACKPOT!") rozetVer("jackpot"); return r; };
 YIL_KANCA.push(() => {
   if (canli("arkadas").some((p) => typeof tanisYil === "function" && tanisYil(p) >= 40 && p.yakinlik >= 50)) rozetVer("kanka");
   if (S.sm && S.sm.tik) rozetVer("onayli");

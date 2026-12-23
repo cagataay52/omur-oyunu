@@ -200,6 +200,9 @@ document.addEventListener("click", (e) => {
   if (f) f(b, e);
 });
 
+/* eski iPhone'lar touch-action'ı dinlemezse çift dokunma yine yakınlaştırmasın */
+document.addEventListener("dblclick", (e) => { if (!e.target.closest("input, textarea")) e.preventDefault(); }, { passive: false });
+
 const kuyruk = [];
 /* Sonradan yüklenen modüllerin yıl akışına bağlandığı kancalar */
 const ONCE_KANCA = [], YIL_KANCA = [], GIDER_KANCA = [], GELIR_KANCA = [], KUR_KANCA = [];
@@ -1118,6 +1121,7 @@ function etkinlikSayfasi() {
   ekle("Resmî işler", y >= 18 && { a: S.gurbet ? "Türkiye'ye dön" : "Başka bir şehre taşın", d: S.gurbet ? "Bir şehir seç; gurbet biter" : null, f: () => sayfaAc(sehirSayfasi) });
   ekle("Resmî işler", y >= 18 && S.para > fx(5000) && { a: "Bağış yap", d: tl(fx(5000)), f: () => yap(() => { para(-fx(5000)); S.karma += 3; st("mutluluk", 3); return `${sec(["Bir köy okuluna", "Hayvan barınağına", "Afet bölgesine", "Bir öğrenci bursuna"])} bağış yaptın.`; }) });
 
+  ekle("Şans oyunları", y >= 18 && { a: "Kumarhane", d: salonOzet(), kapali: kumarKapali(), f: () => sayfaAc(salonSayfasi) });
   ekle("Şans oyunları", y >= 18 && typeof kumarSayfasi === "function" && { a: "Şans oyunları", d: kumarOzet(), f: () => sayfaAc(kumarSayfasi) });
 
   ekle("Yasa dışı", y >= 14 && typeof sucSayfasi === "function" && { a: "Suç dünyası", d: sucOzet(), cls: "tehlike", f: () => sayfaAc(sucSayfasi) });

@@ -57,7 +57,8 @@ const ETK_KURAL = [
   [/^(Kitap oku|Hobiler|Yabancı dil)/, "kendin", "Kendini geliştir"],
   [/^(Doktora git|Ruh sağlığı|Estetik)/, "kendin", "Sağlık"],
   [/^(Yurt dışı|Yurt içinde|Dünya turu)/, "eglence", "Gezi"],
-  [/^(Geceye çık|Tavla|Penaltı|Şans oyunları)/, "eglence", "Eğlence"],
+  [/^(Geceye çık|Tavla|Penaltı)/, "eglence", "Eğlence"],
+  [/^(Kumarhane|Şans oyunları)/, "eglence", "Şans oyunları"],
   [/^(Sevgili ara|Kalp Kalbe)/, "cevre", "Aşk"],
   [/^(Telefonun|Arkadaş edin|Evcil hayvan|Mahalle)/, "cevre", "Çevren"],
   [/^(Sosyal medya|Siyaset)/, "sahne", "Şöhret ve siyaset"],
@@ -70,7 +71,7 @@ etkinlikSayfasi = function () {
   if (S.hapis) return r;
   r.h = yenidenDiz("etkinlik", r.h, [["kendin", "Kendin"], ["eglence", "Eğlence"], ["cevre", "Çevren"], ["sahne", "Sahne"], ["isler", "İşlemler"]],
     (b, s) => eslesen(ETK_KURAL, s.ad, b === "Beden ve zihin" ? ["kendin"] : b === "Resmî işler" ? ["isler"] : ["eglence"]),
-    ["Emeklilik", "Beden ve zihin", "Kendini geliştir", "Sağlık", "Gezi", "Eğlence", "Aşk", "Çevren", "Sanat ve spor", "Şöhret ve siyaset", "Resmî işler", "Yasa dışı"]).html;
+    ["Emeklilik", "Beden ve zihin", "Kendini geliştir", "Sağlık", "Gezi", "Eğlence", "Şans oyunları", "Aşk", "Çevren", "Sanat ve spor", "Şöhret ve siyaset", "Resmî işler", "Yasa dışı"]).html;
   return r;
 };
 
