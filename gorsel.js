@@ -221,6 +221,9 @@ let sonDurum = null;
 function farkIsaretle() {
   if (!S) return;
   const eski = sonDurum && sonDurum.ref === S ? sonDurum : null;
+  // önceki işaretler silinir; yoksa her para değişiminde birikirler
+  for (const e of document.querySelectorAll("#statlar .fark, .kutu.cuzdan .fark")) e.remove();
+  for (const e of document.querySelectorAll("#statlar .yukseldi, #statlar .dustu")) e.classList.remove("yukseldi", "dustu");
   if (eski) {
     for (const k of Object.keys(STATAD)) {
       const d = S.st[k] - eski.st[k];

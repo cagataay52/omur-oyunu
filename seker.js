@@ -89,26 +89,27 @@ function skSayfa(T) {
     ${T.ust()}
     <div class="sk-kasa"><canvas id="sk-cv" role="img" aria-label="Altı sütun, beş sıra resim"></canvas></div>
     <div class="sk-serit" id="sk-ser" aria-live="polite"></div>
-    <div class="sk-alt"><div class="sk-ek"><button data-k="al" class="sk-al"><small>Bonus al</small><b id="sk-alt"></b></button><button data-k="cifte" class="sk-cf" role="switch"><span><small>Çifte şans</small><b id="sk-cft"></b></span><i></i></button><span class="sk-byk">Bedava dönüş <b id="sk-kal">${T.hak}</b></span><span class="sk-byk">Toplam <b id="sk-top">₺0</b></span></div>
+    <div class="sk-alt"><div class="sk-ek"><button data-k="al" class="sk-al"><small>Bonus al</small><b id="sk-alt"></b></button><button data-k="cifte" class="sk-cf" role="switch"><span><small>Çifte şans</small><b id="sk-cft"></b></span><i></i></button><span class="sk-byk">Bedava dönüş <b id="sk-kal">${T.hak}</b></span><span class="sk-byk">Toplam <b id="sk-top">₺0</b></span><button data-k="atla" class="sk-atla">Sonuca geç</button></div>
       <div class="sk-kum"><span class="sk-yan"><button class="kz-ik" data-k="bilgi" aria-label="Ödeme tablosu ve kurallar">${KZ_IK.bilgi}</button>${kzSesDug()}</span><button class="sk-pm" data-k="eksi" aria-label="Bahsi azalt">${KZ_IK.eksi}</button><button class="sk-cv" data-k="cevir" aria-label="Çevir">${KZ_IK.cevir}</button><button class="sk-pm" data-k="arti" aria-label="Bahsi artır">${KZ_IK.arti}</button><span class="sk-yan"><button class="kz-ik" data-k="hizli" aria-label="Hızlı oyun">${KZ_IK.hizli}</button><button class="kz-ik" data-k="oto" aria-label="Otomatik oyun">${KZ_IK.oto}</button></span></div></div>
     <div class="sk-bil"><span>Bakiye <b id="sk-bak"></b></span><span>Bahis <b id="sk-bah"></b></span></div>
     <canvas class="kz-yag" id="sk-yag" aria-hidden="true"></canvas><div id="sk-kut"></div></div>` };
 }
 
 function skKur(el, T) {
-  const q = (s) => el.querySelector(s), sahne = q(".sk-sahne"), cv = q("#sk-cv"), m = kzSaat(sahne);
+  const sahne = el.querySelector(".sk-sahne"), q = (s) => sahne.querySelector(s), cv = q("#sk-cv"), m = kzSaat(sahne);
   const gen = Math.min(sahne.clientWidth - 20, 560), yuk = sahne.clientHeight - (sahne.clientHeight < 640 ? 268 : 306), C0 = Math.floor(Math.min(gen / 6, Math.max(210, yuk) / 5)); let C = C0;
   // düğmeler ekranda kalana kadar ızgarayı küçült
   for (; C > 34; C--) { sahne.style.setProperty("--c", C + "px"); cv.style.width = C * 6 + "px"; cv.style.height = C * 5 + "px"; if (sahne.scrollHeight <= sahne.clientHeight) break; }
   const W = C * 6, H = C * 5, c = kzTuval(cv, W, H);
-  Object.assign(m, { T, S: [], q, sahne, c, C, W, H, gor: S.para, P: [], Y: [], isik: -1, img: [], oto: 0, is_: 0 });
+  Object.assign(m, { T, S: [], q, sahne, c, C, W, H, gor: S.para, P: [], Y: [], isik: -1, img: [], oto: 0, is_: 0, bosK: 0 });
   Promise.all(T.svg.map((f, i) => kzResim(T.id + i, f, C * 1.16))).then((L) => { m.img = L; });
   const D = skCevir("ana", Math.random, 0, T); m.G = D.son.map((k) => k.map((h) => skTas(h)));
   m.her = (d) => skCiz(m, d);
   sahne.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b && !b.closest(".kz-pano")) skTus(m, b.dataset.k, b); else if (m.is_ && e.target.closest(".sk-kasa, .sk-kut")) m.gec = 1; });
   // ortadaki kutu ve "dokununca geç"
-  m.kutu = (h) => { q("#sk-kut").innerHTML = h ? `<div class="sk-kut">${h}</div>` : ""; };
-  m.dokun = (ms) => new Promise((ok) => { let b = 0; const bit = () => { if (b) return; b = 1; sahne.removeEventListener("click", tik); ok(); }, t0 = m.t, tik = (e) => { if (m.t - t0 > 220 && e.target.closest(".sk-kut")) { m.kutu(""); bit(); } }; sahne.addEventListener("click", tik); m.bekle(ms, true).then(() => { if (!b && !m.olu) m.kutu(""); bit(); }); });
+  m.kutu = (h) => { m.kutN = (m.kutN || 0) + 1; q("#sk-kut").innerHTML = h ? `<div class="sk-kut">${h}</div>` : ""; };
+  /* süre dolunca ya da kutuya dokununca biter. tut: kutu ekranda kalır. Eski bir bekleyiş sonradan açılan kutuyu kapatmaz. */
+  m.dokun = (ms, tut) => new Promise((ok) => { const n = m.kutN; let b = 0; const bit = () => { if (b) return; b = 1; sahne.removeEventListener("click", tik); if (!tut && !m.olu && m.kutN === n) m.kutu(""); ok(); }, t0 = m.t, tik = (e) => { if (m.t - t0 > 220 && e.target.closest(".sk-kut")) bit(); }; sahne.addEventListener("click", tik); m.bekle(ms, true).then(bit); });
   if (T.kur) T.kur(m);
   skYaz(m); m.serit(T.basla);
 }
@@ -126,6 +127,7 @@ function skYaz(m) {
 function skTus(m, k, b) {
   const a = skA(m.T);
   if (k === "ses") return kzSesDegis(b);
+  if (k === "atla") { if (!m.bon || m.atla) return; m.atla = 1; m.gec = 1; m.hiz = 9; kzSes("tik"); return m.serit("Sonuca geçiliyor"); } // uzun bonus beklenmek zorunda değil
   if (k === "hizli") { a.h = a.h ? 0 : 1; kzSes("tik"); return skYaz(m); }
   if (k === "cevir") { if (m.oto) { m.oto = 0; return skYaz(m); } if (m.is_) { m.gec = 1; return; } return skBasla(m); }
   if (k === "bilgi") return skTablo(m);
@@ -135,15 +137,24 @@ function skTus(m, k, b) {
   if (k === "al") return kzPano(m.sahne, "Bonus al", `<img class="sk-pimg" src="${m.img[9] ? m.img[9].toDataURL() : ""}" alt=""><p>En az dört ${m.T.tane} düşer, <b>${m.T.hak} bedava dönüş</b> başlar.</p><p class="sk-ucret">${kzTL(skBah(m.T) * 100)}</p>`, [["Vazgeç"], ["Satın al", () => skBasla(m, "al"), "ana"]]);
   if (k === "oto") return kzPano(m.sahne, "Otomatik oyun", `<p>Kaç kez çevrilsin? İstediğin an durdurabilirsin.</p>`, [10, 25, 50, 100].map((n) => [`${n} kez`, () => { m.oto = n; skBasla(m); }]).concat([["Vazgeç"]]));
 }
+/* gösterim bir yerde bozulursa sonuç zaten hesaptadır: ekran toparlanır, oyun sürer */
 async function skBasla(m, tur) {
   if (m.is_) return;
+  try { await skOyna(m, tur); } catch (e) {
+    console.error(e); if (m.olu) return;
+    m.kutu(""); m.isik = -1; m.P = []; m.Y = []; if (m.sahne.classList.contains("gece")) { m.sahne.classList.remove("gece"); try { if (m.T.geceBit) m.T.geceBit(m); } catch (h) {} }
+    m.G = skCevir("ana", Math.random, 0, m.T).son.map((k) => k.map((h) => skTas(h))); m.oto = 0; m.is_ = 0; m.gor = S.para; skYaz(m); m.serit(m.T.basla);
+  }
+}
+const skHiz = (m) => (skA(m.T).h ? 2.1 : 1) * (sakinHareket() ? 2 : 1);
+async function skOyna(m, tur) {
   const T = m.T, a = skA(T), b = skBah(T), uc = tur === "al" ? b * 100 : skTutar(T);
   if (S.olu || S.para < uc) { m.oto = 0; skYaz(m); m.serit("Bakiyen bu bahse yetmiyor"); kzSes("yok"); return; }
   const R = skCevir(tur === "al" ? "ana" : a.c ? "cifte" : "ana", Math.random, tur === "al" ? (sans(0.06) ? 5 : 4) : 0, T); if (tur === "al") { R.kat -= R.hk; R.hk = 0; }
   const B = R.horoz >= 4 ? skBedava(Math.random, T) : null, kaz = Math.round(b * Math.min(SK_ENCOK, R.kat + (B ? B.top : 0)));
   const once = S.para; kzHesap(T.oyun, uc, kaz); // sonuç baştan hesaba geçer; ekran sonradan gösterir
   m.is_ = 1; m.gec = 0; m.b = b; m.kz = 0; if (m.oto) m.oto--;
-  m.hiz = (a.h ? 2.1 : 1) * (sakinHareket() ? 2 : 1);
+  m.hiz = skHiz(m); m.bon = m.atla = 0;
   m.gor = once - uc; skYaz(m); m.serit(sec(T.sans));
   await skTur(m, R, 4);
   if (B && !m.olu) await skBonus(m, B);
@@ -211,22 +222,23 @@ async function skTur(m, R, esik) {
 }
 async function skBonus(m, B) {
   m.kutu(`<div class="sk-kart"><img src="${m.img[9].toDataURL()}" alt=""><b>${m.T.hak} bedava dönüş</b><p>${m.T.bonusM}</p><button class="sk-bas" data-g>Başla</button></div>`); await m.dokun(m.oto ? 2200 : 6000); if (m.olu) return;
-  m.sahne.classList.add("gece"); if (m.T.geceBasla) m.T.geceBasla(m); let kal = m.T.hak, top = 0; m.q("#sk-kal").textContent = kal; m.q("#sk-top").textContent = kzTL(0); m.kzTaban = 0; const ilk = m.kz;
+  m.sahne.classList.add("gece"); m.bon = 1; m.atla = 0; if (m.T.geceBasla) m.T.geceBasla(m); let kal = m.T.hak, top = 0; m.q("#sk-kal").textContent = kal; m.q("#sk-top").textContent = kzTL(0); m.kzTaban = 0; const ilk = m.kz;
   for (const R of B.T) {
-    kal--; m.q("#sk-kal").textContent = kal; m.kz = 0; m.gec = 0; m.serit("Bedava dönüş");
-    await skTur(m, R, 3); if (m.olu) return;
+    if (m.atla) break; kal--; m.q("#sk-kal").textContent = kal; m.kz = 0; m.gec = 0; m.serit("Bedava dönüş");
+    await skTur(m, R, 3); if (m.olu) return; if (m.atla) break;
     const y = Math.round(R.birikim * m.b); if (y !== top) { await kzSay(m, m.q("#sk-top"), top, y, 420); top = y; const t = m.T.buyuk.find((x) => R.kat >= x[0] && x[0] >= 25); if (t) await skKutla(m, t[1], Math.round(R.kat * m.b)); }
     if (R.ek) { kal += R.ek; m.q("#sk-kal").textContent = kal; m.kutu('<div class="sk-kart kc"><b>+5 dönüş</b></div>'); kzSes("buyuk"); await m.dokun(1300); }
     if (m.olu) return; await m.bekle(R.kat ? 420 : 200);
   }
-  if (m.olu) return; m.kz = ilk;
+  if (m.olu) return; m.bon = 0; m.kz = ilk; if (m.atla) m.q("#sk-top").textContent = kzTL(Math.round(B.top * m.b)); m.hiz = skHiz(m);
   m.sahne.classList.remove("gece"); if (m.T.geceBit) m.T.geceBit(m);
   await skKutla(m, "Bonus bitti", Math.round(B.top * m.b), `${B.T.length} dönüşte bahsinin ${NF1.format(B.top)} katı`);
 }
 async function skKutla(m, ad, n, alt) {
   m.gec = 0; m.kutu(`<div class="sk-buyuk"><b>${ad}</b><strong id="sk-bz">₺0</strong>${alt ? `<small>${alt}</small>` : ""}</div>`); kzSes("buyuk");
   const ms = Math.min(3600, 1500 + (n / m.b) * 12); if (!sakinHareket()) kzYagmur(m, m.q("#sk-yag"), m.img.slice(0, 9), ms + 1400, 54);
-  const el = m.q("#sk-bz"); await Promise.race([kzSay(m, el, 0, n, ms), m.dokun(ms + 100)]); if (m.olu) return; el.textContent = kzTL(n); kzSes("para"); m.kutu(m.q("#sk-kut").innerHTML); m.q("#sk-bz").textContent = kzTL(n); await m.dokun(1300);
+  // ilk dokunuş sayacı bitirir, ikincisi kutuyu kapatır
+  const el = m.q("#sk-bz"); let bitti = 0; m.oyna(ms, (t) => { if (!bitti) el.textContent = kzTL(n * kzYum(t)); }, 0, true); await m.dokun(ms, true); bitti = 1; if (m.olu) return; el.textContent = kzTL(n); kzSes("para"); await m.dokun(1300);
 }
 
 /* ---------- Tuval ---------- */
@@ -238,6 +250,9 @@ function skParca(m, x, y, n, R) {
 }
 function skYazi(m, a, x, y) { m.Y.push({ a, x: (x + 0.5) * m.C, y: (y + 0.5) * m.C, t: 0, ms: 1100 }); }
 function skCiz(m, d) {
+  /* boşta beklerken iki karede bir çizmek yeter: pil ve ısı */
+  if (m.is_ || m.P.length || m.Y.length || m.isik >= 0) m.bosK = 0; else if (++m.bosK > 30 && m.bosK % 2) { m.bosD = d; return; }
+  d += m.bosD || 0; m.bosD = 0;
   const { c, C, W, H } = m; c.clearRect(0, 0, W, H);
   if (m.img.length < m.T.svg.length) return;
   if (m.isik >= 0) { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "rgba(255,240,150,.1)"); g.addColorStop(0.5, "rgba(255,226,90,.75)"); g.addColorStop(1, "rgba(255,240,150,.1)"); c.globalAlpha = 0.6 + 0.4 * Math.sin(m.t / 70); c.fillStyle = g; c.fillRect(m.isik * C, 0, C, H); c.globalAlpha = 1; }

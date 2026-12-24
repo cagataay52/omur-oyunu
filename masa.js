@@ -27,7 +27,7 @@ function msSayfa(o) {
     <canvas class="kz-yag" id="ms-yag" aria-hidden="true"></canvas></div>` };
 }
 function msKur(el, tus) {
-  const q = (s) => el.querySelector(s), sahne = q(".ms-sahne"), m = kzSaat(sahne), masa = q(".ms-masa");
+  const sahne = el.querySelector(".ms-sahne"), q = (s) => sahne.querySelector(s), m = kzSaat(sahne), masa = q(".ms-masa");
   Object.assign(m, { q, sahne, masa, gor: S.para, is_: 0, fis: 0 });
   m.hiz = sakinHareket() ? 2.5 : 1;
   const H = masa.clientHeight, dar = H < 375; sahne.style.setProperty("--k", Math.round(el.querySelector(".ms-pk") ? kis((H - (dar ? 150 : 176)) / 4.4, 34, 72) : kis(H * 0.15, 42, 80)) + "px"); sahne.classList.toggle("dar", dar);

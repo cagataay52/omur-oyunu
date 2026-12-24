@@ -55,7 +55,7 @@ function khSayfasi() {
     <div class="kh-ic" id="kh-ic"></div><div class="kh-alt" id="kh-alt"></div><canvas class="kz-yag" id="kh-yag" aria-hidden="true"></canvas></div>` };
 }
 function khEkranKur(el, v) {
-  const q = (s) => el.querySelector(s), sahne = q(".kh-sahne"), m = kzSaat(sahne), cv = q("#kh-cv"), kap = q("#kh-gor"); Object.assign(m, { v, q, sahne, K: [], yz: [], sek: khSekme, hz: 1 });
+  const sahne = el.querySelector(".kh-sahne"), q = (s) => sahne.querySelector(s), m = kzSaat(sahne), cv = q("#kh-cv"), kap = q("#kh-gor"); Object.assign(m, { v, q, sahne, K: [], yz: [], sek: khSekme, hz: 1 });
   if (!khFon) khFon = kzVeri(kiManzara()); kap.style.backgroundImage = `url("${khFon}")`; khM = m; khSahneKur(m, kap, cv); khDuzen(m); khEkipKoy(m); khDoldur(m);
   const yatay = matchMedia("(orientation: landscape) and (max-height: 499px)");
   m.her = (d) => { if (yatay.matches) return; /* yan ekranda salon görünmez, gece de beklesin */ const dt = Math.min(0.05, d / 1000) * m.hz; if (!m.dur) { if (m.canli) khGeceAdim(m, dt); else khSakin(m, dt); khAdim(m, dt); } khCiz(m, d); };

@@ -33,8 +33,9 @@ kaydet = function () {
   if (!S) return;
   if (!S._yuva) { S._yuva = _hedefYuva || bosYuva() || 0; _hedefYuva = 0; }
   S._son = Date.now();
-  _kaydetYuva();
-  if (S._yuva) yaz(yuvaKey(S._yuva), S);
+  // aynı metin iki yere yazılır; hayatı iki kez metne çevirmeye gerek yok
+  let j; try { j = JSON.stringify(S); } catch (e) { return _kaydetYuva(); }
+  for (const k of S._yuva ? [KAYIT, yuvaKey(S._yuva)] : [KAYIT]) try { localStorage.setItem(k, j); } catch (e) {}
 };
 /* çocukla devam eden kuşak aynı yuvada kalır */
 const _devamYuva = devam;

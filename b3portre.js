@@ -12,6 +12,9 @@ function b3Anahtar(g, yas, cins, o) {
   const m = o.mutluluk == null ? 62 : o.mutluluk, v = o.vki && yas >= 13 ? Math.round(o.vki / 2.5) * 2.5 : 0;
   return JSON.stringify([B3_PSURUM, b3Yz(g), g.eb || 0, g.ten, g.sac, g.tip, g.goz, g.ortu ? g.ortuR || 1 : 0, g.sakal ? g.bicim || 1 : 0, g.gz || (g.gozluk ? 1 : 0), g.boya || 0, g.ekim || 0, o.olu ? 0 : g.giy ? [g.giy.t, g.giy.r] : 0, g.aks && !o.olu ? g.aks : 0, g.renk, b3Dilim(yas), cins, o.kiyafet || 0, v, m < 20 ? 0 : m < 35 ? 1 : m < 55 ? 2 : m < 80 ? 3 : 4, o.olu ? 1 : 0, ...(g.yo ? [g.yo] : [])]);
 }
+/* parmak ekrandayken ya da sayfa kayarken portre çizilmez: çizim boş anı bekler */
+let b3Dok = 0; for (const t of ["pointerdown", "pointermove", "touchmove", "scroll", "wheel"]) addEventListener(t, () => { b3Dok = performance.now(); }, { capture: true, passive: true });
+const b3Bos = async () => { for (let i = 0; i < 25 && performance.now() - b3Dok < 260; i++) await new Promise((r) => setTimeout(r, 90)); };
 /* tarayıcı deposu (yoksa sessizce atlanır) */
 const b3Depo = (() => { let d; const ac = () => d || (d = new Promise((ok) => { try { const r = indexedDB.open("omur-portre", 1); r.onupgradeneeded = () => r.result.createObjectStore("p"); r.onsuccess = () => ok(r.result); r.onerror = r.onblocked = () => ok(null); setTimeout(() => ok(null), 1500); } catch (e) { ok(null); } })); const is = async (kip, f) => { const b = await ac(); if (!b) return null; return new Promise((ok) => { try { const t = b.transaction("p", kip), r = f(t.objectStore("p")); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); t.onabort = () => ok(null); } catch (e) { ok(null); } }); }; return { al: (k) => is("readonly", (s) => s.get(k)), yaz: async (k, v) => { const n = await is("readonly", (s) => s.count()); if (n > 500) await is("readwrite", (s) => s.clear()); return is("readwrite", (s) => s.put(v, k)); } }; })();
 
@@ -61,7 +64,7 @@ async function b3PIsle() {
   try { while (B3Q.size && b3Var()) {
     if (document.hidden) break; const go = new Set([...document.querySelectorAll("svg[data-b3k]")].filter((e) => e.getClientRects().length).map((e) => e.dataset.b3k)); let an = null; for (const [k, q] of B3Q) { if (q.bek.length) { an = k; break; } if (go.has(k) && !an) an = k; }
     if (!an) { for (const [k] of B3Q) if (B3Q.size > 60) B3Q.delete(k); break; }
-    const q = B3Q.get(an); let url = await b3Depo.al(an); if (!url) { url = await b3PCiz(q); if (url) b3Depo.yaz(an, url); }
+    const q = B3Q.get(an); let url = await b3Depo.al(an); if (!url) { if (!q.bek.length) await b3Bos(); url = await b3PCiz(q); if (url) b3Depo.yaz(an, url); }
     if (url) { b3PKoy(an, url); q.dn = 0; } else { q.dn = (q.dn || 0) + 1; if (q.dn > 1) { B3Q.delete(an); q.bek.forEach((f) => f(null)); } }
     await new Promise((r) => setTimeout(r, typeof b3SMesgul === "function" && b3SMesgul() ? 90 : 12));
   } } catch (e) { /* dosya inmedi ya da aygıt kaldırmadı: eski çizim ekranda kalır */ const an = B3Q.keys().next().value; const q = B3Q.get(an); if (q) { q.bek.forEach((f) => f(null)); } B3Q.clear(); if (/yüklenemedi/.test(e.message)) b3PAra = Date.now() + 15000; else if (++b3PHata > 3) b3PKapali = true; if (window.b3Izle) console.log("b3 portre", e.stack); }

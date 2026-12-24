@@ -198,7 +198,8 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `album.js` — fotoğraf albümü
 - `uni.js` — üniversite hayatı: barınma, sınav haftası, kulüp, staj, bütçe
 - `hukumet.js` — ülke yönetimi: bütçe, kabine, meclis, gazete
-- `salon.js`, `salon.css` — kumarhanenin ortak parçaları: kasa hesabı, sesler, fişler, iskambil kâğıtları
+- `salon.js`, `salon.css` — kumarhanenin ortak parçaları: kasa hesabı, sesler, fişler, iskambil kâğıtları;
+  aygıt yavaşsa tuval çözünürlüğünü düşüren akıcılık bekçisi (canlı ekranların hepsi kullanır)
 - `sekercizim.js`, `seker.js` — Şeker Şöleni: çizimler, oyunun hesabı ve ekranı
 - `simsekcizim.js`, `simsek.js` — Şimşek Dağı: çizimler ve oyunun kuralları (motor `seker.js` ile ortak)
 - `masa.js` — blackjack ve kumarhane pokeri

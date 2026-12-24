@@ -64,7 +64,7 @@ let kzEn = window.innerWidth, kzBoySaat = 0;
 window.addEventListener("resize", () => { clearTimeout(kzBoySaat); kzBoySaat = setTimeout(() => { if (window.innerWidth === kzEn) return; kzEn = window.innerWidth; const y = yigin[yigin.length - 1], g = document.querySelector("#sheet .yr-kz:not(.kz-sl):not(.kz-kh)"); if (y && g && !document.querySelector("#sheet .kz-pano")) sayfaCiz(true); }, 260); });
 
 /* ================= Ses ================= */
-const kzAc = () => { SES_AC = SES_AC || new (window.AudioContext || window.webkitAudioContext)(); if (SES_AC.state === "suspended") SES_AC.resume(); return SES_AC; };
+const kzAc = () => { SES_AC = SES_AC || new (window.AudioContext || window.webkitAudioContext)(); if (SES_AC.state !== "running") { const s = SES_AC.resume(); if (s && s.catch) s.catch(() => {}); } return SES_AC; };
 let kzGurultu = null, kzSonSes = {};
 function kzNota(f, t = 0, s = 0.15, g = 0.08, tip = "triangle", f2) {
   const A = SES_AC, o = A.createOscillator(), v = A.createGain(), b = A.currentTime + t;
@@ -117,16 +117,23 @@ const kzTL = (n) => (n < 0 ? "−" : "") + "₺" + kzSayi(Math.abs(n));
 const kzKisa = (n) => (n >= 1e6 ? NF1.format(n / 1e6) + "Mn" : n >= 1000 ? NF1.format(n / 1000) + "B" : String(n));
 const kzYum = (t) => 1 - Math.pow(1 - t, 3);
 const kzSeker = (t) => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+/* aynı hata her karede yazılmasın */
+const kzHatalar = new Set();
+function kzHata(e) { const a = String(e && e.message); if (kzHatalar.has(a)) return; kzHatalar.add(a); console.error(e); }
+/* Masa oyunlarında bir gösterim yarıda bozulursa ekran kayıttaki elden yeniden kurulur; fiş ve para hesabı önceden yapılmıştır */
+let kzKurtar = 0;
+window.addEventListener("unhandledrejection", () => { if (!document.querySelector("#sheet .yr-kz:not(.kz-sl):not(.kz-kh)") || performance.now() - kzKurtar < 1500) return; kzKurtar = performance.now(); setTimeout(() => { if (document.querySelector("#sheet .yr-kz:not(.kz-sl):not(.kz-kh)")) sayfaCiz(true); }, 60); });
+/* Ekranlar kendi parçalarını sahnenin içinde arar (q): sayfa kapanmışsa eski el yeni açılan sayfaya yazamaz, hata da vermez. */
 /* Bir oyun ekranının saati: ekran kapanınca bekleyen her şey hemen biter, m.olu true olur */
 function kzSaat(kok) {
   const m = { olu: false, hiz: 1, is: new Set(), her: null, t: 0 };
   let son = performance.now();
   const kare = (z) => {
     if (!kok.isConnected) { m.olu = true; for (const i of [...m.is]) i.bit(); m.is.clear(); return; }
-    const d = Math.max(0, Math.min(60, z - son)); son = z; m.t += d;
-    for (const i of [...m.is]) { i.g += d * (i.sabit ? 1 : m.hiz); const o = Math.min(1, i.g / i.ms); if (i.f && i.g >= 0) i.f(Math.max(0, o)); if (o >= 1) { m.is.delete(i); i.bit(); } }
-    if (m.her) m.her(d, m.t);
-    requestAnimationFrame(kare);
+    const ham = z - son, d = Math.max(0, Math.min(60, ham)); son = z; m.t += d; if (m.her && m.t > 1200) kzBekci(kok, ham); // açılıştaki geçici yavaşlık sayılmaz
+    requestAnimationFrame(kare); // önce sıradaki kare istenir: bir çizim hatası ekranı dondurmaz
+    for (const i of [...m.is]) { i.g += d * (i.sabit ? 1 : m.hiz); const o = Math.min(1, i.g / i.ms); if (i.f && i.g >= 0) try { i.f(Math.max(0, o)); } catch (e) { i.f = null; kzHata(e); } if (o >= 1) { m.is.delete(i); i.bit(); } }
+    if (m.her) try { m.her(d, m.t); } catch (e) { kzHata(e); }
   };
   requestAnimationFrame(kare);
   m.oyna = (ms, f, gec = 0, sabit) => new Promise((ok) => { if (m.olu) return ok(); m.is.add({ g: -gec, ms: Math.max(1, ms), f, bit: ok, sabit }); });
@@ -135,7 +142,17 @@ function kzSaat(kok) {
 }
 /* sayının akarak değişmesi */
 function kzSay(m, el, a, b, ms = 600, bicim = kzTL) { if (!el) return Promise.resolve(); if (a === b || m.olu) { el.textContent = bicim(b); return Promise.resolve(); } return m.oyna(ms, (t) => { el.textContent = bicim(a + (b - a) * kzYum(t)); }, 0, true).then(() => { el.textContent = bicim(b); }); }
-const kzTuval = (cv, w, h) => { const o = Math.min(2.5, window.devicePixelRatio || 1); cv.width = Math.round(w * o); cv.height = Math.round(h * o); cv.style.width = w + "px"; cv.style.height = h + "px"; const c = cv.getContext("2d"); c.setTransform(o, 0, 0, o, 0, 0); return c; };
+const kzTuval = (cv, w, h) => { const o = Math.min(kzKal.o, window.devicePixelRatio || 1); cv.width = Math.round(w * o); cv.height = Math.round(h * o); cv.style.width = w + "px"; cv.style.height = h + "px"; const c = cv.getContext("2d"); c.setTransform(o, 0, 0, o, 0, 0); cv._kz = [w, h]; return c; };
+/* Akıcılık bekçisi: aygıt kareleri yetiştiremiyorsa tuvalin çözünürlüğü kademe kademe iner. İnince hızlanmıyorsa sorun tuval değildir, geri alınır. */
+const kzKal = { o: 2.5, son: 0, bitti: 0, n: 0, t: 0 }, KZ_KADEME = [2.5, 2, 1.6, 1.3];
+function kzBoyla(kok, o) { kzKal.o = o; for (const cv of kok.querySelectorAll("canvas")) if (cv._kz) kzTuval(cv, ...cv._kz); }
+function kzBekci(kok, ham) {
+  const K = kzKal; if (K.bitti || document.hidden || ham <= 0 || ham > 130) return; K.n++; K.t += ham; if (K.n < 32) return;
+  const ort = K.t / K.n, dpr = window.devicePixelRatio || 1; K.n = K.t = 0;
+  if (K.son && ort > K.son * 0.88) { kzBoyla(kok, K.once); K.bitti = 1; return; }
+  if (ort < 24) { K.son = 0; return; }
+  const y = KZ_KADEME.find((x) => x < Math.min(K.o, dpr) - 0.05); if (!y) { K.bitti = 1; return; } K.once = K.o; K.son = ort; kzBoyla(kok, y);
+}
 const kzVeri = (svg) => "data:image/svg+xml," + encodeURIComponent(svg);
 const kzResimler = {};
 /* SVG'yi istenen boyda tuvale basar ve saklar */

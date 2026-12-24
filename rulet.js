@@ -46,8 +46,11 @@ function rlOrtu(o) {
 }
 
 /* ================= Çark ================= */
-function rlCarkHazirla(D) {
-  const o = Math.min(2.5, window.devicePixelRatio || 1), R = D / 2, yeni = (f) => { const c = document.createElement("canvas"); c.width = c.height = Math.round(D * o); const x = c.getContext("2d"); x.scale(o, o); x.translate(R, R); f(x); return c; };
+let rlCarkSon = null;
+/* çark bir kez çizilir; aynı boyda yeniden açılınca hazırı kullanılır */
+function rlCarkHazirla(D) { const o = Math.min(2.5, window.devicePixelRatio || 1); if (!rlCarkSon || rlCarkSon.D !== D || rlCarkSon.o !== o) rlCarkSon = rlCarkYap(D, o); return rlCarkSon; }
+function rlCarkYap(D, o) {
+  const R = D / 2, yeni = (f) => { const c = document.createElement("canvas"); c.width = c.height = Math.round(D * o); const x = c.getContext("2d"); x.scale(o, o); x.translate(R, R); f(x); return c; };
   const hal = (c, r, d) => { c.beginPath(); c.arc(0, 0, R * r, 0, 6.2832); c.fillStyle = d; c.fill(); }, rad = (c, a, b, L) => { const g = c.createRadialGradient(0, 0, R * a, 0, 0, R * b); L.forEach(([p, r]) => g.addColorStop(p, r)); return g; }, lin = (c, L) => { const g = c.createLinearGradient(-R * 0.7, -R * 0.7, R * 0.7, R * 0.7); L.forEach(([p, r]) => g.addColorStop(p, r)); return g; };
   const pirinc = [[0, "#fff3c4"], [0.3, "#d9a743"], [0.55, "#8d5f16"], [0.75, "#e9c169"], [1, "#6d4610"]];
   const tekne = yeni((c) => {

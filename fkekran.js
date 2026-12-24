@@ -36,7 +36,7 @@ function fkSayfasi() {
   return { b: v.ad, cls: "yr yr-kz kz-kh kz-fk", bagla: (el) => fkEkranKur(el, v), h: `<div class="kh-sahne" style="${fkSn(v)}"><div class="fk-kaydir" id="fk-kay"><div class="fk-stat" id="fk-stat"></div><div class="fk-kim" id="fk-kim"></div><nav class="kh-sek fk-sek" id="kh-sek">${[["kulup", "Kulüp"], ["kadro", "Kadro"], ["transfer", "Transfer"], ["tesis", "Tesis"], ["kasa", "Kasa"]].map(([k, a]) => `<button data-k="sek" data-v="${k}">${fkIk(k)}<span>${a}</span></button>`).join("")}</nav><div class="kh-ic" id="kh-ic"></div></div><div class="kh-akis" id="kh-akis" aria-live="polite"></div><div class="kh-alt" id="kh-alt"></div><canvas class="kz-yag" id="kh-yag" aria-hidden="true"></canvas></div>` };
 }
 function fkEkranKur(el, v) {
-  const q = (s) => el.querySelector(s), sahne = q(".kh-sahne"), m = kzSaat(sahne); Object.assign(m, { v, q, sahne }); fkEkr = m; fkYenile(m, true);
+  const sahne = el.querySelector(".kh-sahne"), q = (s) => sahne.querySelector(s), m = kzSaat(sahne); Object.assign(m, { v, q, sahne }); fkEkr = m; fkYenile(m, true);
   sahne.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b && !b.closest(".kz-pano") && b.getAttribute("aria-disabled") !== "true") fkTus(m, b.dataset.k, b.dataset.v, b); });
   sahne.addEventListener("input", (e) => { if (e.target.id === "fk-bil") { v.bilet = +e.target.value; fkBiletYaz(m); } }); sahne.addEventListener("change", (e) => { if (e.target.id === "fk-bil") { kaydet(); fkYenile(m); } });
 }

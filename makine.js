@@ -44,7 +44,7 @@ function yediSayfasi() {
     <button class="yy-kol" data-k="cek" aria-label="Kolu çek"><i></i></button></div><canvas class="kz-yag" id="yy-yag" aria-hidden="true"></canvas><div id="sk-kut"></div></div>` };
 }
 function yyKur(el) {
-  const q = (s) => el.querySelector(s), sahne = q(".yy-sahne"), m = kzSaat(sahne), cam = q(".yy-cam"), W = Math.min(cam.clientWidth - 32, 380), C = Math.floor(Math.min(W / 3, (sahne.clientHeight - (sahne.clientHeight < 640 ? 296 : 340)) / 2.7, 118)), H = Math.round(C * 2.7);
+  const sahne = el.querySelector(".yy-sahne"), q = (s) => sahne.querySelector(s), m = kzSaat(sahne), cam = q(".yy-cam"), W = Math.min(cam.clientWidth - 32, 380), C = Math.floor(Math.min(W / 3, (sahne.clientHeight - (sahne.clientHeight < 640 ? 296 : 340)) / 2.7, 118)), H = Math.round(C * 2.7);
   Object.assign(m, { q, sahne, C, W: C * 3 + 16, H, c: kzTuval(q("#yy-cv"), C * 3 + 16, H), gor: S.para, is_: 0, img: [], kaz: [], M: YY_SERIT.map((s) => ({ p: Math.floor(Math.random() * s.length), v: 0 })) });
   m.hiz = sakinHareket() ? 2 : 1; Promise.all(YY_SVG.map((f, i) => kzResim("yy" + i, f, C * 0.96))).then((L) => { m.img = L; });
   m.her = () => yyCiz(m); sahne.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (!b || b.closest(".kz-pano") || b.getAttribute("aria-disabled") === "true") return; const k = b.dataset.k, a = yyA(); if (k === "ses") return kzSesDegis(b); if (k === "bilgi") return yyTablo(m); if (m.is_) return; if (k === "eksi" || k === "arti") { a.b = kis(a.b + (k === "arti" ? 1 : -1), 0, yyL().length - 1); kzSes("tik"); return yyYaz(m); } yyBasla(m); });
@@ -89,7 +89,7 @@ function ucurtmaSayfasi() {
     <button class="uc-ana" data-k="ana" id="uc-ana"></button><div class="uc-alt"><button class="kz-ik" data-k="bilgi" aria-label="Kurallar">${KZ_IK.bilgi}</button><span>Bakiye <b id="uc-bak"></b></span>${kzSesDug()}</div></div><canvas class="kz-yag" id="uc-yag" aria-hidden="true"></canvas></div>` };
 }
 function ucKur(el) {
-  const q = (s) => el.querySelector(s), sahne = q(".uc-sahne"), m = kzSaat(sahne), gok = q(".uc-gok"); Object.assign(m, { q, sahne, gor: S.para, hal: "bos" }); ucOyuncular(m); ucYaz(m); ucGecmis(m); const W = gok.clientWidth, H = gok.clientHeight, r = tohum("bulut" + S.yas);
+  const sahne = el.querySelector(".uc-sahne"), q = (s) => sahne.querySelector(s), m = kzSaat(sahne), gok = q(".uc-gok"); Object.assign(m, { q, sahne, gor: S.para, hal: "bos" }); ucOyuncular(m); ucYaz(m); ucGecmis(m); const W = gok.clientWidth, H = gok.clientHeight, r = tohum("bulut" + S.yas);
   Object.assign(m, { W, H, c: kzTuval(q("#uc-cv"), W, H), g: 0, P: [], iz: [], bl: Array.from({ length: 9 }, () => ({ x: r() * W, y: r() * H * 0.72, s: 0.35 + r() * 0.7 })), kay: 0 });
   m.her = (d) => { ucAkis(m, d); ucCiz(m, d); };
   sahne.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (!b || b.closest(".kz-pano") || b.getAttribute("aria-disabled") === "true") return; const k = b.dataset.k, a = ucA(); if (k === "ses") return kzSesDegis(b); if (k === "ana") return ucBas(m); if (k === "bilgi") return kzPano(sahne, "Uçurtma kuralları", kzKural(["Bahsini koy, uçurtma havalansın. Çarpan yükseldikçe bahsin de büyür.", "İp kopmadan parayı çekersen bahsini o anki çarpanla alırsın. İp koparsa bahsin gider.", "Kendiliğinden çek ayarlıysa o çarpana gelince para çekilir.", "İpin ne zaman kopacağı önceden bellidir ve geçmiş uçuşlarla ilgisi yoktur. ×2'yi görme şansı yüzde 48,5; ×10'u görme şansı yüzde 9,7.", "Uzun vadede yatırılan her 100 liranın 97 lirası geri döner."])); if (m.hal === "ucus") return; if (k === "eksi" || k === "arti") a.b = kis(a.b + (k === "arti" ? 1 : -1), 0, UC_BAHIS.length - 1); if (k === "oeksi" || k === "oarti") a.o = kis(a.o + (k === "oarti" ? 1 : -1), 0, UC_OTO.length - 1); kzSes("tik"); ucYaz(m); });
@@ -100,7 +100,7 @@ const ucGecmis = (m) => { m.q("#uc-gec").innerHTML = kzKur().uc.slice(0, 16).map
 function ucYaz(m) {
   const a = ucA(), b = UC_BAHIS[a.b], q = m.q, u = m.hal === "ucus"; q("#uc-bah").textContent = kzTL(u ? m.b : b); q("#uc-oto").textContent = a.o ? ucX(UC_OTO[a.o]) : "Kapalı"; q("#uc-bak").textContent = kzTL(m.gor);
   for (const [k, v] of [["eksi", u || !a.b], ["arti", u || a.b >= UC_BAHIS.length - 1 || UC_BAHIS[a.b + 1] > (kzKur().ciro >= 2e6 ? 1e6 : 25000)], ["oeksi", u || !a.o], ["oarti", u || a.o >= UC_OTO.length - 1]]) q(`[data-k="${k}"]`).setAttribute("aria-disabled", v);
-  const n = q("#uc-ana"); n.className = "uc-ana " + (u ? (m.cek ? "bek" : "cek") : ""); if (!u) n.innerHTML = `Uçur<small>${kzTL(b)}</small>`; else if (m.cek) n.innerHTML = `Çektin<small>${kzTL(m.cek)}</small>`; n.setAttribute("aria-disabled", u ? !!m.cek : S.para < b);
+  const n = q("#uc-ana"); delete n.dataset.cek; m.yzT = -999; n.className = "uc-ana " + (u ? (m.cek ? "bek" : "cek") : ""); if (!u) n.innerHTML = `Uçur<small>${kzTL(b)}</small>`; else if (m.cek) n.innerHTML = `Çektin<small>${kzTL(m.cek)}</small>`; n.setAttribute("aria-disabled", u ? !!m.cek : S.para < b);
 }
 /* salondaki öteki oyuncular; yalnız görüntü */
 function ucOyuncular(m) { m.oy = Array.from({ length: 4 }, () => ({ ad: sec(sans(0.5) ? ADLAR_E : ADLAR_K), b: sec([100, 250, 500, 1000, 2500, 5000]), h: 1.1 + Math.pow(Math.random(), 2.4) * 7, c: 0 })); ucOyYaz(m); }
@@ -122,7 +122,9 @@ function ucAkis(m, d) {
   let y = 0; for (const o of m.oy) if (!o.c && x >= o.h && o.h < m.kop) { o.c = o.h; y = 1; } if (y) ucOyYaz(m);
   if (!m.cek && m.oto && x >= m.oto && m.oto <= m.kop) ucCek(m, m.oto);
   if (x >= m.kop) { m.hal = "koptu"; m.g = 0; const z = kzKur(); z.uc.unshift(m.kop); z.uc.length = Math.min(16, z.uc.length); if (!m.cek) { z.ucb = 0; kzBitir("ucurtma", m.b, 0); m.q("#uc-d").textContent = "İp koptu, bahis gitti"; } else m.q("#uc-d").textContent = `İp koptu. Sen ${kzTL(m.cek)} çekmiştin`; m.q("#uc-x").textContent = ucX(m.kop); m.q("#uc-x").className = "uc-x kop"; kaydet(); kzSes("kop"); ucGecmis(m); ucYaz(m); ucOyYaz(m); return; }
-  m.q("#uc-x").textContent = ucX(x); if (!m.cek) m.q("#uc-ana").innerHTML = `Çek<small>${kzTL(Math.round(m.b * Math.floor(x * 100) / 100))}</small>`; const sn = Math.floor(x * 4); if (sn !== m.sn) { m.sn = sn; if (!m.cek && m.g > 300) kzSes("tik"); }
+  metin(m.xE || (m.xE = m.q("#uc-x")), ucX(x));
+  // düğmedeki tutar saniyede on kez değişir; her karede yazmak sayfayı boşuna yeniden dizer
+  if (!m.cek && !(m.t - m.yzT < 95)) { m.yzT = m.t; const a = m.q("#uc-ana"), t = kzTL(Math.round(m.b * Math.floor(x * 100) / 100)), k = a.querySelector("small"); if (k && a.dataset.cek) metin(k, t); else { a.innerHTML = `Çek<small>${t}</small>`; a.dataset.cek = 1; } } const sn = Math.floor(x * 4); if (sn !== m.sn) { m.sn = sn; if (!m.cek && m.g > 300) kzSes("tik"); }
 }
 function ucUcurtma(c, b, t, kopuk) {
   // kuyruk

@@ -206,10 +206,12 @@ document.addEventListener("dblclick", (e) => { if (!e.target.closest("input, tex
 const kuyruk = [];
 /* Sonradan yüklenen modüllerin yıl akışına bağlandığı kancalar */
 const ONCE_KANCA = [], YIL_KANCA = [], GIDER_KANCA = [], GELIR_KANCA = [], KUR_KANCA = [];
-function dlgEkle(d, onde) { onde ? kuyruk.unshift(d) : kuyruk.push(d); dlgGoster(); }
+let dlgAcik = null;
+/* pencere zaten ekrandaysa arkaya eklenen yenisi onu baştan çizdirmez */
+function dlgEkle(d, onde) { onde ? kuyruk.unshift(d) : kuyruk.push(d); if (dlgAcik && kuyruk[0] === dlgAcik && !$("dlg").hidden) return; dlgGoster(); }
 function dlgGoster() {
   const el = $("dlg");
-  const d = kuyruk[0];
+  const d = (dlgAcik = kuyruk[0]);
   if (!d) { el.hidden = true; el.innerHTML = ""; if (S && S.olu && !$("olum").dataset.acik && !$("oyun").hidden && !S.olumGoruldu) olumEkrani(); return; }
   const kapat = () => { kuyruk.shift(); dlgGoster(); };
   const sec2 = (x) => () => { kuyruk.shift(); if (x.direkt) x.f(); else if (x.f) yap(x.f, true); dlgGoster(); };
@@ -220,7 +222,7 @@ function dlgGoster() {
     ${d.ch && d.ch.length ? `<div class="cips">${d.ch.join("")}</div>` : ""}
     <div class="tuslar">${tuslar}</div></div>`;
   el.hidden = false;
-  const f = el.querySelector(".btn"); if (f) f.focus({ preventScroll: true });
+  const f = el.querySelector(".btn"); if (f) queueMicrotask(() => { if (f.isConnected && !el.contains(document.activeElement)) f.focus({ preventScroll: true }); });
 }
 function sor(d) { dlgEkle(d); }
 
@@ -272,7 +274,7 @@ function sayfaCiz(koru) {
       ${v.tabela ? `<div class="yr-tabela"><i>${yrIk(v.tabela[2])}</i><h2 id="sh-b">${esc(v.tabela[0])}</h2><small>${esc(v.tabela[1])}</small></div>` : `<h2 id="sh-b">${esc(v.b)}</h2>`}<button class="ikon" aria-label="Kapat" data-a="${act(sayfaKapat)}">${IK.kapat}</button></header>
       <div class="gov">${v.h}</div></section>`;
   el.hidden = false;
-  el.querySelector(".gov").scrollTop = y;
+  if (y) el.querySelector(".gov").scrollTop = y; // yeni sayfa zaten en üstte; boşuna ölçü aldırma
   if (v.bagla) v.bagla(el);
 }
 /* liste satırı: a başlık, d açıklama, r sağ değer, f eylem, kapali neden */
@@ -832,7 +834,7 @@ function sahneCiz() {
   if (!el || !S) return;
   const m = S.st.mutluluk;
   el.dataset.ruh = S.olu ? "olu" : m >= 70 ? "iyi" : m >= 35 ? "orta" : "kotu";
-  $("kahraman").innerHTML = avatar(S.gor, S.yas, S.cins, { mutluluk: m, olu: S.olu, bg: "#2a3146", kiyafet: typeof kiyafetTuru === "function" ? kiyafetTuru() : null, ...(typeof bedenPortre === "function" ? bedenPortre() : {}) });
+  yazDegis($("kahraman"), avatar(S.gor, S.yas, S.cins, { mutluluk: m, olu: S.olu, bg: "#2a3146", kiyafet: typeof kiyafetTuru === "function" ? kiyafetTuru() : null, ...(typeof bedenPortre === "function" ? bedenPortre() : {}) }));
   const ob = $("omurBar");
   if (ob) ob.style.width = Math.min(100, Math.round((S.yas / 85) * 100)) + "%";
 }
@@ -850,39 +852,54 @@ const STAT_IK = {
   gorunus: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.2 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>',
 };
 let cizilen = -1;
+/* Günlük yıl yıl tutulur; yalnız değişen yıllar yeniden yazılır. Uzun hayatlarda her dokunuşta yüzlerce satır kurulmaz. */
+const gunSatir = new WeakMap();
+let gunS = null, gunP = [];
+function gunlukSatir(e) {
+  const k = gunSatir.get(e); if (k && k.m === e.m && k.t === e.t && k.y === e.y) return k.h;
+  const h = e.t === "baslik" ? `<h3><span class="pil">${e.y === 0 ? "Doğum" : `${e.y} yaş`}</span><small>${esc(e.m)}</small></h3>` : `<p class="${e.t}">${olaySimgesi(e.m, e.t)}<span class="kat">${olayKategori(e.m, e.t)}</span>${esc(e.m)}</p>`;
+  gunSatir.set(e, { m: e.m, t: e.t, y: e.y, h }); return h;
+}
+function gunlukCiz(g, kaydir) {
+  const L = S.log, P = []; let i = Math.max(0, L.length - 700); while (i > 0 && i < L.length && L[i].t !== "baslik") i++; if (i >= L.length) i = Math.max(0, L.length - 700);
+  let h = "", acik = false;
+  for (; i < L.length; i++) { const e = L[i]; if (e.t === "baslik" || !acik) { if (acik) P.push(h + "</section>"); h = '<section class="yil">'; acik = true; } h += gunlukSatir(e); }
+  if (acik) P.push(h + "</section>");
+  if (gunS !== S || g.childElementCount !== gunP.length) { g.textContent = ""; gunP = []; gunS = S; }
+  while (gunP.length && gunP[0] !== P[0]) { g.firstElementChild.remove(); gunP.shift(); }
+  let n = 0; while (n < gunP.length && n < P.length && gunP[n] === P[n]) n++;
+  if (n < gunP.length || n < P.length) {
+    const y = g.scrollTop; while (g.childElementCount > n) g.lastElementChild.remove();
+    if (g.lastElementChild) g.lastElementChild.classList.remove("simdi");
+    g.insertAdjacentHTML("beforeend", P.slice(n).join("")); if (g.lastElementChild) g.lastElementChild.classList.add("simdi"); g.scrollTop = y;
+  }
+  gunP = P;
+  if (kaydir || cizilen !== L.length) g.scrollTop = g.scrollHeight;
+  cizilen = L.length;
+}
+/* içerik aynıysa dokunma: boşuna yerleşim ve boya olmasın */
+function yazDegis(el, h) { const k = h.replace(/b3p\d+/g, ""); if (el._h === k && el.firstChild) return false; el._h = k; el.innerHTML = h; return true; }
+function metin(el, t) { t = String(t); if (el.textContent !== t) el.textContent = t; }
 function ciz(kaydir) {
   if (!S) return;
   sahneCiz();
-  $("ad").textContent = `${S.ad} ${S.soyad}`;
-  $("yas").textContent = yerAd();
-  $("kDogum").textContent = S.olu ? `${S.dogum}–${S.olumYil}` : `${S.dogum}`;
-  $("kMedeni").textContent = medeniHal();
-  $("kNo").textContent = `${S.dogum + S.yas}`;
-  $("durum").textContent = durumMetni();
-  $("yasR").querySelector("b").textContent = S.yas;
-  $("yasR").querySelector("dt").textContent = S.olu ? "Yaşadı" : "Yaş";
+  metin($("ad"), `${S.ad} ${S.soyad}`);
+  metin($("yas"), yerAd());
+  metin($("kDogum"), S.olu ? `${S.dogum}–${S.olumYil}` : `${S.dogum}`);
+  metin($("kMedeni"), medeniHal());
+  metin($("kNo"), `${S.dogum + S.yas}`);
+  metin($("durum"), durumMetni());
+  metin($("yasR").querySelector("b"), S.yas);
+  metin($("yasR").querySelector("dt"), S.olu ? "Yaşadı" : "Yaş");
   $("yasR").classList.toggle("olu", S.olu);
-  $("para").textContent = tl(S.para);
+  metin($("para"), tl(S.para));
   $("para").classList.toggle("eksi", S.para < 0);
-  $("servet").textContent = kisaTL(netServet());
-  $("statlar").innerHTML = Object.keys(STATAD).map((k) => `<div class="stat ${k}${S.st[k] < 25 ? " dusuk" : ""}" role="meter" aria-label="${STATAD[k]}" aria-valuenow="${S.st[k]}" aria-valuemin="0" aria-valuemax="100"><span class="st-ust">${STAT_IK[k]}<b>${S.st[k]}</b></span><span class="st-ad">${STATAD[k]}</span><i class="cubuk"><i style="width:${S.st[k]}%"></i></i></div>`).join("");
-  // günlük
-  const log = S.log.slice(-700);
-  let h = "", acik = false;
-  for (const e of log) {
-    if (e.t === "baslik") { if (acik) h += "</section>"; h += `<section class="yil"><h3><span class="pil">${e.y === 0 ? "Doğum" : `${e.y} yaş`}</span><small>${esc(e.m)}</small></h3>`; acik = true; continue; }
-    if (!acik) { h += '<section class="yil">'; acik = true; }
-    h += `<p class="${e.t}">${olaySimgesi(e.m, e.t)}<span class="kat">${olayKategori(e.m, e.t)}</span>${esc(e.m)}</p>`;
-  }
-  if (acik) h += "</section>";
-  const g = $("gunluk");
-  g.innerHTML = h;
-  g.lastElementChild?.classList.add("simdi");
-  if (kaydir || cizilen !== S.log.length) g.scrollTop = g.scrollHeight;
-  cizilen = S.log.length;
+  metin($("servet"), kisaTL(netServet()));
+  yazDegis($("statlar"), Object.keys(STATAD).map((k) => `<div class="stat ${k}${S.st[k] < 25 ? " dusuk" : ""}" role="meter" aria-label="${STATAD[k]}" aria-valuenow="${S.st[k]}" aria-valuemin="0" aria-valuemax="100"><span class="st-ust">${STAT_IK[k]}<b>${S.st[k]}</b></span><span class="st-ad">${STATAD[k]}</span><i class="cubuk"><i style="width:${S.st[k]}%"></i></i></div>`).join(""));
+  gunlukCiz($("gunluk"), kaydir);
   $("btnYas").classList.toggle("olu", S.olu);
   $("btnYas").setAttribute("aria-label", S.olu ? "Mezar taşını göster" : "Bir yaş ilerle");
-  $("nav-okul").querySelector("span").textContent = S.okul ? "Okul" : S.hapis ? "Cezaevi" : "Kariyer";
+  metin($("nav-okul").querySelector("span"), S.okul ? "Okul" : S.hapis ? "Cezaevi" : "Kariyer");
   if (typeof telRozet === "function") telRozet();
   farkIsaretle();
 }
