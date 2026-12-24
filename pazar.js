@@ -77,7 +77,7 @@ function otoSatinAl(i, kredi) {
   const s = pzOku(i.no) || {}, f = pzFiyat(i), n = S.varlik.length;
   if (s.kapali) return "Satıcı sana satmak istemiyor.";
   let m;
-  const o = { ad: i.ad, renk: i.renk[1], km: i.km };
+  const o = { ad: i.ad, renk: i.renk[1], km: i.km, mod: i.q.id, mt: i.mt, set: i.set, my: i.yil };
   if (kredi) {
     const h = tasitHesap(f); if (h.neden) return h.neden;
     para(h.tutar); m = arabaAl(i.a, f, o);
@@ -109,7 +109,7 @@ bankadanKarsila = function () {
     const v = S.varlik.find((x) => x.vid === k.vid); if (!v) continue;
     const deger = Math.round(v.deger * S.fiyat * 0.8), kalan = Math.round(krediKalan(k)), fark = deger - kalan;
     S.varlik = S.varlik.filter((x) => x !== v); S.krediler = S.krediler.filter((x) => x !== k); para(fark); st("mutluluk", -7);
-    kayit(`Taşıt kredisinin taksidini ödeyemedin. Banka ${ek(v.ad, "i")} çekiciyle götürüp ${tl(deger)} karşılığında sattı${fark < 0 ? `; ${tl(-fark)} borcun kaldı.` : fark > 0 ? `; artan ${tl(fark)} hesabına yattı.` : "."}`, "kotu");
+    kayit(`Taşıt kredisinin taksidini ödeyemedin. Banka ${otoEk(v, "i")} çekiciyle götürüp ${tl(deger)} karşılığında sattı${fark < 0 ? `; ${tl(-fark)} borcun kaldı.` : fark > 0 ? `; artan ${tl(fark)} hesabına yattı.` : "."}`, "kotu");
   }
 };
 
@@ -132,7 +132,7 @@ function arabayiSat(v, a) {
 function otoSatSayfasi(v) {
   if (!S.varlik.includes(v)) return varlikSayfasi();
   const I = (vidAl(v), satilik(v)), dg = v.deger * S.fiyat;
-  let h = `<div class="pz-u"><span class="oto-r">${arabaFoto(v.tur, v.renk || "#7f8994", 2)}</span><div><b>${esc(v.ad)}</b><small>${NF.format(Math.round(arabaHazir(v).km))} km, piyasa değeri ${tl(dg)}</small></div></div>`;
+  let h = `<div class="pz-u"><span class="oto-r">${otoImg(otoTani(v).id, v.set || 0)}</span><div><b>${esc(v.ad)}</b><small>${NF.format(Math.round(arabaHazir(v).km))} km, piyasa değeri ${tl(dg)}</small></div></div>`;
   if (v.kusur && v.kusur.bil) h += `<p class="pz-son eks">${PZ_KUSUR[v.kusur.tip].ad}. Alıcı bunu bilmek ister.</p>`;
   if (!I) {
     const koy = (o) => () => { const git = (s) => { ilanaKoy(v, o, s); kaydet(); sayfaYenile(); }; if (!(v.kusur && v.kusur.bil)) return git(1); sor({ b: "Kusuru yazacak mısın?", m: `${PZ_KUSUR[v.kusur.tip].ad}. İlana yazarsan teklifler düşer, yazmazsan alıcı sonra dava açabilir.`, s: [{ a: "İlana yaz", direkt: true, ana: true, f: () => git(1) }, { a: "Yazma", direkt: true, f: () => git(0) }] }); };

@@ -19,6 +19,8 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
 - **İlişkiler:** anne, baba, kardeşler, arkadaşlar, sevgili, eş, çocuklar, evcil hayvanlar; düğün (takılar
   dahil), çocuk sahibi olma, evlat edinme, boşanma.
 - **Varlıklar:** şehre göre ev fiyatları, araba, gram altın, kendi işini kurma; kira, yaşam gideri, borç, icra.
+- **Gerçek arabalar:** Şahin'den Togg T10X'e, Clio'dan Porsche 911'e 60 gerçek model; gerçek motor, güç, tüketim ve ölçü
+  bilgileri, 2026'ya göre yaklaşık fiyatlar ve serbest lisanslı gerçek fotoğraflar. Mahalledeki 3B arabalar da bu modellerdir.
 - **Pazarlık ve ilanlar:** araba ve ev satıcılarıyla yazışıp fiyat kırarsın; bazı arabalarda ekspertizde çıkan gizli kusur
   vardır. Kendi arabanı ilana koyar, alıcıların tekliflerini görürsün. Her yıl satılık ve kiralık ev ilanları yenilenir;
   ikinci evine kiracı seçer, kira ödemeyenle uğraşırsın. Taşıt kredisi ödenmezse banka arabayı geri alır.
@@ -188,6 +190,9 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `cepos.js`, `cep.css` — telefonun görünümü: kilit ekranı, ana ekran, bildirim merkezi, uygulama arayüzleri, kaydırma ve arama ekranı
 - `cizim.js` — kodla çizilen görseller: evler, kat planları, arabalar, kartpostallar, vitrin ürünleri, hayvanlar, şehir haritası
 - `mekan.js`, `mekan.css` — menülerin gerçek hayattaki görünümü: emlak ve araba ilan siteleri, karne, bordro, reçete, pasaport, tapu, oy pusulası, bankamatik
+- `otoveri.js` — gerçek arabalar: marka, model, motor, ölçü, fiyat; eski kayıttaki araçları gerçek modele bağlama; fotoğraf yükleme
+- `otofoto.js`, `oto/` — araba fotoğraflarının renkleri, çekenleri ve lisansları; fotoğrafların kendisi (bakılan modelinki iner)
+- `otoilan.js` — araba ilanları, ilan sayfası, garaj ve fotoğraf kaynakları sayfası
 - `piyasa.js` — borsa ekranı: endeks, portföy, mum grafiği, alış ve satış emirleri
 - `pazar.js` — pazarlık, gizli kusur, araba satışı, taşıt kredisi, ev ilanları ve kiracılar
 - `asker.js` — birlik sayfası, askerlik olayları, astsubaylık ve subaylık
@@ -233,7 +238,8 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `b3sahne.js`, `insan.css` — döndürülen canlı sahne, karakter sayfası; görünüş
 - `yarat.js` — karakter yaratma ekranı ve oyun içinde yüz düzenleme
 - `b3mekan.js`, `b3durus.js` — 3B mekân: birden çok kişi, yürüme, kamera, ışık; oturma, sarılma, dans gibi duruşlar
-- `mh3esya.js`, `mh3b.js` — gezilebilen mahalle: arabalar, ağaçlar, hayvanlar, binalar, dükkânların içi, park, ışıklar
+- `mh3esya.js`, `mh3b.js` — gezilebilen mahalle: ağaçlar, hayvanlar, binalar, dükkânların içi, park, ışıklar
+- `mh3arac.js` — mahalledeki 3B arabalar: gerçek ölçülerden kurulan gövde, model model far, ızgara ve stop
 - `mh3ekran.js`, `mh3soz.js` — mahallede yürüme, kamera, trafik; mahalleli, sohbetler, dükkânlar, sokak olayları
 - `b3esya.js`, `b3oda.js` — kodla çizilen eşyalar; duvar, kapı, pencere ve zemin
 - `ev3b.js`, `ev3ekran.js` — gezilebilen ev: oda planı ve yerleşim; dokunma, düzenleme, evdekiler
@@ -248,5 +254,13 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 `insan/` klasöründeki gövde, cilt, saç ve kıyafetler MakeHuman topluluğunun CC0 (kamu malı) modellerinden küçültülüp yeniden
 paketlendi: Data Collection AB, Joel Palmius, Jonas Hauquier; topluluk paketleri: Margaret Toigo, Elvaerwyn, culturalibre,
 RehmanPolanski, aethelraed, mindfront, wdg. Yüzler rastgele üretilir, gerçek bir kişiyi göstermez.
+
+## Araba fotoğraflarının kaynağı
+
+Fotoğraflar Wikimedia Commons'tandır; her biri çekenin verdiği serbest lisansla (CC BY, CC BY-SA, CC0, kamu malı ya da atıf şartıyla serbest) kullanılır.
+Kırpıldılar, küçültüldüler ve görünen plakalar silindi. Çekenlerin adı ve lisanslar oyunda "Fotoğraf kaynakları" sayfasında,
+kodda `otofoto.js` dosyasındadır. CC BY-SA ile verilen fotoğrafların bu hâlleri de aynı lisansla paylaşılır.
+
+Marka ve model adları sahiplerinindir; oyunun bu firmalarla bir bağı yoktur. Fiyatlar yaklaşıktır.
 
 Bir oyundur; kişiler, kurumlar ve olaylar kurgudur.

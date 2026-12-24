@@ -1,7 +1,7 @@
 /* Ömür: çevrimdışı çalışma için servis çalışanı.
    Oyun dosyaları önbelleğe alınır; internet yokken önbellekten açılır.
    Dosya eklenince veya değişince SURUM değerini artır. */
-const SURUM = "omur-v20";
+const SURUM = "omur-v21";
 const DOSYALAR = [
     "./",
     "index.html",
@@ -54,7 +54,7 @@ const DOSYALAR = [
     "gonul.js",
     "cep.js",
     "duzen.js",
-    "cepos.js", "cizim.js", "mekan.js", "piyasa.js", "pazar.js", "asker.js", "dava.js",
+    "cepos.js", "cizim.js", "otoveri.js", "otofoto.js", "mekan.js", "otoilan.js", "piyasa.js", "pazar.js", "asker.js", "dava.js",
     "stil.js",
     "hastane.js",
     "miras.js",
@@ -72,7 +72,7 @@ const DOSYALAR = [
     "yves.js",
     "yvekran.js",
     "b3motor.js", "b3insan.js", "b3giydir.js", "b3aks.js", "b3kisi.js", "b3portre.js", "b3sahne.js", "yarat.js",
-    "b3esya.js", "b3durus.js", "b3mekan.js", "b3oda.js", "ev3b.js", "ev3ekran.js", "canli.js", "canliset.js", "canlioyun.js", "mh3esya.js", "mh3b.js", "mh3soz.js", "mh3ekran.js",
+    "b3esya.js", "b3durus.js", "b3mekan.js", "b3oda.js", "ev3b.js", "ev3ekran.js", "canli.js", "canliset.js", "canlioyun.js", "mh3esya.js", "mh3arac.js", "mh3b.js", "mh3soz.js", "mh3ekran.js",
     "sohbetyuz.js",
     "sohbetcan.js",
     "ekler.js"
@@ -80,6 +80,8 @@ const DOSYALAR = [
 const YAZI_TIPI = "omur-yazi-tipi";
 /* 3B insan modelleri büyük; bir kez iner ve sürüm değişse de yerinde kalır. Modeller değişirse adı artır. */
 const MODEL = "omur-insan-1";
+/* arabaların gerçek fotoğrafları: bakılan modelinki iner, sonra yerinde kalır. Fotoğraflar değişirse adı artır. */
+const OTO = "omur-oto-1";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(SURUM).then((c) => c.addAll(DOSYALAR)).then(() => self.skipWaiting()));
@@ -88,7 +90,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((adlar) => Promise.all(adlar.filter((a) => a !== SURUM && a !== YAZI_TIPI && a !== MODEL).map((a) => caches.delete(a))))
+      .then((adlar) => Promise.all(adlar.filter((a) => a !== SURUM && a !== YAZI_TIPI && a !== MODEL && a !== OTO).map((a) => caches.delete(a))))
       .then(() => self.clients.claim())
   );
 });
@@ -109,9 +111,10 @@ self.addEventListener("fetch", (e) => {
   }
   if (u.origin !== self.location.origin) return;
 
-  // 3B modeller: ilk görüldüğünde iner, sonra hep önbellekten.
-  if (u.pathname.includes("/insan/")) {
-    e.respondWith(caches.open(MODEL).then((c) => c.match(r, { ignoreSearch: true }).then((v) => v || fetch(r).then((y) => { if (y.ok) c.put(r, y.clone()); return y; }))));
+  // 3B modeller ve araba fotoğrafları: ilk görüldüğünde iner, sonra hep önbellekten.
+  const buyuk = u.pathname.includes("/insan/") ? MODEL : u.pathname.includes("/oto/") ? OTO : null;
+  if (buyuk) {
+    e.respondWith(caches.open(buyuk).then((c) => c.match(r, { ignoreSearch: true }).then((v) => v || fetch(r).then((y) => { if (y.ok) c.put(r, y.clone()); return y; }))));
     return;
   }
 

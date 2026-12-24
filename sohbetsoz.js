@@ -110,7 +110,7 @@ const SH_ANLA = [
   { id: "h_kavga", t: "haber", d: -1, re: /kavga (et|cik)|tartis(tik|tim)|kustuk|(bana|annem|babam|patron|mudur|hoca)\S*.*(bagirdi|kizdi|azarladi)|aramiz bozuk|darildik/ },
   { id: "h_evleniyor", t: "haber", d: 1, re: /evleniyor(um|uz)|nisanlan|evlenme teklif|nikah (tarihi|gunu)|dugun(um|umuz)/ },
   { id: "h_bebek", t: "haber", d: 1, re: /hamile|bebek bekl|bebegimiz ol|baba oluyorum|anne oluyorum|bebek dogdu/ },
-  { id: "h_aldim", t: "haber", d: 1, re: /(ev|araba|motor|telefon|ayakkabi|bilgisayar|elbise|gitar|bisiklet)\S* aldim|(ev|araba) (aldik|alacagim|alacagiz|bakiyor)/ },
+  { id: "h_aldim", t: "haber", d: 1, re: /(ev|araba|motor|telefon|ayakkabi|bilgisayar|elbise|gitar|bisiklet|egea|clio|megane|corolla|civic|golf|polo|passat|focus|astra|corsa|togg|tesla|bmw|mercedes|audi|volvo|porsche|ferrari|lamborghini|mustang|sahin|vosvos|doblo|duster|tucson|qashqai|tiguan|yamaha)\S* aldi(m|k)|(ev|araba) (aldik|alacagim|alacagiz|bakiyor)/ },
   { id: "h_kazandim", t: "haber", d: 1, re: /kazandi(m|k)|basardi(m|k)|birinci oldum|odul aldim|piyango|yendik|galip geld/ },
   { id: "h_sahiplen", t: "haber", d: 1, re: /(kedi|kopek|kus|hamster|tavsan)\S* (sahiplen|aldim|aldik|buldum)/ },
   { id: "h_tatil", t: "haber", d: 1, re: /tatil(e|deyim)? (gid(?!el)|cik(?!al)|bas)|tatildeyim|(?<!gidelim.*)yola cik|ucaktayim|havaliman|izne cik|valiz/ },
@@ -478,7 +478,7 @@ const SH_ALAN = [
   { id: "dans", re: /\bdans|halay|zeybek/, s: ["Dans ederken kafamdaki ses susuyor", "Düğünde halayın başına geçeni tanımak istersen, buradayım"], u: ["İki sol ayağım var, düğünlerde garsona yardım ediyorum", "Sadece kimse bakmazken, mutfakta"], q: "Düğünde piste ilk çıkan mısın, son mu?" },
   { id: "oyun", re: /\boyun|konsol|\bgame/, s: ["Bir el daha diye diye sabah oluyor", "Kaybedince kolu suçlarım, prensip meselesi"], u: ["En son yılanlı oyunu oynadım, eski telefonda", "Refleksim yok, hep ilk ben eleniyorum"], q: "Tek mi oynarsın, takım mı?" },
   /* ilgi listesinde olmayan gündelik konular */
-  { id: "araba", re: /\baraba|\bmotor(um|umu|a)?\b|ehliyet|benzin/, s: ["Benzin fiyatından sonra yürümeyi sevmeye başladım", "Arabada tek başına şarkı söylemek en iyi terapi"], u: ["Benim arabalarla ilişkim yan koltukta uyumak"], q: "Uzun yol sever misin?" },
+  { id: "araba", re: /\baraba|\b(egea|clio|megane|corolla|civic|golf|polo|passat|focus|astra|corsa|togg|tesla|bmw|mercedes|audi|volvo|porsche|ferrari|lamborghini|mustang|sahin|vosvos|doblo|duster|tucson|qashqai|tiguan|yamaha)|\bmotor(um|umu|a)?\b|ehliyet|benzin/, s: ["Benzin fiyatından sonra yürümeyi sevmeye başladım", "Arabada tek başına şarkı söylemek en iyi terapi"], u: ["Benim arabalarla ilişkim yan koltukta uyumak"], q: "Uzun yol sever misin?" },
   { id: "deniz", re: /(?<!adi |ismi |adim |ismim )\bdeniz|\bplaj|yuzme|yuzuyor|\bsahil/, s: ["Denize bakınca bütün dertler biraz küçülüyor", "Suya girmeden önce on dakika kenarda beklerim, sonra çıkmam"], u: ["Yüzmem ama denize saatlerce bakabilirim"], q: "Serin su mu, ılık su mu?" },
   { id: "bitki", re: /cicek|bitki|saksi|bahce/, s: ["Fesleğenim üçüncü kez dirildi, inatçılığını seviyorum", "Bitkilerimle konuşuyorum, bir tek kaktüs dinliyor"], u: ["Bende kaktüs bile kurudu"], q: "Evinde kaç saksı var?" },
   { id: "is", re: /\bpatron|\bmudur|\bofis|is arkadas|\bmaas/, s: ["İş işte kalsın diyorum, telefonum aynı fikirde değil", "Pazartesi sendromu bende cumadan başlıyor"], q: "Bugün işi bıraksan ne yapardın?" },

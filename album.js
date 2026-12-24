@@ -35,7 +35,7 @@ function albTara() {
   }
   const vy = (v) => (geri ? kis((v.yil || 0) - S.dogum, 0, Y) : Y);
   const ev = S.varlik.find((v) => v.tip === "ev" && !v.miras); if (ev && yeni("ev")) { const y = vy(ev), e = albEs(); albEkle(y, "ev", "İlk evin", `${ev.ad}, ${ev.sehir}`, [albBen(y), e && e.gor && !geri ? o(e, y) : null].filter(Boolean), { tur: ev.tur, no: ev.ad + ev.sehir + ev.yil + "f" }); }
-  const ar = S.varlik.find((v) => v.tip === "araba" && !v.miras); if (ar && yeni("araba")) { const y = vy(ar); albEkle(y, "araba", "İlk araban", ar.ad, [albBen(y)], { tur: ar.tur, renk: ar.renk || "#7f8994" }); }
+  const ar = S.varlik.find((v) => v.tip === "araba" && !v.miras); if (ar && yeni("araba")) { const y = vy(ar); albEkle(y, "araba", "İlk araban", ar.ad, [albBen(y)], (otoTani(ar), { tur: ar.tur, renk: ar.renk || "#7f8994", mod: ar.mod, set: ar.set })); }
   S.varlik.forEach((v) => { if (v.tip === "isletme" && !(v.lok && v.lok.yeni) && (lokMu(v) || !K.isletme) && yeni("dk" + v.tur + v.yil)) { K.isletme = 1; const y = vy(v); albEkle(y, lokMu(v) ? "dukkan" : "ofis", lokMu(v) ? "Açılış günü" : "Kendi işinin patronu", v.ad, [albBen(y)], lokMu(v) ? { tur: v.tur, kon: (v.lok || {}).kon || KONSEPT[v.tur][0].id, ad: v.ad } : null); } });
   if (S.asker) K.askerde = 1; if (S.askerlik === "yapildi" && !S.asker && yeni("tezkere")) { const y = geri ? iz(/terhis|tezkere/i, 18) : K.askerde ? Y : null; if (y != null) albEkle(y, "kisla", "Tezkere", "Şafak doğan güneş", [albBen(y, "asker")]); }
   if (S.siyaset && S.siyaset.m >= 3 && yeni("mak" + S.siyaset.m) && !geri) albEkle(Y, "kursu", `${MAKAM[S.siyaset.m].ad} oldun`, "Kürsüdeki ilk konuşman", [albBen(Y)]);
@@ -68,6 +68,7 @@ const ALB_FON = {
 function albFon(f) {
   const x = f.x || {};
   if (f.s === "ev") return albIc(evCiz(x.tur, tohum(x.no || "ev")), -20, -4, 360, 220) + '<rect y="214" width="320" height="26" fill="#8f9a86"/>';
+  if (f.s === "araba" && otoFotoVar(x)) return otoSvg(x.mod, x.set || 0, "on", 0, 0, 320, 240);
   if (f.s === "araba") return `<rect width="320" height="240" fill="#cfdde4"/><path d="M0 50h60V20h50v40h46V32h64v30h40V16h60v124H0z" fill="#a9bcc7"/><rect y="138" width="320" height="102" fill="#7f8791"/><path d="M0 142h320" stroke="#d9dee2" stroke-width="6"/>${albIc(arabaCiz(x.tur, x.renk || "#7f8994", 0), 62, 84, 262, 123)}`;
   if (f.s === "dukkan") return albIc(dukkanCiz({ tur: x.tur, ad: x.ad || "", itibar: 34, lok: { kon: x.kon } }), -8, 0, 336, 196) + '<rect y="190" width="320" height="50" fill="#b9b1a4"/>';
   if (f.s === "gezi") return albIc(kartpostal(x.id), 0, 0, 360, 240).replace('x="0"', 'x="-20"');
@@ -87,10 +88,13 @@ function albKisiCiz(k, X, W) {
   const Y = 240 - W * 0.985, gor = ALB_GIY[k.r] ? { ...k.g, giy: ALB_GIY[k.r], aks: [] } : k.g;
   return albIc(avatar(gor, k.y, k.c, { bg: false, kirp: false, mutluluk: 88, ...(k.r === "asker" ? { kiyafet: "asker" } : {}) }), X - W / 2, Y, W, W) + albUst(k, X - W / 2, Y, W);
 }
+/* arabanın gerçek fotoğrafı varsa kare onundur; sen kameranın arkasındasın */
+const otoFotoVar = (x) => !!(x && x.mod && OTO_ID[x.mod] && otoKareler(x.mod, x.set || 0).includes("on"));
+const albKunye = (f) => (f.s === "araba" && otoFotoVar(f.x) ? otoKunye(f.x.mod, f.x.set || 0, "on") : "");
 function albCiz(f, boyut) {
   const yan = { ev: [0.72, -78], araba: [0.72, -100], dukkan: [0.74, 0], hayvan: [0.9, -64], gezi: [0.82, -40] }[f.s] || [1, 0], n = f.kis.length;
   const buyuk = (n === 1 ? 186 : n === 2 ? 164 : n === 3 ? 146 : 126) * yan[0], ara = Math.min(112, (n > 3 ? 290 : 250) / n) * (yan[0] < 1 ? 0.78 : 1);
-  const L = f.kis.map((k, i) => { const W = k.y < 3 ? Math.min(buyuk * 0.66, 100) : k.y < 13 ? buyuk * 0.8 : buyuk; return { k, X: 160 + yan[1] + (i - (n - 1) / 2) * ara, W }; }).sort((a, b) => b.W - a.W);
+  const L = (f.s === "araba" && otoFotoVar(f.x) ? [] : f.kis).map((k, i) => { const W = k.y < 3 ? Math.min(buyuk * 0.66, 100) : k.y < 13 ? buyuk * 0.8 : buyuk; return { k, X: 160 + yan[1] + (i - (n - 1) / 2) * ara, W }; }).sort((a, b) => b.W - a.W);
   const on = f.s === "pasta" ? `<g transform="translate(${n > 1 ? 160 : 236} 196)"><path d="M-40 0h80v46h-80z" fill="#fff4e6"/><path d="M-40 0h80v12q-10 10-20 0t-20 0-20 0-20 0z" fill="#d9566f"/><path d="M-17-16v16M17-16v16" stroke="#6fb2e8" stroke-width="4"/><path d="M-17-26q5 6 0 10-5-4 0-10zM17-26q5 6 0 10-5-4 0-10z" fill="#ffb52e"/><text y="35" font-size="${String((f.x || {}).m || "").length > 4 ? 11 : 21}" font-weight="800" text-anchor="middle" fill="#7a2f45" font-family="Segoe UI, sans-serif">${esc((f.x || {}).m || "")}</text></g>`
     : f.s === "kursu" ? '<path d="M84 206h152l-8 34H92z" fill="#6b4226"/><path d="M78 198h164v10H78z" fill="#8a5a36"/><path d="M140 198q0-14-8-20M180 198q0-14 8-20" stroke="#1d1d22" stroke-width="3" fill="none"/><rect x="126" y="170" width="9" height="13" rx="4" fill="#1d1d22"/><rect x="185" y="170" width="9" height="13" rx="4" fill="#1d1d22"/>' : "";
   return `<svg viewBox="0 0 320 240"${boyut ? ` width="${boyut}" height="${boyut * 0.75}"` : ""} role="img" aria-label="${esc(f.t)}, ${f.y} yaş">${albFon(f)}${L.map((q) => albKisiCiz(q.k, q.X, q.W)).join("")}${on}<rect width="320" height="240" fill="${f.eski ? "#8a5a22" : "#ffd9a0"}" opacity="${f.eski ? 0.2 : 0.05}"/></svg>`;
@@ -112,7 +116,7 @@ function albumSayfasi() {
 }
 function albFotoSayfasi(f) {
   const benim = !!(S.alb && S.alb.f.includes(f)), aileden = !benim; if (!benim && !(S.aileAlbum || []).includes(f)) return albumSayfasi();
-  return { b: f.t, cls: "yr yr-anilar", tabela: [f.t, `${f.yil || S.dogum + f.y}, ${f.y} yaş`, "kamera"], h: `<figure class="al-b"><span>${albCiz(f)}</span><figcaption><b>${esc(f.not || f.t)}</b><small>${esc(f.n || "")}</small></figcaption></figure><p class="not">Fotoğrafta: ${f.kis.map((k) => (k.a === S.ad && benim ? "sen" : esc(k.a))).join(", ")}</p>
+  return { b: f.t, cls: "yr yr-anilar", tabela: [f.t, `${f.yil || S.dogum + f.y}, ${f.y} yaş`, "kamera"], h: `<figure class="al-b"><span>${albCiz(f)}</span><figcaption><b>${esc(f.not || f.t)}</b><small>${esc(f.n || "")}</small></figcaption></figure><p class="not">${albKunye(f) ? `${esc(albKunye(f))}. Bütün kaynaklar Menü, Hakkında bölümünde.` : `Fotoğrafta: ${f.kis.map((k) => (k.a === S.ad && benim ? "sen" : esc(k.a))).join(", ")}`}</p>
     ${aileden || S.olu ? "" : `<label class="al-n"><span>Altına ne yazalım?</span><input maxlength="42" value="${esc(f.not || "")}" placeholder="${esc(f.t)}" autocomplete="off"></label>`}
     <div class="al-t">${aileden || S.olu ? "" : `<button aria-pressed="${!!f.fav}" class="${f.fav ? "on" : ""}" data-a="${act(() => { f.fav = f.fav ? 0 : 1; ses("tik"); kaydet(); sayfaCiz(true); })}">${f.fav ? "Sevdiklerinde" : "Sevdiklerine ekle"}</button>`}<button class="ana" data-a="${act(() => albPaylas(f))}">${navigator.share ? "Paylaş" : "Resmi indir"}</button></div>
     ${aileden || S.olu ? "" : '<p class="not">Sevdiklerine eklediğin fotoğraflar, hayata çocuğunla devam edersen onun albümüne geçer.</p>'}`,
@@ -120,9 +124,9 @@ function albFotoSayfasi(f) {
 }
 async function albPaylas(f) {
   const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1060; const c = cv.getContext("2d"); c.fillStyle = "#fbf9f4"; c.fillRect(0, 0, 1080, 1060);
-  try { c.drawImage(await svgResim(await b3SvgHazir(() => albCiz(f, 960))), 60, 60, 960, 720); } catch (e) { return sor({ b: "Resim hazırlanamadı", m: "Tarayıcın bu fotoğrafı resme çeviremedi.", s: [{ a: "Tamam", direkt: true, f: () => {} }] }); }
+  try { c.drawImage(await svgResim(await otoGom(() => albCiz(f, 960)).then((s) => (/data-b3k/.test(s) ? b3SvgHazir(() => albCiz(f, 960)) : s))), 60, 60, 960, 720); } catch (e) { return sor({ b: "Resim hazırlanamadı", m: "Tarayıcın bu fotoğrafı resme çeviremedi.", s: [{ a: "Tamam", direkt: true, f: () => {} }] }); }
   c.fillStyle = "#2a2520"; c.textAlign = "center"; let fs = 58; const ad = f.not || f.t; do { c.font = `800 ${fs}px ${KART_FONT}`; fs -= 2; } while (c.measureText(ad).width > 940 && fs > 26);
-  c.fillText(ad, 540, 880); c.fillStyle = "#6b6157"; c.font = `600 34px ${KART_FONT}`; c.fillText(`${f.sahip || `${S.ad} ${S.soyad}`}, ${f.yil || S.dogum + f.y}`, 540, 940); c.font = `700 26px ${KART_FONT}`; c.fillText("Ömür", 540, 1006);
+  c.fillText(ad, 540, 880); c.fillStyle = "#6b6157"; c.font = `600 34px ${KART_FONT}`; c.fillText(`${f.sahip || `${S.ad} ${S.soyad}`}, ${f.yil || S.dogum + f.y}`, 540, 940); c.font = `700 26px ${KART_FONT}`; c.fillText("Ömür", 540, 1006); if (albKunye(f)) { c.font = `500 19px ${KART_FONT}`; c.fillText(`${albKunye(f)}. Kırpıldı.`, 540, 1040, 1000); }
   const dosya = `omur-${f.yil || S.dogum + f.y}-${f.i}.png`, url = cv.toDataURL("image/png"), indir = () => { const a = document.createElement("a"); a.href = url; a.download = dosya; document.body.appendChild(a); a.click(); a.remove(); };
   if (!navigator.share) return indir();
   try { const b = await new Promise((ok) => cv.toBlob(ok, "image/png")), F = new File([b], dosya, { type: "image/png" }); if (navigator.canShare && navigator.canShare({ files: [F] })) { await navigator.share({ files: [F], title: ad }); return; } } catch (e) { if (e && e.name === "AbortError") return; }

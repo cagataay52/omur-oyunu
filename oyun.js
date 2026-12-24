@@ -1378,7 +1378,7 @@ function menuSayfasi() {
     typeof clVar === "function" && clVar() ? satir({ a: "Akıllı cevaplar", d: "Karşındakilerin sözlerini Claude yazar, senin Claude kullanımından harcar", r: cl.ac === 1 ? "Açık" : "Kapalı", ok: false, f: () => clDegis(cl.ac !== 1) }) : "",
     satir({ a: "Ana menüye dön", d: "Hayatın kayıtlı kalır", f: () => { sayfaKapat(); girisAc(); } }),
     satir({ a: "Bu hayatı bitir", d: "Yeni bir hayata başla", cls: "tehlike", f: () => sor({ b: "Yeni hayat", m: "Bu hayat silinecek. Emin misin?", s: [{ a: "Evet, yeni hayat", direkt: true, f: () => { try { localStorage.removeItem(KAYIT); } catch (e) {} if (S && S._yuva && typeof yuvaSil === "function") yuvaSil(S._yuva); S = null; sayfaKapat(); girisAc(true); } }, { a: "Vazgeç" }] }) }),
-  ].join("")) + bolum("Hakkında", `<p class="not">Fiyatlar 2026 Türk lirasıyla sabittir; enflasyon yoktur. Kayıt bu tarayıcıda tutulur. Mezarlıkta ${mz.length} hayat var.</p>`) };
+  ].join("")) + bolum("Hakkında", `<p class="not">Fiyatlar 2026 Türk lirasıyla sabittir; enflasyon yoktur. Kayıt bu tarayıcıda tutulur. Mezarlıkta ${mz.length} hayat var.</p>` + satir({ a: "Fotoğraf kaynakları", d: "Araba fotoğraflarını çekenler ve lisansları", f: () => sayfaAc(otoKaynakSayfasi) })) };
 }
 function ozetSayfasi() {
   const rows = [

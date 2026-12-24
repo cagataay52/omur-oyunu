@@ -102,7 +102,7 @@ function semaCiz(boyali, degisen) {
   const ciz = (d, i, ters) => `<path d="${d}" class="${renk(i)}"${ters ? ' transform="matrix(1 0 0 -1 0 180)"' : ""}/>`;
   return `<svg viewBox="28 8 244 164" class="oto-sema" role="img" aria-label="Boya ve değişen şeması"><g class="tek"><circle cx="76" cy="23" r="11"/><circle cx="218" cy="23" r="11"/><circle cx="76" cy="157" r="11"/><circle cx="218" cy="157" r="11"/></g><path class="tam" d="M44 58q-10 32 0 64M262 58q10 32 0 64"/><path class="cam" d="M112 66l20 4v40l-20 4zM202 70l18-6v52l-18-6z"/>${P.map((d, i) => ciz(d, i)).join("")}${P.slice(3).map((d, i) => ciz(d, i + 7, 1)).join("")}${yer.map(([x, y], i) => (renk(i) === "or" ? "" : `<text x="${x}" y="${y + 4.5}" text-anchor="middle">${renk(i) === "de" ? "D" : "B"}</text>`)).join("")}</svg>`;
 }
-const ARABA_TUR = { eski: "sedan", hatch: "hatch", yeni: "sedan", elektrik: "suv", suv: "suv", spor: "spor" };
+const ARABA_TUR = { klasik: "sedan", sehir: "hatch", luks: "sedan", eski: "sedan", hatch: "hatch", yeni: "sedan", elektrik: "suv", suv: "suv", spor: "spor" };
 const ARABA_RENK = [["Kırmızı", "#c2272d"], ["Lacivert", "#1f3b73"], ["Beyaz", "#eceff2"], ["Gri", "#7f8994"], ["Siyah", "#22262d"], ["Yeşil", "#1d6b52"], ["Mavi", "#1f6feb"]];
 function arabaCiz(tur, renk, zemin = 1) {
   const a = ARABA_SEKIL[ARABA_TUR[tur] || "sedan"], g = "cz" + ++czNo;

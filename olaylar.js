@@ -304,7 +304,7 @@ OLAYLAR.push(
 
   /* ---------- Orta yaş ve yaşlılık ---------- */
   { id: "orta-yas", w: 2, k: (s) => s.yas >= 42 && s.yas <= 55 && !s.bayrak.ortaYas, b: "Orta yaş krizi", m: () => { S.bayrak.ortaYas = 1; return "Aynaya baktın ve gençliğinin nereye gittiğini merak ettin."; }, s: [
-    { a: "Motosiklet al", f: () => { const n = fx(450000); if (S.para < n) return "Motosiklet için paran yetmedi; kask almakla yetindin."; para(-n); S.varlik.push({ tip: "araba", tur: "motor", ad: "Motosiklet", deger: n / S.fiyat, yil: S.dogum + S.yas }); st("mutluluk", 8); return "Kırmızı bir motosiklet aldın. Eşin dostun gülüyor, sen çok mutlusun."; } },
+    { a: "Motosiklet al", f: () => { const q = OTO_ID.mt07, n = fx(q.f), r = otoSetler("mt07")[0].r, y = S.dogum + S.yas; if (S.para < n) return `Gözüne kestirdiğin ${otoAd(q)} ${tl(n)} imiş; paran yetmedi, kask almakla yetindin.`; para(-n); S.varlik.push({ tip: "araba", tur: "motor", mod: "mt07", mt: 0, set: 0, ad: otoAd(q), renk: r[1], deger: n / S.fiyat, yil: y, my: y }); st("mutluluk", 8); return `${r[0]} bir ${otoAd(q)} aldın. Eşin dostun gülüyor, sen çok mutlusun.`; } },
     { a: "Gitar kursuna yazıl", f: () => { para(-fx(15000)); st("mutluluk", 6); st("zeka", 1); return "Gitar kursuna yazıldın; altı ayda üç akor öğrendin."; } },
     { a: "Maratona hazırlan", f: () => { st("saglik", 8); st("mutluluk", 4); return "Bir yıl antrenman yapıp İstanbul Maratonu'nu koştun. Bitiş çizgisinde ağladın."; } },
   ] },

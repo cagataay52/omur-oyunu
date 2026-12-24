@@ -196,6 +196,7 @@ const KAREM = {
   yuz: ["#8b9cf5,#c26bb8", ""],
 };
 function karemSvg(s, p) {
+  if (s && s.startsWith("araba")) { const v = S.varlik.find((x) => x.tip === "araba"); let [m, n] = (s.split(":")[1] || "").split("."); if (!OTO_ID[m]) { if (v) { otoTani(v); m = v.mod; n = v.set; } else [m, n] = otoKareAd(tohum(S.ad + S.yas)).split(":")[1].split("."); } if (otoKareler(m, +n || 0).length) return `<span class="kare">${otoImg(m, +n || 0, "k")}</span>`; s = "araba"; }
   const [r, ic] = KAREM[s] || KAREM.yuz, [a, b] = r.split(",");
   return `<span class="kare" style="background:linear-gradient(165deg,${a},${b})">${ic ? `<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ic}</svg>` : ""}${p ? `<span class="kare-av">${p.map((x) => avatar(x.gor, x.yas, x.cins, { mutluluk: 90, bg: false, kirp: false })).join("")}</span>` : ""}</span>`;
 }
@@ -210,7 +211,7 @@ function akisHazir() {
   if (c.akis && c.akis.y === S.yas) return c.akis.L;
   const kim = cepKisiler().filter((p) => p.yas >= 13).concat(canli("dusman").filter((p) => p.yas >= 13)).sort(() => Math.random() - 0.5).slice(0, 7);
   const var_ = new Set();
-  const L = kim.map((p) => { const U = KARE_POST.filter((x) => x[2](p)), k = sec(U.filter((x) => !var_.has(x))) || sec(U); var_.add(k); return { p: p.id, s: k[0], m: sec(k[1]), n: rnd(8, 240) }; });
+  const L = kim.map((p) => { const U = KARE_POST.filter((x) => x[2](p)), k = sec(U.filter((x) => !var_.has(x))) || sec(U); var_.add(k); return { p: p.id, s: k[0] === "araba" ? otoKareAd() : k[0], m: sec(k[1]), n: rnd(8, 240) }; });
   for (const x of KARE_SAYFA.slice().sort(() => Math.random() - 0.5).slice(0, 2)) L.splice(rnd(0, L.length), 0, { ad: x[0], s: x[1], m: x[2], n: rnd(2, 90) * 1000 });
   c.akis = { y: S.yas, L };
   return L;
@@ -252,7 +253,7 @@ function karePaylas() {
     const n = Math.round(((40 + S.st.gorunus * (id === "yuz" || id === "cift" ? 4.5 : 3)) * (1 + Math.log10(1 + S.takipci) / 1.5) * f * rnd(6, 14)) / 10 * cepModel().kam * (c.kirik ? 0.7 : 1) + (S.takipci * rnd(4, 10) * f) / 100);
     const beg = Math.round(12 + n * 1.4 + S.takipci * 0.06 + cepKisiler().length * 2);
     s.paylas++; takipciEkle(n); st("mutluluk", 2);
-    c.gon.push({ y: S.yas, s: id, n: beg, yor: kareYorumUret(id) }); if (c.gon.length > 24) c.gon.shift();
+    const ar = id === "araba" ? S.varlik.filter((v) => v.tip === "araba").pop() : null; if (ar) otoTani(ar); c.gon.push({ y: S.yas, s: ar ? `araba:${ar.mod}.${ar.set || 0}` : id, n: beg, yor: kareYorumUret(id) }); if (c.gon.length > 24) c.gon.shift();
     if (id === "cift") { yakin(es, 4); canli("eski").slice(0, 2).forEach((p) => yakin(p, -2)); return `${es.ad} ile fotoğrafınız ${binlik(beg)} beğeni aldı. ${es.ad} onu hemen profil resmi yaptı.`; }
     if (id === "cocuk") { yakin(ufak, 2); return `${ek(ufak.ad, "in")} fotoğrafı ${binlik(beg)} beğeni aldı. Bütün akrabalar "Kime benziyor?" tartışmasına girdi.`; }
     return `${a} fotoğrafın ${binlik(beg)} beğeni aldı; +${binlik(n)} takipçi.`;

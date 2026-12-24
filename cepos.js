@@ -306,7 +306,7 @@ function hikayeHazir() {
 }
 function kesfetHazir() {
   const c = cepHazir();
-  if (!c.kes || c.kes.y !== S.yas) { const H = Object.keys(KAREM).filter((k) => k !== "yuz" && k !== "mezun"); c.kes = { y: S.yas, L: [0, 1].flatMap(() => H.slice().sort(() => Math.random() - 0.5)).filter((s, i, A) => s !== A[i - 1]).slice(0, 15).map((s) => { const y = sec(KARE_SAYFA.filter((k) => k[1] === s)) || sec(KARE_SAYFA); return { ad: y[1] === s ? y[0] : sec(["Günün Karesi", "Uzak Yakın", "Küçük Şeyler", "Pencere Önü"]), s, m: sec((KARE_POST.find((k) => k[0] === s) || [0, ["Bir an"]])[1]), n: rnd(2, 900) * 100 }; }) }; }
+  if (!c.kes || c.kes.y !== S.yas) { const H = Object.keys(KAREM).filter((k) => k !== "yuz" && k !== "mezun"); c.kes = { y: S.yas, L: [0, 1].flatMap(() => H.slice().sort(() => Math.random() - 0.5)).filter((s, i, A) => s !== A[i - 1]).slice(0, 15).map((s) => { const y = sec(KARE_SAYFA.filter((k) => k[1] === s)) || sec(KARE_SAYFA); return { ad: y[1] === s ? y[0] : sec(["Günün Karesi", "Uzak Yakın", "Küçük Şeyler", "Pencere Önü"]), s: s === "araba" ? otoKareAd() : s, m: sec((KARE_POST.find((k) => k[0] === s) || [0, ["Bir an"]])[1]), n: rnd(2, 900) * 100 }; }) }; }
   return c.kes.L;
 }
 const kareBen = () => ({ gor: S.gor, yas: S.yas, cins: S.cins });

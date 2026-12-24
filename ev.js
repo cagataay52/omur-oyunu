@@ -165,21 +165,15 @@ function tadilatYap(v, x) {
 }
 
 /* ---------- araba ---------- */
-const arabaHazir = (v) => { if (v.bakim == null) v.bakim = 85; if (v.km == null) v.km = v.tur === "eski" ? 180000 : v.tur === "hatch" ? 90000 : 0; if (v.lastik == null) v.lastik = 0; return v; };
+const arabaHazir = (v) => { if (typeof otoTani === "function") otoTani(v); if (v.bakim == null) v.bakim = 85; if (v.km == null) v.km = v.tur === "eski" || v.tur === "klasik" ? 180000 : v.tur === "hatch" ? 90000 : 0; if (v.lastik == null) v.lastik = 0; return v; };
 const arabalar = () => S.varlik.filter((v) => v.tip === "araba").map(arabaHazir);
 const kaskoUcret = (v) => Math.max(6000, v.deger * 0.025);
-function arabaSvg(v) {
-  const renk = v.renk || (v.renk = sec(["#c0392b", "#2c3e50", "#ecf0f1", "#7f8c8d", "#1f6feb", "#0b6e4f", "#f1c40f"]));
-  const spor = v.tur === "spor", suv = v.tur === "suv" || v.tur === "elektrik";
-  const govde = spor ? "M40 92 q10 -22 50 -26 l40 -14 q40 -6 80 6 l40 14 q30 4 40 20 v10 h-250z" : suv ? "M40 96 v-16 q4 -8 20 -10 l26 -24 q8 -6 30 -6 h90 q18 0 28 12 l18 18 q22 2 28 14 v12z" : "M40 96 v-12 q6 -10 26 -12 l30 -22 q10 -6 30 -6 h70 q16 0 28 10 l22 18 q24 2 30 12 v12z";
-  return `<svg viewBox="0 0 320 130" class="araba-svg" role="img" aria-label="${esc(v.ad)}"><ellipse cx="160" cy="112" rx="130" ry="8" fill="rgba(0,0,0,.25)"/><path d="${govde}" fill="${renk}"/><path d="${spor ? "M118 56 l20 -8 q30 -4 56 4 l20 10z" : suv ? "M96 72 l22 -22 q6 -4 18 -4 h40 v26z M184 72 v-26 h26 q10 0 18 8 l16 18z" : "M104 70 l24 -18 q6 -4 16 -4 h30 v22z M182 70 v-22 h20 q10 0 18 8 l14 14z"}" fill="rgba(180,220,255,.75)"/><circle cx="92" cy="100" r="17" fill="#222"/><circle cx="92" cy="100" r="8" fill="#9aa"/><circle cx="236" cy="100" r="17" fill="#222"/><circle cx="236" cy="100" r="8" fill="#9aa"/><rect x="278" y="84" width="10" height="6" rx="2" fill="#ffd166"/><rect x="40" y="84" width="8" height="6" rx="2" fill="#e63946"/>${v.bakim < 35 ? `<path d="M150 64 l8 10 l-6 6 M210 72 l-6 12" stroke="#222" stroke-width="2" fill="none"/>` : ""}${v.bakim < 25 ? `<circle cx="290" cy="70" r="7" fill="rgba(140,140,140,.5)"/><circle cx="300" cy="60" r="9" fill="rgba(140,140,140,.35)"/>` : ""}</svg>`;
-}
 function arabamSayfasi(v) {
   if (!S.varlik.includes(v)) return varlikSayfasi();
   arabaHazir(v);
   const k = "ev-a" + (v.vid || (v.vid = Math.random().toString(36).slice(2, 8)));
-  const bakimUcret = fx(Math.max(6000, (ARABALAR.find((a) => a.id === v.tur) || { fiyat: 900000 }).fiyat * 0.008));
-  let h = `<div class="ev-kart">${arabaSvg(v)}<div class="ev-alt"><span class="etiket">${esc(v.ad)} · ${v.yil} yılında alındı</span><b>${v.bakim >= 75 ? "Bakımlı" : v.bakim >= 45 ? "İdare eder" : v.bakim >= 25 ? "Bakım istiyor" : "Her an yolda bırakabilir"}</b>
+  const bakimUcret = fx(Math.max(6000, otoTani(v).f * 0.008));
+  let h = `<div class="ev-kart">${otoKart(v)}<div class="ev-alt"><span class="etiket">${v.yil} yılında ${v.miras ? "miras kaldı" : "alındı"}</span><b>${v.bakim >= 75 ? "Bakımlı" : v.bakim >= 45 ? "İdare eder" : v.bakim >= 25 ? "Bakım istiyor" : "Her an yolda bırakabilir"}</b>
     <div class="mk-iki"><div><span>Kilometre</span><b>${binlik(Math.round(v.km))}</b></div><div><span>Bakım</span><b class="${v.bakim < 40 ? "eks" : ""}">${Math.round(v.bakim)}</b></div>
     <div><span>Kasko</span><b>${v.kasko ? "Var" : "Yok"}</b></div><div><span>Değeri</span><b>${kisaTL(v.deger * S.fiyat)}</b></div></div></div></div>`;
   const L = [
