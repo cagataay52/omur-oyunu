@@ -27,7 +27,8 @@ function cnSonuc(o, r) { yap(() => r); const d = kuyruk[0]; if (d && r) { d.ch =
 function cnKutu() {
   let e = $("canli"); if (e) return e; e = document.createElement("div"); e.id = "canli"; e.className = "cn"; e.hidden = true; e.setAttribute("role", "dialog"); e.setAttribute("aria-modal", "true"); document.body.append(e);
   e.addEventListener("click", (v) => { const b = v.target.closest("button"); if (!b) return; if (b.dataset.c === "gec") cnGec(); else if (b.dataset.s != null && cn.secOk) { const f = cn.secOk; cn.secOk = null; ses("tik"); f(+b.dataset.s); } });
-  e.addEventListener("keydown", (v) => { if (v.key === "Escape") { v.preventDefault(); cnGec(); } else if ((v.key === "Enter" || v.key === " ") && !v.target.closest("button")) { v.preventDefault(); cnDokun(); } }); return e;
+  e.addEventListener("submit", (v) => { v.preventDefault(); v.stopPropagation(); const m = v.target.querySelector("input").value.trim(); if (m && cn.secOk) { const f = cn.secOk; cn.secOk = null; ses("tik"); f(m); } });
+  e.addEventListener("keydown", (v) => { if (v.target.closest("input") && v.key !== "Escape") return; if (v.key === "Escape") { v.preventDefault(); cnGec(); } else if ((v.key === "Enter" || v.key === " ") && !v.target.closest("button")) { v.preventDefault(); cnDokun(); } }); return e;
 }
 const cnGec = () => { if (cn.red) { const f = cn.red; cn.red = null; f(CN_GEC); } };
 const _yasIlerletCn = yasIlerlet;
@@ -108,8 +109,8 @@ function cnBaglam(sr, v, sn) {
   };
   C.anlat = async (m, s) => { C.yaz("", m); await C.bekle(s || C.sure(m), 1); C.yaz(); };
   C.sus = () => C.yaz();
-  /* seçenek: [yazı, ...] → sıra no */
-  C.sec = async (L, soru) => { kontrol(); C.sus(); const e = cnQ(".cn-c"); e.innerHTML = `${soru ? `<p>${esc(soru)}</p>` : ""}${L.map((x, i) => `<button type="button" data-s="${i}">${esc(x)}</button>`).join("")}`; const b = e.querySelector("button"); if (b) b.focus({ preventScroll: true }); const i = await new Promise((ok) => (cn.secOk = ok)); kontrol(); e.innerHTML = ""; cnQ(".cn-s").focus({ preventScroll: true }); return i; };
+  /* seçenek: [yazı, ...] → sıra no; yaz verilirse altta yazı kutusu çıkar ve yazılan söz döner */
+  C.sec = async (L, soru, yaz) => { kontrol(); C.sus(); const e = cnQ(".cn-c"); e.innerHTML = `${soru ? `<p>${esc(soru)}</p>` : ""}${L.map((x, i) => `<button type="button" data-s="${i}">${esc(x)}</button>`).join("")}${yaz ? `<form class="yy-f"><input type="text" maxlength="160" autocomplete="off" enterkeyhint="send" aria-label="Söyleyeceğini yaz" placeholder="Kendin yaz"><button type="submit" aria-label="Söyle">${oik("gonder", 1)}</button></form>` : ""}`; const b = e.querySelector("button"); if (b) b.focus({ preventScroll: true }); const i = await new Promise((ok) => (cn.secOk = ok)); kontrol(); e.innerHTML = ""; cnQ(".cn-s").focus({ preventScroll: true }); return i; };
   /* kararıp açılma: arada yer değişir */
   C.gecis = async (f) => { kontrol(); C.sus(); const e = $("canli"); e.classList.add("kara"); await C.bekle(sakinHareket() ? 0.05 : 0.38); f(); await C.bekle(0.12); e.classList.remove("kara"); await C.bekle(0.3); };
   C.konfeti = (n = 130, R = ["#ffd166", "#ff8fa3", "#f7f3e8", "#8ecae6", "#c8b6ff"], yap) => { if (sakinHareket()) return; cn.konf = { t: 0, sure: 6.5, L: Array.from({ length: n }, () => ({ x: Math.random(), g: Math.random() * 2.2, v: 90 + Math.random() * 120, a: Math.random() * 6, f: 4 + Math.random() * 5, s: 1 + Math.random() * 1.6, d: (Math.random() - 0.5) * 5, w: 6 + Math.random() * 6, h: 9 + Math.random() * 6, r: R[Math.floor(Math.random() * R.length)], yap })) }; };

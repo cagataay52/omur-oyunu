@@ -1,7 +1,7 @@
 /* Ömür: çevrimdışı çalışma için servis çalışanı.
    Oyun dosyaları önbelleğe alınır; internet yokken önbellekten açılır.
    Dosya eklenince veya değişince SURUM değerini artır. */
-const SURUM = "omur-v19";
+const SURUM = "omur-v20";
 const DOSYALAR = [
     "./",
     "index.html",
@@ -22,6 +22,10 @@ const DOSYALAR = [
     "devlet.js",
     "gercek.js",
     "meslek.js",
+    "sohbetsoz.js",
+    "sohbetgun.js",
+    "sohbetkonu.js",
+    "sohbet.js",
     "telefon.js",
     "beden.js",
     "cocuk.js",
@@ -69,6 +73,8 @@ const DOSYALAR = [
     "yvekran.js",
     "b3motor.js", "b3insan.js", "b3giydir.js", "b3aks.js", "b3kisi.js", "b3portre.js", "b3sahne.js", "yarat.js",
     "b3esya.js", "b3durus.js", "b3mekan.js", "b3oda.js", "ev3b.js", "ev3ekran.js", "canli.js", "canliset.js", "canlioyun.js", "mh3esya.js", "mh3b.js", "mh3soz.js", "mh3ekran.js",
+    "sohbetyuz.js",
+    "sohbetcan.js",
     "ekler.js"
 ];
 const YAZI_TIPI = "omur-yazi-tipi";

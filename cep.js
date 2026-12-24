@@ -67,37 +67,89 @@ const GRUP_KONU = [
   { id: "tatil", g: "ark", sat: () => [[0, "Yazın hep birlikte bir yere gidelim"], [1, "Bütçe?"], [2, "Bütçe deme hevesim kaçıyor"]], s: [
     { a: "Ben araştırıp liste yaparım", f: (u) => { u.forEach((p) => yakin(p, 4)); return [[1, "Lider bulundu"], [2, "Tablo yapmazsan sevinirim"]]; } },
     { a: "Bu konuşma her yıl oluyor", f: () => { st("mutluluk", 1); return [[0, "Ve her yıl güzel"]]; } } ] },
+  { id: "doktor", g: "aile", sat: () => [[0, "Tansiyon aletini kim aldı? Yerinde yok"], [1, "Geçen hafta sen misafir odasına koymuştun"]], s: [
+    { a: "Buldum, sehpanın altındaymış", f: (u) => { yakin(u[0], 4); return [[0, "Orada ne işi varmış? Neyse, sağ ol"]]; } },
+    { a: "Yenisini alayım mı?", f: (u) => { yakin(u[0], 6); para(-fx(900)); return [[0, "Alma israf"], [1, "Al al, eskisi hep aynı sayıyı gösteriyor"]]; } } ] },
+  { id: "ruyaa", g: "aile", sat: () => [[0, "Dün gece hepinizi rüyamda gördüm, aynı otobüsteydik"], [1, "Kim sürüyordu?"]], s: [
+    { a: "Umarım ben değilimdir", f: (u) => { u.forEach((p) => yakin(p, 2)); st("mutluluk", 2); return [[0, "Sendin. Yolu da kaybettik"], [1, "Şaşırmadım"]]; } },
+    { a: "Hayırdır, birlikte bir yere gidelim işte", f: (u) => { u.forEach((p) => yakin(p, 4)); return [[1, "Ben çantayı hazırlarım"], [0, "Dolma da yaparım yola"]]; } } ] },
+  { id: "wifi", g: "aile", sat: () => [[0, "İnternetin şifresi neydi? Yine soruyor bana"], [1, "Buzdolabının üstünde yazıyor"], [0, "Oradaki eczane numarası"]], s: [
+    { a: "Hepsi küçük harf, sonunda 1 var", f: (u) => { yakin(u[0], 4); st("zeka", 1); return [[0, "Girdi! Sen olmasan ne yapardık"]]; } },
+    { a: "Kapatıp açın", f: (u) => { yakin(u[0], 1); return [[1, "Televizyonu kapatmış"], [0, "Kapat dediniz"]]; } } ] },
+  { id: "miras", g: "aile", sat: () => [[0, "Büyükannenin tariflerini buldum, el yazısıyla"], [1, "Kurabiye de var mı?"]], s: [
+    { a: "Hepsini fotoğraflayıp atar mısın?", f: (u) => { u.forEach((p) => yakin(p, 5)); return [[0, "Atıyorum. Bir sayfada senin adın geçiyor"]]; } },
+    { a: "Hafta sonu bir tanesini yapalım", f: (u) => { u.forEach((p) => yakin(p, 5)); st("mutluluk", 3); return [[1, "Hamuru ben yoğururum"], [0, "Unu çok koyma ama"]]; } } ] },
+  { id: "kedi", g: "aile", sat: () => [[1, "Kapının önünde bir kedi var, içeri bakıyor"], [0, "Alma içeri, alışır"], [1, "Aldım bile"]], s: [
+    { a: "Adı ne olsun?", f: (u) => { u.forEach((p) => yakin(p, 3)); st("mutluluk", 2); return [[1, "Kira"], [0, "Kira mı? Ödeyecek mi bari?"]]; } },
+    { a: "Bir veterinere gösterin önce", f: (u) => { yakin(u[1], 4); S.karma = (S.karma || 0) + 1; return [[1, "Götürdüm, turp gibiymiş"]]; } } ] },
+  { id: "eskifoto", g: "ark", sat: () => [[0, "Bugün eski sokaktan geçtim, bizim duvar boyanmış"], [1, "Adlarımız?"], [0, "Hâlâ belli oluyor bakınca"]], s: [
+    { a: "Bir gece gidip yeniden yazalım", f: (u) => { u.forEach((p) => yakin(p, 5)); st("mutluluk", 3); return [[1, "Bu yaşta mı?"], [2, "Tam bu yaşta"]]; } },
+    { a: "Fotoğrafını at da görelim", f: (u) => { yakin(u[0], 4); return [[0, "Attım. Benim adım hâlâ yanlış yazılı"]]; } } ] },
+  { id: "tasinma", g: "ark", sat: () => [[1, "Cumartesi taşınıyorum, dördüncü kat, asansör yok"], [0, "Telefonum çekmiyor"], [2, "Benim de"]], s: [
+    { a: "Ben gelirim, pide söylersen", f: (u) => { yakin(u[1], 8); st("saglik", -1); st("mutluluk", 2); return [[1, "Dünyanın en iyi insanı sensin"], [0, "Pide mi? Çekti telefonum"]]; } },
+    { a: "Koltuğu bırak, yenisini alırsın", f: (u) => { yakin(u[1], -2); return [[1, "Koltuğun üstünde yazıyorum bunu"]]; } } ] },
+  { id: "kahvalti", g: "ark", sat: () => [[0, "Acil oylama: menemen soğanlı mı soğansız mı?"], [1, "Soğanlı"], [2, "Bu grupla vedalaşıyorum"]], s: [
+    { a: "Soğanlı, konu kapandı", f: (u) => { yakin(u[1], 4); yakin(u[2], -1); return [[1, "Adalet yerini buldu"], [2, "Hepiniz yanlış yoldasınız"]]; } },
+    { a: "Soğansız. Aslı böyle", f: (u) => { yakin(u[2], 4); yakin(u[1], -1); return [[2, "Sonunda aklı başında biri"], [0, "Beraberlik bozuldu, kavga başlasın"]]; } } ] },
+  { id: "dertark", g: "ark", sat: () => [[2, "Bugün çok kötü bir gündü, sadece yazmak istedim"], [0, "Ne oldu?"], [1, "Buradayız"]], s: [
+    { a: "Bir saate sendeyiz, çayı koy", f: (u) => { yakin(u[2], 9); S.karma = (S.karma || 0) + 1; return [[2, "Ağlıyorum şu an ama güzel"], [0, "Tatlı da alıyorum"]]; } },
+    { a: "Geçer, yarın unutursun", f: (u) => { yakin(u[2], -2); return [[2, "Umarım"], [1, "Ben seni arıyorum şimdi"]]; } } ] },
+  { id: "spor", g: "ark", sat: () => [[0, "Pazartesi hep birlikte spora başlıyoruz, itiraz yok"], [1, "Hangi pazartesi?"]], s: [
+    { a: "Yarın sabah altı, sahil", f: (u) => { u.forEach((p) => yakin(p, 3)); st("saglik", 2); return [[1, "Altı mı? Sabahın altısı mı?"], [0, "Geldim, kimse yok"]]; } },
+    { a: "Ben manevi destek veririm", f: (u) => { u.forEach((p) => yakin(p, 2)); return [[0, "Manevi destek bankta çekirdek yiyormuş"]]; } } ] },
 ];
+const GRUP_HAK = 12, grupHak = (g) => GRUP_HAK - (S.bu["gru" + g] || 0);
+const GRUP_ACILIS = { aile: ["Günaydın aile", "Nasılsınız?", "Akşama ne var?", "Hepinizi özledim", "İyi geceler", "Hafta sonu yemeğe gidelim mi?"], ark: ["Naber millet?", "Ne yapıyorsunuz?", "Hafta sonu buluşalım mı?", "Bana bir fıkra anlatın", "Canım sıkılıyor", "İyi geceler"] };
+const GRUP_EK = ["Aynen", "Ben de tam bunu diyecektim", "Haha", "Katılıyorum", "Bana da olmuştu", "Bunu saklıyorum, ileride lazım olur", "Siz devam edin, ben okuyorum", "Yine kaçırdım konuyu, ne oluyor?", "İşte bu yüzden seviyorum bu grubu", "Çok doğru", "Yok artık", "Ben sessizce onaylıyorum"];
+/* gruba serbest yazı: biri cevap verir, bazen bir ikincisi araya girer */
+function grupYaz(g, metin) {
+  const G = cepHazir().gr[g]; if (!G || grupHak(g) <= 0) return 0; const U = grupUye(g); if (!U.length) return 0; const t = shSade(metin); let n = 0;
+  G.c = true; S.bu["gru" + g] = (S.bu["gru" + g] || 0) + 1; cepKullan(); G.L.push({ y: S.yas, ben: 1, m: metin }); const ad = U.find((p) => t.includes(shSade(p.ad))), once = G.sh && G.sh.q && U.find((p) => p.id === G.soz), p = ad || once || sec(U), K = shKisi(p); K.H = shHafiza(G); K.konusuz = 1;
+  const a = shCevap(K, metin); G.soz = p.id; for (const m of a.b) { G.L.push({ y: S.yas, k: p.id, m }); n++; }
+  if (a.e < 0) for (const u of U) yakin(u, Math.max(-6, Math.round(a.e / 2))); else if ((S.bu["gru" + g] || 0) <= 4) yakin(p, 1);
+  const o = U.filter((x) => x !== p); if (o.length && !G.sh.q && sans(0.45) && !["kriz", "hakaret", "sogudu"].includes(a.id)) { G.L.push({ y: S.yas, k: sec(o).id, m: shSecim(K, GRUP_EK) }); shIsle(K, G.L[G.L.length - 1].m); n++; }
+  if (G.L.length > 60) G.L.splice(0, G.L.length - 60); grupYaz.son = { a, K }; kaydet(); ciz(); return n;
+}
 function grupYili() {
   const c = cepHazir();
   for (const g of ["aile", "ark"]) {
     if (!grupVar(g)) continue;
     const G = c.gr[g] = c.gr[g] || { L: [], son: null };
     if (G.konu && !G.c) G.L.push({ y: S.yas, not: 1, m: "Görüldü, cevap vermedin" });
-    const u = grupUye(g), k = sec(GRUP_KONU.filter((x) => x.g === g && x.id !== G.son));
+    const u = grupUye(g), T = GRUP_KONU.filter((x) => x.g === g), gor = G.gor = G.gor || [], Y = T.filter((x) => !gor.includes(x.id)), k = Y.length ? sec(Y) : T.find((x) => x.id === gor[0]) || sec(T); G.gor = gor.filter((x) => x !== k.id).concat(k.id); G.sh && (G.sh.q = null);
     G.son = G.konu = k.id; G.c = false; G.yeni = true; G.u = [u[0], u[1], u[2] || u[0]].map((p) => p.id);
     for (const [i, m] of k.sat(u)) G.L.push({ y: S.yas, k: G.u[i], m });
     if (G.L.length > 40) G.L.splice(0, G.L.length - 40);
   }
 }
-/* sohbeti sen başlat: { a, k(p), f(p) → cevap metni } */
-const YAZ = [
-  { a: "Nasılsın, iyi misin?", k: (p) => p.tip !== "eski", f: (p) => { yakin(p, rnd(2, 4)); return sec(["İyiyim, sen nasılsın? Sesin soluğun çıkmıyordu.", "Şimdi yazdın daha iyi oldum.", "Yoğunum ama iyiyim. Sen?", "İdare ediyoruz işte."]); } },
-  { a: "Seni özledim", k: (p) => ["anne", "baba", "kardes", "cocuk", "es", "sevgili", "arkadas"].includes(p.tip), f: (p) => { yakin(p, rnd(3, 6)); st("mutluluk", 1); if (p.gonul && p.gonul.his) p.gonul.kim = kis(p.gonul.kim + 3); return ["anne", "baba"].includes(p.tip) ? sec(["Kapımız hep açık, biliyorsun.", "Ben de seni. Yemek yapayım mı?"]) : sec(["Ben de seni!", "Bu hafta görüşelim o zaman.", "Ne oldu, iyi misin? Ben de özledim."]); } },
-  { a: "Şuna bak, çok güldüm", k: (p) => p.tip !== "eski", f: (p) => { if (sans(0.75)) { yakin(p, rnd(2, 5)); st("mutluluk", 1); return sec(["Hahaha bunu herkese attım", "Toplantıdayım, güldürme beni", "Bu tam sen olmuşsun"]); } return sec(["Anlamadım, bu ne?", "Bunu geçen yıl ben atmıştım sana"]); } },
-  { a: "Bu hafta görüşelim mi?", k: (p) => !["eski"].includes(p.tip) && S.yas >= 13, f: (p) => { if (sans(0.3 + p.yakinlik / 140)) { yakin(p, rnd(5, 9)); st("mutluluk", 3); return sec(["Olur! Cumartesi bizim oralarda?", "Bunu bekliyordum. Yer söyle.", "Geliyorum, çay senden."]); } yakin(p, -1); return sec(["Bu hafta çok dolu ya, haftaya?", "Keşke, ama söz verdim başka yere."]); } },
-  { a: "Seni seviyorum", k: (p) => ["es", "sevgili"].includes(p.tip), f: (p) => { yakin(p, rnd(4, 7)); st("mutluluk", 2); return sec(["Ben de seni, hem de çok.", "Ekrana bakıp gülümsüyorum şu an.", "Bir şey mi kırdın? Ben de seni seviyorum."]); } },
-  { a: "Uyudun mu? Aklıma geldin", k: (p) => p.gonul && p.gonul.his && gnUygun(p), f: (p) => { const g = p.gonul; if (sans(0.35 + g.kim / 160)) { g.kim = kis(g.kim + rnd(5, 10)); yakin(p, 3); st("mutluluk", 3); return sec(["Uyumadım. Ben de sana yazacaktım.", "Şimdi uyuyamam işte."]); } g.kim = kis(g.kim - 3); return sec(["Uyuyordum :)", "Yarın konuşalım mı?"]); } },
-  { a: "Uzun zaman oldu. Nasılsın?", k: (p) => p.tip === "eski", f: (p) => { const es = canli("es")[0] || canli("sevgili")[0]; if (es && sans(0.3)) yakin(es, -8); if (sans(0.4 + p.yakinlik / 200)) { yakin(p, rnd(5, 10)); return sec(["Şaşırdım. İyiyim, sen?", "Ben de seni düşünüyordum geçen gün."]); } yakin(p, -2); return ""; } },
-  { a: "Ne zaman geleceksin?", k: (p) => p.tip === "cocuk" && p.yas >= 18, f: (p) => { yakin(p, rnd(-1, 4)); return sec(["Bayramda oradayım, söz.", "Bu ay zor, ama görüntülü arayayım mı?"]); } },
-];
-/* yılda beş mesaj; ikinciden sonrası sohbeti sürdürür ama kazandırmaz */
-const yazHakki = (p) => 5 - (S.bu["tly" + p.id] || 0);
+/* bir kişiye yılda kırk mesaj; ilk birkaçı yakınlaştırır, kalanı sohbetin kendisi içindir */
+const YAZ_HAK = 40, yazHakki = (p) => YAZ_HAK - (S.bu["tly" + p.id] || 0);
+/* söylenenin yakınlığa ve ruh hâline etkisi: a = shCevap sonucu */
+function shEtki(p, a) {
+  const b = S.bu, k = "tlk" + p.id, n = b["tly" + p.id] || 0, top = b[k] || 0; let e = a.e || 0;
+  if (a.id === "ozur" && p.yakinlik < 55 && !b["tlo" + p.id]) { b["tlo" + p.id] = 1; e = rnd(4, 8); }
+  if (e > 0 && !a.oldu) { e = Math.min(e, Math.max(0, 14 - top)); if (n > 5) e = sans(0.4) ? Math.min(e, 1) : 0; b[k] = top + e; }
+  if (e) yakin(p, e);
+  if (a.oldu > 0) st("mutluluk", 3); else if (a.id === "hakaret" || a.id === "sogudu") st("mutluluk", -1); else if (["ozledim", "seviyorum", "s_saka", "gurur"].includes(a.id) && (b.tlm = (b.tlm || 0) + 1) <= 3) st("mutluluk", 1);
+  if (p.gonul && p.gonul.his && ["ozledim", "begeniyorum", "iltifat", "seviyorum", "s_saka", "gulme", "gece", "gunaydin"].includes(a.id)) { const g = "tlg" + p.id, v = Math.min(rnd(1, 3), 12 - (b[g] || 0)); if (v > 0) { b[g] = (b[g] || 0) + v; p.gonul.kim = kis(p.gonul.kim + v); } }
+}
+/* p'ye yaz: cevabı sohbet motoru kurar */
 function yazmaya(p, y) {
-  if (yazHakki(p) <= 0) return;
-  S.bu["tly" + p.id] = (S.bu["tly" + p.id] || 0) + 1;
-  const doygun = S.bu["tly" + p.id] > 2;
-  cepEylem(() => { const y0 = p.yakinlik, m0 = S.st.mutluluk, g0 = p.gonul && p.gonul.kim; const d = y.f(p); if (doygun) { p.yakinlik = Math.min(p.yakinlik, y0 + 1); S.st.mutluluk = Math.min(S.st.mutluluk, m0); if (g0 != null) p.gonul.kim = Math.min(p.gonul.kim, g0 + 1); } S.tel.m.push({ id: ++S.tel.nid, sab: "", kim: p.id, y: S.yas, m: "", ben: y.a, ok: true, c: null, d: d || null, sessiz: !d, bitti: true }); if (S.tel.m.length > 300) S.tel.m.shift(); });
+  const metin = String(typeof y === "string" ? y : y.a).slice(0, 160);
+  if (yazHakki(p) <= 0) return null;
+  const n = S.bu["tly" + p.id] = (S.bu["tly" + p.id] || 0) + 1, K = shKisi(p), once = anlik(), y0 = p.yakinlik; let a = null, d = null, sessiz = false, not = null;
+  cepKullan(); shCipIsle(K, metin);
+  if (p.tip === "eski" && n === 1) { const es = canli("es")[0] || canli("sevgili")[0]; if (es && sans(0.3)) { yakin(es, -8); not = `${es.ad} yazıştığını gördü`; } if (p.yakinlik < 30 && sans(0.5)) { yakin(p, -2); sessiz = true; S.bu["tls" + p.id] = 1; } }
+  if (S.bu["tls" + p.id]) sessiz = true;
+  if (!sessiz) {
+    a = shCevap(K, metin); let B = a.b;
+    if (a.id === "s_para" && ["anne", "baba"].includes(p.tip) && S.yas < 26 && !S.bu.telharc) { S.bu.telharc = 1; const t = fx(rnd(3, 12) * 100); para(t); a.e = 0; K.H.q = null; B = [telKoy(p, sec([`Gönderdim ${tl(t)}. Ama düzgün harca {h}`, `${tl(t)} attım {h}. Kimseye söyleme, kardeşlerin duymasın`]))]; }
+    else if (a.id === "s_para") K.H.q = null, B = B.map(shKirp);
+    shEtki(p, a); if (yazHakki(p) <= 0 && !["veda", "gece", "kriz"].includes(a.id)) { B = B.map((s, i) => (i === B.length - 1 ? shKirp(s) : s)); B.push(shKapanis(K)); } d = B.filter(Boolean).join("\n");
+  }
+  S.tel.m.push({ id: ++S.tel.nid, sab: "", kim: p.id, y: S.yas, m: "", ben: metin, ok: true, c: null, d, sessiz, bitti: true }); telBudama();
+  const f = [], dy = Math.round(p.yakinlik - y0); if (Math.abs(dy) >= 3) f.push(`${p.ad} ${dy > 0 ? "+" : "−"}${Math.abs(dy)}`); for (const k of Object.keys(STATAD)) { const x = S.st[k] - once[k]; if (x) f.push(`${STATAD[k]} ${x > 0 ? "+" : "−"}${Math.abs(x)}`); } if (S.para !== once.para) f.push(`${S.para > once.para ? "+" : "−"}${tl(Math.abs(S.para - once.para))}`); if (not) f.unshift(not); if (f.length) tost(f.join(" · "), "sade");
+  kaydet(); ciz(); return a;
 }
 function sesliAra(p) {
   S.bu["tla" + p.id] = 1;
@@ -108,7 +160,7 @@ function sesliAra(p) {
   });
 }
 const cepKisiler = () => S.kisiler.filter((p) => p.canli && p.yas >= 7 && ["anne", "baba", "kardes", "es", "sevgili", "cocuk", "arkadas", "eski"].includes(p.tip));
-const sonMetin = (m) => m.not || m.d || (m.ben ? `Sen: ${m.ben}` : m.c != null && m.sec ? `Sen: ${m.sec[m.c]}` : m.m);
+const sonMetin = (m) => m.not || (m.d && m.d.split("\n").pop()) || (m.ben ? `Sen: ${m.ben}` : m.c != null && m.sec ? `Sen: ${m.yaz || m.sec[m.c]}` : m.m);
 /* durumlar: bir yıl görünür */
 const DURUM_RENK = ["#7c3aed,#db2777", "#0ea5e9,#2563eb", "#f59e0b,#dc2626", "#10b981,#0f766e", "#475569,#1e293b"];
 const DURUM_SOZ = {
@@ -245,37 +297,30 @@ function meydanCevap(x) {
 
 /* ================= Kalp Kalbe sohbeti ================= */
 const KK_TARZ = { samimi: "İçten konuşanları seviyor", esprili: "Güldürenlere dayanamıyor", cesur: "Lafı dolandırmayanlardan hoşlanıyor" };
-const kkTarz = (c) => Object.keys(KK_TARZ)[[...c.uid].reduce((t, x) => t + x.charCodeAt(0), 0) % 3];
-const KK_SORU = [
-  ["Selam! Profilindeki fotoğraf nerede çekildi?", "Ailemle en sevdiğim yerde", "Fotoğrafçının sabrının bittiği yerde", "Gel, seni oraya götüreyim"],
-  ["Pazar günün nasıl geçer?", "Uzun kahvaltı, uzun sohbet", "Yatakla ilişkimi ciddiye alıyorum", "Bu pazar seninle geçsin mesela"],
-  ["Burada ne arıyorsun?", "Gerçek bir şey, acelesiz", "Şarj aletimi. Bir de seni bulmuşum", "Seni. Buldum galiba"],
-  ["Son izlediğin film neydi?", "Ağladığım bir filmdi, utanmıyorum", "Yarısında uyudum ama çok beğendim", "Birlikte izleyeceğimiz film daha iyi olacak"],
-  ["Kötü bir huyunu söyle", "İçime atarım, sonra konuşurum", "Mükemmelim, tek kusurum tevazu", "Beğendiğimi hemen söylerim. Seni beğendim"],
-  ["Kedi mi köpek mi?", "İkisi de, yer olsa hepsi", "Akvaryumdaki balığım alınmasın", "Hangisini seversen onu sahiplenelim"],
-  ["Mesaj mı, arama mı?", "Ses duymak iyi geliyor bana", "Güvercin yolluyorum, pencereni aç", "Yüz yüze. Ne zaman?"],
-  ["Hayalindeki tatil?", "Sessiz bir köy, iyi bir kitap", "Uçağı kaçırmadığım herhangi biri", "Senin gitmek istediğin yer"],
-  ["Bugün nasılsın, gerçekten?", "Biraz yorgunum ama yazman iyi geldi", "Pilim yüzde on, ruhum yüzde dokuz", "Sen yazınca iyi oldum, saklamayacağım"],
-];
-const KK_IYI = ["Şu an ekrana sırıtıyorum", "Bunu beklemiyordum, sevdim", "Tamam, seni merak etmeye başladım", "Cevapların çok güzel"], KK_KOTU = ["Hmm, anladım", "Peki :)", "Bunu herkese mi yazıyorsun?", "Olabilir"];
-const kkHak = (c) => 3 - (S.bu["kk" + c.uid] || 0);
+const kkTarz = (c) => Object.keys(KK_TARZ)[[...String(c.uid)].reduce((t, x) => t + x.charCodeAt(0), 0) % 3];
+const KK_HAK = 30, kkHak = (c) => KK_HAK - (S.bu["kk" + c.uid] || 0);
+/* ilk sözü çoğu zaman karşıdaki söyler */
 function kkSor(c) {
-  c.soh = c.soh || [];
-  if (c.q == null) { const g = new Set(c.sorulan || []), i = sec(KK_SORU.map((_, j) => j).filter((j) => !g.has(j))); c.q = i == null ? rnd(0, KK_SORU.length - 1) : i; c.sorulan = [...g, c.q].slice(-8); c.soh.push({ m: KK_SORU[c.q][0] }); }
+  c.soh = c.soh || []; const K = shAday(c); delete c.q; delete c.sorulan;
+  if (c.soh.length && !(c.soh[c.soh.length - 1].y != null && c.soh[c.soh.length - 1].y !== S.yas && !S.bu["kk" + c.uid] && !S.bu["kks" + c.uid])) return;
+  S.bu["kks" + c.uid] = 1; const h = c.soh.length ? shHatirla(K) : null, k = h ? null : shBasla(K); if (h) { K.H.q = "sonuc"; K.H.yeni = 0; }
+  if (h || k) c.soh.push({ m: h || (c.soh.length ? k.t : sec([`Selam ${S.ad} :)`, "Selam! Eşleşmemize sevindim", "Merhaba! İlk mesajı ben atayım dedim"]) + "\n" + k.t), y: S.yas });
 }
-function kkCevap(c, i, metin) {
-  if (kkHak(c) <= 0 || c.q == null) return;
-  const u = askD().uyg, q = KK_SORU[c.q], t = ["samimi", "esprili", "cesur"][i - 1];
-  S.bu["kk" + c.uid] = (S.bu["kk" + c.uid] || 0) + 1;
-  cepEylem(() => {
-    c.soh.push({ ben: 1, m: metin || q[i] }); c.q = null;
-    if (!c.dolan && !c.catfish && c.yak < 25 && sans(0.05)) { u.es = u.es.filter((x) => x !== c); sayfaGeri(); return `${c.ad} eşleşmeyi kaldırdı`; }
-    const iyi = t === kkTarz(c) || c.dolan || sans(0.2);
-    c.yak = kis(c.yak + (iyi ? rnd(9, 14) : rnd(-2, 4)));
-    c.soh.push({ m: c.dolan && c.yak >= 25 ? "Bu arada sana çok kazandıran bir şey göstereyim mi?" : sec(iyi ? KK_IYI : KK_KOTU) });
-    if (c.soh.length > 24) c.soh.splice(0, c.soh.length - 24);
-    if (c.dolan && c.yak >= 30) S._akDolan = c.uid;
-  });
+/* metin: yazdığın ya da seçtiğin söz. Uyumlu üslup ve özenli cevap çekimi artırır. */
+function kkCevap(c, metin) {
+  if (kkHak(c) <= 0) return null;
+  const u = askD().uyg, K = shAday(c), n = S.bu["kk" + c.uid] = (S.bu["kk" + c.uid] || 0) + 1, y0 = c.yak || 0; c.soh = c.soh || []; metin = String(metin).slice(0, 160); let a = null, mesaj = null;
+  cepKullan(); shCipIsle(K, metin); c.soh.push({ ben: 1, m: metin, y: S.yas });
+  const git = (m) => { u.es = u.es.filter((x) => x !== c); sayfaGeri(); tost(m, "sade"); kaydet(); ciz(); sayfaYenile(); return { gitti: 1 }; };
+  if (!c.dolan && !c.catfish && y0 < 25 && n > 1 && sans(0.012)) return git(`${c.ad} eşleşmeyi kaldırdı`);
+  a = shCevap(K, metin); if (["hakaret", "sogudu"].includes(a.id) && !c.dolan) return git(`${c.ad} seni engelledi`);
+  if (a.id === "cinsel" && y0 < 40 && sans(0.5) && !c.dolan) return git(`${c.ad} eşleşmeyi kaldırdı`);
+  const uyum = a.tarz && ["samimi", "esprili", "cesur"][a.tarz - 1] === kkTarz(c), kisa = ["tamam", "bosluk", "bilmem", "evet", "hayir", "tekrar", "saskin"].includes(a.id) || shSade(metin).length < 5;
+  let e = a.id === "cinsel" ? -6 : a.id === "tekrar" ? -2 : kisa ? 0 : uyum || c.dolan ? rnd(4, 7) : a.tarz || a.id.startsWith("s_") ? rnd(2, 4) : rnd(1, 2); if (n > 9 && e > 0) e = Math.max(sans(0.5) ? 1 : 0, Math.round(e * 0.35)); c.yak = kis(y0 + e);
+  let B = a.b; if (c.dolan && c.yak >= 25 && !c.teklif) { c.teklif = 1; B = [B[0], "Bu arada sana çok kazandıran bir şey göstereyim mi?"]; K.H.q = "teklif"; } if (c.dolan && c.yak >= 30) S._akDolan = c.uid;
+  if (kkHak(c) <= 0) { B = B.map((s, i) => (i === B.length - 1 ? shKirp(s) : s)).concat(shKapanis(K)); }
+  c.soh.push({ m: B.filter(Boolean).join("\n"), y: S.yas }); if (c.soh.length > 60) c.soh.splice(0, c.soh.length - 60);
+  if (y0 < 20 && c.yak >= 20) mesaj = `${c.ad} seninle buluşmaya hazır`; if (mesaj) tost(mesaj, "sade"); kaydet(); ciz(); return a;
 }
 /* ================= Bağlantılar, yıl akışı, olaylar ================= */
 telRozet = function () {

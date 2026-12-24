@@ -131,7 +131,8 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
   muayene, kaza, hırsızlık ve arıza.
 - **Ömür kartı:** ölümde ya da ömür raporunda hayatın paylaşılabilir bir görseli.
 - **Telefonun:** 12 yaşında açılan ana ekran. Laklak'ta yakınlarına sen yazarsın, gruplara cevap verir, durum paylaşırsın; Kalp Kalbe'de eşleşmelerinle
-  konuşursun; Karecik ve Meydan'da tanıdıklarının gönderilerini beğenir, yorumlar, kendin paylaşırsın. Telefon gerçek bir cihaz gibi görünür: kilit ekranı,
+  konuşursun; yazdığın serbest cümleler anlaşılır, karşıdaki ilişkinize ve huyuna göre cevap verir, konuştuklarınızı yıllar sonra hatırlar.
+  Karecik ve Meydan'da tanıdıklarının gönderilerini beğenir, yorumlar, kendin paylaşırsın. Telefon gerçek bir cihaz gibi görünür: kilit ekranı,
   bildirimler, pil, kaydırarak eşleşme, sesli arama. Mesajları ve gönderileri elle de yazabilirsin. Bütün uygulama adları kurgusaldır.
 - **Telefona kur:** ana ekrana eklenebilir, bir kez açıldıktan sonra internetsiz çalışır.
 - **Ölüm ve miras:** mezar taşı ekranı; çocuğun varsa mirasla onun hayatına devam edersin. Mezarlık ve rozetler
@@ -155,6 +156,9 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `portre.js` — gerçekçi portreler: ışık-gölge, yaşla kırışıklık ve ağaran saç, mesleğe göre kıyafet (önlük, takım elbise, üniforma)
 - `gercek.js` — statüye uymayan olayları eler (cumhurbaşkanı yerde para bulmaz); mesleğe ve statüye özgü 40+ olay
 - `meslek.js` — ikinci meslek paketi (70+ olay, yarı zamanlı işler dahil) ve sonucu sonraki yıllarda gelen kararlar (tıbbi hata davası, şike, sahte fatura, çeviri telifi, muayenehane)
+- `sohbetsoz.js`, `sohbetgun.js` — konuşma motorunun dağarcığı: yazılanı anlayan kalıplar (iş, sağlık, aşk, para, kavga, gündelik sözler) ve ilişkiye göre cevaplar
+- `sohbetkonu.js` — karşıdakinin açtığı konular, cevap seçenekleri ve sonraki yıllara kalan hatırlamalar
+- `sohbet.js` — konuşma motoru: yazdığını parçalara ayırıp anlar, sorduğu soruya verdiğin cevabı tanır, kişinin huyunu ve konuştuklarınızı hatırlar, aynı sözü yakın zamanda tekrarlamaz
 - `telefon.js` — telefon: yakınlardan, iş yerinden ve bankadan mesajlar; cevaplar yakınlığı etkiler, cevapsız mesajlar kırgınlık yaratır, sahte bağlantılı dolandırıcı mesajları
 - `beden.js` — beden ve alışkanlıklar: boy, kilo, beden kitle indeksi, uyku, alkol, sigara, spor üyeliği, diyet; kilo ve yorgunluk portreye yansır
 - `cocuk.js` — çocukların kendi hayatı: okul notu, ergenlik, üniversite, iş ve terfi, işsizlik, yurt dışı, evlilik ve boşanma, gerçek torunlar, yaşlılıkta ilgi ya da vefasızlık, vasiyet; çocukla devam edince eşi, çocukları ve işi taşınır
@@ -235,6 +239,8 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `ev3b.js`, `ev3ekran.js` — gezilebilen ev: oda planı ve yerleşim; dokunma, düzenleme, evdekiler
 - `canli.js`, `canliset.js`, `canlioyun.js` — canlı sahneler: oynatıcı, konuşma, ses; mekânlar; sahnelerin kendisi
 - `insan/` — gövde, cilt, saç ve kıyafet modelleri; yalnızca gerekenler, gerektiğinde iner
+- `sohbetyuz.js` — yüz yüze konuşma: evde, mahallede ve buluşmada karşılıklı sohbet, serbest yazı
+- `sohbetcan.js` — isteğe bağlı akıllı cevaplar: oyun claude.ai sayfasındaysa ve oyuncu açarsa karşıdakinin sözlerini Claude yazar; kapalıyken ya da hata olursa oyunun kendi motoru sürer
 - `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır
 
 ## 3B modellerin kaynağı

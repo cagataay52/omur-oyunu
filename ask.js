@@ -93,7 +93,7 @@ function eslesmeSayfasi(c) {
   const k = "ak-e" + c.uid;
   let h = `<div class="ka-kart kucuk"><span class="ka-av">${avatar(c.gor, c.yas, c.cins, { mutluluk: 70 })}</span><div class="ka-bilgi"><b>${esc(c.ad)}, ${c.yas}</b><span>${esc(c.meslek)}</span><p>"${esc(c.bio)}"</p><span class="etiket">Aranızdaki çekim</span>${bar(c.yak, "yak")}</div></div>`;
   const L = [
-    satir({ a: "Mesajlaş", d: c.soh && c.soh.length ? c.soh[c.soh.length - 1].m : "Bir merhaba de", kapali: kkHak(c) <= 0 ? "Bu yıl yeterince yazıştınız" : null, f: () => { if (telModu()) sayfaAc(() => kkSohbet(c)); else if (telefonVar()) { cepAc("kalp"); sayfaAc(() => kkSohbet(c)); } else tost("Telefonun yanında değil", "sade"); } }),
+    satir({ a: "Mesajlaş", d: c.soh && c.soh.length ? c.soh[c.soh.length - 1].m.split("\n").pop() : "Bir merhaba de", kapali: kkHak(c) <= 0 ? "Bu yıl yeterince yazıştınız" : null, f: () => { if (telModu()) sayfaAc(() => kkSohbet(c)); else if (telefonVar()) { cepAc("kalp"); sayfaAc(() => kkSohbet(c)); } else tost("Telefonun yanında değil", "sade"); } }),
     satir({ a: "Buluşmaya çık", d: "Mekânı seç", kapali: c.yak < 20 ? "Önce biraz yazışın" : S.bu[k + "b"] ? "Bu yıl buluştunuz" : null, f: () => buluşmaSor(c) }),
     satir({ a: "Eşleşmeyi kaldır", cls: "tehlike", f: () => yap(() => { u.es = u.es.filter((x) => x !== c); sayfaGeri(); return `${c.ad} ile eşleşmeni kaldırdın.`; }) }),
   ];
@@ -117,7 +117,7 @@ function buluşma(c, x) {
   para(-fx(x.n));
   c.bul++;
   if (c.catfish) { u.es = u.es.filter((y) => y !== c); st("mutluluk", -4); return { m: `Masaya oturan kişi fotoğraflardaki ${c.ad} değildi; en az on yaş büyük ve bambaşka biriydi. "Fotoğraflar biraz eski" dedi. Kahveni bitirmeden kalktın.`, t: "kotu" }; }
-  if (c.dolan) { S._akDolan = c.uid; return `${c.ad} ${x.m} çok tatlıydı; ama konuşma bir ara sürekli "çok kazandıran bir yatırım fırsatına" döndü.`; }
+  if (c.dolan) { S._akDolan = c.uid; return `${c.ad} ${x.m} çok tatlıydı; ama akşamın sonunda söz "çok kazandıran bir yatırım fırsatına" geldi.`; }
   const kim = c.kimya + x.b + c.yak * 0.3 + (S.st.gorunus - 50) / 5 + (S.st.mutluluk - 50) / 8 + c.bul * 5 + (typeof stilEt === "function" ? stilEt("bulus") * 2.5 : 0) + (c.cnB || 0) + rnd(-15, 15);
   if (kim >= 72) {
     const p = kisiEkle({ tip: "sevgili", cins: c.cins, ad: c.ad, soyad: c.soyad, yas: c.yas, gor: c.gor, gorunus: c.gorunus, zeka: c.zeka, meslek: c.meslek, yakinlik: rnd(55, 72) });
@@ -131,6 +131,7 @@ function buluşma(c, x) {
   if (kim >= 45) { c.kimya = kis(c.kimya + 6); c.yak = kis(c.yak + 8); st("mutluluk", 3); return `${c.ad} ile ${x.m} güzel vakit geçirdiniz. Henüz kıvılcım yok ama ikinci bir buluşmaya ikiniz de varsınız.`; }
   u.es = u.es.filter((y) => y !== c);
   st("mutluluk", -2);
+  if (c.cnS != null) return c.cnS < 0 ? `${c.ad} ile ${x.m} tatsız bir akşam oldu. Söylediklerin yüzünden erkenden kalkıp gitti.` : c.cnS >= 14 ? `${c.ad} ile ${x.m} çok güldünüz, laf lafı açtı. Ama ayrılırken "Bizden iyi arkadaş olur" dedi. Bazen kıvılcım çıkmıyor işte.` : sec([`${c.ad} ile ${x.m} konuştunuz ama bir türlü ısınamadınız. Kibarca vedalaştınız.`, `${c.ad} ile ${x.m} laf hep yarım kaldı. İkiniz de bunun bir ikincisi olmayacağını anladınız.`]);
   return sec([`${c.ad} ${x.m} sürekli telefonuna baktı. Hesabı ödeyip vedalaştınız.`, `${c.ad} ile ${x.m} konuşacak bir şey bulamadınız. Sessizlik çok uzun sürdü.`, `${c.ad} eski sevgilisini anlatmaktan sana hiç soru soramadı.`]);
 }
 
