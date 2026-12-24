@@ -16,7 +16,7 @@ function b3Sahne(ad, o) {
 /* ---------- kurma ---------- */
 function b3SMotor() {
   if (b3S.M) return b3S.M; const c = document.createElement("canvas"); c.className = "b3-tv"; c.width = c.height = 64; const M = b3Motor(c); if (!M) return null; b3S.tv = c; b3S.M = M;
-  c.addEventListener("webglcontextlost", (e) => { e.preventDefault(); c.remove(); b3S.M = undefined; b3S.K = null; b3S.an = ""; setTimeout(b3SBak, 400); }); return M;
+  c.addEventListener("webglcontextlost", (e) => { e.preventDefault(); c.remove(); b3S.M = undefined; b3S.K = null; b3S.an = ""; const g = b3M.acik && b3M.tv === c && b3M.o.kayip; if (g) g(); setTimeout(b3SBak, 400); }); return M;
 }
 const b3SKimlik = (t) => JSON.stringify({ ...t, giysi: t.giysi.map((g) => ({ ...g, r: 0 })), gulus: 0 }), b3SYuzsuz = (t) => b3SKimlik({ ...t, yuz: 0 });
 /* yalnız renk değiştiyse gövdeyi yeniden kurmaya gerek yok */

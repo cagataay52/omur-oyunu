@@ -40,7 +40,7 @@ async function cnOyna(sn, bit) {
   el.className = "cn yuk"; el.setAttribute("aria-label", T.ad(v)); el.innerHTML = `<div class="cn-s" tabindex="0" role="application" aria-label="Sahne. İlerlemek için dokun."></div><canvas class="cn-k" aria-hidden="true"></canvas><div class="cn-a" aria-live="polite" hidden><b></b><p></p></div><div class="cn-c"></div><div class="cn-p"><small>${esc(T.ust ? T.ust(v) : `${S.dogum + S.yas}, ${S.yas} yaşında`)}</small><h2>${esc(T.ad(v))}</h2>${T.alt ? `<p>${esc(T.alt(v))}</p>` : ""}<i><b></b></i></div><button type="button" class="cn-g" data-c="gec">Geç</button>`; el.hidden = false; document.body.classList.add("yt-acik");
   const gec = new Promise((_, red) => (cn.red = red)), C = cnBaglam(sr, v, sn), bas = performance.now(); cnQ(".cn-s").focus({ preventScroll: true });
   try {
-    if (!b3MAc(cnQ(".cn-s"), { her: cnHer, tikla: cnDokun, kilit: 1, surekli: 1 })) throw CN_GEC; b3M.yatay = 0.62;
+    if (!b3MAc(cnQ(".cn-s"), { her: cnHer, tikla: cnDokun, kilit: 1, surekli: 1, kayip: cnGec })) throw CN_GEC; b3M.yatay = 0.62;
     await Promise.race([gec, (async () => {
       await T.kur(C, v); await Promise.all(C.isler); C.kontrol(); if (T.gorunum) T.gorunum(C, v); b3M.kirli = 4; const u = 1300 - (performance.now() - bas); if (u > 0 && !window.b3Izle) await new Promise((r) => setTimeout(r, u)); C.kontrol();
       el.classList.remove("yuk"); C.basla = b3M.t; await T.oyna(C, v); await C.bekle(0.5);
