@@ -72,13 +72,16 @@ function mh3Gorunur() {
   const m = mh3, k = m.ben, g = b3M.goz; if (!g) return; const H = [k ? [k.x, k.y + 11, k.z] : [b3M.kam.x, 10, b3M.kam.z]], S_ = m.ic ? new Set([...m.bina.get(m.ic).g.on, ...m.bina.get(m.ic).g.ust]) : null, es = m.sec && ((m.sec.rol && m.sec.rol.k) || m.sec.hay); if (es && m.kilitK) H.push([es.x, (es.y || 0) + (es.K ? 11 : 3), es.z]);
   const L = H.map((h) => { const d = [h[0] - g[0], h[1] - g[1], h[2] - g[2]]; return [d, b3Nok(d, d) || 1]; });
   for (const q of b3M.sabit) {
-    let y = q.kapa ? 1 : 0; if (S_ && S_.has(q)) y = 1;
+    const dolu = q.dolu && Object.keys(q.dolu).length, on = S_ && S_.has(q); if (k && k.otu && k.otu[0] === q) { q.gizli = 0; continue; }
+    let y = q.kapa ? 1 : 0; if (on && !dolu) y = 1;
+    /* dükkânın önündeki masada biri varsa masa durur; yalnız görüşü kesiyorsa oturanla birlikte kalkar */ if (!y && on && dolu) { const c = Math.cos(q.a), z = Math.sin(q.a), e = q.gizli ? 2 : 1, yer = (P) => [(P[0] - q.x) * c - (P[2] - q.z) * z, P[1] - 7, (P[0] - q.x) * z + (P[2] - q.z) * c]; if (Math.hypot(q.x - g[0], q.z - g[2]) < q.yar + 7 + e) y = 1; for (const h of H) if (mh3Kutu(yer(g), yer(h), [q.ol[0] / 2 + e, 7 + e, q.ol[1] / 2 + e])) y = 1; }
     if (!y && q.ort) { const p = [q.mer[0] - g[0], q.ort[0] - g[1], q.mer[2] - g[2]], r = q.ort[1] * (q.gizli ? 1.12 : 1); for (const [d, n] of L) { const t = Math.max(0, Math.min(1, b3Nok(p, d) / n)), u = Math.hypot(p[0] - d[0] * t, (p[1] - d[1] * t) * 0.9, p[2] - d[2] * t); if (u < r && t < 0.93) y = 1; } if (!y && q.agac && Math.hypot(p[0], p[2]) < q.ort[1] + (q.gizli ? 5 : 3) && g[1] > 13) y = 1; if (!y && q.agac && Math.hypot(...p.filter((_, i) => i !== 1)) < 400) for (const [d, n] of L) { const e = d[0] * d[0] + d[2] * d[2] || 1, t = (p[0] * d[0] + p[2] * d[2]) / e; if (t > 0 && t < 0.93 && Math.hypot(p[0] - d[0] * t, p[2] - d[2] * t) < (q.gizli ? 3.6 : 3)) y = 1; void n; } }
     /* konuşurken önde kalan çalı ayakları ve yerdekini örtmesin */ if (!y && q.cal && m.kilitK) for (const h of H) if (mh3Kutu([g[0] - q.cal[0], g[1] - 2.6, g[2] - q.cal[1]], [h[0] - q.cal[0], -2.2, h[2] - q.cal[1]], [q.gizli ? 15 : 14, 3, 3])) y = 1;
     if (!y && q.tip && !m.ic) { const c = Math.cos(q.a), s = Math.sin(q.a), e = q.gizli ? 2.4 : 1.4, yer = (P) => [(P[0] - q.x) * c - (P[2] - q.z) * s, P[1] - 7.5, (P[0] - q.x) * s + (P[2] - q.z) * c], G = yer(g); for (const h of q.git ? [g] : H) if (mh3Kutu(G, yer(h), [9 + e, 7.5 + e, q.ol[1] / 2 + e])) y = 1; }
     else if (!y && k && q.yar < 26 && q.yar > 2 && !m.ic) { const u = Math.hypot(q.mer[0] - g[0], q.mer[1] - g[1], q.mer[2] - g[2]); if (u < (q.yar < 13 ? q.yar + 9 : q.yar * 0.8) * (q.gizli ? 1.1 : 1)) y = 1; }
     q.gizli = y;
   }
+  /* altındaki sandalye gizlenen kişi havada kalmasın */ for (const { k: p } of m.rol) if (p) p.gizli = p !== es && p.otu && p.otu[0].gizli ? 1 : 0;
 }
 /* A'dan B'ye giden doğru, merkezi sıfırda olan kutuyu keser mi */
 function mh3Kutu(A, B, r) { let a = 0, b = 1; for (let i = 0; i < 3; i++) { const d = B[i] - A[i]; if (Math.abs(d) < 1e-6) { if (Math.abs(A[i]) > r[i]) return false; continue; } const p = (-r[i] - A[i]) / d, q = (r[i] - A[i]) / d; a = Math.max(a, Math.min(p, q)); b = Math.min(b, Math.max(p, q)); if (a > b) return false; } return true; }
