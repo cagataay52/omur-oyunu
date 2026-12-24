@@ -72,6 +72,10 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
   kendini bebek, çocuk ve yaşlı hâlinle gör, yüzünü sakla. Ailen tasarladığın yüze benzer.
 - **Gezilebilen 3B ev:** evinin odalarında dolaş, eşyalara dokunup kullan, taşı, döndür, rengini değiştir; duvar ve zemini seç.
   Eşin, çocukların ve evcil hayvanların evin içinde kendi işlerine bakar; konuşur, sarılır, dans eder, bebeğini kucağına alırsın.
+- **Gezilebilen mahalle:** evden çıkıp sokakta yürürsün. Bakkal, fırın, kahvehane, berber ya da kuaför, kafe, eczane, park,
+  oyun alanı, top sahası ve semt pazarı gerçek yerlerdir; içeri girer, alışveriş eder, tavla ve satranç oynar, banka oturur,
+  salıncağa binersin. Komşularınla ayaküstü konuşur, kedileri sever, yanına aileden birini alırsın. Sokakta bir şeyler olur:
+  yırtılan torba, park yeri kavgası, klarnetçi, gece bekçisi. Hava mevsime göre değişir, akşamı düğmeyle getirirsin.
 - **Canlı sahneler:** ilk buluşma, evlenme teklifi, kız isteme, düğün, doğum, mezuniyet ve kavga 3B sahne olarak oynar. Ne
   söyleyeceğini sen seçersin; buluşmada ve kavgada sözün sonucu etkiler, doğumda bebeğinin adını koyarsın. "Geç" ile atlanır,
   ayarlardan kapatılabilir. 3B çizemeyen aygıtlarda bu anlar eskisi gibi yazıyla anlatılır.
@@ -224,6 +228,8 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `b3sahne.js`, `insan.css` — döndürülen canlı sahne, karakter sayfası; görünüş
 - `yarat.js` — karakter yaratma ekranı ve oyun içinde yüz düzenleme
 - `b3mekan.js`, `b3durus.js` — 3B mekân: birden çok kişi, yürüme, kamera, ışık; oturma, sarılma, dans gibi duruşlar
+- `mh3esya.js`, `mh3b.js` — gezilebilen mahalle: arabalar, ağaçlar, hayvanlar, binalar, dükkânların içi, park, ışıklar
+- `mh3ekran.js`, `mh3soz.js` — mahallede yürüme, kamera, trafik; mahalleli, sohbetler, dükkânlar, sokak olayları
 - `b3esya.js`, `b3oda.js` — kodla çizilen eşyalar; duvar, kapı, pencere ve zemin
 - `ev3b.js`, `ev3ekran.js` — gezilebilen ev: oda planı ve yerleşim; dokunma, düzenleme, evdekiler
 - `canli.js`, `canliset.js`, `canlioyun.js` — canlı sahneler: oynatıcı, konuşma, ses; mekânlar; sahnelerin kendisi

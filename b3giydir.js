@@ -61,6 +61,7 @@ const B3_KALIP = {
   spor: { yer: "ust", p: "uzun", k: "jarse", a: 26, g: 0.25, pr: 0.92, tuy: 0.7, yan: 0.7 },
   blazer: { yer: "ust", p: { E: "blzE", K: "blzK" }, k: "yun", a: 7, g: 0.35, pr: 0.85, tuy: 0.6 },
   deri: { yer: "ust", p: "mont", tur: "deri", k: "deri", a: 16, g: 0.22, pr: 0.45 },
+  mont: { yer: "ust", p: "mont", ek: ["kapuson"], k: "dokuma", a: 13, g: 0.42, pr: 0.8, tuy: 0.5 },
   takim: { yer: "ust", p: { E: "takE", K: "blzK" }, k: "yun", a: 8, g: 0.22, pr: 0.72, tuy: 0.4 },
   elbise: { yer: "tek", p: "elb", k: "dokuma", a: 40, g: 0.18, pr: 0.8, tuy: 0.35, desen: "cicek", ds: 4 },
   abiye: { yer: "tek", p: "abiye", k: "saten", a: 2.2, g: 0.14, pr: 0.55, tuy: 0.8, yan: 0.7 },

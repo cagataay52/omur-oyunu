@@ -7,7 +7,7 @@ const b3MKam = () => ({ x: 0, y: 6, z: 0, don: 0.5, eg: 0.55, uz: 100 });
 /* el: tuvalin konacağı kutu ; o: { her(dt), tikla(vurus), surukle(e, tip), zemin: renk, sinir } */
 function b3MAc(el, o = {}) {
   const M = b3SMotor(); if (!M) return false; b3MKapat(true); clearTimeout(b3S.bos); if (b3S.K) { b3S.K.sil(); b3S.K = null; b3S.an = ""; } b3S.el = null; b3S.ad = ""; b3S.istek = null; b3S.odunc = 1;
-  const m = b3M; Object.assign(m, { acik: true, M, tv: b3S.tv, el, o, kam: b3MKam(), kamH: b3MKam(), isik: b3MIsik("gunduz"), isikH: b3MIsik("gunduz"), t: 0, son: 0, kirli: 3, olcum: window.b3Izle ? Array(9).fill(9) : [], yavas: b3S.yavas, kalite: Math.min(1, b3S.kalite), sabit: [], duvar: [], sil: [], gorT: [] }); m.kisi.clear(); m.parmak.clear(); m.eskiKuc = M.kucGiysi; M.kucGiysi = 0.5;
+  const m = b3M; Object.assign(m, { acik: true, M, tv: b3S.tv, el, o, kam: b3MKam(), kamH: b3MKam(), isik: b3MIsik("gunduz"), isikH: b3MIsik("gunduz"), t: 0, son: 0, kirli: 3, perde: 0, olcum: window.b3Izle ? Array(9).fill(9) : [], yavas: b3S.yavas, kalite: Math.min(1, b3S.kalite), sabit: [], duvar: [], sil: [], gorT: [] }); m.kisi.clear(); m.parmak.clear(); m.eskiKuc = M.kucGiysi; M.kucGiysi = 0.5;
   M.koru = () => { const T = new Set(); for (const k of m.kisi.values()) if (k.K) k.K.dokular().forEach((d) => T.add(d)); return T; }; el.prepend(m.tv); b3MBagla(el); b3MCal(); return true;
 }
 function b3MKapat(sessiz) {
@@ -89,15 +89,15 @@ function b3MDuvarlar(dt) {
 function b3MAdim(dt, ciz) {
   const m = b3M; m.t += dt; let h = 0; if (m.o.her) m.o.her(dt); for (const k of m.kisi.values()) if (b3DGun(k, dt)) h = 1; const sakin = sakinHareket(), kk = sakin ? 1 : 1 - Math.exp(-dt * (m.kamHiz || 4.5)); let f = 0;
   for (const e of ["x", "y", "z", "eg", "uz"]) { const d = m.kamH[e] - m.kam[e]; f = Math.max(f, Math.abs(d)); m.kam[e] += d * kk; } { const d = m.kamH.don - m.kam.don; f = Math.max(f, Math.abs(d) * 10); m.kam.don += d * kk; } b3MKarI(m.isik, m.isikH, sakin ? 1 : 1 - Math.exp(-dt * 2.5)); if (f > 0.02) h = 1; b3MGoz(); b3MDuvarlar(dt);
-  if (!ciz) return; if (sakin && !h && m.kirli < 1 && !m.parmak.size && !m.o.surekli) return; if (m.kirli > 0) m.kirli--; b3MCiz();
+  if (!ciz || m.perde) return; if (sakin && !h && m.kirli < 1 && !m.parmak.size && !m.o.surekli) return; if (m.kirli > 0) m.kirli--; b3MCiz();
 }
 function b3MCiz() {
   const m = b3M, { M, el, kam } = m, W = Math.max(1, el.clientWidth), H = Math.max(1, el.clientHeight), a = performance.now(), dpr = Math.min(window.devicePixelRatio || 1, 2), k = Math.min(1, Math.sqrt(1.25e6 / Math.max(1, W * H * dpr * dpr))) * m.kalite; M.boyut(Math.max(2, Math.round(W * dpr * k)), Math.max(2, Math.round(H * dpr * k)));
   const ya = m.yatay || 0.62, aci = Math.min(1.02, 2 * Math.atan((Math.tan(ya / 2) * H) / W)), goz = b3MGoz(), hedef = [kam.x, kam.y, kam.z]; m.aci = aci;
   const GR = [], il = b3Bir([hedef[0] - goz[0], hedef[1] - goz[1], hedef[2] - goz[2]]), ko = Math.hypot(Math.tan(aci / 2), (Math.tan(aci / 2) * W) / H), kc = Math.cos(Math.atan(ko)), ks = Math.sin(Math.atan(ko));
-  for (const g of m.sabit) { if (g.gizli) continue; if (g.mer && g.yar) { const v = [g.mer[0] - goz[0], g.mer[1] - goz[1], g.mer[2] - goz[2]], l = b3Nok(v, il), r = Math.sqrt(Math.max(0, b3Nok(v, v) - l * l)); if (l < -g.yar || r * kc - l * ks > g.yar) continue; } GR.push(g); }
-  for (const q of m.kisi.values()) if (q.K && q.kem && !q.gizli) GR.push({ parca: q.K.parca, kemik: q.kem, d: q.d });
-  const I = m.isik, gn = m.gen || 40, c = m.golC || hedef; M.ciz({ grup: GR, goz, hedef, aci, yakin: Math.max(1.2, kam.uz * 0.25), uzak: kam.uz * 2 + 260, isik: I.yon, merkez: [c[0], 6, c[2]], gen: gn, sapma: 9.5 / gn * 1.6, ir: I.ir, ton: I.ton, ark: I.ark, poz: I.poz, lamba: m.lamba && I.lr[0] > 0.02 ? m.lamba.slice(0, 4) : [], lambaR: I.lr });
+  const uz_ = m.o.uzaklik; for (const g of m.sabit) { if (g.gizli) continue; if (g.mer && g.yar) { const v = [g.mer[0] - goz[0], g.mer[1] - goz[1], g.mer[2] - goz[2]], l = b3Nok(v, il), r = Math.sqrt(Math.max(0, b3Nok(v, v) - l * l)); if (l < -g.yar || r * kc - l * ks > g.yar || (uz_ && l > uz_ + g.yar * 9)) continue; } GR.push(g); }
+  for (const q of m.kisi.values()) if (q.K && q.kem && !q.gizli) { if (uz_) { const v = [q.x - goz[0], q.y + 8 - goz[1], q.z - goz[2]], l = b3Nok(v, il), r = Math.sqrt(Math.max(0, b3Nok(v, v) - l * l)); if (l < -11 || r * kc - l * ks > 11 || l > uz_ + 240) continue; } GR.push({ parca: q.K.parca, kemik: q.kem, d: q.d }); }
+  const I = m.isik, gn = m.gen || 40, c = m.golC || hedef; M.ciz({ grup: GR, goz, hedef, aci, yakin: m.o.yakin ? Math.min(m.o.yakin, kam.uz * 0.25) : Math.max(1.2, kam.uz * 0.25), uzak: m.o.uzak || kam.uz * 2 + 260, isik: I.yon, merkez: [c[0], 6, c[2]], gen: gn, sapma: 9.5 / gn * 1.6, ir: I.ir, ton: I.ton, ark: I.ark, poz: I.poz, lamba: m.lamba && I.lr[0] > 0.02 ? m.lamba.slice(0, 4) : [], lambaR: I.lr });
   if (m.sonra) m.sonra(W, H);
   if (m.olcum.length < 9 && m.kisi.size) { const gl = M.gl; gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); m.olcum.push(performance.now() - a); m.kirli = 2; if (m.olcum.length === 9) { const o = m.olcum.slice(3).sort((x, y) => x - y)[3]; if (o > 34 && m.kalite > 0.55) { m.kalite = m.kalite > 0.75 ? 0.75 : 0.55; m.olcum = []; } else if (o > 60) m.yavas = 1; } }
 }

@@ -42,7 +42,7 @@ function mahalleSayfasi() {
   const M = mahHazir();
   if (!M) return { b: "Mahalle", h: `<p class="not">Mahalle hayatı biraz büyüyünce başlar.</p>` };
   const k = "mh-";
-  let h = `<div class="mk"><span class="etiket">${esc(M.ad)} · ${esc(M.apt)}</span><b>${itibarAd(M.itibar)}</b>
+  let h = `${typeof mh3Kapak === "function" ? mh3Kapak() : ""}<div class="mk"><span class="etiket">${esc(M.ad)} · ${esc(M.apt)}</span><b>${itibarAd(M.itibar)}</b>
     <div class="mk-iki"><div><span>Mahalle itibarın</span><b>${Math.round(M.itibar)}</b></div><div><span>Aylık aidat</span><b>${mahKendi() ? (M.yonetici ? "Muafsın" : tl(fx(AIDAT))) : "Ailen ödüyor"}</b></div>
     <div><span>Görevin</span><b>${M.yonetici ? "Apartman yöneticisi" : "Kat maliki"}</b></div><div><span>Aidat borcu</span><b class="${M.aidatBorc ? "eks" : ""}">${M.aidatBorc ? tl(M.aidatBorc * S.fiyat) : "Yok"}</b></div></div>
     <span class="etiket">İtibar</span>${bar(M.itibar, "yak")}</div>`;
