@@ -130,7 +130,7 @@ function ek(ad, t) {
   const iki = "aıou".includes(u) ? "a" : "e";
   const dort = { a: "ı", ı: "ı", o: "u", u: "u", e: "i", i: "i", ö: "ü", ü: "ü" }[u];
   const d = "çfhkpsşt".includes(son) ? "t" : "d";
-  const ekler = { i: (unluSon ? "y" : "") + dort, e: (unluSon ? "y" : "") + iki, in: (unluSon ? "n" : "") + dort + "n", de: d + iki, den: d + iki + "n" };
+  const ekler = { i: (unluSon ? "y" : "") + dort, e: (unluSon ? "y" : "") + iki, in: (unluSon ? "n" : "") + dort + "n", de: d + iki, den: d + iki + "n", le: (unluSon ? "y" : "") + "l" + iki };
   return ad + "'" + ekler[t];
 }
 
@@ -212,28 +212,24 @@ function dlgEkle(d, onde) { onde ? kuyruk.unshift(d) : kuyruk.push(d); if (dlgAc
 function dlgGoster() {
   const el = $("dlg");
   const d = (dlgAcik = kuyruk[0]);
-  if (!d) { el.hidden = true; el.innerHTML = ""; if (S && S.olu && !$("olum").dataset.acik && !$("oyun").hidden && !S.olumGoruldu) olumEkrani(); return; }
+  if (!d) { el.hidden = true; el.innerHTML = ""; snPencere(null); if (S && S.olu && !$("olum").dataset.acik && !$("oyun").hidden && !S.olumGoruldu) olumEkrani(); return; }
   const kapat = () => { kuyruk.shift(); dlgGoster(); };
   const sec2 = (x) => () => { kuyruk.shift(); if (x.direkt) x.f(); else if (x.f) yap(x.f, true); dlgGoster(); };
-  const tuslar = d.s ? d.s.map((x) => `<button class="btn ${x.ana ? "ana" : ""}" data-a="${act(sec2(x))}" ${x.kapali ? 'aria-disabled="true"' : ""}>${esc(x.a)}${x.d ? `<small>${esc(x.d)}</small>` : ""}</button>`).join("") : `<button class="btn ana" data-a="${act(kapat)}">Tamam</button>`;
-  el.innerHTML = `<div class="kart ${d.cls || ""}" role="dialog" aria-modal="true" aria-labelledby="dlg-b">${d.cls ? "" : diyalogSimgesi(d.b, d.m)}
-    ${d.b ? `<h2 id="dlg-b">${esc(d.b)}</h2>` : ""}
-    ${d.m ? `<p>${esc(d.m)}</p>` : ""}${d.h || ""}
-    ${d.ch && d.ch.length ? `<div class="cips">${d.ch.join("")}</div>` : ""}
-    <div class="tuslar">${tuslar}</div></div>`;
+  const ana = d.s && !d.s.some((x) => x.ana || x.cls) && d.s.length > 1 ? d.s[0] : null, tuslar = d.s ? d.s.map((x) => `<button class="btn ${x.ana || x === ana ? "ana" : ""}" data-a="${act(sec2(x))}" ${x.kapali ? 'aria-disabled="true"' : ""}><span>${esc(x.a)}${x.d ? `<small>${esc(x.d)}</small>` : ""}</span>${snIk("sag", 20, 2.4)}</button>`).join("") : `<button class="btn ana tek" data-a="${act(kapat)}"><span>Devam et</span>${snIk("ok", 22, 2.6)}</button>`;
+  snPencere(el, d, tuslar);
   el.hidden = false;
   const f = el.querySelector(".btn"); if (f) queueMicrotask(() => { if (f.isConnected && !el.contains(document.activeElement)) f.focus({ preventScroll: true }); });
 }
 function sor(d) { dlgEkle(d); }
 
 const STATAD = { saglik: "Sağlık", mutluluk: "Mutluluk", zeka: "Zekâ", gorunus: "Görünüş" };
-function anlik() { return { ...S.st, para: S.para }; }
+function anlik() { return { ...S.st, para: S.para, yk: new Map(S.kisiler.map((p) => [p.id, p.yakinlik])) }; }
 function farklar(o) {
   const c = [];
   for (const k of Object.keys(STATAD)) { const d = S.st[k] - o[k]; if (d) c.push(`<span class="cip ${k} ${d > 0 ? "art" : "eks"}">${STATAD[k]} ${d > 0 ? "+" : "−"}${Math.abs(d)}</span>`); }
   const dp = S.para - o.para;
   if (dp) c.push(`<span class="cip para ${dp > 0 ? "art" : "eks"}">${dp > 0 ? "+" : ""}${tl(dp)}</span>`);
-  return c;
+  c.fark = snFarkAl(o); return c;
 }
 /* Bir eylemi çalıştırır, sonucu günlüğe yazar ve değişimleri gösterir */
 function yap(fn, diyalogdan) {
@@ -259,7 +255,7 @@ function yap(fn, diyalogdan) {
 const yigin = [];
 function sayfaAc(fn, yeni) { if (yeni) yigin.length = 0; yigin.push(fn); sayfaCiz(); }
 function sayfaGeri() { yigin.pop(); yigin.length ? sayfaCiz() : sayfaKapat(); }
-function sayfaKapat() { yigin.length = 0; const el = $("sheet"); el.hidden = true; el.innerHTML = ""; document.querySelector(".nav .on")?.classList.remove("on"); }
+function sayfaKapat() { yigin.length = 0; const el = $("sheet"); el.hidden = true; el.innerHTML = ""; document.querySelector(".sn-nav .on")?.classList.remove("on"); }
 function sayfaYenile() { if (yigin.length && !$("sheet").hidden) sayfaCiz(true); }
 function sayfaCiz(koru) {
   const el = $("sheet");
@@ -289,9 +285,10 @@ const bar = (v, cls) => `<span class="bar ${cls || ""}"><i style="width:${kis(v)
 
 /* ================= Yıl akışı ================= */
 function yasIlerlet() {
-  if (S.olu || kuyruk.length) return;
+  if (S.olu || kuyruk.length || $("takvim")) return;
   sayfaKapat();
   actTemizle();
+  snOnce = { y: S.yas, st: { ...S.st }, n: netServet(), i: S.log.length };
   S.yas++;
   const yil = S.dogum + S.yas;
   kayit(`${yil}`, "baslik");
@@ -312,8 +309,7 @@ function yasIlerlet() {
   tarihceKaydet();
   kaydet();
   ciz(true);
-  yasGecisi();
-  dlgGoster();
+  if (!yasGecisi(dlgGoster)) dlgGoster();
 }
 
 function ekonomiDunyasi() {
@@ -827,17 +823,12 @@ function petAvatar(p) {
   if (p.tur === "kopek") return `<svg viewBox="0 0 100 100" class="av" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#f3ead9"/><ellipse cx="28" cy="46" rx="10" ry="20" fill="${renk}" opacity=".8" transform="rotate(18 28 46)"/><ellipse cx="72" cy="46" rx="10" ry="20" fill="${renk}" opacity=".8" transform="rotate(-18 72 46)"/><ellipse cx="50" cy="54" rx="24" ry="24" fill="${renk}"/><ellipse cx="50" cy="66" rx="12" ry="9" fill="#f6efe3"/><circle cx="41" cy="50" r="3" fill="#222"/><circle cx="59" cy="50" r="3" fill="#222"/><ellipse cx="50" cy="62" rx="4.5" ry="3.4" fill="#222"/></svg>`;
   return `<svg viewBox="0 0 100 100" class="av" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#f3ead9"/><path d="M28,44 L32,18 L48,34 Z M72,44 L68,18 L52,34 Z" fill="${renk}"/><ellipse cx="50" cy="56" rx="25" ry="22" fill="${renk}"/><ellipse cx="41" cy="52" rx="3" ry="4" fill="#3f6b2a"/><ellipse cx="59" cy="52" rx="3" ry="4" fill="#3f6b2a"/><path d="M47,60 L53,60 L50,63 Z" fill="#e58a8a"/><path d="M30,62 L18,60 M30,66 L19,68 M70,62 L82,60 M70,66 L81,68" stroke="#7a6a5a" stroke-width="1"/></svg>`;
 }
-function kisiAvatar(p) { return p.tip === "pet" ? petAvatar(p) : avatar(p.gor, p.yas, p.cins, { olu: !p.canli, bg: p.canli ? "#2a3146" : "#2a2e3d" }); }
+function kisiAvatar(p) { return p.tip === "pet" ? petAvatar(p) : avatar(p.gor, p.yas, p.cins, { olu: !p.canli, bg: p.canli ? "#e4ded2" : "#cbc6bb" }); }
 
-/* portre: ruh hâline göre renk değiştiren halkanın içinde avatar */
+/* ana ekrandaki fotoğraf (sahne.js, sahneui.js) */
 function sahneCiz() {
-  const el = $("sahne");
-  if (!el || !S) return;
-  const m = S.st.mutluluk;
-  el.dataset.ruh = S.olu ? "olu" : m >= 70 ? "iyi" : m >= 35 ? "orta" : "kotu";
-  yazDegis($("kahraman"), avatar(S.gor, S.yas, S.cins, { mutluluk: m, olu: S.olu, bg: "#2a3146", kiyafet: typeof kiyafetTuru === "function" ? kiyafetTuru() : null, ...(typeof bedenPortre === "function" ? bedenPortre() : {}) }));
-  const ob = $("omurBar");
-  if (ob) ob.style.width = Math.min(100, Math.round((S.yas / 85) * 100)) + "%";
+  const el = $("sahne"); if (!el || !S) return; const m = S.st.mutluluk;
+  el.dataset.ruh = S.olu ? "olu" : m >= 70 ? "iyi" : m >= 35 ? "orta" : "kotu"; snGoster();
 }
 
 /* ================= Ana ekran ================= */
@@ -852,58 +843,10 @@ const STAT_IK = {
   zeka: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 19h6v1.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 20.5z"/></svg>',
   gorunus: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.2 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>',
 };
-let cizilen = -1;
-/* Günlük yıl yıl tutulur; yalnız değişen yıllar yeniden yazılır. Uzun hayatlarda her dokunuşta yüzlerce satır kurulmaz. */
-const gunSatir = new WeakMap();
-let gunS = null, gunP = [];
-function gunlukSatir(e) {
-  const k = gunSatir.get(e); if (k && k.m === e.m && k.t === e.t && k.y === e.y) return k.h;
-  const h = e.t === "baslik" ? `<h3><span class="pil">${e.y === 0 ? "Doğum" : `${e.y} yaş`}</span><small>${esc(e.m)}</small></h3>` : `<p class="${e.t}">${olaySimgesi(e.m, e.t)}<span class="kat">${olayKategori(e.m, e.t)}</span>${esc(e.m)}</p>`;
-  gunSatir.set(e, { m: e.m, t: e.t, y: e.y, h }); return h;
-}
-function gunlukCiz(g, kaydir) {
-  const L = S.log, P = []; let i = Math.max(0, L.length - 700); while (i > 0 && i < L.length && L[i].t !== "baslik") i++; if (i >= L.length) i = Math.max(0, L.length - 700);
-  let h = "", acik = false;
-  for (; i < L.length; i++) { const e = L[i]; if (e.t === "baslik" || !acik) { if (acik) P.push(h + "</section>"); h = '<section class="yil">'; acik = true; } h += gunlukSatir(e); }
-  if (acik) P.push(h + "</section>");
-  if (gunS !== S || g.childElementCount !== gunP.length) { g.textContent = ""; gunP = []; gunS = S; }
-  while (gunP.length && gunP[0] !== P[0]) { g.firstElementChild.remove(); gunP.shift(); }
-  let n = 0; while (n < gunP.length && n < P.length && gunP[n] === P[n]) n++;
-  if (n < gunP.length || n < P.length) {
-    const y = g.scrollTop; while (g.childElementCount > n) g.lastElementChild.remove();
-    if (g.lastElementChild) g.lastElementChild.classList.remove("simdi");
-    g.insertAdjacentHTML("beforeend", P.slice(n).join("")); if (g.lastElementChild) g.lastElementChild.classList.add("simdi"); g.scrollTop = y;
-  }
-  gunP = P;
-  if (kaydir || cizilen !== L.length) g.scrollTop = g.scrollHeight;
-  cizilen = L.length;
-}
 /* içerik aynıysa dokunma: boşuna yerleşim ve boya olmasın */
-function yazDegis(el, h) { const k = h.replace(/b3p\d+/g, ""); if (el._h === k && el.firstChild) return false; el._h = k; el.innerHTML = h; return true; }
+function yazDegis(el, h) { /* çizimlerin iç kimlikleri her seferinde değişir, karşılaştırmaya girmez */ const k = h.replace(/(id="|url\(#|href="#)[^")]*/g, "$1"); if (el._h === k && el.firstChild) return false; el._h = k; el.innerHTML = h; return true; }
 function metin(el, t) { t = String(t); if (el.textContent !== t) el.textContent = t; }
-function ciz(kaydir) {
-  if (!S) return;
-  sahneCiz();
-  metin($("ad"), `${S.ad} ${S.soyad}`);
-  metin($("yas"), yerAd());
-  metin($("kDogum"), S.olu ? `${S.dogum}–${S.olumYil}` : `${S.dogum}`);
-  metin($("kMedeni"), medeniHal());
-  metin($("kNo"), `${S.dogum + S.yas}`);
-  metin($("durum"), durumMetni());
-  metin($("yasR").querySelector("b"), S.yas);
-  metin($("yasR").querySelector("dt"), S.olu ? "Yaşadı" : "Yaş");
-  $("yasR").classList.toggle("olu", S.olu);
-  metin($("para"), tl(S.para));
-  $("para").classList.toggle("eksi", S.para < 0);
-  metin($("servet"), kisaTL(netServet()));
-  yazDegis($("statlar"), Object.keys(STATAD).map((k) => `<div class="stat ${k}${S.st[k] < 25 ? " dusuk" : ""}" role="meter" aria-label="${STATAD[k]}" aria-valuenow="${S.st[k]}" aria-valuemin="0" aria-valuemax="100"><span class="st-ust">${STAT_IK[k]}<b>${S.st[k]}</b></span><span class="st-ad">${STATAD[k]}</span><i class="cubuk"><i style="width:${S.st[k]}%"></i></i></div>`).join(""));
-  gunlukCiz($("gunluk"), kaydir);
-  $("btnYas").classList.toggle("olu", S.olu);
-  $("btnYas").setAttribute("aria-label", S.olu ? "Mezar taşını göster" : "Bir yaş ilerle");
-  metin($("nav-okul").querySelector("span"), S.okul ? "Okul" : S.hapis ? "Cezaevi" : "Kariyer");
-  if (typeof telRozet === "function") telRozet();
-  farkIsaretle();
-}
+function ciz(kaydir) { if (S) snCiz(kaydir); }
 
 /* ================= Menüler ================= */
 function kariyerSayfasi() {
@@ -1224,7 +1167,7 @@ function olumEkrani() {
     ["Hedefler", (S.hedefler || []).map((h) => (h.tamam ? "✓ " : "✗ ") + ((HEDEFLER.find((x) => x.id === h.id) || {}).ad || "")).join(" · ") || "—"],
   ];
   el.innerHTML = `<div class="tas">
-    <div class="tas-av">${avatar(S.gor, S.yas, S.cins, { olu: true, bg: "#2a2e3d" })}</div>
+    <div class="tas-av">${avatar(S.gor, S.yas, S.cins, { olu: true, bg: "#cbc6bb" })}</div>
     <h2>${esc(S.ad)} ${esc(S.soyad)}</h2><p class="tarih">${S.dogum} – ${S.olumYil}</p>
     <p class="soz">“${esc(S.soz || "")}”</p>
     <p class="neden">${S.yas} yaşında, ${esc(S.olumSebep.startsWith("uykusunda") ? S.olumSebep : S.olumSebep + " nedeniyle")} aramızdan ayrıldı.</p>
@@ -1286,6 +1229,12 @@ function yeniHayatBos() {
 }
 
 /* ================= Giriş ekranı ================= */
+/* üstteki fotoğraf: kayıtlı hayat varsa onun son yılı, yoksa oyunun kendi karesi */
+function girisFoto(s) {
+  const k = $("giris-aile"), an = s && s.snId ? `${s.snId}|${s.yas}` : ""; if (k.dataset.an === an && k.firstChild) return; k.dataset.an = an;
+  const koy = (u) => { const i = new Image(); i.alt = ""; i.onload = () => { if (k.dataset.an === an) k.replaceChildren(i); }; i.src = u; };
+  if (an && typeof snDepo !== "undefined") snDepo.al(an).then((d) => koy(d && d.u ? d.u : "sahne/giris.webp"), () => koy("sahne/giris.webp")); else koy("sahne/giris.webp");
+}
 function girisAc(yeniForm) {
   kuyruk.length = 0;
   $("dlg").hidden = true;
@@ -1295,16 +1244,11 @@ function girisAc(yeniForm) {
   el.hidden = false;
   const kayitli = yukle(KAYIT, null);
   const devamVar = kayitli && !kayitli.olu;
-  const aile = $("giris-aile");
-  if (!aile.children.length) {
-    const kisiler = [[sec(["E", "K"]), 34], [sec(["E", "K"]), 7], [sec(["E", "K"]), 74]];
-    aile.innerHTML = kisiler.map(([c, y], i) => `<div>${avatar(gorunusUret(c), y, c, { mutluluk: 90, bg: ["#3a2f7d", "#1d4f7a", "#5b2a6e"][i] })}</div>`).join("");
-  }
+  girisFoto(devamVar ? kayitli : null);
   if (yeniForm) return formAc();
   $("giris-ic").innerHTML = `
-    <span class="rozetcik"><i></i>Hayat simülasyonu</span>
     <h1>Ömür</h1>
-    <p class="alt">Bir hayatı yıl yıl yaşa: doğ, büyü, LGS'ye ve YKS'ye gir, âşık ol, iş bul, ev al, torun sev. Her seçim bir iz bırakır.</p>
+    <p class="alt">Bir hayatı yıl yıl yaşa. Her seçim bir iz bırakır.</p>
     <div class="tuslar">
       ${typeof yuvaKartlari === "function" ? yuvaKartlari() : ""}${devamVar && typeof yuvaKartlari !== "function" ? `<button class="btn ana buyuk" id="g-devam" data-a="${act(() => { S = kayitli; S.bu = S.bu || {}; oyunAc(); })}">Devam et<small>${esc(kayitli.ad)} ${esc(kayitli.soyad)} · ${kayitli.yas} yaşında</small></button>` : ""}
       <button class="btn ${devamVar ? "" : "ana"} buyuk" id="g-yeni" data-a="${act(() => (typeof yuvaliBasla === "function" ? yuvaliBasla(formAc) : formAc()))}">Yeni hayat<small>Adını, şehrini sen seç</small></button>
@@ -1343,7 +1287,7 @@ function formAc() {
 function mezarAc() {
   const mz = yukle(MEZAR, []);
   $("giris-ic").innerHTML = `<h1 class="kucuk">Mezarlık</h1>
-    ${mz.length ? `<div class="mezarlar">${mz.map((m) => `<div class="mezar"><span class="mini">${avatar(m.gor, m.yas, m.cins, { olu: true, bg: "#2a2e3d" })}</span><div><b>${esc(m.ad)} ${esc(m.soyad)}</b><small>${m.dogum}–${m.olum} · ${m.yas} yaşında · ${esc(m.sebep)}</small><small>${esc(m.meslek)} · ${tl(m.servet)}${m.nesil > 1 ? ` · ${m.nesil}. kuşak` : ""}</small></div></div>`).join("")}</div>` : '<p class="alt">Henüz kimse burada yatmıyor. Uzun ömürler!</p>'}
+    ${mz.length ? `<div class="mezarlar">${mz.map((m) => `<div class="mezar"><span class="mini">${avatar(m.gor, m.yas, m.cins, { olu: true, bg: "#cbc6bb" })}</span><div><b>${esc(m.ad)} ${esc(m.soyad)}</b><small>${m.dogum}–${m.olum} · ${m.yas} yaşında · ${esc(m.sebep)}</small><small>${esc(m.meslek)} · ${tl(m.servet)}${m.nesil > 1 ? ` · ${m.nesil}. kuşak` : ""}</small></div></div>`).join("")}</div>` : '<p class="alt">Henüz kimse burada yatmıyor. Uzun ömürler!</p>'}
     <button class="btn" data-a="${act(() => girisAc())}">Geri</button>`;
 }
 function rozetAc() {
@@ -1376,6 +1320,7 @@ function menuSayfasi() {
     typeof yuvaSayfasi === "function" ? satir({ a: "Kayıt yuvaları", d: `${yuvalar().filter((x) => x.s).length} / ${YUVA_SAYI} dolu${S._yuva ? ` · bu hayat ${S._yuva}. yuvada` : ""}`, f: () => sayfaAc(yuvaSayfasi) }) : "",
     satir({ a: "Ses efektleri", d: "Yıl geçişleri ve sonuçlar için kısa sesler", r: sesAcik() ? "Açık" : "Kapalı", ok: false, f: () => { yaz("omur_ses", !sesAcik()); ses("tik"); sayfaYenile(); } }),
     b3Var() ? satir({ a: "Canlı sahneler", d: "Düğün, doğum, mezuniyet gibi anlar üç boyutlu oynar", r: cnAcik() ? "Açık" : "Kapalı", ok: false, f: () => { yaz(CN_ANAHTAR, !cnAcik()); ses("tik"); sayfaYenile(); } }) : "",
+    satir({ a: "Takvim yaprağı", d: "Yaş alırken biten yılın kısa özeti", r: yukle(SN_TAKVIM, true) !== false ? "Açık" : "Kapalı", ok: false, f: () => { yaz(SN_TAKVIM, yukle(SN_TAKVIM, true) === false); ses("tik"); sayfaYenile(); } }),
     b3Gorunsun() ? satir({ a: "3B görünüm", d: "Oyun takılır ya da kapanırsa hafiflet", r: b3SecAd(), f: b3SecPen }) : "",
     typeof clVar === "function" && clVar() ? satir({ a: "Akıllı cevaplar", d: "Karşındakilerin sözlerini Claude yazar, senin Claude kullanımından harcar", r: cl.ac === 1 ? "Açık" : "Kapalı", ok: false, f: () => clDegis(cl.ac !== 1) }) : "",
     satir({ a: "Ana menüye dön", d: "Hayatın kayıtlı kalır", f: () => { sayfaKapat(); girisAc(); } }),

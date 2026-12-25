@@ -222,7 +222,7 @@ function farkIsaretle() {
   if (!S) return;
   const eski = sonDurum && sonDurum.ref === S ? sonDurum : null;
   // önceki işaretler silinir; yoksa her para değişiminde birikirler
-  for (const e of document.querySelectorAll("#statlar .fark, .kutu.cuzdan .fark")) e.remove();
+  for (const e of document.querySelectorAll("#statlar .fark, #cuzdan .fark")) e.remove();
   for (const e of document.querySelectorAll("#statlar .yukseldi, #statlar .dustu")) e.classList.remove("yukseldi", "dustu");
   if (eski) {
     for (const k of Object.keys(STATAD)) {
@@ -231,22 +231,10 @@ function farkIsaretle() {
       if (d && el) { el.insertAdjacentHTML("beforeend", `<em class="fark ${d > 0 ? "art" : "eks"}">${d > 0 ? "+" : "−"}${Math.abs(d)}</em>`); el.classList.add(d > 0 ? "yukseldi" : "dustu"); }
     }
     const dp = S.para - eski.para;
-    const c = document.querySelector(".kutu.cuzdan");
+    const c = document.querySelector("#cuzdan");
     if (dp && c && Math.abs(dp) >= 1) c.insertAdjacentHTML("beforeend", `<em class="fark ${dp > 0 ? "art" : "eks"}">${dp > 0 ? "+" : "−"}${tl(Math.abs(dp)).replace("−", "")}</em>`);
   }
   sonDurum = { ref: S, st: { ...S.st }, para: S.para };
-}
-
-/* ================= Yaş geçişi ================= */
-function yasGecisi() {
-  if (!S || S.olu || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  document.querySelector(".yasflas")?.remove();
-  const el = document.createElement("div");
-  el.className = "yasflas";
-  el.setAttribute("aria-hidden", "true");
-  el.innerHTML = `<b>${S.yas}</b><span>${S.dogum + S.yas}</span>`;
-  document.body.appendChild(el);
-  setTimeout(() => el.remove(), 1300);
 }
 
 /* ================= Hayat grafiği ================= */

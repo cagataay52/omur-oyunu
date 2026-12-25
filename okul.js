@@ -79,7 +79,7 @@ function okulHayatiSayfasi() {
     <div class="mk-iki"><div><span>Popülerlik</span><b>${Math.round(oh.pop)}</b></div><div><span>Disiplin</span><b class="${oh.dis >= 2 ? "eks" : ""}">${disAd(oh.dis)}</b></div>
     <div><span>Kulüp</span><b>${kl ? esc(kl.ad) : "Yok"}</b></div><div><span>Görev</span><b>${oh.baskan ? "Sınıf başkanı" : "Öğrenci"}</b></div></div>
     <span class="etiket">Popülerlik</span>${bar(oh.pop, "yak")}</div>`;
-  h += bolum("Sınıf arkadaşların", oh.ark.map((c) => satir({ sol: `<span class="mini">${avatar(c.gor, S.yas, c.cins, { bg: "#2a3146" })}</span>`, a: `${c.ad} ${c.soyad}${c.pid ? " ★" : ""}`, d: `${c.tip}${c.pid ? " · arkadaşın" : ""}${c.sev ? " · sevgilin" : ""}`, ek: bar(c.yak, "yak"), f: () => sayfaAc(() => sinifArkSayfasi(c)) })).join(""));
+  h += bolum("Sınıf arkadaşların", oh.ark.map((c) => satir({ sol: `<span class="mini">${avatar(c.gor, S.yas, c.cins, { bg: "#e4ded2" })}</span>`, a: `${c.ad} ${c.soyad}${c.pid ? " ★" : ""}`, d: `${c.tip}${c.pid ? " · arkadaşın" : ""}${c.sev ? " · sevgilin" : ""}`, ek: bar(c.yak, "yak"), f: () => sayfaAc(() => sinifArkSayfasi(c)) })).join(""));
   h += bolum("Öğretmenlerin", oh.ogr.map((t, j) => satir({ a: ogrHitap(t), d: `${t.brans} · ${t.il >= 75 ? "seni çok seviyor" : t.il >= 55 ? "seni seviyor" : t.il >= 35 ? "nötr" : "senden hoşlanmıyor"}`, ek: bar(t.il, "yak"), f: () => ogretmenSor(t, j) })).join(""));
   const kulupler = KULUPLER.filter((x) => x.tur.includes(o.tur));
   h += bolum("Kulüpler", kulupler.map((x) => satir({ a: x.ad, d: x.acik, r: oh.kulup === x.id ? "Üyesin" : "", kapali: oh.kulup === x.id ? true : null, f: () => yap(() => { const eski = oh.kulup && kulupBul(oh.kulup); oh.kulup = x.id; oh.kulupYil = 0; return `${eski ? `${eski.ad} kulübünden ayrıldın. ` : ""}${x.ad} kulübüne yazıldın. İlk toplantıda herkes kendini tanıttı.`; }) })).join("") + (oh.kulup ? satir({ a: "Kulüpten ayrıl", cls: "tehlike", f: () => yap(() => { const x = kulupBul(oh.kulup); oh.kulup = null; return `${x.ad} kulübünden ayrıldın.`; }) }) : ""));
@@ -120,7 +120,7 @@ function sinifArkSayfasi(c) {
   if (!oh || !oh.ark.includes(c)) return okulHayatiSayfasi();
   const k = "oh-a" + c.i + "-";
   const bir = (key) => { if (S.bu[k + key]) return false; S.bu[k + key] = 1; return true; };
-  let h = `<div class="mk"><div class="oh-kafa"><span class="oh-av">${avatar(c.gor, S.yas, c.cins, { bg: "#2a3146" })}</span><div><span class="etiket">Sınıf arkadaşın</span><b>${esc(c.ad)} ${esc(c.soyad)}</b><small>${esc(c.tip)}</small></div></div>
+  let h = `<div class="mk"><div class="oh-kafa"><span class="oh-av">${avatar(c.gor, S.yas, c.cins, { bg: "#e4ded2" })}</span><div><span class="etiket">Sınıf arkadaşın</span><b>${esc(c.ad)} ${esc(c.soyad)}</b><small>${esc(c.tip)}</small></div></div>
     <span class="etiket">Yakınlık</span>${bar(c.yak, "yak")}</div>`;
   const L = [
     satir({ a: "Teneffüste sohbet et", kapali: S.bu[k + "s"] ? "Bu yıl konuştunuz" : null, f: () => yap(() => { bir("s"); c.yak = kis(c.yak + rnd(6, 12)); st("mutluluk", 1); return sec([`${c.ad} ile en sevdiğiniz çizgi filmi konuştunuz.`, `${c.ad} sana ailesinin yaz tatili planlarını anlattı.`, `${c.ad} ile öğretmenlerin taklidini yaptınız.`, `${c.ad} ile hangi lisenin daha iyi olduğunu tartıştınız.`]); }) }),
@@ -185,10 +185,10 @@ function yillikBolum() {
   return bolum("Yıllıkların", S.yillik.map((y) => satir({ a: `${y.tur === "lise" ? "Lise" : "Ortaokul"} yıllığı · ${y.yil}`, d: `${y.okul} · ${y.unvan}`, f: () => sayfaAc(() => yillikSayfasi(y)) })).join(""));
 }
 function yillikSayfasi(y) {
-  const sen = avatar(S.gor, y.tur === "lise" ? 17 : 13, S.cins, { bg: "#2a3146" });
+  const sen = avatar(S.gor, y.tur === "lise" ? 17 : 13, S.cins, { bg: "#e4ded2" });
   let h = `<div class="yillik"><div class="yl-bas"><span class="etiket">${esc(y.okul)} · ${y.yil} mezunları</span>
     <div class="yl-sen"><span class="oh-av">${sen}</span><div><b>${esc(S.ad)} ${esc(S.soyad)}</b><small>${esc(y.unvan)}</small>${y.kulup ? `<small>${esc(y.kulup)}</small>` : ""}<small>Mezuniyet notu ${y.not}</small></div></div></div>
-    <div class="yl-izgara">${y.ark.map((c) => `<div class="yl-k"><span class="oh-av">${avatar(c.gor, y.tur === "lise" ? 17 : 13, c.cins, { bg: "#2a3146" })}</span><b>${esc(c.ad)}</b><i>"${esc(c.not)}"</i></div>`).join("")}</div></div>`;
+    <div class="yl-izgara">${y.ark.map((c) => `<div class="yl-k"><span class="oh-av">${avatar(c.gor, y.tur === "lise" ? 17 : 13, c.cins, { bg: "#e4ded2" })}</span><b>${esc(c.ad)}</b><i>"${esc(c.not)}"</i></div>`).join("")}</div></div>`;
   return { b: "Yıllık", h };
 }
 

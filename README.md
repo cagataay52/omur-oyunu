@@ -139,7 +139,9 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
 - **Telefona kur:** ana ekrana eklenebilir, bir kez açıldıktan sonra internetsiz çalışır.
 - **Ölüm ve miras:** mezar taşı ekranı; çocuğun varsa mirasla onun hayatına devam edersin. Mezarlık ve rozetler
   bütün hayatlar boyunca saklanır.
-- **Sahne:** ömür bir gün gibi akar; bebeklikte şafak, yaşlılıkta gün batımı, ölümde gece.
+- **Sahne:** ana ekranın üst yarısı o yılın fotoğrafıdır; yaşına, işine, okuluna, evine, mevsime ve yanındakilere göre
+  değişir. Fotoğraf yıl değişince bir kez çekilir ve saklanır, sürekli çalışan 3B yoktur. Karar pencerelerinde konuşan kişi
+  yakın planda görünür, yaş alınca takvim yaprağı kopar (Menü'den kapatılır), "Geçmiş yıllar" bütün kareleri saklar.
 
 Kayıt tarayıcının yerel deposunda tutulur. Üç kayıt yuvası vardır: aynı anda üç ayrı hayat sürdürebilir,
 hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deneyebilirsin.
@@ -243,6 +245,10 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `mh3ekran.js`, `mh3soz.js` — mahallede yürüme, kamera, trafik; mahalleli, sohbetler, dükkânlar, sokak olayları
 - `b3esya.js`, `b3oda.js` — kodla çizilen eşyalar; duvar, kapı, pencere ve zemin
 - `ev3b.js`, `ev3ekran.js` — gezilebilen ev: oda planı ve yerleşim; dokunma, düzenleme, evdekiler
+- `sahne.js`, `sahne/` — yılın fotoğrafı: hangi yer, kimler, hangi duruş; hazır arka planlar ve üstüne tek tek çekilen 3B kişiler
+- `sahneui.js`, `sahne.css` — ana ekran, karar ve sonuç pencereleri, takvim yaprağı, açık renkli sayfalar
+- `sahnesf.js` — fotoğraflı sayfalar: geçmiş yıllar, ilişkiler, varlıklar, kariyer, kişi, etkinlik haritası
+- `yazi/` — Onest yazı tipi (SIL Open Font License, `yazi/OFL.txt`)
 - `canli.js`, `canliset.js`, `canlioyun.js` — canlı sahneler: oynatıcı, konuşma, ses; mekânlar; sahnelerin kendisi
 - `insan/` — gövde, cilt, saç ve kıyafet modelleri; yalnızca gerekenler, gerektiğinde iner
 - `sohbetyuz.js` — yüz yüze konuşma: evde, mahallede ve buluşmada karşılıklı sohbet, serbest yazı

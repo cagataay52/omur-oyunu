@@ -4,7 +4,7 @@
 .panel.kz-ot .kh-sahne h3 { font: 700 20px/1.15 "Josefin Sans", "Century Gothic", sans-serif; letter-spacing: 0; color: #14283c; margin: 24px 2px 9px; } .panel.kz-ot .kh-ic > h3:first-child { margin-top: 4px; }
 .kz-ot .iyi { color: #0f7a43; } .kz-ot .kt { color: #b8301f; }
 .kz-ot .kh-not, .kz-ot .kh-acik, .kz-ot .kh-uc { color: #43596d; } .kz-ot .kh-uc span { color: inherit; }
-.kz-ot .kh-ust { grid-template-columns: 0.86fr 1.1fr 1fr 1.3fr; } .kz-ot .kh-ch { background: #fff; color: #14283c; } .kz-ot .kh-ch svg { color: var(--rk); } .kz-ot .kh-ch small { color: #4d6276; }
+.kz-ot .kh-ust { grid-template-columns: 0.95fr 1.08fr 1fr 1.25fr; } .kz-ot .kh-ch { background: #fff; color: #14283c; } .kz-ot .kh-ch svg { color: var(--rk); } .kz-ot .kh-ch small { color: #4d6276; }
 .kz-ot .canli .kh-ust { grid-template-columns: 1.3fr 0.85fr 1fr 0.95fr; } .kz-ot .canli .kh-ch { background: #14283c; color: #fff; box-shadow: none; } .kz-ot .canli .kh-ch small { color: #b9cbd9; }
 .kz-ot .kh-gor { background: #bfe0ee; flex-basis: clamp(230px, 43%, 460px); } .kz-ot .kh-yak { background: rgba(20, 40, 60, 0.8); } .kz-ot .kh-akis p { background: rgba(14, 30, 48, 0.92); color: #fff; } .kz-ot .canli .kh-yak { display: none; } .kz-ot .canli .kh-akis { right: 10px; }
 .kz-ot .kh-koy:not(:empty) { background: rgba(20, 40, 60, 0.95); color: #fff; } .kz-ot .kh-koy > div { display: grid; grid-template-columns: 1fr 1.4fr; gap: 9px; } .kz-ot .kh-koy button { width: 100%; background: #35506a; color: #fff; } .kz-ot .kh-koy .ana { background: #5fd68c; color: #06240f; } .kz-ot .kh-koy .ana[aria-disabled="true"] { background: #35506a; color: #a9bccb; }

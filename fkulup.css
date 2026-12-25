@@ -58,3 +58,4 @@
 @media (min-width: 720px) { .kz-fk .kh-ic, .fk-kim, .kz-fk .kh-kur { width: min(720px, 100%); margin-inline: auto; } .fk-kim { margin-top: -30px; } .kz-fk .kh-alt > * { max-width: 700px; margin-inline: auto; } .fk-ku, .fk-tb, .fk-is { width: min(720px, 100% - 20px); margin-inline: auto; } .fk-stat { height: 380px; } }
 @media (prefers-reduced-motion: reduce) { .fk-an.ye, .fk-tt b.ye, .fk-te.bas { animation: none; } }
 .kz-fk .kz-pd:empty { display: none; } .kz-fk .kh-se button { background: #17352a; color: #fff; } .kz-fk .kz-pn .kz-pd .ana { background: #1c6b46; color: #fff; } .kz-fk .kz-pn .iyi { color: #0f7a43; } .kz-fk .kz-pn .kt { color: #b8242c; } .kz-fk .kz-pn .kh-cb { background: #e6dcd6; }
+@media (max-width: 370px) { .panel.kz-fk header h2 { font-size: 25px; } }

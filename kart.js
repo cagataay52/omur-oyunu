@@ -1,7 +1,7 @@
 /* Ömür — paylaşılabilir ömür kartı: portre, ömür başlığı, puan, rakamlar ve önemli anlarla
    1080×1350 bir PNG. Ölüm ekranından ve ömür raporundan paylaşılır ya da indirilir. */
 
-const KART_FONT = '"Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif';
+const KART_FONT = '"Onest", "Segoe UI", system-ui, sans-serif';
 function svgResim(svg) {
   return new Promise((ok, hata) => {
     let s = svg.replace(/^<svg(?![^>]*xmlns=)/, '<svg xmlns="http://www.w3.org/2000/svg"');

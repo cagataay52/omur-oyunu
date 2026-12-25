@@ -64,7 +64,7 @@ function rlCarkYap(D, o) {
     hal(c, 0.735, lin(c, pirinc));
     RL_SIRA.forEach((n, i) => { const a = i * da - Math.PI / 2 - da / 2, r = rlRenk(n), dl = (r1, r2, renk) => { c.beginPath(); c.arc(0, 0, R * r2, a, a + da); c.arc(0, 0, R * r1, a + da, a, true); c.closePath(); c.fillStyle = renk; c.fill(); };
       dl(0.585, 0.715, RL_HEX[r]); dl(0.43, 0.585, { yeşil: "#075a30", kırmızı: "#7d101b", siyah: "#09090c" }[r]);
-      c.save(); c.rotate(a + da / 2 + Math.PI / 2); c.fillStyle = "#fff"; c.font = `800 ${n1(R * 0.082)}px "Plus Jakarta Sans", system-ui, sans-serif`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(n, 0, -R * 0.65); c.restore(); });
+      c.save(); c.rotate(a + da / 2 + Math.PI / 2); c.fillStyle = "#fff"; c.font = `800 ${n1(R * 0.082)}px "Onest", system-ui, sans-serif`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(n, 0, -R * 0.65); c.restore(); });
     c.fillStyle = rad(c, 0.43, 0.585, [[0, "rgba(0,0,0,.65)"], [0.5, "rgba(0,0,0,.12)"], [1, "rgba(255,255,255,.12)"]]); c.beginPath(); c.arc(0, 0, R * 0.585, 0, 6.2832); c.arc(0, 0, R * 0.43, 6.2832, 0, true); c.fill();
     for (let i = 0; i < 37; i++) { c.save(); c.rotate(i * da - Math.PI / 2 - da / 2); c.strokeStyle = "#e4bd69"; c.lineWidth = Math.max(1, R * 0.009); c.beginPath(); c.moveTo(R * 0.43, 0); c.lineTo(R * 0.585, 0); c.stroke(); c.lineWidth = 0.8; c.strokeStyle = "rgba(255,255,255,.55)"; c.beginPath(); c.moveTo(R * 0.585, 0); c.lineTo(R * 0.715, 0); c.stroke(); c.restore(); }
     for (const [r, k] of [[0.586, 0.011], [0.432, 0.016]]) { c.beginPath(); c.arc(0, 0, R * r, 0, 6.2832); c.strokeStyle = lin(c, pirinc); c.lineWidth = R * k; c.stroke(); }

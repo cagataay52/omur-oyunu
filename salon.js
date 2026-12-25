@@ -106,7 +106,7 @@ function kzSes(ad, n) {
 }
 
 /* ================= Yardımcılar ================= */
-const KZ_LIL = '"Rammetto One", "Plus Jakarta Sans", system-ui, sans-serif', KZ_ART = '"Limelight", Georgia, "Times New Roman", serif';
+const KZ_LIL = '"Rammetto One", "Onest", system-ui, sans-serif', KZ_ART = '"Limelight", Georgia, "Times New Roman", serif';
 function kzYazi() {
   if (document.getElementById("kz-yazi")) return;
   const l = document.createElement("link"); l.id = "kz-yazi"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Cinzel:wght@900&family=Limelight&family=Rammetto+One&display=swap"; document.head.append(l);
@@ -205,7 +205,7 @@ const kzFisRenk = (n) => KZ_FIS.find((x) => x[0] === n) || KZ_FIS[0];
 function kzFisSvg(n) {
   const [, a, b] = kzFisRenk(n); let k = "";
   for (let i = 0; i < 6; i++) k += `<path d="M42 3.500a46.500 46.500 0 0 1 16 0l-2.300 11.500a35 35 0 0 0-11.400 0z" transform="rotate(${i * 60} 50 50)" fill="#f7f3ea"/><path d="M47 6h6l-.8 6h-4.400z" transform="rotate(${i * 60} 50 50)" fill="${a}"/>`;
-  return `<svg class="kz-fs" viewBox="0 0 100 104" aria-hidden="true"><circle cx="50" cy="54" r="47" fill="${b}"/><circle cx="50" cy="50" r="47" fill="${a}"/>${k}<circle cx="50" cy="50" r="34.500" fill="${b}" opacity=".55"/><circle cx="50" cy="50" r="33" fill="none" stroke="#f7f3ea" stroke-width="1.500" stroke-dasharray="3 3.900"/><circle cx="50" cy="50" r="28.500" fill="#fbf8f1"/><circle cx="50" cy="50" r="28.500" fill="none" stroke="${b}" stroke-width="1.600"/><text x="50" y="${n >= 1e5 ? 57.5 : 58.5}" text-anchor="middle" font-size="${n >= 1e5 && n < 1e6 ? 21 : n >= 25000 || n < 1000 ? 24 : 28}" font-weight="800" fill="${b}" font-family="Plus Jakarta Sans, system-ui, sans-serif" letter-spacing="-1">${kzKisa(n)}</text><path d="M10 40A42 42 0 0 1 55 8" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".35"/><circle cx="50" cy="50" r="46.300" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.400"/></svg>`;
+  return `<svg class="kz-fs" viewBox="0 0 100 104" aria-hidden="true"><circle cx="50" cy="54" r="47" fill="${b}"/><circle cx="50" cy="50" r="47" fill="${a}"/>${k}<circle cx="50" cy="50" r="34.500" fill="${b}" opacity=".55"/><circle cx="50" cy="50" r="33" fill="none" stroke="#f7f3ea" stroke-width="1.500" stroke-dasharray="3 3.900"/><circle cx="50" cy="50" r="28.500" fill="#fbf8f1"/><circle cx="50" cy="50" r="28.500" fill="none" stroke="${b}" stroke-width="1.600"/><text x="50" y="${n >= 1e5 ? 57.5 : 58.5}" text-anchor="middle" font-size="${n >= 1e5 && n < 1e6 ? 21 : n >= 25000 || n < 1000 ? 24 : 28}" font-weight="800" fill="${b}" font-family="Onest, system-ui, sans-serif" letter-spacing="-1">${kzKisa(n)}</text><path d="M10 40A42 42 0 0 1 55 8" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".35"/><circle cx="50" cy="50" r="46.300" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.400"/></svg>`;
 }
 /* tutarı fişlere böler: büyükten küçüğe */
 function kzBol(n) { const L = []; for (const [d] of KZ_FIS.slice().reverse()) while (n >= d && L.length < 40) { L.push(d); n -= d; } return L; }
@@ -235,7 +235,7 @@ function kzFigur(d, t) {
 const kzKartC = {};
 function kzKartSvg(k) {
   const a = k.d + "-" + k.t; if (kzKartC[a]) return kzKartC[a];
-  const r = k.t === 1 || k.t === 2 ? "#cf1b2b" : "#17171f", h = KZ_HARF[k.d], kose = `<g><text x="12.500" y="22" text-anchor="middle" font-size="${h === "10" ? 19 : 23}" font-weight="800" letter-spacing="${h === "10" ? -2.5 : 0}" font-family="Plus Jakarta Sans, system-ui, sans-serif">${h}</text>${kzIm(k.t, 12.5, 32, 14)}</g>`;
+  const r = k.t === 1 || k.t === 2 ? "#cf1b2b" : "#17171f", h = KZ_HARF[k.d], kose = `<g><text x="12.500" y="22" text-anchor="middle" font-size="${h === "10" ? 19 : 23}" font-weight="800" letter-spacing="${h === "10" ? -2.5 : 0}" font-family="Onest, system-ui, sans-serif">${h}</text>${kzIm(k.t, 12.5, 32, 14)}</g>`;
   let ic;
   if (k.d === 1) ic = kzIm(k.t, 50, 70, 50) + (k.t === 0 ? `<circle cx="50" cy="66" r="9" fill="none" stroke="#fff" stroke-width="1.200"/><path d="M50 60v12M44 66h12" stroke="#fff" stroke-width="1.200"/>` : "");
   else if (k.d <= 10) ic = KZ_YER[k.d].map(([x, y]) => kzIm(k.t, x, y, 21, y > 70)).join("");

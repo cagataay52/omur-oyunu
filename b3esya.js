@@ -34,7 +34,7 @@ function b3EKilim(x, n, [a, b, c, d], ince) { x.fillStyle = a; x.fillRect(0, 0, 
   const bak = (cx, cy, r, L) => L.forEach((rk, k) => { x.fillStyle = rk; const q = r - k * (r / L.length); for (let s = -q; s < q; s += 2) { const w = q - Math.abs(s + 1); x.fillRect((cx - w) * p, (cy + s) * p, w * 2 * p, 2 * p); } }); if (ince) { bak(32, 32, 22, [c, b, d, a, b, c]); for (const [u, v] of [[14, 14], [50, 14], [14, 50], [50, 50]]) bak(u, v, 6, [d, b, c]); for (const [u, v] of [[32, 11], [32, 53], [11, 32], [53, 32]]) bak(u, v, 3, [b, c]); } else { for (const v of [18, 32, 46]) bak(32, v, 9, [c, b, d, b]); for (const [u, v] of [[15, 18], [49, 18], [15, 46], [49, 46], [15, 32], [49, 32]]) bak(u, v, 6, [d, c, b]); }
   const D = x.getImageData(0, 0, n, n), T = tohum("kl"); for (let i = 0; i < D.data.length; i += 4) { const g = 0.86 + T() * 0.2; for (let e = 0; e < 3; e++) D.data[i + e] *= g; } x.putImageData(D, 0, 0); }
 /* 256'lık dokular ortak dizide bir kat, daha büyükleri ayrı bir doku olur */
-const B3E_BUYUK = /^(pano|parke|hali|gunduz|gece)/, B3E_KENAR = /^(tablo|ekran|dizustu|gunduz|gece|hali|yaprak|cicek)/;
+const B3E_BUYUK = /^(pano|parke|hali|gunduz|gece)/, B3E_KENAR = /^(tablo|ekran|dizustu|gunduz|gece|hali|yaprak(?!Y)|cicek)/;
 const b3EResim = (ad, n) => { const c = b3Tuv(n), x = c.getContext("2d", { willReadFrequently: true }); B3E_DK[ad](x, n, tohum("dk" + ad)); const r = x.getImageData(0, 0, n, n); c.width = c.height = 0; return r; };
 function b3EDoku(M, ad) { const O = M.esyaD || (M.esyaD = {}); if (O[ad]) return O[ad]; return (O[ad] = M.doku(b3EResim(ad, /^pano/.test(ad) ? M.ayar.pano || 1024 : 512), { tekrar: !B3E_KENAR.test(ad) })); }
 /* sahneye özel dokuları (manzara, afiş, cephe) bırakır */
@@ -53,7 +53,7 @@ const B3E_MAL = {
 };
 /* dokulu düz yüzey: "resim:ad" boyanmaz, "zemin:ad" boyanır, "ekran:ad" ışık saçar */
 function b3EMal(ad, r) {
-  const [t, d] = ad.split(":"); if (t === "resim") return { tur: "deri", doku: d, renk: [1, 1, 1, 1], renk2: [1, 1, 1, 0], boya: 0, puruz: /^hali/.test(d) ? 0.95 : 0.55, yansi: /^hali/.test(d) ? 0.25 : 0.7 }; if (t === "ekran") return { tur: "isikli", doku: d, renk: [1, 1, 1, 1], parlak: +(r || 0.9), golsuz: 1 };
+  const [t, d] = ad.split(":"); if (t === "resim" && d === "yaprakY") return { ...B3E_MAL.cicek(), doku: d, puruz: 0.88, yansi: 0.3, kes: 0.3, esik: 0.3 }; if (t === "resim") return { tur: "deri", doku: d, renk: [1, 1, 1, 1], renk2: [1, 1, 1, 0], boya: 0, puruz: /^hali/.test(d) ? 0.95 : 0.55, yansi: /^hali/.test(d) ? 0.25 : 0.7 }; if (t === "ekran") return { tur: "isikli", doku: d, renk: [1, 1, 1, 1], parlak: +(r || 0.9), golsuz: 1 };
   if (t === "zemin") return { tur: "deri", doku: d, renk: b3ER(r), boya: 1, parlak: d === "parke" ? 1.75 : d === "cim" ? 2.1 : 1.22, puruz: { parke: 0.42, fayans: 0.2, mermer: 0.14, cim: 0.95, siva: 0.9, kagit: 0.85, tugla: 0.92, tas: 0.8 }[d] || 0.7, yansi: { cim: 0.15, siva: 0.35, kagit: 0.4, tugla: 0.3 }[d] || 0.8 };
   return B3E_MAL[t](r || "#cccccc");
 }

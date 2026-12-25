@@ -170,7 +170,7 @@ function soyAgaci() {
   const p2 = (p, rol) => agacKisi(kisiAvatar(p), `${p.ad} ${p.soyad}`, `${rol} · ${p.canli ? `${p.yas} yaşında` : "vefat etti"}`, p.canli ? "" : "olu");
   let h = '<p class="not">Kuşaklar yukarıdan aşağıya. Çocuğunla devam ettikçe atalar listesi uzar.</p><div class="agac">';
   const ebeveyn = new Set([...aile("anne"), ...aile("baba")].map((p) => `${p.ad} ${p.soyad}`));
-  h += kat("Atalar", S.atalar.filter((a) => !ebeveyn.has(`${a.ad} ${a.soyad}`)).map((a) => agacKisi(avatar(a.gor, a.yas, a.cins, { olu: true, bg: "#2a2e3d" }), `${a.ad} ${a.soyad}`, `${a.dogum}–${a.olum} · ${a.meslek} · ${a.nesil}. kuşak`, "olu")).join(""));
+  h += kat("Atalar", S.atalar.filter((a) => !ebeveyn.has(`${a.ad} ${a.soyad}`)).map((a) => agacKisi(avatar(a.gor, a.yas, a.cins, { olu: true, bg: "#cbc6bb" }), `${a.ad} ${a.soyad}`, `${a.dogum}–${a.olum} · ${a.meslek} · ${a.nesil}. kuşak`, "olu")).join(""));
   h += kat("Anne ve baba", [...aile("anne"), ...aile("baba")].map((p) => p2(p, p.tip === "anne" ? "Annen" : "Baban")).join(""));
   const es = canli("es")[0];
   h += kat("Sen" + (es ? " ve eşin" : "") + (aile("kardes").length ? ", kardeşlerin" : ""), agacKisi(avatar(S.gor, S.yas, S.cins, {}), `${S.ad} ${S.soyad}`, `Sen · ${S.yas} yaşında · ${S.nesil}. kuşak`, "sen") + (es ? p2(es, "Eşin") : "") + aile("kardes").map((p) => p2(p, p.cins === "K" ? "Kız kardeşin" : "Erkek kardeşin")).join(""));

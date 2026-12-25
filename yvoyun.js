@@ -5,7 +5,7 @@
 
 const yvSp = {}; // hazır resimler
 function yvResim(ad, svg, w, h) { if (yvSp[ad] !== undefined) return yvSp[ad]; yvSp[ad] = null; kzResim("yv" + ad, () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w * 2}" height="${h * 2}">${svg()}</svg>`, w * 1.5, h * 1.5).then((c) => { yvSp[ad] = c; }); return null; }
-const yvYaziC = (c, t, x, y, b, r = "#fff", h = "center", ks = "rgba(8,12,18,.75)") => { c.font = `700 ${b}px Unbounded, "Plus Jakarta Sans", sans-serif`; c.textAlign = h; c.lineJoin = "round"; c.lineWidth = Math.max(3, b * 0.22); c.strokeStyle = ks; c.strokeText(t, x, y); c.fillStyle = r; c.fillText(t, x, y); };
+const yvYaziC = (c, t, x, y, b, r = "#fff", h = "center", ks = "rgba(8,12,18,.75)") => { c.font = `700 ${b}px Unbounded, "Onest", sans-serif`; c.textAlign = h; c.lineJoin = "round"; c.lineWidth = Math.max(3, b * 0.22); c.strokeStyle = ks; c.strokeText(t, x, y); c.fillStyle = r; c.fillText(t, x, y); };
 const yvYuv = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
 function yvOyunKur(id, W, H, zor, bec, ek = {}) {
   const o = { id, W, H, t: 0, zor, bec, sure: ek.sure || 34, olay: () => {}, uc: [], par: [], sars: 0, puan: 0, ...ek };

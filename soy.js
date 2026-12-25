@@ -21,7 +21,7 @@ devam = function (c) {
   return r;
 };
 
-const soyAv = (gor, yas, cins, olu) => avatar(gor, yas, cins, { olu, bg: olu ? "#2a2e3d" : "#2a3146" });
+const soyAv = (gor, yas, cins, olu) => avatar(gor, yas, cins, { olu, bg: olu ? "#cbc6bb" : "#e4ded2" });
 function soyDugum(o) {
   const ic = `<span class="soy-av">${o.av}</span><span class="soy-m"><b>${esc(o.ad)}</b><small>${esc(o.alt)}</small>${o.alt2 ? `<small>${esc(o.alt2)}</small>` : ""}</span>`;
   return o.f ? `<button class="soy-d ${o.cls || ""}" data-a="${act(o.f)}">${ic}</button>` : `<div class="soy-d ${o.cls || ""}">${ic}</div>`;

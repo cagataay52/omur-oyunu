@@ -46,7 +46,7 @@ function mahalleSayfasi() {
     <div class="mk-iki"><div><span>Mahalle itibarın</span><b>${Math.round(M.itibar)}</b></div><div><span>Aylık aidat</span><b>${mahKendi() ? (M.yonetici ? "Muafsın" : tl(fx(AIDAT))) : "Ailen ödüyor"}</b></div>
     <div><span>Görevin</span><b>${M.yonetici ? "Apartman yöneticisi" : "Kat maliki"}</b></div><div><span>Aidat borcu</span><b class="${M.aidatBorc ? "eks" : ""}">${M.aidatBorc ? tl(M.aidatBorc * S.fiyat) : "Yok"}</b></div></div>
     <span class="etiket">İtibar</span>${bar(M.itibar, "yak")}</div>`;
-  h += bolum("Komşuların", M.komsu.map((c) => satir({ sol: `<span class="mini">${avatar(c.gor, c.yas, c.cins, { bg: "#2a3146" })}</span>`, a: `${c.ad} ${c.soyad}`, d: `${c.tip} · ${c.kat}. kat · ${ilAd(c.il)}`, ek: bar(c.il, "yak"), f: () => sayfaAc(() => komsuSayfasi(c)) })).join(""));
+  h += bolum("Komşuların", M.komsu.map((c) => satir({ sol: `<span class="mini">${avatar(c.gor, c.yas, c.cins, { bg: "#e4ded2" })}</span>`, a: `${c.ad} ${c.soyad}`, d: `${c.tip} · ${c.kat}. kat · ${ilAd(c.il)}`, ek: bar(c.il, "yak"), f: () => sayfaAc(() => komsuSayfasi(c)) })).join(""));
   const A = [];
   if (S.yas >= 18) {
     A.push(satir({ a: "Apartman toplantısına katıl", d: "Gündemde neler var?", kapali: S.bu[k + "top"] ? "Bu yılki toplantı yapıldı" : null, f: () => aptToplanti() }));
@@ -81,7 +81,7 @@ function komsuSayfasi(c) {
   if (!M || !M.komsu.includes(c)) return mahalleSayfasi();
   const k = "mh-k" + c.i + "-";
   const bir = (x) => { if (S.bu[k + x]) return false; S.bu[k + x] = 1; return true; };
-  let h = `<div class="mk"><div class="oh-kafa"><span class="oh-av">${avatar(c.gor, c.yas, c.cins, { bg: "#2a3146" })}</span><div><span class="etiket">${esc(c.tip)} · ${c.kat}. kat</span><b>${esc(c.ad)} ${esc(c.soyad)}</b><small>${c.yas} yaşında · ${ilAd(c.il)}</small></div></div><span class="etiket">Komşuluk</span>${bar(c.il, "yak")}</div>`;
+  let h = `<div class="mk"><div class="oh-kafa"><span class="oh-av">${avatar(c.gor, c.yas, c.cins, { bg: "#e4ded2" })}</span><div><span class="etiket">${esc(c.tip)} · ${c.kat}. kat</span><b>${esc(c.ad)} ${esc(c.soyad)}</b><small>${c.yas} yaşında · ${ilAd(c.il)}</small></div></div><span class="etiket">Komşuluk</span>${bar(c.il, "yak")}</div>`;
   const L = [
     satir({ a: "Merdivende selamlaş, hatır sor", kapali: S.bu[k + "s"] ? "Bu yıl konuştunuz" : null, f: () => yap(() => { bir("s"); c.il = kis(c.il + rnd(2, 5)); return sec([`${c.ad} ile kapı önünde yarım saat havadan sudan konuştunuz.`, `${c.ad} sana ${sec(["torunlarının", "çocuklarının", "kedisinin", "kirasının", "dizinin"])} fotoğraflarını gösterdi.`, `${c.ad} "Bu apartmanda bir sen adam gibisin" dedi. Herkese söylüyor olabilir.`]); }) }),
     satir({ a: "Çaya davet et", kapali: S.yas < 14 ? "Bunun için biraz küçüksün" : S.bu[k + "c"] ? "Bu yıl davet ettin" : null, f: () => yap(() => { bir("c"); c.il = kis(c.il + rnd(4, 9)); M.itibar = kis(M.itibar + 1); return c.tip === "Dedikoducu teyze" ? `${c.ad} çayın yanında apartmandaki herkesin sırrını anlattı. Senin sırlarını da başkalarına anlatacağı kesin.` : `${c.ad} ile ince belli bardaklarda çay içtiniz; ${sec(["eski mahalleyi", "pazardaki fiyatları", "deprem yönetmeliğini", "maçı"])} konuştunuz.`; }) }),

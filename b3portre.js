@@ -21,7 +21,7 @@ const b3Depo = (() => { let d; const ac = () => d || (d = new Promise((ok) => { 
 
 /* portrenin çizimdeki yeri: eski çizimlerle aynı göz ve çene hizası (kep, duvak, kulaklık otursun) */
 function b3PIc(url, o, id) {
-  const bg = o.bg || "#2a3146", kirp = o.kirp === false ? "" : ` clip-path="url(#${id})"`, dk = o.dikey ? '<rect width="100" height="100"/>' : '<circle cx="50" cy="50" r="50"/>';
+  const bg = o.bg || "#e4ded2", kirp = o.kirp === false ? "" : ` clip-path="url(#${id})"`, dk = o.dikey ? '<rect width="100" height="100"/>' : '<circle cx="50" cy="50" r="50"/>';
   return `<defs><clipPath id="${id}">${dk}</clipPath><radialGradient id="${id}s" cx=".5" cy=".38" r=".62"><stop stop-color="#fff" stop-opacity=".30"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient></defs><g${kirp}>${o.bg === false ? "" : `<rect width="100" height="101" fill="${bg}"/><rect width="100" height="101" fill="url(#${id}s)"/>`}<image href="${url}" x="0" y="0" width="100" height="100"/></g>`;
 }
 let b3Say = 0;
@@ -66,12 +66,12 @@ async function b3PCiz(q) {
 async function b3PIsle() {
   if (b3PCalis || !B3Q.size || Date.now() < b3PAra || !b3Var()) return; b3PCalis = true;
   try { while (B3Q.size && b3Var()) {
-    if (document.hidden) break; const go = new Set([...document.querySelectorAll("svg[data-b3k]")].filter((e) => e.getClientRects().length).map((e) => e.dataset.b3k)); let an = null; for (const [k, q] of B3Q) { if (q.bek.length) { an = k; break; } if (go.has(k) && !an) an = k; }
-    if (!an) { for (const [k] of B3Q) if (B3Q.size > 60) B3Q.delete(k); break; }
-    const q = B3Q.get(an); let url = await b3Depo.al(an); if (!url) { if (!q.bek.length) await b3Bos(); /* mahalle ya da ev kurulurken ekran kartı ona bırakılır */ while (b3M.acik && b3M.perde && !q.bek.length) await new Promise((r) => setTimeout(r, 200)); url = await b3PCiz(q); if (url) b3Depo.yaz(an, url); }
+    if (document.hidden) break; const go = new Set([...document.querySelectorAll("svg[data-b3k]")].filter((e) => e.getClientRects().length).map((e) => e.dataset.b3k)); let an = null; for (const [k, q] of B3Q) { if (q.ciz ? q.canli() : q.bek.length) { an = k; break; } if (go.has(k) && !an) an = k; }
+    if (!an) { for (const [k, q] of B3Q) if (B3Q.size > 60 || q.ciz) B3Q.delete(k); break; }
+    const q = B3Q.get(an); /* sahne karesi: kendi çizimi, kendi deposu */ if (q.ciz) { if (!q.acele) await b3Bos(); while (b3M.acik && b3M.perde) await new Promise((r) => setTimeout(r, 200)); if (!q.canli()) continue; const r = await q.ciz(); if (r || (q.dn = (q.dn || 0) + 1) > 1) { if (B3Q.get(an) === q) B3Q.delete(an); q.son(r || null); } await new Promise((r2) => setTimeout(r2, 12)); continue; } let url = await b3Depo.al(an); if (!url) { if (!q.bek.length) await b3Bos(); /* mahalle ya da ev kurulurken ekran kartı ona bırakılır */ while (b3M.acik && b3M.perde && !q.bek.length) await new Promise((r) => setTimeout(r, 200)); url = await b3PCiz(q); if (url) b3Depo.yaz(an, url); }
     if (url) { b3PKoy(an, url); q.dn = 0; } else { q.dn = (q.dn || 0) + 1; if (q.dn > 1) { B3Q.delete(an); q.bek.forEach((f) => f(null)); } }
     await new Promise((r) => setTimeout(r, typeof b3SMesgul === "function" && b3SMesgul() ? 90 : 12));
-  } } catch (e) { if (e.kayip) { /* kuyruk durur, görüntü geri gelince sürer */ b3PAra = Date.now() + 1500; b3PCalis = false; clearTimeout(b3PIsle.t); b3PIsle.t = setTimeout(b3PIsle, 1600); return; } /* dosya inmedi ya da aygıt kaldırmadı: eski çizim ekranda kalır */ const an = B3Q.keys().next().value; const q = B3Q.get(an); if (q) { q.bek.forEach((f) => f(null)); } B3Q.clear(); if (/yüklenemedi/.test(e.message)) b3PAra = Date.now() + 15000; else if (++b3PHata > 3) b3PKapali = true; if (window.b3Izle) console.log("b3 portre", e.stack); }
+  } } catch (e) { if (e.kayip) { /* kuyruk durur, görüntü geri gelince sürer */ b3PAra = Date.now() + 1500; b3PCalis = false; clearTimeout(b3PIsle.t); b3PIsle.t = setTimeout(b3PIsle, 1600); return; } /* dosya inmedi ya da aygıt kaldırmadı: eski çizim ekranda kalır */ const an = B3Q.keys().next().value; const q = B3Q.get(an); if (q) { q.bek.forEach((f) => f(null)); } for (const x of B3Q.values()) if (x.son) x.son(null); B3Q.clear(); if (/yüklenemedi/.test(e.message)) b3PAra = Date.now() + 15000; else if (++b3PHata > 3) b3PKapali = true; if (window.b3Izle) console.log("b3 portre", e.stack); }
   b3PCalis = false; if (B3Q.size && !document.hidden) { clearTimeout(b3PIsle.t); b3PIsle.t = setTimeout(b3PIsle, 700); }
 }
 let b3PHata = 0, b3PAra = 0;

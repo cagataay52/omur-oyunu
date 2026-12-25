@@ -159,7 +159,7 @@ function mh3Yakin() {
 }
 const mh3YakinAd = (o) => (o.rol ? `${o.rol.ad || (o.rol.p.cins === "E" ? "Yoldan geçen bey" : "Yoldan geçen hanım")} ile konuş` : o.hay ? `${o.hay.ad} yanında` : o.bank ? "Banka otur" : MH3_NOKAD[o.nok.id] || o.nok.ad);
 const MH3_NOKAD = { ev: "Evine gir", eczane: "Eczaneye bak", komsuB: "Kapıyı çal", durak: "Durakta bekle", park: "Parkta ne yapsan?", havuz: "Havuzun başı", salincak: "Salıncağa bin", kaydirak: "Kaydıraktan kay", satranc: "Satranç oyna", simit: "Simitçiye yanaş", pazar: "Tezgâhlara bak", araba: "Arabana bak" };
-function mh3YakinCiz() { const m = mh3, e = mh3Q(".m3-y"); if (!e) return; const o = m.yakin; e.hidden = !o || !!m.sec; if (o) e.innerHTML = `${o.rol ? `<span class="mini">${avatar(o.rol.p.gor, o.rol.p.yas, o.rol.p.cins, { bg: "#2a3146" })}</span>` : o.nok && o.nok.id === "ev" ? MH3_IK.ev : MH3_IK.soz}<b>${esc(mh3YakinAd(o))}</b>`; }
+function mh3YakinCiz() { const m = mh3, e = mh3Q(".m3-y"); if (!e) return; const o = m.yakin; e.hidden = !o || !!m.sec; if (o) e.innerHTML = `${o.rol ? `<span class="mini">${avatar(o.rol.p.gor, o.rol.p.yas, o.rol.p.cins, { bg: "#e4ded2" })}</span>` : o.nok && o.nok.id === "ev" ? MH3_IK.ev : MH3_IK.soz}<b>${esc(mh3YakinAd(o))}</b>`; }
 function mh3YakinAc() { const o = mh3.yakin; if (!o) return; if (o.rol) return mh3KisiAc(o.rol); if (o.hay) return mh3HayvanAc(o.hay); if (o.bank) return mh3BankAc(o.bank); return mh3NokAc(o.nok); }
 /* ---------- arayüz ---------- */
 const MH3_YERLER = [["ev", "Ev"], ["bakkal", "Bakkal"], ["firin", "Fırın"], ["kahve", "Kahvehane"], ["kuafor", null], ["kafe", "Kafe"], ["park", "Park"], ["salincak", "Oyun alanı"], ["saha", "Top sahası"], ["pazar", "Pazar"], ["durak", "Durak"]];
@@ -170,7 +170,7 @@ function mh3Ciz() {
 }
 const mh3Dug = (L) => { mh3.isler = L; return `<div class="e3-i">${L.map((x, i) => `<button type="button" data-i="${i}" ${x.kapali ? "disabled" : ""} class="${x.cls || ""}"><b>${esc(x.a)}</b>${x.d ? `<small>${esc(x.d)}</small>` : ""}</button>`).join("")}</div>`; };
 /* m.sec: { b: başlık, d: alt yazı, p: kişi (küçük resim), soz: söylenen, L: düğmeler, bit: kapanınca } */
-function mh3Kart() { const s = mh3.sec; return `<section class="e3-k"><header>${s.p ? `<span class="mini">${s.p === S ? avatar(S.gor, S.yas, S.cins, { bg: "#2a3146" }) : avatar(s.p.gor, s.p.yas, s.p.cins, { bg: "#2a3146" })}</span>` : ""}<div><b>${esc(s.b)}</b>${s.d ? `<small>${esc(s.d)}</small>` : ""}</div><button type="button" data-e="birak" aria-label="Kapat">${IK.kapat}</button></header>${s.soz ? `<p class="m3-z">${esc(s.soz)}</p>` : ""}${s.yy ? yyHtml(s.yy) : mh3Dug(s.L || [])}</section>`; }
+function mh3Kart() { const s = mh3.sec; return `<section class="e3-k"><header>${s.p ? `<span class="mini">${s.p === S ? avatar(S.gor, S.yas, S.cins, { bg: "#e4ded2" }) : avatar(s.p.gor, s.p.yas, s.p.cins, { bg: "#e4ded2" })}</span>` : ""}<div><b>${esc(s.b)}</b>${s.d ? `<small>${esc(s.d)}</small>` : ""}</div><button type="button" data-e="birak" aria-label="Kapat">${IK.kapat}</button></header>${s.soz ? `<p class="m3-z">${esc(s.soz)}</p>` : ""}${s.yy ? yyHtml(s.yy) : mh3Dug(s.L || [])}</section>`; }
 function mh3Sec(s) { mh3.sec = s; mh3.tus.clear(); mh3Ciz(); }
 function mh3Birak() { yyKes(); const s = mh3.sec; mh3.sec = null; mh3.kilitK = null; mh3.sonDon = mh3.sonUz = null; mh3Ciz(); if (s && s.bit) s.bit(); }
 function mh3Tik(e) {

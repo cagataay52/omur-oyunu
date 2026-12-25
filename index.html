@@ -5,11 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b1020">
   <title>Ömür hayat simülasyonu</title>
-  <meta name="claude:search" content="Ömür, Türkiye'de geçen yıl yıl ilerleyen bir hayat simülasyonu oyunu. Doğarsın, okula gidersin, LGS ve YKS'ye girer, üniversite, askerlik, iş, aşk, evlilik, ev ve araba gibi kararlar verirsin; her yıl rastgele olaylar çıkar. Koyu lacivert zeminli, yarı saydam cam kartlı modern bir mobil uygulama arayüzü; üstte fotoğraflı bir kişi kartı (yaş, doğum yılı, şehir, medeni hâl), banka kartı görünümlü cüzdan ve ince çubuklu göstergeler, altında bildirim kartları biçiminde yıl yıl bir günlük vardır. Metin tabanlı hayat simülatörü türündendir.">
+  <meta name="claude:search" content="Ömür, Türkiye'de geçen yıl yıl ilerleyen bir hayat simülasyonu oyunu. Doğarsın, okula gidersin, LGS ve YKS'ye girer, üniversite, askerlik, iş, aşk, evlilik, ev ve araba gibi kararlar verirsin; her yıl rastgele olaylar çıkar. Ana ekranda o yılın fotoğrafı durur: karakterin ve yakınları evde, okulda, işte, parkta ya da sahilde; üstünde dört sayaç ve bir konuşma balonu, altında yılın olayları ve yaş alma düğmesi olan beyaz bir kart vardır. Metin tabanlı hayat simülatörü türündendir.">
   <meta name="description" content="Bir hayatı yıl yıl yaşa: doğ, büyü, okula git, âşık ol, iş bul, ev al.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="yazi/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="hayat.css">
   <link rel="stylesheet" href="cep.css">
   <link rel="stylesheet" href="mekan.css">
@@ -19,6 +17,7 @@
 <link rel="stylesheet" href="otel.css">
 <link rel="stylesheet" href="yayin.css">
 <link rel="stylesheet" href="insan.css">
+<link rel="stylesheet" href="sahne.css">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="ikon/ikon.svg" type="image/svg+xml">
   <link rel="icon" href="ikon/ikon-192.png" sizes="192x192" type="image/png">
@@ -36,43 +35,29 @@
   </section>
 
   <!-- Oyun -->
-  <section id="oyun" class="oyun" hidden>
-    <header class="ust">
-      <div class="kimlik" id="kimlik">
-        <div class="k-ust"><span class="k-etiket">Kişi kartı</span><span class="k-no" id="kNo"></span>
-          <button id="telBtn" class="ikon tel" aria-label="Telefon ve mesajlar" hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span>Telefon</span><i class="sayi" hidden></i></button>
-          <button id="menuBtn" class="ikon menu" aria-label="Menü"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
-        <div class="k-govde">
-          <div class="portre" id="sahne"><div id="kahraman" class="kahraman"></div></div>
-          <div class="kim">
-            <h1 id="ad"></h1><p id="durum"></p>
-            <dl class="alanlar">
-              <div class="alan" id="yasR"><dt>Yaş</dt><dd><b></b></dd></div>
-              <div class="alan"><dt>Doğum</dt><dd id="kDogum"></dd></div>
-              <div class="alan"><dt>Yaşadığı yer</dt><dd id="yas"></dd></div>
-              <div class="alan"><dt>Medeni hâl</dt><dd id="kMedeni"></dd></div>
-            </dl>
-          </div>
-        </div>
-        <i class="omur" aria-hidden="true"><i id="omurBar"></i></i>
-      </div>
-      <div class="alt-satir">
-        <button class="kutu cuzdan" id="cuzdan" aria-label="Cüzdan ve varlıklar">
-          <span class="c-ust"><span>Cüzdan</span><svg class="kart-cip" viewBox="0 0 30 22" aria-hidden="true"><rect x=".5" y=".5" width="29" height="21" rx="4" fill="#d9c08a" stroke="#a88b4f"/><path d="M10 .5v21M20 .5v21M.5 8h9.5M20 8h9.5M.5 14h9.5M20 14h9.5" stroke="#a88b4f" fill="none"/></svg></span>
-          <span class="c-etiket">Nakit</span><b id="para"></b>
-          <span class="c-alt"><span>Net servet</span><span id="servet"></span></span>
-        </button>
-        <div class="statlar" id="statlar"></div>
-      </div>
-    </header>
-    <main class="gunluk" id="gunluk" aria-live="polite" tabindex="-1"></main>
-    <nav class="nav" aria-label="Eylemler">
-      <button id="nav-okul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.5 2.5 3 5 3s5-1.5 5-3v-4.5M21 9v6"/></svg><span>Kariyer</span></button>
-      <button id="nav-varlik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg><span>Varlıklar</span></button>
-      <button id="btnYas" class="yas" aria-label="Bir yaş ilerle"><b>+1</b><span>Yaş</span></button>
-      <button id="nav-iliski"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>İlişkiler</span></button>
-      <button id="nav-etkinlik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6c3 2 3 10 0 12M18 6c-3 2-3 10 0 12"/></svg><span>Etkinlik</span></button>
-    </nav>
+  <section id="oyun" class="sn" hidden>
+    <div class="sn-sahne" id="snSahne">
+      <div class="sn-foto" id="sahne"><div class="sn-kare" id="kahraman"></div></div>
+      <header class="sn-ust" id="kimlik">
+        <div class="sn-kim"><h1 id="ad"></h1><p id="durum"></p></div>
+        <button id="telBtn" class="sn-yuv kara" aria-label="Telefon ve mesajlar" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><i class="sayi" hidden></i></button>
+        <button id="menuBtn" class="sn-yuv" aria-label="Menü"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </header>
+      <div class="sn-sayac" id="statlar"></div>
+      <button class="sn-balon" id="snBalon" hidden></button>
+    </div>
+    <main class="sn-kart" id="snKart">
+      <div class="sn-bas"><button class="sn-yil" id="snYil"><b></b><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button class="sn-para" id="cuzdan" aria-label="Cüzdan ve varlıklar"><b id="para"></b></button></div>
+      <div class="sn-gun" id="gunluk" aria-live="polite" tabindex="-1"></div>
+      <button class="sn-oneri" id="snOneri" hidden></button>
+      <button id="btnYas" class="sn-dug"><span></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <nav class="sn-nav" aria-label="Eylemler">
+        <button id="nav-okul"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Kariyer</span></button>
+        <button id="nav-varlik"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg><span>Varlıklar</span></button>
+        <button id="nav-iliski"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.2a4.1 4.1 0 0 1 7.5 2.600C19.500 15.400 12 20 12 20z"/></svg><span>İlişkiler</span></button>
+        <button id="nav-etkinlik"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg><span>Etkinlik</span></button>
+      </nav>
+    </main>
   </section>
 
   <div id="sheet" class="sheet" hidden></div>
@@ -194,6 +179,9 @@
 <script src="mh3ekran.js"></script>
 <script src="sohbetyuz.js"></script>
 <script src="sohbetcan.js"></script>
+<script src="sahne.js"></script>
+<script src="sahneui.js"></script>
+<script src="sahnesf.js"></script>
 <script src="ekler.js"></script>
 </body>
 </html>

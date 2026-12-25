@@ -55,7 +55,7 @@ function avatar(g, yas, cins, o = {}) {
   const yuzD = `M50,${ust} C${n1(50 + w * 0.78)},${ust} ${50 + w},${ust + 8} ${50 + w},${gy - 1} C${50 + w},${gy + 7} ${n1(50 + w - 1.2)},${ay - 4} ${n1(50 + jaw)},${cene - 5.5} C${n1(50 + jaw - (E && !cocuk ? 1.2 : 3))},${E && !cocuk ? cene - 0.3 : cene - 1.2} ${E && !cocuk ? 55 : 53},${cene} 50,${cene} C${E && !cocuk ? 45 : 47},${cene} ${n1(50 - jaw + (E && !cocuk ? 1.2 : 3))},${E && !cocuk ? cene - 0.3 : cene - 1.2} ${n1(50 - jaw)},${cene - 5.5} C${n1(50 - w + 1.2)},${ay - 4} ${50 - w},${gy + 7} ${50 - w},${gy - 1} C${50 - w},${ust + 8} ${n1(50 - w * 0.78)},${ust} 50,${ust} Z`;
 
   /* --- arka plan: stüdyo ışığı --- */
-  const bgR = o.bg || "#2a3146";
+  const bgR = o.bg || "#e4ded2";
   const bg = o.bg === false ? "" : `<rect x="0" y="0" width="100" height="100" fill="${bgR}"/><rect x="0" y="0" width="100" height="100" fill="url(#${id}st)"/>`;
 
   /* --- gövde ve kıyafet --- */
