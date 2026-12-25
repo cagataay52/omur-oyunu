@@ -2,17 +2,17 @@
 /* Mekân motoru: bir odada ya da sahnede birden çok kişi, eşya, duvar, lamba ve kamera.
    Çizim için karakter sahnesinin (b3S) motorunu ve tuvalini ödünç alır; kapanınca geri verir. */
 
-const b3M = { acik: false, kisi: new Map(), sabit: [], duvar: [], t: 0, son: 0, raf: 0, kirli: 0, kalite: 1, olcum: [], yavas: 0, parmak: new Map(), sira: 0 };
+const b3M = { acik: false, kisi: new Map(), sabit: [], duvar: [], t: 0, son: 0, raf: 0, kirli: 0, kalite: 1, yavas: 0, tem: null, parmak: new Map(), sira: 0 };
 const b3MKam = () => ({ x: 0, y: 6, z: 0, don: 0.5, eg: 0.55, uz: 100 });
 /* el: tuvalin konacağı kutu ; o: { her(dt), tikla(vurus), surukle(e, tip), zemin: renk, sinir } */
 function b3MAc(el, o = {}) {
-  const M = b3SMotor(); if (!M) return false; b3MKapat(true); clearTimeout(b3S.bos); if (b3S.K) { b3S.K.sil(); b3S.K = null; b3S.an = ""; } b3S.el = null; b3S.ad = ""; b3S.istek = null; b3S.odunc = 1;
-  const m = b3M; Object.assign(m, { acik: true, M, tv: b3S.tv, el, o, kam: b3MKam(), kamH: b3MKam(), isik: b3MIsik("gunduz"), isikH: b3MIsik("gunduz"), t: 0, son: 0, kirli: 3, perde: 0, olcum: window.b3Izle ? Array(9).fill(9) : [], yavas: b3S.yavas, kalite: Math.min(1, b3S.kalite), sabit: [], duvar: [], sil: [], gorT: [] }); m.kisi.clear(); m.parmak.clear(); m.eskiKuc = M.kucGiysi; M.kucGiysi = 0.5;
-  M.koru = () => { const T = new Set(); for (const k of m.kisi.values()) if (k.K) k.K.dokular().forEach((d) => T.add(d)); return T; }; el.prepend(m.tv); b3MBagla(el); b3MCal(); return true;
+  const M = b3SMotor(); if (!M || M.gl.isContextLost()) return false; b3MKapat(true); M.mekan(); M.hafifle(); clearTimeout(b3S.bos); if (b3S.K) { b3S.K.sil(); b3S.K = null; b3S.an = ""; } b3S.el = null; b3S.ad = ""; b3S.istek = null; b3S.odunc = 1;
+  const m = b3M; Object.assign(m, { acik: true, M, tv: b3S.tv, el, o, kam: b3MKam(), kamH: b3MKam(), isik: b3MIsik("gunduz"), isikH: b3MIsik("gunduz"), t: 0, son: 0, kirli: 3, perde: 0, yavas: b3S.yavas, kalite: Math.max(0.7, b3S.kalite), tem: null, once: 0, seyrek: 0, sabit: [], duvar: [], sil: [], gorT: [] }); m.kisi.clear(); m.parmak.clear();
+  el.prepend(m.tv); b3MBagla(el); b3MCal(); return true;
 }
 function b3MKapat(sessiz) {
   const m = b3M; if (!m.acik) return; m.acik = false; m.sira++; if (m.raf) cancelAnimationFrame(m.raf); m.raf = 0; for (const k of m.kisi.values()) if (k.K) k.K.sil(); m.kisi.clear(); for (const a of m.sil) m.M.silAg(a); const M = m.M; if (M.esya) { for (const v of M.esya.values()) v.parca.forEach((x) => M.silAg(x.ag)); M.esya.clear(); }
-  M.kucGiysi = m.eskiKuc; M.koru = null; b3DokuTemizle(M, new Set(), 12); m.sabit = []; m.duvar = []; m.sil = []; if (m.birak) m.birak(); m.tv.remove(); b3S.odunc = 0; if (!sessiz) b3SBak();
+  M.katKul.clear(); M.malTemiz(); b3DokuTemizle(M, new Set(), 12); M.hafifle(); M.boyut(2, 2); m.sabit = []; m.duvar = []; m.sil = []; if (m.birak) m.birak(); m.tv.remove(); b3S.odunc = 0; if (!sessiz && b3S.M === M) b3SBak();
 }
 /* ---------- ışık ---------- */
 const B3M_ISIK = {
@@ -37,16 +37,21 @@ const b3MYap = (f) => { const y = b3EYap(); f(y); const p = b3EParca(b3M.M, y); 
 function b3MEsya(ad, x, z, a = 0, O = {}, o = {}) { const e = b3EKur(b3M.M, ad, O), y = o.y || 0, s = o.s || 1, [w, d, h] = e.ol; return b3MSabit(e.parca, b3EMat(x, z, a, y, s), { ad, x, z, a, y, s, O, ol: e.ol, mer: [x, y + (h * s) / 2, z], yar: Math.hypot(w, d, h) * s * 0.6, ...o }); }
 function b3MTasi(g, x, z, a, y = g.y || 0) { Object.assign(g, { x, z, a, y }); g.mat = b3EMat(x, z, a, y, g.s || 1); g.mer = [x, y + (g.ol[2] * (g.s || 1)) / 2, z]; b3M.kirli = Math.max(2, b3M.kirli); }
 /* çevre kapanması: verilen alıcılar için, merkez çevresindeki her şeyi engel sayar */
-function b3MKapan(alan, mer, gen, N = 40, veren) { const V = veren || b3M.sabit.filter((g) => !g.kapsiz && Math.hypot(g.mer ? g.mer[0] - mer[0] : 0, g.mer ? g.mer[2] - mer[2] : 0) < gen + (g.yar || 0) * 0.6); if (alan.length) b3M.M.kapanmaG(alan, V, mer, gen, N, 0.06); }
+function b3MKapan(alan, mer, gen, N = 40, veren) { const V = veren || b3M.sabit.filter((g) => !g.kapsiz && Math.hypot(g.mer ? g.mer[0] - mer[0] : 0, g.mer ? g.mer[2] - mer[2] : 0) < gen + (g.yar || 0) * 0.6); if (!alan.length) return; b3M.M.kapanmaG(alan, V, mer, gen, N, 0.06); }
+/* aynı hesap, ekran kartını boğmadan: küçük parçalarla, her parçada kartın bitirmesi beklenir */
+async function b3MKapanS(alan, mer, gen, N = 40, veren) { const m = b3M, M = m.M, s = m.sira, V = veren || m.sabit.filter((g) => !g.kapsiz && Math.hypot(g.mer ? g.mer[0] - mer[0] : 0, g.mer ? g.mer[2] - mer[2] : 0) < gen + (g.yar || 0) * 0.6); if (!alan.length || !(await M.derlendi()) || m.sira !== s) return false; const ok = await M.kapanmaS(alan, V, mer, gen, N, 0.06, () => m.sira === s && b3S.M === M); m.kirli = Math.max(m.kirli, 2); return ok; }
 /* ---------- kişiler ---------- */
+/* yerin son görünümünü sayfadaki kart için küçük bir resme alır; kapanışı bekletmez */
+function b3MKapak(ok) { try { if (!b3M.acik || b3M.M.gl.isContextLost()) return; b3MCiz(); const a = b3M.tv, k = Math.min(1, 640 / a.width), c = b3Tuv(Math.max(1, Math.round(a.width * k)), Math.max(1, Math.round(a.height * k))); c.getContext("2d").drawImage(a, 0, 0, c.width, c.height); b3Url(c, "image/webp", 0.8).then((u) => { c.width = c.height = 0; if (u) { ok(u); sayfaYenile(); } }); } catch (e) {} }
 /* o: { gor, yas, cins, av, boy (cm), x, z, a, poz, pa } → söz; kişi nesnesi hemen döner, gövde hazır olunca görünür */
 function b3MKisi(id, o) {
   const m = b3M; let k = m.kisi.get(id); if (k && k.K) return Promise.resolve(k); const no = m.kisi.size; k = { id, no: no * 1.7, x: 0, z: 0, y: 0, a: 0, s: 1, poz: "ayakta", pa: {}, faz: 0, P: null, P0: null, pt: 1, ps: 0.45, yol: null, d: [0, 0, 0, 0, 0], dH: [0, 0.12, 0, 0, 0], bY: 0, bP: 0, gY: 0, gP: 0, bak: null, konus: 0, kirp: 1 + Math.random() * 3, kirpma: 0, hiz: 11, ...o }; m.kisi.set(id, k); const s0 = m.sira;
-  k.soz = (async () => { const t = b3Tarif(JSON.parse(JSON.stringify(o.gor)), o.yas, o.cins, { mutluluk: 60, ...(o.av || {}) }); if (o.tarif) o.tarif(t); t.mimik = 1; if (t.kisa && t.kisa.kiv) t.kisa.boy *= 0.95;
+  k.soz = (async () => { const t = b3Tarif(JSON.parse(JSON.stringify(o.gor)), o.yas, o.cins, { mutluluk: 60, ...(o.av || {}) }); if (o.tarif) o.tarif(t); t.mimik = 1; const ay = b3Ay(); if (id === "ben" && !o.kucuk) t.kg = 0.5; else if (ay.kc) t.kc = ay.kc; else t.kg = 0.5; if (t.kisa && t.kisa.kiv) t.kisa.boy *= 0.95;
     while (b3S.kuruyor && !b3M.kuyr) await new Promise((r) => setTimeout(r, 20)); const once = m.kuyr || Promise.resolve(); let bit; m.kuyr = new Promise((r) => (bit = r)); await once; let K; try { if (s0 !== m.sira) return null; K = await b3Kur(m.M, t); } finally { bit(); if (s0 !== m.sira) { if (K) K.sil(); } } if (s0 !== m.sira || !m.kisi.has(id)) { if (K && s0 === m.sira) K.sil(); return null; }
-    const kem = b3Durus(K.isk, 0, {}), ol = K.olcu; b3SZemin(m.M, K); m.M.kapanma(K.parca, kem, [0, ol.alt + ol.boy / 2, 0], ol.boy * 0.56, 32); for (const x of K.parca) if (x.tur === "tuy") x.kat = Math.max(5, Math.round(x.kat * 0.62)); const z = K.parca.find((x) => x.tur === "zemin"); z.yumusak = 0; k.golge = z;
+    const kem = b3Durus(K.isk, 0, {}), ol = K.olcu, G = [{ parca: K.parca, kemik: kem }]; b3SZemin(m.M, K); /* gölgelik hesabı karelere yayılır, yürürken takılma olmaz */ await m.M.derlendi(); if (s0 === m.sira) await m.M.kapanmaS(G, G, [0, ol.alt + ol.boy / 2, 0], ol.boy * 0.56, 32, 0.03, () => s0 === m.sira && b3S.M === m.M); if (s0 !== m.sira || !m.kisi.has(id)) { K.sil(); return null; } for (const x of K.parca) if (x.tur === "tuy") x.kat = Math.max(5, Math.round(x.kat * 0.62)); const z = K.parca.find((x) => x.tur === "zemin"); z.yumusak = 0; k.golge = z;
     k.K = K; k.o = b3DOlcu(K); k.s = o.boy ? o.boy / 10 / ol.boy : 1; k.boy = ol.boy * k.s; k.P = null; b3DGun(k, 0.001); k.P0 = null; k.pt = 1; m.kirli = Math.max(m.kirli, 3); await new Promise((r) => setTimeout(r, 0)); return k; })();
-  k.soz.catch((e) => { if (window.b3Izle) console.log("b3 mekan kisi", e.stack); }); return k.soz;
+  /* görüntü kaybında yer zaten yeniden açılır; yoldan geçen birinin dosyası inmezse o kişi gelmez, gerisi sürer */
+  return (k.soz = k.soz.catch((e) => { if (e.kayip || s0 !== m.sira) return null; if (window.b3Izle) console.log("b3 mekan kisi", e.stack); if (id === "ben") throw e; if (m.kisi.get(id) === k) m.kisi.delete(id); return null; }));
 }
 function b3MKisiSil(id) { const k = b3M.kisi.get(id); if (!k) return; b3M.kisi.delete(id); if (k.K) k.K.sil(); b3M.kirli = 2; }
 /* yeni duruş: eskisinden yumuşak geçer */
@@ -78,7 +83,7 @@ function b3DGun(k, dt) {
 /* ---------- döngü ---------- */
 const b3MCal = () => { if (b3M.acik && !b3M.raf) b3M.raf = requestAnimationFrame(b3MDon); };
 function b3MDon(z) {
-  const m = b3M; m.raf = 0; if (!m.acik || document.hidden) return; if (!m.son) m.son = z - 16; let dt = Math.min(0.1, (z - m.son) / 1000); if (!m.o.surekli && z - m.son < (m.yavas ? 60 : 15)) return b3MCal(); m.son = z; b3MAdim(dt, 1); b3MCal();
+  const m = b3M; m.raf = 0; if (!m.acik || document.hidden) return; if (!m.son) m.son = z - 16; const ara = z - m.son; let dt = Math.min(0.1, ara / 1000); if (m.seyrek && !m.parmak.size && (m.seyrek > 1e9 || z < m.seyrek)) return b3MCal(); if (!m.o.surekli && z - m.son < (m.yavas ? 60 : 15)) return b3MCal(); m.son = z; const a = performance.now(), c = m.say; b3MAdim(dt, 1); if (m.say !== c) { if (m.once && !m.yavas && !m.seyrek) b3Tempo(m, ara, performance.now() - a); m.once = 1; /* kurulum sürerken: önceki kare bitmeden yenisi istenmez, ekran kartının çoğu kuruluma kalır */ if (m.seyrek) { const s = m.sira; m.seyrek = 1e10; m.M.nefes().then(() => { if (m.sira === s && m.seyrek) m.seyrek = performance.now() + Math.min(900, 120 + (performance.now() - a) * 3); }); } } else m.once = 0; b3MCal();
 }
 const b3MGoz = () => { const { kam } = b3M; return (b3M.goz = [kam.x + Math.sin(kam.don) * Math.cos(kam.eg) * kam.uz, kam.y + Math.sin(kam.eg) * kam.uz, kam.z + Math.cos(kam.don) * Math.cos(kam.eg) * kam.uz]); };
 function b3MDuvarlar(dt) {
@@ -92,14 +97,13 @@ function b3MAdim(dt, ciz) {
   if (!ciz || m.perde) return; if (sakin && !h && m.kirli < 1 && !m.parmak.size && !m.o.surekli) return; if (m.kirli > 0) m.kirli--; b3MCiz();
 }
 function b3MCiz() {
-  const m = b3M, { M, el, kam } = m, W = Math.max(1, el.clientWidth), H = Math.max(1, el.clientHeight), a = performance.now(), dpr = Math.min(window.devicePixelRatio || 1, 2), k = Math.min(1, Math.sqrt(1.25e6 / Math.max(1, W * H * dpr * dpr))) * m.kalite; M.boyut(Math.max(2, Math.round(W * dpr * k)), Math.max(2, Math.round(H * dpr * k)));
+  const m = b3M, { M, el, kam } = m, W = Math.max(1, el.clientWidth), H = Math.max(1, el.clientHeight), ay = b3Ay(), dpr = Math.min(window.devicePixelRatio || 1, ay.dpr), k = Math.min(1, Math.sqrt(ay.px / Math.max(1, W * H * dpr * dpr))) * m.kalite; m.say = (m.say || 0) + 1; M.boyut(Math.max(2, Math.round(W * dpr * k)), Math.max(2, Math.round(H * dpr * k)));
   const ya = m.yatay || 0.62, aci = Math.min(1.02, 2 * Math.atan((Math.tan(ya / 2) * H) / W)), goz = b3MGoz(), hedef = [kam.x, kam.y, kam.z]; m.aci = aci;
   const GR = [], il = b3Bir([hedef[0] - goz[0], hedef[1] - goz[1], hedef[2] - goz[2]]), ko = Math.hypot(Math.tan(aci / 2), (Math.tan(aci / 2) * W) / H), kc = Math.cos(Math.atan(ko)), ks = Math.sin(Math.atan(ko));
-  const uz_ = m.o.uzaklik; for (const g of m.sabit) { if (g.gizli) continue; if (g.mer && g.yar) { const v = [g.mer[0] - goz[0], g.mer[1] - goz[1], g.mer[2] - goz[2]], l = b3Nok(v, il), r = Math.sqrt(Math.max(0, b3Nok(v, v) - l * l)); if (l < -g.yar || r * kc - l * ks > g.yar || (uz_ && l > uz_ + g.yar * 9)) continue; } GR.push(g); }
+  const uz_ = m.o.uzaklik; for (const g of m.sabit) { if (g.gizli) continue; if (g.mer && g.yar) { const v = [g.mer[0] - goz[0], g.mer[1] - goz[1], g.mer[2] - goz[2]], l = b3Nok(v, il), r = Math.sqrt(Math.max(0, b3Nok(v, v) - l * l)); if (l < -g.yar || r * kc - l * ks > g.yar || (uz_ && l > uz_ + g.yar * 9)) continue; g.uz_ = l - g.yar; } else g.uz_ = 0; GR.push(g); } /* yakındakiler önce: arkada kalan pikseller boşuna boyanmaz */ GR.sort((p, q) => p.uz_ - q.uz_);
   for (const q of m.kisi.values()) if (q.K && q.kem && !q.gizli) { if (uz_) { const v = [q.x - goz[0], q.y + 8 - goz[1], q.z - goz[2]], l = b3Nok(v, il), r = Math.sqrt(Math.max(0, b3Nok(v, v) - l * l)); if (l < -11 || r * kc - l * ks > 11 || l > uz_ + 240) continue; } GR.push({ parca: q.K.parca, kemik: q.kem, d: q.d }); }
   const I = m.isik, gn = m.gen || 40, c = m.golC || hedef; M.ciz({ grup: GR, goz, hedef, aci, yakin: m.o.yakin ? Math.min(m.o.yakin, kam.uz * 0.25) : Math.max(1.2, kam.uz * 0.25), uzak: m.o.uzak || kam.uz * 2 + 260, isik: I.yon, merkez: [c[0], 6, c[2]], gen: gn, sapma: 9.5 / gn * 1.6, ir: I.ir, ton: I.ton, ark: I.ark, poz: I.poz, lamba: m.lamba && I.lr[0] > 0.02 ? m.lamba.slice(0, 4) : [], lambaR: I.lr });
   if (m.sonra) m.sonra(W, H);
-  if (m.olcum.length < 9 && m.kisi.size) { const gl = M.gl; gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); m.olcum.push(performance.now() - a); m.kirli = 2; if (m.olcum.length === 9) { const o = m.olcum.slice(3).sort((x, y) => x - y)[3]; if (o > 34 && m.kalite > 0.55) { m.kalite = m.kalite > 0.75 ? 0.75 : 0.55; m.olcum = []; } else if (o > 60) m.yavas = 1; } }
 }
 /* dünya noktası → ekran (px) */
 function b3MEkran(p) { const m = b3M, W = m.el.clientWidth, H = m.el.clientHeight, v = b3Carp(b3Pers(m.aci || 0.6, W / H, 1, 1000), b3Bak(m.goz || [0, 0, 1], [m.kam.x, m.kam.y, m.kam.z])), q = [0, 1, 3].map((r) => v[r] * p[0] + v[4 + r] * p[1] + v[8 + r] * p[2] + v[12 + r]); return [(q[0] / q[2] * 0.5 + 0.5) * W, (0.5 - q[1] / q[2] * 0.5) * H, q[2]]; }
@@ -123,6 +127,6 @@ function b3MBagla(el) {
     keydown: (e) => { if (e.target !== el || m.o.kilit) return; const k = { ArrowLeft: [-0.25, 0], ArrowRight: [0.25, 0], ArrowUp: [0, 0.1], ArrowDown: [0, -0.1] }[e.key]; if (k) { e.preventDefault(); m.kamH.don += k[0]; m.kamH.eg = Math.max(0.12, Math.min(1.25, m.kamH.eg + k[1])); } else if (e.key === "+" || e.key === "-") m.kamH.uz = Math.max(m.enAz || 40, Math.min(m.enCok || 400, m.kamH.uz * (e.key === "+" ? 0.85 : 1.18))); m.kirli = 3; b3MCal(); } };
   for (const [k, f] of Object.entries(D)) el.addEventListener(k, f, k === "wheel" ? { passive: false } : undefined); m.birak = () => { for (const [k, f] of Object.entries(D)) el.removeEventListener(k, f); };
 }
-document.addEventListener("visibilitychange", () => { if (!document.hidden && b3M.acik) { b3M.son = 0; b3MCal(); } }); window.addEventListener("resize", () => { if (b3M.acik) { b3M.kirli = 3; b3MCal(); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && b3M.acik) { b3M.son = 0; b3M.once = 0; b3M.kirli = 4; b3MCal(); } }); window.addEventListener("resize", () => { if (b3M.acik) { b3M.kirli = 3; b3MCal(); } });
 /* kamera: hedef nokta, görünmesi gereken en ve boy (dm) */
-function b3MKamera(o, hemen) { const m = b3M, W = Math.max(1, m.el.clientWidth), H = Math.max(1, m.el.clientHeight), ya = (m.yatay = o.yatay || m.yatay || 0.62), aci = Math.min(1.02, 2 * Math.atan((Math.tan(ya / 2) * H) / W)), uz = Math.max(o.en ? o.en / 2 / (Math.tan(aci / 2) * (W / H)) : 0, o.boy ? o.boy / 2 / Math.tan(aci / 2) : 0) || m.kamH.uz, h = o.h || [m.kamH.x, m.kamH.y, m.kamH.z]; let don = o.don == null ? m.kamH.don : o.don; if (!hemen) don = m.kam.don + b3Sar1(don - m.kam.don); Object.assign(m.kamH, { x: h[0], y: h[1], z: h[2], don, eg: o.eg == null ? m.kamH.eg : o.eg, uz }); if (hemen) Object.assign(m.kam, m.kamH); m.kirli = 3; b3MCal(); }
+function b3MKamera(o, hemen) { const m = b3M, W = Math.max(1, m.el.clientWidth), H = Math.max(1, m.el.clientHeight), ya = (m.yatay = o.yatay || m.yatay || 0.62), aci = Math.min(1.02, 2 * Math.atan((Math.tan(ya / 2) * H) / W)), uz = Math.max(o.en ? o.en / 2 / (Math.tan(aci / 2) * (W / H)) : 0, o.boy ? o.boy / 2 / Math.tan(aci / 2) : 0) || m.kamH.uz, h = o.h || [m.kamH.x, m.kamH.y, m.kamH.z]; let don = o.don == null ? m.kamH.don : o.don; if (!hemen) don = m.kam.don + b3Sar1(don - m.kam.don); Object.assign(m.kamH, { x: h[0], y: h[1], z: h[2], don, eg: o.eg == null ? m.kamH.eg : o.eg, uz }); if (!m.aci) m.aci = aci; if (hemen) Object.assign(m.kam, m.kamH); m.kirli = 3; b3MCal(); }

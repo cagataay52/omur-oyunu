@@ -33,7 +33,7 @@ function cnOda(C, o) {
   const r = { id: "s", ad: "", x: 0, z: 0, w: o.w, d: o.d, don: 0, zemin: o.zemin, duvar: o.duvar }, S_ = b3OdaKur([r], (o.ac || []).map((a) => ({ oda: "s", ...a })), { gece: o.gece, yuk: o.yuk }); cn.S_ = S_; for (const d of b3M.duvar) d.al = 0.002; cnQ(".cn-s").style.background = o.fon || "#23252e"; const H = o.yuk || 25;
   C.koy((y) => { y.mal("isik", renkKat(o.tavan || "#efe9dd", "#000000", o.gece ? 0.66 : 0.2)).yuzey(6, 6, (u, v) => [(u - 0.5) * (o.w + 2), H, (v - 0.5) * (o.d + 2)]); if (o.kiris) { y.mal("ahsap", o.kiris); for (let i = -2; i <= 2; i++) y.kutu((i * o.w) / 5, H - 0.6, 0, 1.2, 1.2, o.d, 0.1, 1); } }, 0, 0, 0, 0, { yar: 200, golsuz: 1, kapsiz: 1 }); const uv = B3O_UV[o.zemin[0]] || 16; C.koy((y) => { y.mal("zemin:" + o.zemin[0], o.zemin[1]).yuzey(4, 4, (u, v) => [(u - 0.5) * 300, -0.05, (0.5 - v) * 300], 300 / uv, 300 / uv); }, 0, 0, 0, 0, { yar: 220, yuk: 0, kapsiz: 1 }); return r.g.slice();
 }
-const cnGolge = (L, gen, o = {}) => b3MKapan(L.filter((g) => !g.kapsiz), [0, o.y || 10, 0], gen, b3M.yavas ? 16 : 26);
+const cnGolge = (L, gen, o = {}) => (cn.golge = b3MKapanS(L.filter((g) => !g.kapsiz), [0, o.y || 10, 0], gen, 26));
 /* lambalar: kameranın odağına en yakın dördü yanar */
 const cnLamba = (L) => { b3M.lambaK = (h) => L.slice().sort((a, b) => Math.hypot(a[0] - h[0], a[2] - h[2]) - Math.hypot(b[0] - h[0], b[2] - h[2])).slice(0, 4); b3M.lamba = L.slice(0, 4); };
 const cnIsik = (ad) => { b3M.isik = b3MIsik(ad); b3M.isikH = b3MIsik(ad); };
@@ -45,7 +45,7 @@ const cnVazo = (y, x, h, z, r = "#e9e2d4", s = 1) => { y.mal("seramik", r).torna
 /* yazılı pano: nikâh salonu, mezuniyet perdesi */
 function cnPano(C, L, w, h, x, y0, z, a, zemin, yazi, cerceve = "#c9a04c") {
   const M = b3M.M, n = 512, c = b3Tuv(1024, 512), k = c.getContext("2d"); k.fillStyle = zemin; k.fillRect(0, 0, 1024, n); L.forEach(([m, y, b]) => { k.fillStyle = yazi; k.font = `800 ${b}px "Manrope","Helvetica Neue",Arial,sans-serif`; k.textAlign = "center"; k.fillText(m, 512, y, 940); }); const d = M.doku(k.getImageData(0, 0, 1024, n), {}); cn.sil = cn.sil || []; cn.sil.push(d);
-  const p = b3MYap((y) => { y.mal("metal", cerceve).kutu(0, 0, -0.2, w + 0.8, h + 0.8, 0.3, 0.08, 1); }); const y = b3EYap(); y.mal("boya", "#ffffff").levha(0, 0, 0.02, w, h); const q = b3EParca(M, y); b3M.sil.push(...q.map((z) => z.ag)); Object.assign(q[0], { tur: "deri", renkD: d, renk: [1, 1, 1, 1], renk2: [1, 1, 1, 0], boya: 0, puruz: 0.8, yansi: 0.3 }); return b3MSabit([...p, ...q], b3EMat(x, z, a, y0), { mer: [x, y0, z], yar: Math.hypot(w, h) / 2, kapsiz: 1 });
+  const p = b3MYap((y) => { y.mal("metal", cerceve).kutu(0, 0, -0.2, w + 0.8, h + 0.8, 0.3, 0.08, 1); }); const y = b3EYap(); y.mal("boya", "#ffffff").levha(0, 0, 0.02, w, h); const q = b3EParca(M, y, { tur: "deri", renkD: d, renk: [1, 1, 1, 1], renk2: [1, 1, 1, 0], boya: 0, puruz: 0.8, yansi: 0.3 }); b3M.sil.push(...q.map((z) => z.ag)); return b3MSabit([...p, ...q], b3EMat(x, z, a, y0), { mer: [x, y0, z], yar: Math.hypot(w, h) / 2, kapsiz: 1 });
 }
 /* oturma yeri: koltuk, sandalye, tabure */
 function cnOtur(C, k, g, i, poz = "otur", pa = {}) { k = C.k(k); const q = B3E[g.ad].otur[i || 0], c = Math.cos(g.a), s = Math.sin(g.a), a = g.a + (q[3] || 0), w = Math.max(-0.4, Math.min(2.2, 4.5 - (k.o ? k.o.l1 * k.s : 4))); C.yer(k, g.x + c * q[0] + s * q[1] + Math.sin(a) * w, g.z - s * q[0] + c * q[1] + Math.cos(a) * w, a, poz, { h: q[2], m: 7.5, yas: g.ad === "koltuk" || g.ad === "berjer", ...pa }); }

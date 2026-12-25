@@ -33,24 +33,29 @@ function b3ESehir(x, n, T, R, isik) { R.forEach((r, k) => { let q = -10; while (
 function b3EKilim(x, n, [a, b, c, d], ince) { x.fillStyle = a; x.fillRect(0, 0, n, n); const p = n / 64; x.fillStyle = c; x.fillRect(0, 0, n, p * 5); x.fillRect(0, n - p * 5, n, p * 5); x.fillRect(0, 0, p * 5, n); x.fillRect(n - p * 5, 0, p * 5, n); x.fillStyle = b; for (let i = 0; i < 16; i++) for (const [u, v] of [[i * 4 + 1, 1.5], [i * 4 + 1, 60.5], [1.5, i * 4 + 1], [60.5, i * 4 + 1]]) { x.fillRect(u * p, v * p, 2 * p, 2 * p); } x.strokeStyle = b; x.lineWidth = p * 0.8; x.strokeRect(p * 6.5, p * 6.5, n - p * 13, n - p * 13);
   const bak = (cx, cy, r, L) => L.forEach((rk, k) => { x.fillStyle = rk; const q = r - k * (r / L.length); for (let s = -q; s < q; s += 2) { const w = q - Math.abs(s + 1); x.fillRect((cx - w) * p, (cy + s) * p, w * 2 * p, 2 * p); } }); if (ince) { bak(32, 32, 22, [c, b, d, a, b, c]); for (const [u, v] of [[14, 14], [50, 14], [14, 50], [50, 50]]) bak(u, v, 6, [d, b, c]); for (const [u, v] of [[32, 11], [32, 53], [11, 32], [53, 32]]) bak(u, v, 3, [b, c]); } else { for (const v of [18, 32, 46]) bak(32, v, 9, [c, b, d, b]); for (const [u, v] of [[15, 18], [49, 18], [15, 46], [49, 46], [15, 32], [49, 32]]) bak(u, v, 6, [d, c, b]); }
   const D = x.getImageData(0, 0, n, n), T = tohum("kl"); for (let i = 0; i < D.data.length; i += 4) { const g = 0.86 + T() * 0.2; for (let e = 0; e < 3; e++) D.data[i + e] *= g; } x.putImageData(D, 0, 0); }
-function b3EDoku(M, ad) { const O = M.esyaD || (M.esyaD = {}); if (O[ad]) return O[ad]; const n = /^pano/.test(ad) ? 1024 : /^(parke|hali|gunduz|gece)/.test(ad) ? 512 : 256, c = b3Tuv(n), x = c.getContext("2d"); B3E_DK[ad](x, n, tohum("dk" + ad)); return (O[ad] = M.doku(x.getImageData(0, 0, n, n), { tekrar: !/^(tablo|ekran|dizustu|gunduz|gece|hali|yaprak|cicek)/.test(ad) })); }
+/* 256'lık dokular ortak dizide bir kat, daha büyükleri ayrı bir doku olur */
+const B3E_BUYUK = /^(pano|parke|hali|gunduz|gece)/, B3E_KENAR = /^(tablo|ekran|dizustu|gunduz|gece|hali|yaprak|cicek)/;
+const b3EResim = (ad, n) => { const c = b3Tuv(n), x = c.getContext("2d", { willReadFrequently: true }); B3E_DK[ad](x, n, tohum("dk" + ad)); const r = x.getImageData(0, 0, n, n); c.width = c.height = 0; return r; };
+function b3EDoku(M, ad) { const O = M.esyaD || (M.esyaD = {}); if (O[ad]) return O[ad]; return (O[ad] = M.doku(b3EResim(ad, /^pano/.test(ad) ? M.ayar.pano || 1024 : 512), { tekrar: !B3E_KENAR.test(ad) })); }
+/* sahneye özel dokuları (manzara, afiş, cephe) bırakır */
+function b3EDokuSil(M, re) { if (!M) return; for (const k of Object.keys(M.esyaD || {})) if (re.test(k)) { M.silDoku(M.esyaD[k]); delete M.esyaD[k]; } M.katBirak(re); }
 
 /* ================= malzemeler ================= */
 const b3ER = (r, a = 1) => [...b3Lin(r), a];
 const B3E_MAL = {
-  ahsap: (M, r) => ({ tur: "deri", renkD: b3EDoku(M, "ahsap"), renk: b3ER(r), boya: 1, parlak: 1.75, puruz: 0.5, yansi: 0.75 }),
-  boya: (M, r) => ({ tur: "deri", renk: b3ER(r), boya: 1, puruz: 0.5, yansi: 0.7 }), lake: (M, r) => ({ tur: "deri", renk: b3ER(r), boya: 1, puruz: 0.22, yansi: 0.9 }), plastik: (M, r) => ({ tur: "deri", renk: b3ER(r), boya: 1, puruz: 0.4, yansi: 0.8 }), seramik: (M, r) => ({ tur: "deri", renk: b3ER(r), boya: 1, puruz: 0.12, yansi: 1.1 }),
-  kumas: (M, r) => ({ tur: "kumas", renk: b3ER(r), boya: 1, puruD: b3KumasDoku(M, "dokuma"), ayr: 7, ayrG: 0.4, puruz: 0.92, yumusak: 0.6, yansi: 0.6 }), kadife: (M, r) => ({ tur: "kumas", renk: b3ER(r), boya: 1, puruD: b3KumasDoku(M, "yun"), ayr: 2.4, ayrG: 0.25, puruz: 0.8, yumusak: 1.5, yansi: 0.7 }), orgu: (M, r) => ({ tur: "kumas", renk: b3ER(r), boya: 1, puruD: b3KumasDoku(M, "orgu"), ayr: 2.6, ayrG: 0.8, puruz: 0.96, yumusak: 1, yansi: 0.5 }), deri: (M, r) => ({ tur: "deri", renk: b3ER(r), boya: 1, puruD: b3KumasDoku(M, "deri"), ayr: 3, ayrG: 0.25, puruz: 0.42, yansi: 0.9 }),
-  tul: (M, r) => ({ tur: "kumas", renk: b3ER(r), boya: 1, puruz: 0.9, yumusak: 1, tul: 0.72, yansi: 0.3, golsuz: 1 }),
-  arac: (M, r) => ({ tur: "deri", renk: b3ER(r), boya: 1, puruz: 0.09, yansi: 1.7 }), camk: (M, r) => ({ tur: "deri", renk: b3ER(r), boya: 1, puruz: 0.03, yansi: 2.3 }),
-  metal: (M, r) => ({ tur: "metal", renk: b3ER(r), puruz: 0.28 }), mat: (M, r) => ({ tur: "metal", renk: b3ER(r), puruz: 0.5 }), cam: (M, r) => ({ tur: "cam", renk: b3ER(r, 0.1), golsuz: 1 }), ayna: (M) => ({ tur: "metal", renk: [0.75, 0.8, 0.86, 1], puruz: 0.06 }),
-  isik: (M, r) => ({ tur: "isikli", renk: b3ER(r), parlak: 1, golsuz: 1 }), yaprak: (M, r) => ({ tur: "kumas", renkD: b3EDoku(M, "yaprak"), renk: b3ER(r), renk2: b3ER(r), boya: 0, puruz: 0.75, yumusak: 0.6, kes: 0.45, kesik: 1, esik: 0.45, yansi: 0.6 }), cicek: (M) => ({ tur: "kumas", renkD: b3EDoku(M, "cicekler"), renk: [1, 1, 1, 1], renk2: [1, 1, 1, 0], boya: 0, puruz: 0.8, yumusak: 0.8, kes: 0.45, kesik: 1, esik: 0.45, yansi: 0.5 }),
+  ahsap: (r) => ({ tur: "deri", doku: "ahsap", renk: b3ER(r), boya: 1, parlak: 1.75, puruz: 0.5, yansi: 0.75 }),
+  boya: (r) => ({ tur: "deri", renk: b3ER(r), boya: 1, puruz: 0.5, yansi: 0.7 }), lake: (r) => ({ tur: "deri", renk: b3ER(r), boya: 1, puruz: 0.22, yansi: 0.9 }), plastik: (r) => ({ tur: "deri", renk: b3ER(r), boya: 1, puruz: 0.4, yansi: 0.8 }), seramik: (r) => ({ tur: "deri", renk: b3ER(r), boya: 1, puruz: 0.12, yansi: 1.1 }),
+  kumas: (r) => ({ tur: "kumas", renk: b3ER(r), boya: 1, detay: "dokuma", ayr: 7, ayrG: 0.4, puruz: 0.92, yumusak: 0.6, yansi: 0.6 }), kadife: (r) => ({ tur: "kumas", renk: b3ER(r), boya: 1, detay: "yun", ayr: 2.4, ayrG: 0.25, puruz: 0.8, yumusak: 1.5, yansi: 0.7 }), orgu: (r) => ({ tur: "kumas", renk: b3ER(r), boya: 1, detay: "orgu", ayr: 2.6, ayrG: 0.8, puruz: 0.96, yumusak: 1, yansi: 0.5 }), deri: (r) => ({ tur: "deri", renk: b3ER(r), boya: 1, detay: "deri", ayr: 3, ayrG: 0.25, puruz: 0.42, yansi: 0.9 }),
+  tul: (r) => ({ tur: "kumas", renk: b3ER(r), boya: 1, puruz: 0.9, yumusak: 1, tul: 0.72, yansi: 0.3, golsuz: 1 }),
+  arac: (r) => ({ tur: "deri", renk: b3ER(r), boya: 1, puruz: 0.09, yansi: 1.7 }), camk: (r) => ({ tur: "deri", renk: b3ER(r), boya: 1, puruz: 0.03, yansi: 2.3 }),
+  metal: (r) => ({ tur: "metal", renk: b3ER(r), puruz: 0.28 }), mat: (r) => ({ tur: "metal", renk: b3ER(r), puruz: 0.5 }), cam: (r) => ({ tur: "cam", renk: b3ER(r, 0.1), golsuz: 1 }), ayna: () => ({ tur: "metal", renk: [0.75, 0.8, 0.86, 1], puruz: 0.06 }),
+  isik: (r) => ({ tur: "isikli", renk: b3ER(r), parlak: 1, golsuz: 1 }), yaprak: (r) => ({ tur: "kumas", doku: "yaprak", renk: b3ER(r), renk2: b3ER(r), boya: 0, puruz: 0.75, yumusak: 0.6, kes: 0.45, kesik: 1, esik: 0.45, yansi: 0.6 }), cicek: () => ({ tur: "kumas", doku: "cicekler", renk: [1, 1, 1, 1], renk2: [1, 1, 1, 0], boya: 0, puruz: 0.8, yumusak: 0.8, kes: 0.45, kesik: 1, esik: 0.45, yansi: 0.5 }),
 };
 /* dokulu düz yüzey: "resim:ad" boyanmaz, "zemin:ad" boyanır, "ekran:ad" ışık saçar */
-function b3EMal(M, ad, r) {
-  const [t, d] = ad.split(":"); if (t === "resim") return { tur: "deri", renkD: b3EDoku(M, d), renk: [1, 1, 1, 1], renk2: [1, 1, 1, 0], boya: 0, puruz: /^hali/.test(d) ? 0.95 : 0.55, yansi: /^hali/.test(d) ? 0.25 : 0.7 }; if (t === "ekran") return { tur: "isikli", renkD: b3EDoku(M, d), renk: [1, 1, 1, 1], parlak: +(r || 0.9), golsuz: 1 };
-  if (t === "zemin") return { tur: "deri", renkD: b3EDoku(M, d), renk: b3ER(r), boya: 1, parlak: d === "parke" ? 1.75 : d === "cim" ? 2.1 : 1.22, puruz: { parke: 0.42, fayans: 0.2, mermer: 0.14, cim: 0.95, siva: 0.9, kagit: 0.85, tugla: 0.92, tas: 0.8 }[d] || 0.7, yansi: { cim: 0.15, siva: 0.35, kagit: 0.4, tugla: 0.3 }[d] || 0.8 };
-  return B3E_MAL[t](M, r || "#cccccc");
+function b3EMal(ad, r) {
+  const [t, d] = ad.split(":"); if (t === "resim") return { tur: "deri", doku: d, renk: [1, 1, 1, 1], renk2: [1, 1, 1, 0], boya: 0, puruz: /^hali/.test(d) ? 0.95 : 0.55, yansi: /^hali/.test(d) ? 0.25 : 0.7 }; if (t === "ekran") return { tur: "isikli", doku: d, renk: [1, 1, 1, 1], parlak: +(r || 0.9), golsuz: 1 };
+  if (t === "zemin") return { tur: "deri", doku: d, renk: b3ER(r), boya: 1, parlak: d === "parke" ? 1.75 : d === "cim" ? 2.1 : 1.22, puruz: { parke: 0.42, fayans: 0.2, mermer: 0.14, cim: 0.95, siva: 0.9, kagit: 0.85, tugla: 0.92, tas: 0.8 }[d] || 0.7, yansi: { cim: 0.15, siva: 0.35, kagit: 0.4, tugla: 0.3 }[d] || 0.8 };
+  return B3E_MAL[t](r || "#cccccc");
 }
 
 /* ================= geometri ================= */
@@ -59,12 +64,34 @@ function b3EYap() {
   const uc = (p) => { const a = b3Vek(R, p); return [a[0] + O[0], a[1] + O[1], a[2] + O[2]]; };
   q.mal = (ad, r) => { const k = ad + "|" + (r || ""); if (!B.has(k)) B.set(k, { ad, r, p: [], n: [], u: [], i: [] }); ml = B.get(k); return q; };
   q.it = (x, y, z, f, ry = 0, rx = 0, rz = 0) => { Y.push([R, O]); O = uc([x, y, z]); if (ry) R = b3Uc(R, b3Don([0, 1, 0], ry)); if (rx) R = b3Uc(R, b3Don([1, 0, 0], rx)); if (rz) R = b3Uc(R, b3Don([0, 0, 1], rz)); f(q); [R, O] = Y.pop(); return q; };
-  q.ekle = (P, N, U, I) => { const b = ml.p.length / 3; for (let i = 0; i < P.length; i += 3) { ml.p.push(...uc([P[i], P[i + 1], P[i + 2]])); ml.n.push(...b3Vek(R, [N[i], N[i + 1], N[i + 2]])); } ml.u.push(...U); /* üçgenlerin yüzü köşe yönleriyle aynı tarafa baksın */ for (let i = 0; i < I.length; i += 3) { const [a, c, d] = [I[i] * 3, I[i + 1] * 3, I[i + 2] * 3], g = b3Cap([P[c] - P[a], P[c + 1] - P[a + 1], P[c + 2] - P[a + 2]], [P[d] - P[a], P[d + 1] - P[a + 1], P[d + 2] - P[a + 2]]), t = g[0] * (N[a] + N[c] + N[d]) + g[1] * (N[a + 1] + N[c + 1] + N[d + 1]) + g[2] * (N[a + 2] + N[c + 2] + N[d + 2]); if (t < 0) ml.i.push(b + I[i], b + I[i + 2], b + I[i + 1]); else ml.i.push(b + I[i], b + I[i + 1], b + I[i + 2]); } return q; };
+  /* en sık çalışan iki üretici: ara dizi açmadan hesaplar */
+  q.ekle = (P, N, U, I) => {
+    const p = ml.p, n = ml.n, uv = ml.u, ix = ml.i, b = p.length / 3, [r0, r1, r2, r3, r4, r5, r6, r7, r8] = R, [ox, oy, oz] = O;
+    for (let i = 0; i < P.length; i += 3) { const x = P[i], y = P[i + 1], z = P[i + 2], u = N[i], v = N[i + 1], w = N[i + 2]; p.push(r0 * x + r1 * y + r2 * z + ox, r3 * x + r4 * y + r5 * z + oy, r6 * x + r7 * y + r8 * z + oz); n.push(r0 * u + r1 * v + r2 * w, r3 * u + r4 * v + r5 * w, r6 * u + r7 * v + r8 * w); }
+    for (let i = 0; i < U.length; i++) uv.push(U[i]);
+    /* üçgenlerin yüzü köşe yönleriyle aynı tarafa baksın */
+    for (let i = 0; i < I.length; i += 3) {
+      const a = I[i] * 3, c = I[i + 1] * 3, d = I[i + 2] * 3, x = P[c] - P[a], y = P[c + 1] - P[a + 1], z = P[c + 2] - P[a + 2], u = P[d] - P[a], v = P[d + 1] - P[a + 1], w = P[d + 2] - P[a + 2];
+      const t = (y * w - z * v) * (N[a] + N[c] + N[d]) + (z * u - x * w) * (N[a + 1] + N[c + 1] + N[d + 1]) + (x * v - y * u) * (N[a + 2] + N[c + 2] + N[d + 2]);
+      if (t < 0) ix.push(b + I[i], b + I[i + 2], b + I[i + 1]); else ix.push(b + I[i], b + I[i + 1], b + I[i + 2]);
+    }
+    return q;
+  };
   /* kenarları yuvarlatılmış kutu; x,y,z: ortası; puf: yastık şişkinliği */
   q.kutu = (x, y, z, w, h, d, r = 0.12, s = 2, puf = 0, uv = 1) => {
     const H = [w / 2, h / 2, d / 2], P = [], N = [], U = [], I = []; r = Math.min(r, ...H); const cz = (h) => { if (r < 0.02) return [-h, h]; const L = []; for (let i = 0; i <= s; i++) L.push(-h + r * (1 - Math.cos((i / s) * Math.PI / 2 * 0.999)) * 1); const a = L.slice(); if (puf) for (let i = 1; i < 6; i++) a.push(-(h - r) + (2 * (h - r) * i) / 6); return [...a, ...L.map((v) => -v).reverse()]; };
-    for (let e = 0; e < 3; e++) for (const g of [-1, 1]) { const a = (e + 1) % 3, b = (e + 2) % 3, A = cz(H[a]), C = cz(H[b]), t = P.length / 3; for (const u of A) for (const v of C) { const k = [0, 0, 0]; k[e] = g * H[e]; k[a] = u; k[b] = v; const m = k.map((c, i) => Math.max(-(H[i] - r), Math.min(H[i] - r, c))); let n = r < 0.02 ? [0, 0, 0] : b3Bir(k.map((c, i) => c - m[i])); if (r < 0.02) n[e] = g; const po = m.map((c, i) => c + n[i] * r); if (r < 0.02) po[e] = g * H[e]; if (puf) { const f = puf * (1 - (u / H[a]) ** 2) * (1 - (v / H[b]) ** 2); po[e] += g * f; const eg = [0, 0, 0]; eg[a] = (2 * puf * u) / H[a] ** 2 * (1 - (v / H[b]) ** 2); eg[b] = (2 * puf * v) / H[b] ** 2 * (1 - (u / H[a]) ** 2); n = b3Bir(n.map((c, i) => c + eg[i])); } P.push(po[0] + x, po[1] + y, po[2] + z); N.push(...n); const pu = e === 0 ? [po[2], po[1]] : e === 1 ? [po[0], po[2]] : [po[0], po[1]]; U.push((pu[0] / 10) * uv, (-pu[1] / 10) * uv); }
-      for (let i = 0; i < A.length - 1; i++) for (let j = 0; j < C.length - 1; j++) { const k = t + i * C.length + j; I.push(k, k + 1, k + C.length, k + 1, k + C.length + 1, k + C.length); } }
+    const E = [cz(H[0]), cz(H[1]), cz(H[2])], ic = [H[0] - r, H[1] - r, H[2] - r], k = [0, 0, 0], n = [0, 0, 0], po = [0, 0, 0], duz = r < 0.02;
+    for (let e = 0; e < 3; e++) for (let g = -1; g < 2; g += 2) {
+      const a = (e + 1) % 3, b = (e + 2) % 3, A = E[a], C = E[b], t = P.length / 3;
+      for (const u of A) for (const v of C) {
+        k[e] = g * H[e]; k[a] = u; k[b] = v; for (let i = 0; i < 3; i++) { const m = Math.max(-ic[i], Math.min(ic[i], k[i])); po[i] = m; n[i] = k[i] - m; }
+        if (duz) { n[0] = n[1] = n[2] = 0; n[e] = g; } else { const l = Math.hypot(n[0], n[1], n[2]) || 1; n[0] /= l; n[1] /= l; n[2] /= l; }
+        po[0] += n[0] * r; po[1] += n[1] * r; po[2] += n[2] * r; if (duz) po[e] = g * H[e];
+        if (puf) { const ku = 1 - (u / H[a]) ** 2, kv = 1 - (v / H[b]) ** 2; po[e] += g * (puf * ku * kv); n[a] += ((2 * puf * u) / H[a] ** 2) * kv; n[b] += ((2 * puf * v) / H[b] ** 2) * ku; const l = Math.hypot(n[0], n[1], n[2]) || 1; n[0] /= l; n[1] /= l; n[2] /= l; }
+        P.push(po[0] + x, po[1] + y, po[2] + z); N.push(n[0], n[1], n[2]); U.push(((e === 0 ? po[2] : po[0]) / 10) * uv, (-(e === 1 ? po[2] : po[1]) / 10) * uv);
+      }
+      for (let i = 0; i < A.length - 1; i++) for (let j = 0; j < C.length - 1; j++) { const k = t + i * C.length + j; I.push(k, k + 1, k + C.length, k + 1, k + C.length + 1, k + C.length); }
+    }
     return q.ekle(P, N, U, I); };
   /* alttan ölçülen kutu: y tabanı */
   q.k = (x, y, z, w, h, d, r, s, puf) => q.kutu(x, y + h / 2, z, w, h, d, r, s, puf);
@@ -153,6 +180,14 @@ function b3EKur(M, ad, o = {}) {
   const E = B3E[ad], O = M.esya || (M.esya = new Map()), q = o.q || 0, r = o.r || E.r[q] || E.r[0], k = JSON.stringify([ad, { ...o, x: 0, z: 0 }]); if (O.has(k)) return O.get(k);
   const y = b3EYap(); E.y(y, { ...o, q, r }); const v = { ad, ol: E.ol, parca: b3EParca(M, y) }; O.set(k, v); return v;
 }
-function b3EParca(M, y) { const L = []; for (const b of y.cikar().values()) if (b.i.length) L.push({ ad: b.ad, rk: b.r, ag: M.ag({ p: Float32Array.from(b.p), n: Float32Array.from(b.n), u: Float32Array.from(b.u), idx: b.p.length / 3 < 65536 ? Uint16Array.from(b.i) : Uint32Array.from(b.i) }), ...b3EMal(M, b.ad, b.r) }); return L; }
+/* bir malzemeyi tablo satırına çevirir: dokusu dizide bir kat, kumaş kabartması ikinci bir kat */
+const b3EKat = (M, x) => { const v = { ...x }; if (x.doku && !B3E_BUYUK.test(x.doku)) { v.kat = M.katman(x.doku, (n) => b3EResim(x.doku, n)); v.sabit = B3E_KENAR.test(x.doku); } if (x.detay) v.det = M.katman("k:" + x.detay, () => b3KumasVeri(x.detay)); return v; };
+const b3ESatir = (M, L) => M.malSatir(L.map((x) => b3EKat(M, x)));
+/* geometri → çizim parçaları: aynı biçimde çizilen bütün malzemeler tek parçada birleşir ; ust: hepsine yazılan malzeme (özel dokulu yüzeyler) */
+function b3EParca(M, y, ust) {
+  const G = new Map(), L = []; for (const b of y.cikar().values()) { if (!b.i.length) continue; const m = { ...b3EMal(b.ad, b.r), ...(ust || {}) }, bd = m.renkD ? "*" : m.doku && B3E_BUYUK.test(m.doku) ? m.doku : "", k = [m.kesik || 0, m.tur === "cam" || m.tul ? 1 : 0, m.golsuz || 0, bd].join(); let g = G.get(k); if (!g || g.n + b.p.length / 3 > 60000) { g = { B: [], M: [], mL: [], n: 0, m, bd }; G.set(k, g); L.push(g); } g.B.push(b); g.M.push(m); g.mL.push([b.ad, b.r]); g.n += b.p.length / 3; }
+  return L.map((g) => { let nv = g.n, ni = 0; for (const b of g.B) ni += b.i.length; const p = new Float32Array(nv * 3), n = new Float32Array(nv * 3), u = new Float32Array(nv * 2), m = new Uint16Array(nv), ix = new Uint32Array(ni); let v = 0, q = 0; g.B.forEach((b, i) => { p.set(b.p, v * 3); n.set(b.n, v * 3); u.set(b.u, v * 2); const kn = b.p.length / 3; m.fill(i, v, v + kn); for (const e of b.i) ix[q++] = e + v; v += kn; });
+    const x = { tur: "toplu", ag: M.esyaAg({ p, n, u, m, i: ix }), mal: b3ESatir(M, g.M), mL: g.mL }; if (g.m.kesik) x.kesik = 1; if (g.m.tur === "cam" || g.m.tul) x.saydam = 1; if (g.m.golsuz) x.golsuz = 1; if (g.bd) x.renkD = g.m.renkD || b3EDoku(M, g.bd); return x; });
+}
 /* yer: x, z, açı, yükseklik, ölçek → kemik matrisi */
 const b3EMat = (x, z, a = 0, y = 0, s = 1) => { const c = Math.cos(a) * s, d = Math.sin(a) * s; return Float32Array.from([c, 0, d, x, 0, s, 0, y, -d, 0, c, z]); };

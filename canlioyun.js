@@ -16,7 +16,7 @@ const CN_SAHNE = {
     ad: (v) => `${v.p.ad} ile ${S.ad} evleniyor`, alt: (v) => ({ nikah: "Nikâh dairesi", salon: "Düğün salonu", kir: "Kır bahçesi", otel: "Otelin balo salonu", koy: "Köy meydanı" })[v.mekan],
     kur(C, v) {
       CN_SET.dugun(C, v.mekan); const giy = (c) => (c === "K" ? "gelin" : "damat"); C.kisi("ben", S, { giy: giy(S.cins), mut: 95, yuz: "sicak" }); C.kisi("es", v.p, { giy: giy(v.p.cins), mut: 95, yuz: "sicak" }); const mc = cnHangi(["E", "K"]); C.kisi("memur", { gor: { ...gorunusUret(mc), ortu: false }, yas: 47, cins: mc, ad: "Nikâh memuru" }, { giy: "memur", yuz: "sicak" });
-      C.konuk = cnKonuk(b3M.yavas || b3M.kalite < 0.7 ? 2 : 4, [v.p.id]).map((p, i) => (C.kisi("g" + i, p, { giy: "davet", mut: 85, yuz: "sicak" }), "g" + i)); const Y = [[-13, 2, 2.3], [13, 3, -2.3], [-17, 11, 2.2], [17.5, 12, -2.2]]; C.konuk.forEach((k, i) => C.yer(k, ...Y[i], "ayakta"));
+      C.konuk = cnKonuk(b3M.yavas || b3Kad.n > 1 ? 2 : 4, [v.p.id]).map((p, i) => (C.kisi("g" + i, p, { giy: "davet", mut: 85, yuz: "sicak" }), "g" + i)); const Y = [[-13, 2, 2.3], [13, 3, -2.3], [-17, 11, 2.2], [17.5, 12, -2.2]]; C.konuk.forEach((k, i) => C.yer(k, ...Y[i], "ayakta"));
       const [sol, sag] = S.cins === "K" ? ["es", "ben"] : ["ben", "es"]; C.sol = sol; C.sag = sag; C.yer(sol, -2.6, 31, Math.PI); C.yer(sag, 2.6, 31, Math.PI); C.yer("memur", 8, -25, 0, "onde");
     },
     gorunum(C, v) { C.kam({ h: [0, 10, 25], en: 24, enD: 18, boy: 15, don: Math.PI, eg: 0.07, sur: { z: -6.4 } }); cnMuzik(v.mekan === "koy" ? "davul" : "mars", 9, 0.9); },

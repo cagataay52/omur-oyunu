@@ -160,4 +160,4 @@ function maArka(Y, t) {
 }
 /* aynı şekil, akşam: farlar ve stoplar yanar, camlar koyulaşır */
 const MA_GECE = { "isik|#eef4f8": ["isik", "#fff4d8"], "camk|#9aa5af": ["isik", "#d9cfb4"], "camk|#d6dee5": ["isik", "#fff0cc"], "lake|#a3121a": ["isik", "#e0261c"], "camk|#10161c": ["camk", "#07090d"] };
-const maGece = (P) => P.map((x) => { const g = MA_GECE[x.ad + "|" + x.rk]; return g ? { ...x, ...b3EMal(b3M.M, g[0], g[1]), ad: g[0], rk: g[1] } : x; });
+const maGece = (P) => P.map((x) => (x.mL && x.mL.some(([a, r]) => MA_GECE[a + "|" + r]) ? { ...x, mal: b3ESatir(b3M.M, x.mL.map(([a, r]) => b3EMal(...(MA_GECE[a + "|" + r] || [a, r])))) } : x));

@@ -2,8 +2,54 @@
 /* Canlı 3B sahne: parmakla çevrilen, nefes alan, göz kırpan insan. Aynı anda tek sahne çizilir;
    tuval, sayfa yeniden çizilse de elde tutulur ve yeni yerine takılır. */
 
+/* ================= görüntü düzeyi ================= */
+/* gol: gölge haritası, tap ve yay: gölge yumuşaklığı, px: mekân, spx: karakter sahnesi piksel sınırı, kisi: aynı anda çizilen insan, uz: görüş, kc: kalabalığın doku boyu */
+const B3_KADEME = [
+  { ad: "Yüksek", gol: 2048, tap: 12, yay: 4.2, aniso: 8, pano: 1024, px: 1.1e6, spx: 1.4e6, dpr: 2, kisi: 8, uz: 190, kc: 0 },
+  { ad: "Dengeli", gol: 1024, tap: 8, yay: 2.4, aniso: 4, pano: 1024, px: 0.8e6, spx: 1.05e6, dpr: 2, kisi: 7, uz: 170, kc: 0.5 },
+  { ad: "Hafif", gol: 1024, tap: 4, yay: 1.7, aniso: 2, pano: 512, px: 0.46e6, spx: 0.7e6, dpr: 1.6, kisi: 4, uz: 130, kc: 0.5 },
+];
+const B3_KAYIT = "omur_3b";
+/* n: geçerli düzey, sec: oyuncunun seçtiği düzey (yoksa kendiliğinden), kayip: oyunun yüzünden bırakılan görüntüler */
+const b3Kad = { n: 0, sec: null, gpu: "", kayip: [], gizli: -1e9 };
+const b3KadYaz = (dus) => yaz(B3_KAYIT, { sec: b3Kad.sec, dus: dus == null ? (yukle(B3_KAYIT, {}) || {}).dus || 0 : dus, gun: Math.floor(Date.now() / 864e5) });
+/* ilk düzey: ekran kartının adı ve bellek; daha önce zorlandıysa oradan başlar (bir hafta sonra yeniden dener) */
+function b3KademeBul(gpu) {
+  const k = yukle(B3_KAYIT, {}) || {}, t = matchMedia("(pointer: coarse)").matches, b = navigator.deviceMemory || 0; b3Kad.gpu = gpu; let n = t ? 1 : 0;
+  if (/Mali-(4|T\d|G31|G5[12]\b)|Adreno \(TM\) ([345]\d\d|60\d|61\d)\b|PowerVR|Vivante|Apple A([7-9]|10)\b/i.test(gpu) || (b && b <= 2)) n = 2; else if (t && /Apple GPU|Apple A(1[3-9]|2\d)|Adreno \(TM\) (6[5-9]\d|7[3-9]\d|8\d\d)|Immortalis|Mali-G7[1-9]\d/i.test(gpu) && !(b && b < 6)) n = 0;
+  if (k.dus && Math.floor(Date.now() / 864e5) - (k.gun || 0) < 7) n = Math.max(n, k.dus); b3Kad.oto = n; b3Kad.sec = k.sec == null ? null : k.sec; b3Kad.n = b3Kad.sec == null ? n : b3Kad.sec; b3Sade();
+}
+const b3Ay = () => B3_KADEME[b3Kad.n];
+/* zayıf telefonda pencerelerin arkası bulanıklaştırılmaz, yalnız karartılır */
+const b3Sade = () => document.documentElement.classList.toggle("hafif", b3Kad.n > 1);
+function b3KademeKoy(n) { b3Kad.n = Math.max(0, Math.min(2, n)); b3Sade(); if (b3S.M) b3S.M.ayar = b3Ay(); b3M.kirli = Math.max(b3M.kirli, 3); b3S.kirli = Math.max(b3S.kirli, 3); }
+/* oyuncunun seçimi: null kendiliğinden */
+function b3KademeSec(v) { b3Kad.sec = v; b3KadYaz(v == null ? 0 : null); b3S.kalite = 1; b3S.yavas = 0; b3KademeKoy(v == null ? b3Kad.oto || 0 : v); }
+/* kare hızını izler: telefon yetişemiyorsa önce çözünürlük, sonra düzey düşer. s: b3S ya da b3M, ms: iki kare arası, is_: karenin hazırlanma süresi */
+function b3Tempo(s, ms, is_) {
+  const T = s.tem || (s.tem = { L: [], I: [], ara: 20, iyi: 0, den: 0 }); if (window.b3Izle || ms > 400) return; if (T.ara > 0) { T.ara--; return; } T.L.push(ms); T.I.push(is_); if (T.L.length < 36) return;
+  const or = (L) => L.sort((a, b) => a - b)[18], m = or(T.L), i = or(T.I); T.L = []; T.I = []; const kl = s.kalite; if (m > 39) { T.iyi = 0; T.ara = 14; T.dus = (T.dus || 0) + 1; /* yavaşlık hazırlıktaysa piksel azaltmak işe yaramaz */ if (i < m * 0.6 && s.kalite > 0.72) s.kalite = Math.max(0.7, s.kalite * (m > 60 ? 0.78 : 0.88)); else if (b3Kad.n < 2 && b3Kad.sec == null) { b3KademeKoy(b3Kad.n + 1); b3KadYaz(b3Kad.n); s.kalite = Math.max(0.85, s.kalite); T.ara = 30; } else if (i < m * 0.6 && s.kalite > 0.56) s.kalite = 0.55; else if (m > 70) s.yavas = 1; }
+  /* saniyede 30 kare: piksel azaltmak akıcılık getiriyorsa öyle kalır, getirmiyorsa (pil tasarrufu gibi) görüntü eski netliğine döner */
+  else if (m > 28) { T.iyi = 0; if (!T.otuz && i < m * 0.6 && s.kalite > 0.62) { T.ara = 14; T.dus = (T.dus || 0) + 1; if (!T.den) T.k0 = s.kalite; if (++T.den > 2) { s.kalite = T.k0; T.otuz = 1; } else s.kalite *= 0.86; } }
+  else if (m < 21) { if (T.den) { T.tavan = s.kalite; T.den = 0; } if (s.kalite < (T.tavan || 1) && (T.dus || 0) < 4 && ++T.iyi > 5) { T.iyi = 0; s.kalite = Math.min(T.tavan || 1, s.kalite + 0.12); } } if (kl !== s.kalite) s.kirli = Math.max(s.kirli, 2);
+}
+/* ekran kartı görüntüyü bıraktı. Başka uygulamaya geçildiyse telefonun olağan işidir; değilse görünüm bir düzey hafifler */
+document.addEventListener("visibilitychange", () => { b3Kad.gizli = performance.now(); if (!document.hidden && b3S.yok) { if (b3S.yok > 5) b3PKapali = false; b3S.yok = 0; } });
+function b3Birakti() { const t = performance.now(); if (document.hidden || t - b3Kad.gizli < 5000) return; b3Kad.kayip = b3Kad.kayip.filter((x) => t - x < 240000).concat(t); if (b3Kad.n < 2) { b3KademeKoy(b3Kad.n + 1); b3KadYaz(b3Kad.n); } b3S.kalite = Math.min(b3S.kalite, 0.8); }
+/* yarıda kalan yeri kendiliğinden yeniden açar; üst üste olursa oyuncuya sorar */
+function b3Yeniden(ad, ac) {
+  clearTimeout(b3Yeniden.t); /* oyuncu bu arada başka bir şey açtıysa ya da uyarı duruyorsa üstüne açılmaz */
+  const dene = () => { if (document.hidden) return void document.addEventListener("visibilitychange", dene, { once: true }); ac(); };
+  if (b3Kad.kayip.length < 4) return void (b3Yeniden.t = setTimeout(dene, 450 + b3Kad.kayip.length * 500));
+  dlgEkle({ b: `${ad} kapandı`, m: "Telefonun ekran kartı üç boyutlu görünümü birkaç kez bıraktı. Görünümü en hafif düzeye aldım. Yine olursa arkada açık uygulamaları kapatmak işe yarar.", s: [{ a: "Yeniden aç", ana: 1, direkt: true, f: () => { b3Kad.kayip = []; ac(); } }, { a: "Şimdi değil", direkt: true, f: () => { b3Kad.kayip = []; } }] });
+}
+/* yer hiç açılamadıysa nedenini söyler */
+const b3Acilamadi = (ad, ac) => dlgEkle({ b: `${ad} açılamadı`, m: "Tarayıcı üç boyutlu görünüme şu an izin vermedi. Oyunu kapatıp yeniden açmak çoğu zaman yeter.", s: [{ a: "Yeniden dene", ana: 1, direkt: true, f: ac }, { a: "Şimdi değil", direkt: true, f: () => {} }] });
+/* arkaya alınan oyun ekran belleğini boş tutar */
+document.addEventListener("visibilitychange", () => { const M = b3S.M; if (document.hidden && M && !M.gl.isContextLost()) { M.boyut(2, 2); M.hafifle(); } });
+
 const B3ST = new Map();
-const b3S = { M: undefined, tv: null, K: null, an: "", istek: null, kuruyor: false, el: null, ad: "", don: -0.35, hiz: 0, z: 0, zh: 0, raf: 0, son: 0, bas: 0, kirp: 2.5, gul: 0, gulH: 0, bakis: 0, donus: null, parmak: new Map(), kirli: 9, olcum: [], yavas: 0, kalite: 1 };
+const b3S = { M: undefined, tv: null, K: null, an: "", istek: null, kuruyor: false, el: null, ad: "", don: -0.35, hiz: 0, z: 0, zh: 0, raf: 0, son: 0, bas: 0, kirp: 2.5, gul: 0, gulH: 0, bakis: 0, donus: null, parmak: new Map(), kirli: 9, yavas: 0, kalite: 1, yok: 0 };
 const b3SMesgul = () => b3S.odunc || b3S.kuruyor || b3S.parmak.size > 0;
 const B3_KAD = { boy: 0, bel: 0.5, yuz: 1 };
 /* ad: sahnenin adı; o: { gor, yas, cins, av: portre ayarları, kad: "boy|bel|yuz", dekor, yedek: 3B yoksa gösterilecek çizim, ust: sahnenin üstüne konacak html } */
@@ -15,8 +61,8 @@ function b3Sahne(ad, o) {
 }
 /* ---------- kurma ---------- */
 function b3SMotor() {
-  if (b3S.M) return b3S.M; const c = document.createElement("canvas"); c.className = "b3-tv"; c.width = c.height = 64; const M = b3Motor(c); if (!M) return null; b3S.tv = c; b3S.M = M;
-  c.addEventListener("webglcontextlost", (e) => { e.preventDefault(); c.remove(); b3S.M = undefined; b3S.K = null; b3S.an = ""; const g = b3M.acik && b3M.tv === c && b3M.o.kayip; if (g) g(); setTimeout(b3SBak, 400); }); return M;
+  if (b3S.M) return b3S.M; const c = document.createElement("canvas"); c.className = "b3-tv"; c.width = c.height = 2; const M = b3Motor(c, b3Ay()); if (!M) { /* tarayıcı yeni bir görüntü vermedi: birkaç denemeden sonra düz çizimlere dönülür */ if (++b3S.yok > 5) b3PKapali = true; return null; } b3S.yok = 0; b3S.tv = c; b3S.M = M;
+  c.addEventListener("webglcontextlost", (e) => { e.preventDefault(); if (b3S.M !== M) return; c.remove(); b3S.M = undefined; b3S.K = null; b3S.an = ""; b3S.el = null; b3Birakti(); const g = b3M.acik && b3M.tv === c && b3M.o.kayip; if (g) g(); else setTimeout(b3SBak, 500); }); return M;
 }
 const b3SKimlik = (t) => JSON.stringify({ ...t, giysi: t.giysi.map((g) => ({ ...g, r: 0 })), gulus: 0 }), b3SYuzsuz = (t) => b3SKimlik({ ...t, yuz: 0 });
 /* yalnız renk değiştiyse gövdeyi yeniden kurmaya gerek yok */
@@ -30,13 +76,13 @@ function b3SBoya(K, t) {
 async function b3SKur() {
   if (b3S.kuruyor) return; b3S.kuruyor = true; const el0 = b3S.el; if (el0 && !b3S.K) el0.classList.add("bekle");
   try { while (b3S.istek) {
-    const t = b3S.istek; b3S.istek = null; const M = b3SMotor(); if (!M) break; const an = b3SKimlik(t);
+    const t = b3S.istek; b3S.istek = null; if (b3S.odunc) break; const M = b3SMotor(); if (!M) break; const an = b3SKimlik(t);
     if (b3S.K && b3S.an === an) { b3SBoya(b3S.K, t); b3S.kirli = 3; continue; }
-    const agir = setTimeout(() => b3S.el && b3S.el.classList.add("bekle"), 350); let K; try { K = await b3Kur(M, t); } finally { clearTimeout(agir); } if (M !== b3S.M) { b3S.istek = b3S.istek || t; continue; }
-    const kem = b3Durus(K.isk, 0, {}), o = K.olcu; b3SZemin(M, K); M.kapanma(K.parca, kem, [0, o.alt + o.boy / 2, 0], o.boy * 0.56, 40);
+    const agir = setTimeout(() => b3S.el && b3S.el.classList.add("bekle"), 350); let K; try { K = await b3Kur(M, t); } finally { clearTimeout(agir); } if (M !== b3S.M) { b3S.istek = b3S.istek || t; continue; } if (b3S.odunc) { K.sil(); break; }
+    const kem = b3Durus(K.isk, 0, {}), o = K.olcu, G = [{ parca: K.parca, kemik: kem }]; b3SZemin(M, K); await M.derlendi(); if (M !== b3S.M) { b3S.istek = b3S.istek || t; continue; } if (!await M.kapanmaS(G, G, [0, o.alt + o.boy / 2, 0], o.boy * 0.56, 40, 0.03, () => M === b3S.M && !b3S.odunc)) { K.sil(); if (M !== b3S.M) b3S.istek = b3S.istek || t; else if (b3S.odunc) break; }
     const es = b3S.K; b3S.K = K; b3S.an = an; if (b3S.yuzT) { const y = b3S.yuzT; if (b3SYuzsuz(y) === b3SYuzsuz(t)) K.yuzle(y); b3S.yuzT = null; } if (es) { es.sil(); b3DokuTemizle(M, K.dokular(), 40); }
     const st_ = B3ST.get(b3S.ad); if (es && st_ && st_.doner && !sakinHareket() && !b3S.yavas) b3S.donus = { t: 0, a: b3S.don }; b3S.gulH = 0.35; b3S.kirli = 3; if (b3S.el) b3S.el.classList.add("hazir"); b3SCal();
-  } } catch (e) { if (window.b3Izle) console.log("b3 sahne", e.stack); b3S.hata = (b3S.hata || 0) + 1; const el = b3S.el, o = B3ST.get(b3S.ad); if (el && o && !b3S.K) { el.classList.add("yok"); el.querySelector(".b3-bk").textContent = "Görünüm yüklenemedi, internetini kontrol et"; } }
+  } } catch (e) { if (e.kayip) { b3S.kuruyor = false; if (b3S.M && b3S.M.gl.isContextLost()) return; return void setTimeout(b3SBak, 600); } if (window.b3Izle) console.log("b3 sahne", e.stack); b3S.hata = (b3S.hata || 0) + 1; const el = b3S.el, o = B3ST.get(b3S.ad); if (el && o && !b3S.K) { el.classList.add("yok"); el.querySelector(".b3-bk").textContent = "Görünüm yüklenemedi, internetini kontrol et"; } }
   b3S.kuruyor = false; if (b3S.el) b3S.el.classList.remove("bekle"); if (b3S.istek) b3SKur(); else b3PIsle();
 }
 /* ayak altındaki gölge */
@@ -66,10 +112,8 @@ function b3SDon(t) {
   if (S3.donus) { S3.donus.t += dt / 1.25; const q = Math.min(1, S3.donus.t), k = q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2; S3.don = S3.donus.a + k * Math.PI * 2; if (q >= 1) { S3.don = S3.donus.a; S3.donus = null; } }
   S3.z += (S3.zh - S3.z) * (sakin ? 1 : 1 - Math.exp(-dt * 7)); S3.bas += dt; S3.gulH = Math.max(0, S3.gulH - dt * 0.16); S3.gul += (S3.gulH - S3.gul) * 0.1;
   if (S3.kirpma > 0) S3.kirpma -= dt * 6.5; else if (S3.bas > S3.kirp) { S3.kirpma = 1; S3.kirp = S3.bas + 2.2 + Math.random() * 3.6; }
-  const dpr = Math.min(window.devicePixelRatio || 1, 2.4), k = Math.min(1, Math.sqrt(1.5e6 / Math.max(1, el.clientWidth * el.clientHeight * dpr * dpr))) * S3.kalite; S3.M.boyut(Math.max(2, Math.round(el.clientWidth * dpr * k)), Math.max(2, Math.round(el.clientHeight * dpr * k)));
-  const a = performance.now(); b3SCiz(S3.bas); if (S3.kirli > 0) S3.kirli--;
-  /* aygıt yavaşsa önce çözünürlük, sonra boştaki canlandırma düşer */
-  if (S3.olcum.length < 9) { const gl = S3.M.gl; gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); S3.olcum.push(performance.now() - a); if (S3.olcum.length < 9 && S3.kirli < 1) S3.kirli = 1; if (S3.olcum.length === 9) { const o = S3.olcum.slice(3).sort((x, y) => x - y)[3]; if (o > 34 && S3.kalite > 0.6) { S3.kalite = 0.6; S3.olcum = []; } else if (o > 55) S3.yavas = 1; } }
+  const ay = b3Ay(), dpr = Math.min(window.devicePixelRatio || 1, ay.dpr + 0.4), k = Math.min(1, Math.sqrt(ay.spx / Math.max(1, el.clientWidth * el.clientHeight * dpr * dpr))) * S3.kalite; S3.M.boyut(Math.max(2, Math.round(el.clientWidth * dpr * k)), Math.max(2, Math.round(el.clientHeight * dpr * k)));
+  const a = performance.now(); b3SCiz(S3.bas); if (S3.kirli > 0) S3.kirli--; if (oyna) { if (S3.art) b3Tempo(S3, dt * 1000, performance.now() - a); S3.art = 1; } else S3.art = 0;
   b3SCal();
 }
 const b3SCal = () => { if (!b3S.raf) b3S.raf = requestAnimationFrame(b3SDon); };
@@ -77,7 +121,7 @@ const b3SCal = () => { if (!b3S.raf) b3S.raf = requestAnimationFrame(b3SDon); };
 function b3SBak() {
   if (b3S.odunc) return;
   const L = [...document.querySelectorAll("[data-b3s]")].filter((e) => e.getClientRects().length), el = L[L.length - 1];
-  if (!el) { if (b3S.el) { b3S.el = null; b3S.ad = ""; clearTimeout(b3S.bos); b3S.bos = setTimeout(() => { if (!b3S.el && b3S.K) { b3S.K.sil(); b3S.K = null; b3S.an = ""; if (b3S.M) b3DokuTemizle(b3S.M, new Set(), 12); } }, 25000); } return; }
+  if (!el) { if (b3S.el) { b3S.el = null; b3S.ad = ""; clearTimeout(b3S.bos); b3S.bos = setTimeout(() => { if (!b3S.el && b3S.K) { b3S.K.sil(); b3S.K = null; b3S.an = ""; if (b3S.M) { b3DokuTemizle(b3S.M, new Set(), 12); b3S.M.hafifle(); b3S.M.boyut(2, 2); } } }, 12000); } return; }
   const M = b3SMotor(), o = B3ST.get(el.dataset.b3s); if (!M || !o) return; clearTimeout(b3S.bos);
   if (el !== b3S.el) { el.insertBefore(b3S.tv, el.children[1]); b3S.el = el; b3SBagla(el); }
   if (b3S.ad !== el.dataset.b3s || o.ilk) { if (o.ilk || b3S.ad !== el.dataset.b3s) { b3S.zh = b3S.z = B3_KAD[o.kad || "boy"]; b3S.don = -0.35; b3S.hiz = 0; b3S.donus = null; b3S.donH = null; } b3S.ad = el.dataset.b3s; o.ilk = 0; }

@@ -3,10 +3,11 @@
    Çizilenler bellekte ve (varsa) tarayıcının kendi deposunda saklanır; aynı yüz ikinci kez çizilmez. */
 
 const B3_PSURUM = 1, B3F = new Map(), B3O = new Map(), B3Q = new Map();
-let b3PM, b3PKapali = false, b3PCalis = false;
+let b3PVar, b3PKapali = false, b3PCalis = false;
 /* aygıt destekliyor mu? (bir kez bakılır) */
-const b3Yazilim = (gl) => { try { const x = gl.getExtension("WEBGL_debug_renderer_info"), a = x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : ""; return /swiftshader|llvmpipe|software|basic render/i.test(a) && !window.b3Zorla; } catch (e) { return false; } };
-const b3Var = () => { if (b3PKapali) return false; if (b3PM === undefined) { try { const c = document.createElement("canvas"); c.width = c.height = 360; const t0 = document.createElement("canvas"); t0.width = t0.height = 1; const g0 = window.WebGL2RenderingContext ? t0.getContext("webgl2") : null, yok = !g0 || b3Yazilim(g0) || (g0.getParameter(g0.MAX_VERTEX_UNIFORM_VECTORS) || 0) < 220; if (g0) { const x = g0.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); } b3PM = yok ? null : b3Motor(c); if (b3PM) { b3PM.kucult = 0.5; c.addEventListener("webglcontextlost", (e) => { e.preventDefault(); b3PM = undefined; }); } } catch (e) { b3PM = null; } } return !!b3PM; };
+const b3Yazilim = (a) => /swiftshader|llvmpipe|software|basic render/i.test(a) && !window.b3Zorla;
+/* bu aygıtta 3B çizilebilir mi? Küçük bir deneme tuvaliyle bir kez bakılır; asıl motor ilk çizimde kurulur */
+const b3Var = () => { if (b3PKapali) return false; if (b3PVar === undefined) { b3PVar = false; try { const c = document.createElement("canvas"); c.width = c.height = 1; const g = window.WebGL2RenderingContext ? c.getContext("webgl2") : null; if (g) { const x = g.getExtension("WEBGL_debug_renderer_info"); b3KademeBul(String((x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : "") || g.getParameter(g.RENDERER) || "")); b3PVar = !b3Yazilim(b3Kad.gpu) && (g.getParameter(g.MAX_VERTEX_UNIFORM_VECTORS) || 0) >= 220; const y = g.getExtension("WEBGL_lose_context"); if (y) y.loseContext(); } } catch (e) {} } return b3PVar; };
 const b3Dilim = (yas) => (yas < 3 ? Math.floor(yas * 2) / 2 : yas < 20 ? yas : Math.floor(yas / 3) * 3 + 1);
 function b3Anahtar(g, yas, cins, o) {
   const m = o.mutluluk == null ? 62 : o.mutluluk, v = o.vki && yas >= 13 ? Math.round(o.vki / 2.5) * 2.5 : 0;
@@ -53,21 +54,24 @@ function b3PKamera(K, kem, kd) {
   if (kd === "giysi") { let a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (const g of K.giysiV) { const V = b3Poz(g.V, g.Q.bi, g.Q.bw, kem); for (let i = 0; i < V.length; i++) { const e = i % 3; if (V[i] < a[e]) a[e] = V[i]; if (V[i] > b[e]) b[e] = V[i]; } } const m = a.map((v, e) => (v + b[e]) / 2), boy = Math.max(b[1] - a[1], (b[0] - a[0]) * 0.98, 1.2) * 1.12, u = boy / 2 / Math.tan(ac / 2), ay = b[1] - a[1] < 3, t = ay ? 0.75 : 0.32, y = ay ? 0.38 : 0.04; return { goz: [m[0] + Math.sin(t) * u, m[1] + y * u, m[2] + Math.cos(t) * u], hedef: m, aci: ac, yakin: u * 0.5, uzak: u * 1.8, merkez: m, gen: boy * 0.75 }; }
   const F = yuzOlcu(K.t.yas, K.t.cins), br = (o.gozY - o.ceneY) / (F.cene - F.gy), boy = br * 100, cy = o.gozY - (50 - F.gy) * br, u = boy / 2 / Math.tan(ac / 2), t = 0.13; return { goz: [o.bas[0] + Math.sin(t) * u, cy + 0.03 * u, Math.cos(t) * u], hedef: [0, cy, o.bas[2] * 0.6], aci: ac, yakin: u * 0.5, uzak: u * 1.8, merkez: [0, cy - 0.4 * s, 0], gen: 3.4 * s };
 }
+/* portre, sahnenin motoruyla ekran dışında çizilir */
+let b3PTv = null;
+/* tuvali resim adresine çevirir; sıkıştırma oyunu bekletmeden arkada yapılır */
+const b3Url = (c, tur, k) => new Promise((ok) => c.toBlob((b) => { if (!b) return ok(null); const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = () => ok(null); f.readAsDataURL(b); }, tur, k));
 async function b3PCiz(q) {
-  const M = b3PM, K = await b3Kur(M, q.f()); if (M !== b3PM) { return null; } const kem = b3Durus(K.isk, 0, { agirlik: 0.5 }), o = K.olcu; M.kapanma(K.parca, kem, [0, o.alt + o.boy / 2, 0], o.boy * 0.56, 32);
-  const kam = b3PKamera(K, kem, q.kd); M.ciz({ parca: K.t.yalin ? K.parca.filter((x) => x.yer || ["kapuson", "ip", "yaka"].includes(x.ad)) : K.parca, kemik: kem, d: [0, K.t.gulus || 0], ...kam });
-  let url = M.tuval.toDataURL("image/webp", 0.88); if (!url.startsWith("data:image/webp")) { const c = b3Tuv(260), x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(M.tuval, 0, 0, 260, 260); url = c.toDataURL("image/png"); }
-  const T = K.dokular(); K.sil(); b3DokuTemizle(M, T, 16); return M.gl.isContextLost() ? null : url;
+  const M = b3SMotor(); if (!M) throw b3KayipHata(); const K = await b3Kur(M, { ...q.f(), kc: 0.5 }), kem = b3Durus(K.isk, 0, { agirlik: 0.5 }), o = K.olcu, G = [{ parca: K.parca, kemik: kem }]; let D = null, T = null;
+  try { if (await M.derlendi() && await M.kapanmaS(G, G, [0, o.alt + o.boy / 2, 0], o.boy * 0.56, 32, 0.03, () => M === b3S.M)) D = await M.resim({ parca: K.t.yalin ? K.parca.filter((x) => x.yer || ["kapuson", "ip", "yaka"].includes(x.ad)) : K.parca, kemik: kem, d: [0, K.t.gulus || 0], tap: 12, ...b3PKamera(K, kem, q.kd) }, 360); } finally { T = K.dokular(); K.sil(); if (M === b3S.M) b3DokuTemizle(M, T, 16); }
+  if (!D) { if (M.gl.isContextLost() || M !== b3S.M) throw b3KayipHata(); return null; } const c = b3PTv || (b3PTv = b3Tuv(360)); c.getContext("2d", { willReadFrequently: true }).putImageData(D, 0, 0); let url = await b3Url(c, "image/webp", 0.88); if (!url || !url.startsWith("data:image/webp")) { const k = b3Tuv(260), x = k.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(c, 0, 0, 260, 260); url = await b3Url(k, "image/png"); } return url;
 }
 async function b3PIsle() {
   if (b3PCalis || !B3Q.size || Date.now() < b3PAra || !b3Var()) return; b3PCalis = true;
   try { while (B3Q.size && b3Var()) {
     if (document.hidden) break; const go = new Set([...document.querySelectorAll("svg[data-b3k]")].filter((e) => e.getClientRects().length).map((e) => e.dataset.b3k)); let an = null; for (const [k, q] of B3Q) { if (q.bek.length) { an = k; break; } if (go.has(k) && !an) an = k; }
     if (!an) { for (const [k] of B3Q) if (B3Q.size > 60) B3Q.delete(k); break; }
-    const q = B3Q.get(an); let url = await b3Depo.al(an); if (!url) { if (!q.bek.length) await b3Bos(); url = await b3PCiz(q); if (url) b3Depo.yaz(an, url); }
+    const q = B3Q.get(an); let url = await b3Depo.al(an); if (!url) { if (!q.bek.length) await b3Bos(); /* mahalle ya da ev kurulurken ekran kartı ona bırakılır */ while (b3M.acik && b3M.perde && !q.bek.length) await new Promise((r) => setTimeout(r, 200)); url = await b3PCiz(q); if (url) b3Depo.yaz(an, url); }
     if (url) { b3PKoy(an, url); q.dn = 0; } else { q.dn = (q.dn || 0) + 1; if (q.dn > 1) { B3Q.delete(an); q.bek.forEach((f) => f(null)); } }
     await new Promise((r) => setTimeout(r, typeof b3SMesgul === "function" && b3SMesgul() ? 90 : 12));
-  } } catch (e) { /* dosya inmedi ya da aygıt kaldırmadı: eski çizim ekranda kalır */ const an = B3Q.keys().next().value; const q = B3Q.get(an); if (q) { q.bek.forEach((f) => f(null)); } B3Q.clear(); if (/yüklenemedi/.test(e.message)) b3PAra = Date.now() + 15000; else if (++b3PHata > 3) b3PKapali = true; if (window.b3Izle) console.log("b3 portre", e.stack); }
+  } } catch (e) { if (e.kayip) { /* kuyruk durur, görüntü geri gelince sürer */ b3PAra = Date.now() + 1500; b3PCalis = false; clearTimeout(b3PIsle.t); b3PIsle.t = setTimeout(b3PIsle, 1600); return; } /* dosya inmedi ya da aygıt kaldırmadı: eski çizim ekranda kalır */ const an = B3Q.keys().next().value; const q = B3Q.get(an); if (q) { q.bek.forEach((f) => f(null)); } B3Q.clear(); if (/yüklenemedi/.test(e.message)) b3PAra = Date.now() + 15000; else if (++b3PHata > 3) b3PKapali = true; if (window.b3Izle) console.log("b3 portre", e.stack); }
   b3PCalis = false; if (B3Q.size && !document.hidden) { clearTimeout(b3PIsle.t); b3PIsle.t = setTimeout(b3PIsle, 700); }
 }
 let b3PHata = 0, b3PAra = 0;

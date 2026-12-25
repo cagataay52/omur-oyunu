@@ -138,3 +138,9 @@
 .yy-sahne.aksam { --g1: linear-gradient(#2a1f3d, #6b3446 72%, #8a4a3a); --g2: radial-gradient(9px 9px at 14% 22%, #ffd98a 60%, transparent), radial-gradient(9px 9px at 34% 15%, #ffd98a 60%, transparent), radial-gradient(9px 9px at 56% 14%, #ffd98a 60%, transparent), radial-gradient(9px 9px at 76% 17%, #ffd98a 60%, transparent), radial-gradient(9px 9px at 92% 24%, #ffd98a 60%, transparent), radial-gradient(180px 120px at 50% 96%, rgba(255, 180, 90, 0.45), transparent); }
 @media (max-height: 640px) { .yy-sahne { height: 34vh; } .yy-sahne .o { width: 20vh; height: 20vh; margin-left: -10vh; } .yy-c button { min-height: 42px; padding-block: 7px; } }
 @media (prefers-reduced-motion: reduce) { .yy-l p, .yy-n i { animation: none; } .yy-sahne .o { transition: none; } }
+/* zayıf telefon: bulanıklaştırma yok */
+.hafif .perde, .hafif .dlg, .hafif .mrk, .hafif .tost, .hafif .bild, .hafif .wd-genis, .hafif .cep-dok { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.hafif .perde, .hafif .dlg { background: rgba(4, 7, 16, 0.82); }
+.hafif .mrk { background: rgba(12, 14, 26, 0.93); }
+.hafif .bild, .hafif .wd-genis, .hafif .cep-dok { background-color: rgba(38, 44, 66, 0.82); }
+.hafif .mrk .bild { background: rgba(255, 255, 255, 0.12); }

@@ -137,7 +137,7 @@ const _menuDuzen = menuSayfasi;
 menuSayfasi = function () {
   const r = _menuDuzen.apply(this, arguments);
   r.h = yenidenDiz("menu", r.h, [["tek", ""]],
-    (b, s) => ["tek", b !== "Oyun" ? b : /^(Hayat özeti|Hayat grafiği|Soy ağacı|Hedefler|Ülke gündemi)/.test(s.ad) ? "Hayatın" : /^(Ana menü|Bu hayatı)/.test(s.ad) ? "Çıkış" : /^(Ses|Telefona|Uygulama)/.test(s.ad) ? "Ayarlar" : "Oyun"],
+    (b, s) => ["tek", b !== "Oyun" ? b : /^(Hayat özeti|Hayat grafiği|Soy ağacı|Hedefler|Ülke gündemi)/.test(s.ad) ? "Hayatın" : /^(Ana menü|Bu hayatı)/.test(s.ad) ? "Çıkış" : /^(Ses|Telefona|Uygulama|Canlı sahneler|3B görünüm|Akıllı cevaplar)/.test(s.ad) ? "Ayarlar" : "Oyun"],
     ["Hayatın", "Oyun", "Ayarlar", "Çıkış", "Hakkında"]).html;
   return r;
 };

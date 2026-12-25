@@ -173,3 +173,4 @@
 .sk-ek .sk-atla { display: none; } .gece .sk-ek { grid-template-columns: auto 1fr auto; gap: 8px; } .gece .sk-ek .sk-byk { flex-direction: column; gap: 0; padding: 4px 11px; font-size: 13.5px; line-height: 1.2; min-width: 0; white-space: nowrap; } .gece .sk-ek .sk-byk b { font-size: 18.5px !important; line-height: 1.2; }
 @media (max-width: 360px) { .gece .sk-ek .sk-byk { padding-inline: 7px; } .gece .sk-ek .sk-byk b { font-size: 14.5px !important; } }
 .gece .sk-ek .sk-atla { display: block; width: 82px; padding: 0 10px; font: inherit; line-height: 1.15; font-size: 15px; font-weight: 800; text-align: center; background: linear-gradient(#5b46c9, #37248f); box-shadow: 0 5px 0 #1f125c, inset 0 2px 0 rgba(255, 255, 255, 0.25); }
+@media (max-width: 340px) { .yy-tus { gap: 5px; } .yy-b { width: 40px; } .yy-cek { min-width: 0; padding: 0 4px; font-size: 17px; } }

@@ -43,7 +43,7 @@ async function cnOyna(sn, bit) {
   try {
     if (!b3MAc(cnQ(".cn-s"), { her: cnHer, tikla: cnDokun, kilit: 1, surekli: 1, kayip: cnGec })) throw CN_GEC; b3M.yatay = 0.62;
     await Promise.race([gec, (async () => {
-      await T.kur(C, v); await Promise.all(C.isler); C.kontrol(); if (T.gorunum) T.gorunum(C, v); b3M.kirli = 4; const u = 1300 - (performance.now() - bas); if (u > 0 && !window.b3Izle) await new Promise((r) => setTimeout(r, u)); C.kontrol();
+      cn.golge = null; await T.kur(C, v); await Promise.all(C.isler); await cn.golge; C.kontrol(); if (T.gorunum) T.gorunum(C, v); b3M.kirli = 4; const u = 1300 - (performance.now() - bas); if (u > 0 && !window.b3Izle) await new Promise((r) => setTimeout(r, u)); C.kontrol();
       el.classList.remove("yuk"); C.basla = b3M.t; await T.oyna(C, v); await C.bekle(0.5);
     })()]);
   } catch (e) { if (e !== CN_GEC) { if (window.b3Izle) console.log("b3 canli", e && e.stack); } }
@@ -52,7 +52,7 @@ async function cnOyna(sn, bit) {
   if (T.son) T.son(v, sn.d); if (on && on.isConnected && on.focus) on.focus({ preventScroll: true }); if (bit) bit(v);
 }
 /* uzak manzaralar ve yazılı panolar büyük: sahne bitince ekran kartından silinir */
-function cnTemizle() { const M = b3M.M; if (!M) return; for (const d of cn.sil || []) M.silDoku(d); cn.sil = []; for (const k of Object.keys(M.esyaD || {})) if (/^(pano|afis|denizY)/.test(k)) { M.silDoku(M.esyaD[k]); delete M.esyaD[k]; } }
+function cnTemizle() { const M = b3M.M; if (!M) return; for (const d of cn.sil || []) M.silDoku(d); cn.sil = []; b3EDokuSil(M, /^(pano|afis|denizY)/); }
 /* her karede */
 function cnHer(dt) {
   const m = b3M; if (cn.bek.length) { const h = cn.bek.filter((b) => b.t <= m.t); if (h.length) { cn.bek = cn.bek.filter((b) => b.t > m.t); h.forEach((b) => b.ok()); } }

@@ -762,7 +762,8 @@ function olaylariSec() {
   }
   for (const o of secilen) {
     if (o.s) {
-      const m = typeof o.m === "function" ? o.m(S) : o.m;
+      // önceki bir olay koşulu bozmuş olabilir (ör. aşçı gitti): metni kurulamayan olay düşer, yıl yarıda kalmaz
+      let m; try { m = typeof o.m === "function" ? o.m(S) : o.m; } catch (e) { continue; }
       // seçim yapılana kadar durum değişmiş olabilir (ör. iş kaybedildi): o zaman seçenek sessizce düşer
       sor({ b: o.b, m, s: o.s.map((x) => ({ a: typeof x.a === "function" ? x.a() : x.a, f: () => { try { return x.f(); } catch (e) { return null; } } })) });
     } else {
@@ -1375,6 +1376,7 @@ function menuSayfasi() {
     typeof yuvaSayfasi === "function" ? satir({ a: "Kayıt yuvaları", d: `${yuvalar().filter((x) => x.s).length} / ${YUVA_SAYI} dolu${S._yuva ? ` · bu hayat ${S._yuva}. yuvada` : ""}`, f: () => sayfaAc(yuvaSayfasi) }) : "",
     satir({ a: "Ses efektleri", d: "Yıl geçişleri ve sonuçlar için kısa sesler", r: sesAcik() ? "Açık" : "Kapalı", ok: false, f: () => { yaz("omur_ses", !sesAcik()); ses("tik"); sayfaYenile(); } }),
     b3Var() ? satir({ a: "Canlı sahneler", d: "Düğün, doğum, mezuniyet gibi anlar üç boyutlu oynar", r: cnAcik() ? "Açık" : "Kapalı", ok: false, f: () => { yaz(CN_ANAHTAR, !cnAcik()); ses("tik"); sayfaYenile(); } }) : "",
+    b3Var() ? satir({ a: "3B görünüm", d: "Oyun takılırsa Hafif'i seç", r: b3Kad.sec == null ? "Otomatik" : B3_KADEME[b3Kad.sec].ad, ok: false, f: () => { b3KademeSec(b3Kad.sec == null ? 0 : b3Kad.sec > 1 ? null : b3Kad.sec + 1); ses("tik"); sayfaYenile(); } }) : "",
     typeof clVar === "function" && clVar() ? satir({ a: "Akıllı cevaplar", d: "Karşındakilerin sözlerini Claude yazar, senin Claude kullanımından harcar", r: cl.ac === 1 ? "Açık" : "Kapalı", ok: false, f: () => clDegis(cl.ac !== 1) }) : "",
     satir({ a: "Ana menüye dön", d: "Hayatın kayıtlı kalır", f: () => { sayfaKapat(); girisAc(); } }),
     satir({ a: "Bu hayatı bitir", d: "Yeni bir hayata başla", cls: "tehlike", f: () => sor({ b: "Yeni hayat", m: "Bu hayat silinecek. Emin misin?", s: [{ a: "Evet, yeni hayat", direkt: true, f: () => { try { localStorage.removeItem(KAYIT); } catch (e) {} if (S && S._yuva && typeof yuvaSil === "function") yuvaSil(S._yuva); S = null; sayfaKapat(); girisAc(true); } }, { a: "Vazgeç" }] }) }),
