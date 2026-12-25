@@ -1,7 +1,8 @@
 /* Ömür: çevrimdışı çalışma için servis çalışanı.
    Oyun dosyaları önbelleğe alınır; internet yokken önbellekten açılır.
-   Dosya eklenince veya değişince SURUM değerini artır. */
-const SURUM = "omur-v22";
+   Bir sürüm hep bütün hâlde açılır: dosyalar tek tek tazelenmez, yenisi eksiksiz inince topluca geçilir.
+   Dosya eklenince veya değişince SURUM değerini (ve pwa.js içindeki OMUR_SURUM sayısını) artır. */
+const SURUM = "omur-v23";
 const DOSYALAR = [
     "./",
     "index.html",
@@ -84,15 +85,21 @@ const MODEL = "omur-insan-1";
 const OTO = "omur-oto-1";
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(SURUM).then((c) => c.addAll(DOSYALAR)).then(() => self.skipWaiting()));
+  // "reload": tarayıcının ara belleğindeki eski dosyalar yeni sürüme karışmasın
+  e.waitUntil(caches.open(SURUM).then((c) => c.addAll(DOSYALAR.map((u) => new Request(u, { cache: "reload" })))).then(eskiVar).then((v) => (v ? self.skipWaiting() : null)));
 });
+// v22 ve öncesi yeni sürümü kendisi isteyemez: o sayfalar burada yenilenir
+const eskiVar = () => caches.keys().then((L) => L.some((a) => /^omur-v\d+$/.test(a) && +a.slice(6) < 23));
+self.addEventListener("message", (e) => { if (e.data === "gec") self.skipWaiting(); });
 
 self.addEventListener("activate", (e) => {
-  e.waitUntil(
+  e.waitUntil(eskiVar().then((eski) =>
     caches.keys()
       .then((adlar) => Promise.all(adlar.filter((a) => a !== SURUM && a !== YAZI_TIPI && a !== MODEL && a !== OTO).map((a) => caches.delete(a))))
       .then(() => self.clients.claim())
-  );
+      // yenileme beklenmez: beklenirse açılan sayfa bu çalışanı, çalışan da sayfayı bekler
+      .then(() => { if (eski) setTimeout(() => self.clients.matchAll({ type: "window" }).then((L) => L.forEach((c) => { if (c.navigate) c.navigate(c.url).catch(() => {}); })), 50); })
+  ));
 });
 
 self.addEventListener("fetch", (e) => {
@@ -118,12 +125,11 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  // Oyun dosyaları: önbellekten hemen aç, arkada ağdan tazele.
+  // Oyun dosyaları: kurulu sürümün önbelleğinden; yalnız orada olmayan dosya ağdan gelir.
   e.respondWith(
     caches.open(SURUM).then((c) =>
       c.match(r, { ignoreSearch: true }).then((v) => {
-        const ag = fetch(r).then((y) => { if (y.ok) c.put(r, y.clone()); return y; }).catch(() => v || c.match("index.html"));
-        return v || ag;
+        return v || fetch(r).catch(() => c.match("index.html"));
       })
     )
   );

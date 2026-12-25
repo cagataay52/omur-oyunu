@@ -11,7 +11,7 @@ function ev3Ac(oda) {
 }
 /* ekran kartı görüntüyü bırakırsa ev kaldığın odada kendiliğinden yeniden açılır */
 function ev3Kayip() { if (!ev3.ac) return; const o = ev3.odak; ev3Kapat(); b3Yeniden("Evin içi", () => { if (!ev3.ac && !mh3.ac) ev3Ac(o); }); }
-function ev3Hazir() { ev3.hazir = 1; b3M.seyrek = 0; const y = ev3Q(".e3-y"); if (y) y.remove(); b3M.kirli = 4; ev3Ciz(); if (!S.evim.gezdi) { S.evim.gezdi = 1; ev3Mesaj("Zemine dokun, oraya yürü. Eşyalara ve evdekilere dokununca neler yapabileceğin çıkar."); kaydet(); } }
+function ev3Hazir() { ev3.hazir = 1; b3IzKoy("acik"); b3M.seyrek = 0; const y = ev3Q(".e3-y"); if (y) y.remove(); b3M.kirli = 4; ev3Ciz(); if (!S.evim.gezdi) { S.evim.gezdi = 1; ev3Mesaj("Zemine dokun, oraya yürü. Eşyalara ve evdekilere dokununca neler yapabileceğin çıkar."); kaydet(); } }
 function ev3Kapat() { const el = $("ev3"); if (!ev3.ac) return; ev3.soh = null; yyKes(); if (ev3.hazir) { const an = evAnahtar(); b3MKapak((u) => { ev3.kapak = u; ev3.kapakA = an; }); } ev3.ac = 0; ev3.kur = 0; ev3.sira++; ev3.L = null; ev3.odalar = null; ev3.gr = null; ev3.ben = null; b3MKapat(); if (el) { el.hidden = true; el.innerHTML = ""; } document.body.classList.remove("yt-acik"); kaydet(); ciz(); sayfaYenile(); }
 /* evin sayfasındaki kart: son görünüm ya da eski çizim, üstünde gezme düğmesi */
 function ev3Kapak() { if (!ev3Var()) return evGorseli(); const k = ev3.kapak && ev3.kapakA === evAnahtar(); return `<div class="e3-kapak">${k ? `<img src="${ev3.kapak}" alt="Evinin içi">` : evGorseli()}<button type="button" class="btn ana" data-a="${act(() => ev3Ac())}">${EV3_IK.koltuk}<span>Evin içinde gez</span></button></div>`; }

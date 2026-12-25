@@ -144,3 +144,4 @@
 .hafif .mrk { background: rgba(12, 14, 26, 0.93); }
 .hafif .bild, .hafif .wd-genis, .hafif .cep-dok { background-color: rgba(38, 44, 66, 0.82); }
 .hafif .mrk .bild { background: rgba(255, 255, 255, 0.12); }
+.dlg .b3-kod { margin: 10px 0 0; font-size: 13px; color: var(--soluk, #98a0bd); font-variant-numeric: tabular-nums; -webkit-user-select: text; user-select: text; overflow-wrap: anywhere; }

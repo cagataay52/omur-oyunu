@@ -11,12 +11,13 @@ const B3_KADEME = [
 ];
 const B3_KAYIT = "omur_3b";
 /* n: geçerli düzey, sec: oyuncunun seçtiği düzey (yoksa kendiliğinden), kayip: oyunun yüzünden bırakılan görüntüler */
-const b3Kad = { n: 0, sec: null, gpu: "", kayip: [], gizli: -1e9 };
-const b3KadYaz = (dus) => yaz(B3_KAYIT, { sec: b3Kad.sec, dus: dus == null ? (yukle(B3_KAYIT, {}) || {}).dus || 0 : dus, gun: Math.floor(Date.now() / 864e5) });
+const b3Kad = { n: 0, sec: null, gpu: "", kayip: [], gizli: -1e9, bek: 0, sig: 0, elma: false };
+const b3KadYaz = (dus) => { const k = yukle(B3_KAYIT, {}) || {}; yaz(B3_KAYIT, { ...k, sec: b3Kad.sec, dus: dus == null ? k.dus || 0 : dus, gun: Math.floor(Date.now() / 864e5) }); };
 /* ilk düzey: ekran kartının adı ve bellek; daha önce zorlandıysa oradan başlar (bir hafta sonra yeniden dener) */
 function b3KademeBul(gpu) {
   const k = yukle(B3_KAYIT, {}) || {}, t = matchMedia("(pointer: coarse)").matches, b = navigator.deviceMemory || 0; b3Kad.gpu = gpu; let n = t ? 1 : 0;
-  if (/Mali-(4|T\d|G31|G5[12]\b)|Adreno \(TM\) ([345]\d\d|60\d|61\d)\b|PowerVR|Vivante|Apple A([7-9]|10)\b/i.test(gpu) || (b && b <= 2)) n = 2; else if (t && /Apple GPU|Apple A(1[3-9]|2\d)|Adreno \(TM\) (6[5-9]\d|7[3-9]\d|8\d\d)|Immortalis|Mali-G7[1-9]\d/i.test(gpu) && !(b && b < 6)) n = 0;
+  /* iPhone ve iPad her kuşakta yalnız "Apple GPU" der ve ekran kartı düşerse tarayıcı sayfayı kapatabilir: en hafiften başlanır */
+  b3Kad.elma = (t || navigator.maxTouchPoints > 1) && /Apple/i.test(gpu); if (b3Kad.elma) n = 2; else if (/Mali-(4|T\d|G31|G5[12]\b)|Adreno \(TM\) ([345]\d\d|60\d|61\d)\b|PowerVR|Vivante/i.test(gpu) || (b && b <= 2)) n = 2; else if (t && /Adreno \(TM\) (6[5-9]\d|7[3-9]\d|8\d\d)|Immortalis|Mali-G7[1-9]\d/i.test(gpu) && !(b && b < 6)) n = 0;
   if (k.dus && Math.floor(Date.now() / 864e5) - (k.gun || 0) < 7) n = Math.max(n, k.dus); b3Kad.oto = n; b3Kad.sec = k.sec == null ? null : k.sec; b3Kad.n = b3Kad.sec == null ? n : b3Kad.sec; b3Sade();
 }
 const b3Ay = () => B3_KADEME[b3Kad.n];
@@ -24,7 +25,20 @@ const b3Ay = () => B3_KADEME[b3Kad.n];
 const b3Sade = () => document.documentElement.classList.toggle("hafif", b3Kad.n > 1);
 function b3KademeKoy(n) { b3Kad.n = Math.max(0, Math.min(2, n)); b3Sade(); if (b3S.M) b3S.M.ayar = b3Ay(); b3M.kirli = Math.max(b3M.kirli, 3); b3S.kirli = Math.max(b3S.kirli, 3); }
 /* oyuncunun seçimi: null kendiliğinden */
-function b3KademeSec(v) { b3Kad.sec = v; b3KadYaz(v == null ? 0 : null); b3S.kalite = 1; b3S.yavas = 0; b3KademeKoy(v == null ? b3Kad.oto || 0 : v); }
+function b3KademeSec(v) {
+  const kapali = b3PKapali; b3Kad.sec = v; b3KadYaz(v == null ? 0 : null); b3S.kalite = 1; b3S.yavas = 0; b3Kad.sig = 0; b3Kad.kayip = [];
+  if (v === 3) { b3PKapali = true; b3MotorSil(); } else if (kapali) { b3PKapali = false; b3PVar = undefined; b3Var(); } else b3KademeKoy(v == null ? b3Kad.oto || 0 : v);
+  if (kapali !== b3PKapali) b3Tazele();
+}
+/* 3B kapanınca ekran kartındaki her şey bırakılır */
+function b3MotorSil() { const M = b3S.M; b3IzSil(); if (!M) return; if (b3S.K) { try { b3S.K.sil(); } catch (e) {} } Object.assign(b3S, { M: undefined, K: null, an: "", istek: null, el: null, ad: "", odunc: 0 }); b3S.tv.remove(); const y = M.gl.getExtension("WEBGL_lose_context"); if (y) y.loseContext(); b3S.tv.width = b3S.tv.height = 1; }
+/* düz çizim ile 3B arasında geçince ekrandaki her yer yeniden çizilir */
+function b3Tazele() { try { if (typeof S !== "undefined" && S && !$("oyun").hidden) ciz(); if (typeof sayfaYenile === "function" && !$("sheet").hidden) sayfaYenile(); } catch (e) {} }
+/* menüdeki seçim penceresi */
+const B3_SEC = [[null, "Otomatik", "Telefonuna göre kendisi ayarlar"], [0, "Yüksek", "En net görüntü"], [1, "Dengeli", "Güçlü telefonlar için"], [2, "Hafif", "Takılmaya karşı"], [3, "Kapalı", "Düz çizimler, 3B yerler açılmaz"]];
+const b3SecAd = () => (B3_SEC.find((x) => x[0] === b3Kad.sec) || B3_SEC[0])[1];
+const b3Gorunsun = () => b3Var() || b3Kad.sec === 3 || !!b3Kad.sig;
+const b3SecPen = () => dlgEkle({ b: "3B görünüm", m: `Oyun takılır ya da kendiliğinden kapanırsa daha hafifini seç. Şu an: ${b3SecAd()}.`, s: B3_SEC.filter((x) => x[0] !== 0 || !b3Kad.elma).map(([v, a, d]) => ({ a, d, ana: v === b3Kad.sec, direkt: true, f: () => { if (v !== b3Kad.sec || b3Kad.sig) b3KademeSec(v); if (!$("sheet").hidden) sayfaYenile(); } })) });
 /* kare hızını izler: telefon yetişemiyorsa önce çözünürlük, sonra düzey düşer. s: b3S ya da b3M, ms: iki kare arası, is_: karenin hazırlanma süresi */
 function b3Tempo(s, ms, is_) {
   const T = s.tem || (s.tem = { L: [], I: [], ara: 20, iyi: 0, den: 0 }); if (window.b3Izle || ms > 400) return; if (T.ara > 0) { T.ara--; return; } T.L.push(ms); T.I.push(is_); if (T.L.length < 36) return;
@@ -34,17 +48,40 @@ function b3Tempo(s, ms, is_) {
   else if (m < 21) { if (T.den) { T.tavan = s.kalite; T.den = 0; } if (s.kalite < (T.tavan || 1) && (T.dus || 0) < 4 && ++T.iyi > 5) { T.iyi = 0; s.kalite = Math.min(T.tavan || 1, s.kalite + 0.12); } } if (kl !== s.kalite) s.kirli = Math.max(s.kirli, 2);
 }
 /* ekran kartı görüntüyü bıraktı. Başka uygulamaya geçildiyse telefonun olağan işidir; değilse görünüm bir düzey hafifler */
-document.addEventListener("visibilitychange", () => { b3Kad.gizli = performance.now(); if (!document.hidden && b3S.yok) { if (b3S.yok > 5) b3PKapali = false; b3S.yok = 0; } });
-function b3Birakti() { const t = performance.now(); if (document.hidden || t - b3Kad.gizli < 5000) return; b3Kad.kayip = b3Kad.kayip.filter((x) => t - x < 240000).concat(t); if (b3Kad.n < 2) { b3KademeKoy(b3Kad.n + 1); b3KadYaz(b3Kad.n); } b3S.kalite = Math.min(b3S.kalite, 0.8); }
+document.addEventListener("visibilitychange", () => { b3Kad.gizli = performance.now(); if (!document.hidden && b3S.yok) { if (b3S.yok > 5 && b3Kad.sec !== 3 && !b3Kad.sig) b3PKapali = false; b3S.yok = 0; } });
+function b3Birakti() { const t = performance.now(); if (document.hidden || t - b3Kad.gizli < 5000) return; b3Kad.kayip = b3Kad.kayip.filter((x) => t - x < 240000).concat(t); if (b3Kad.n < 2) { b3KademeKoy(b3Kad.n + 1); b3KadYaz(b3Kad.n); } b3S.kalite = Math.min(b3S.kalite, 0.8);
+  /* Safari 30 saniyede üçüncü düşüşte açık sayfaları kapatır: ikinciden sonra yarım dakika beklenir, üçüncüde 3B bırakılır */
+  b3Kad.bek = t + (b3Kad.kayip.length > 1 ? 32000 : 1800); if (b3Kad.kayip.length > 2) { b3Kad.sig = 1; b3PKapali = true; const kod = b3Kod(); setTimeout(() => { b3MotorSil(); b3Tazele(); b3SigSor(kod, "Telefonun ekran kartı üç boyutlu görünümü üst üste bıraktı."); }, 350); }
+}
+const b3Kal = () => Math.max(0, b3Kad.bek - performance.now());
+/* ---------- çökme sigortası ----------
+   3B açıkken küçük bir iz tutulur, düzgün kapanışta silinir. Oyun açılırken iz duruyorsa sayfa 3B'deyken
+   tarayıcı tarafından kapatılmıştır: 3B kendiliğinden başlatılmaz, oyuncuya sorulur. */
+const B3_IZ = "omur_3b_iz", b3Iz = { ad: "", bas: 0 };
+const b3IzSil = () => { try { localStorage.removeItem(B3_IZ); } catch (e) {} };
+function b3IzKoy(ad) { if (ad) b3Iz.ad = ad; if (document.hidden) return; const t = Date.now(); b3Iz.bas = b3Iz.bas || t; b3Iz.son = { t, ad: b3Iz.ad, yer: mh3.ac ? "M" : ev3.ac ? "E" : b3M.acik ? "S" : "K", n: b3Kad.n, mb: b3S.M ? Math.round((b3S.M.dokuB || 0) / 1048576) : 0, sn: Math.round((t - b3Iz.bas) / 1000), k: b3Kad.kayip.length }; yaz(B3_IZ, b3Iz.son); }
+const b3Kod = (z = b3Iz.son) => (z ? `V${OMUR_SURUM}-${z.yer}-${z.ad}-D${z.n}-${z.mb}MB-${z.sn}sn-K${z.k}` : "yok");
+setInterval(() => { if (b3S.M) b3IzKoy(); }, 4000);
+addEventListener("pagehide", b3IzSil); document.addEventListener("visibilitychange", () => { if (document.hidden) b3IzSil(); else if (b3S.M) b3IzKoy(); });
+const b3SigSor = (kod, neden) => dlgEkle({ b: "3B görünüm kapandı", m: `${neden} Hayatın kayıtlı, oyun düz çizimlerle sürüyor.`, h: `<p class="b3-kod">Sorun kodu: ${esc(kod)}</p>`, s: [{ a: "3B olmadan devam et", ana: 1, direkt: true, d: "Menü, Ayarlar'dan geri açılır", f: () => b3KademeSec(3) }, { a: "En hafif 3B'yi dene", direkt: true, f: () => { const w = b3Kal(); if (w > 1500) tost(`Ekran kartı toparlanıyor, ${Math.ceil(w / 1000)} saniye sürer`); setTimeout(() => b3KademeSec(2), w); } }] }, true);
+(function () {
+  const k = yukle(B3_KAYIT, {}) || {}, z = yukle(B3_IZ, null), gun = Math.floor(Date.now() / 864e5), L = navigator.locks; b3IzSil();
+  /* kilit: oyun başka bir sekmede açıksa iz ona aittir */
+  const tut = () => { try { if (L) L.request("omur3b", { ifAvailable: true }, (l) => (l ? new Promise(() => {}) : null)).catch(() => {}); } catch (e) {} };
+  if (k.sec === 3) { b3PKapali = true; b3Kad.sec = 3; } if (!z || !(Date.now() - z.t < 240000)) return tut();
+  b3PKapali = true; b3Kad.sig = 1; const kes = () => { const c = (gun - (k.cg || 0) < 7 ? k.cok || 0 : 0) + 1; b3Kad.sec = c > 1 || k.sec === 3 ? 3 : null; yaz(B3_KAYIT, { ...k, cok: c, cg: gun, dus: 2, gun, sec: b3Kad.sec }); const g = () => setTimeout(() => b3SigSor(b3Kod(z), "Sayfa az önce kendiliğinden kapandı. Büyük olasılıkla üç boyutlu görünüm telefonunu zorladı."), 500); if (document.readyState === "complete") g(); else addEventListener("load", g); tut(); };
+  const birak = () => { b3Kad.sig = 0; b3PKapali = k.sec === 3; b3Tazele(); };
+  if (L && L.query) L.query().then((q) => ((q.held || []).some((h) => h.name === "omur3b") ? birak() : kes()), kes); else kes();
+})();
 /* yarıda kalan yeri kendiliğinden yeniden açar; üst üste olursa oyuncuya sorar */
 function b3Yeniden(ad, ac) {
   clearTimeout(b3Yeniden.t); /* oyuncu bu arada başka bir şey açtıysa ya da uyarı duruyorsa üstüne açılmaz */
   const dene = () => { if (document.hidden) return void document.addEventListener("visibilitychange", dene, { once: true }); ac(); };
-  if (b3Kad.kayip.length < 4) return void (b3Yeniden.t = setTimeout(dene, 450 + b3Kad.kayip.length * 500));
-  dlgEkle({ b: `${ad} kapandı`, m: "Telefonun ekran kartı üç boyutlu görünümü birkaç kez bıraktı. Görünümü en hafif düzeye aldım. Yine olursa arkada açık uygulamaları kapatmak işe yarar.", s: [{ a: "Yeniden aç", ana: 1, direkt: true, f: () => { b3Kad.kayip = []; ac(); } }, { a: "Şimdi değil", direkt: true, f: () => { b3Kad.kayip = []; } }] });
+  if (b3Kad.sig) return; if (b3Kad.kayip.length < 2) return void (b3Yeniden.t = setTimeout(dene, 450 + b3Kal()));
+  dlgEkle({ b: `${ad} kapandı`, m: "Telefonun ekran kartı üç boyutlu görünümü bıraktı. Görünümü en hafif düzeye aldım. Arkada açık uygulamaları kapatmak işe yarar.", s: [{ a: "Yeniden aç", ana: 1, direkt: true, f: () => { const w = b3Kal(); if (w > 1500) tost(`Ekran kartı toparlanıyor, ${Math.ceil(w / 1000)} saniye sonra açılacak`); b3Yeniden.t = setTimeout(dene, w + 50); } }, { a: "3B olmadan devam et", direkt: true, f: () => b3KademeSec(3) }, { a: "Şimdi değil", direkt: true, f: () => {} }] });
 }
 /* yer hiç açılamadıysa nedenini söyler */
-const b3Acilamadi = (ad, ac) => dlgEkle({ b: `${ad} açılamadı`, m: "Tarayıcı üç boyutlu görünüme şu an izin vermedi. Oyunu kapatıp yeniden açmak çoğu zaman yeter.", s: [{ a: "Yeniden dene", ana: 1, direkt: true, f: ac }, { a: "Şimdi değil", direkt: true, f: () => {} }] });
+const b3Acilamadi = (ad, ac) => b3Kal() ? tost(`Ekran kartı toparlanıyor, ${Math.ceil(b3Kal() / 1000)} saniye sonra dene`) : dlgEkle({ b: `${ad} açılamadı`, m: "Tarayıcı üç boyutlu görünüme şu an izin vermedi. Oyunu kapatıp yeniden açmak çoğu zaman yeter.", s: [{ a: "Yeniden dene", ana: 1, direkt: true, f: ac }, { a: "Şimdi değil", direkt: true, f: () => {} }] });
 /* arkaya alınan oyun ekran belleğini boş tutar */
 document.addEventListener("visibilitychange", () => { const M = b3S.M; if (document.hidden && M && !M.gl.isContextLost()) { M.boyut(2, 2); M.hafifle(); } });
 
@@ -61,7 +98,7 @@ function b3Sahne(ad, o) {
 }
 /* ---------- kurma ---------- */
 function b3SMotor() {
-  if (b3S.M) return b3S.M; const c = document.createElement("canvas"); c.className = "b3-tv"; c.width = c.height = 2; const M = b3Motor(c, b3Ay()); if (!M) { /* tarayıcı yeni bir görüntü vermedi: birkaç denemeden sonra düz çizimlere dönülür */ if (++b3S.yok > 5) b3PKapali = true; return null; } b3S.yok = 0; b3S.tv = c; b3S.M = M;
+  if (b3S.M) return b3S.M; if (b3Kal()) { clearTimeout(b3S.bekT); b3S.bekT = setTimeout(b3SBak, b3Kal() + 60); return null; } b3IzKoy("motor"); const c = document.createElement("canvas"); c.className = "b3-tv"; c.width = c.height = 2; const M = b3Motor(c, b3Ay()); if (!M) { /* tarayıcı yeni bir görüntü vermedi: birkaç denemeden sonra düz çizimlere dönülür */ if (++b3S.yok > 5) b3PKapali = true; return null; } b3S.yok = 0; b3S.tv = c; b3S.M = M;
   c.addEventListener("webglcontextlost", (e) => { e.preventDefault(); if (b3S.M !== M) return; c.remove(); b3S.M = undefined; b3S.K = null; b3S.an = ""; b3S.el = null; b3Birakti(); const g = b3M.acik && b3M.tv === c && b3M.o.kayip; if (g) g(); else setTimeout(b3SBak, 500); }); return M;
 }
 const b3SKimlik = (t) => JSON.stringify({ ...t, giysi: t.giysi.map((g) => ({ ...g, r: 0 })), gulus: 0 }), b3SYuzsuz = (t) => b3SKimlik({ ...t, yuz: 0 });

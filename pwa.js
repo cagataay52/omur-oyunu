@@ -3,6 +3,8 @@
    menüye bir "Telefona kur" satırı ekler. file:// üzerinde ya da servis
    çalışanı desteklenmeyen yerlerde sessizce devre dışı kalır. */
 
+/* sw.js içindeki SURUM ile aynı sayı; menüde ve sorun kodunda görünür */
+const OMUR_SURUM = 23;
 let pwaIstek = null;
 let pwaKuruldu = false;
 
@@ -21,7 +23,15 @@ function pwaDestek() {
 
 if (pwaDestek()) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
+    const sc = navigator.serviceWorker, vardi = !!sc.controller; let yen = 0, son = Date.now(), t = 0;
+    /* yeni sürüm devralınca sayfa bir kez yenilenir */
+    sc.addEventListener("controllerchange", () => { if (vardi && !yen) { yen = 1; location.reload(); } });
+    sc.register("sw.js").then((r) => {
+      /* inen sürüme giriş ekranında hemen geçilir; hayat açıksa oyuncu ana menüye dönünce */
+      const gec = () => { if (!r.waiting || !vardi) return; const o = document.getElementById("oyun"); if (o && o.hidden) { clearInterval(t); t = 0; r.waiting.postMessage("gec"); } else if (!t) { t = setInterval(gec, 4000); if (typeof tost === "function") tost("Yeni sürüm hazır, ana menüye dönünce açılır"); } };
+      gec(); r.addEventListener("updatefound", () => { const y = r.installing; if (y) y.addEventListener("statechange", () => { if (y.state === "installed") gec(); }); });
+      document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - son > 18e5) { son = Date.now(); r.update().catch(() => {}); } });
+    }).catch(() => {});
   });
 }
 window.addEventListener("beforeinstallprompt", (e) => {

@@ -113,7 +113,7 @@ function ev3Yerlestir(L, P) { const K = [], serbest = (o) => o.as || o.bagli || 
 /* ================= sahne ================= */
 async function ev3Kur() {
   /* önce "hazırlanıyor" yazısı ekrana gelir, sonra oda ve eşyalar araya kare sokarak kurulur; bitene kadar çizilmez */
-  const m = ev3, sr = m.sira, ara = b3Nobet(), sur = async () => { await ara(); return m.sira === sr; }; b3M.perde = 1; await new Promise((ok) => requestAnimationFrame(() => setTimeout(ok, 0))); if (m.sira !== sr) return;
+  const m = ev3, sr = m.sira, ara = b3Nobet(), sur = async () => { await ara(); return m.sira === sr; }; b3IzKoy("oda"); b3M.perde = 1; await new Promise((ok) => requestAnimationFrame(() => setTimeout(ok, 0))); if (m.sira !== sr) return;
   const P = (m.P = ev3Plan()); m.S = b3OdaKur(P.L, P.AC, { dis: P.tur === "villa" ? "#e9e2d3" : "#d8c9ae", kapi: P.tad.includes("camb") ? "#8a5a3a" : "#a9835a" }); m.odalar = P.L; m.R = Object.fromEntries(P.L.map((r) => [r.id, r])); ev3Bahce(); m.L = ev3Esyalar(P); m.gr = new Map(); m.L = ev3Yerlestir(m.L, P);
   if (!(await sur())) return; for (const o of m.L) { ev3Koy(o); if (!(await sur())) return; } if (evimHazir().temiz < 35) ev3Dagit(); ev3Izgara(); m.o = { odak: null }; if (!(await sur())) return; m.kur = 1; b3M.perde = 0; b3M.kirli = 4; /* oda, kişiler gelmeden görünür */ ev3Odak(m.odak, 1); b3MGoz(); ev3Ciz();
   await ev3Kisiler(sr); if (m.sira !== sr) return; /* gölgelik hesap oda oda, karelere yayılır */ const od = [...P.L].sort((a, b) => (b.id === m.odak) - (a.id === m.odak)); for (const r of od) { if (m.sira !== sr) return; await ev3Golge(r.id, 1); }

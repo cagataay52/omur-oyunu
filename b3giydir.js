@@ -130,7 +130,7 @@ function b3Gogus(V, Q, h, y0, en, wh) {
   const q = (v) => Math.round(v * 20) / 20; return { des: [0.5 - m[0] / g, 0.5 - m[1] / g, wh[0] / g, wh[1] / g], yn: [q(ux / sx), q(vx / sx), q(-uy / sy), q(-vy / sy)] };
 }
 /* yaşayan herkesin dokuları korunur; kurulum sürerken hiçbir doku silinmez */
-async function b3Kur(M, t) { M.kurulan = (M.kurulan || 0) + 1; try { const K = await b3Kur_(M, t), L = M.kisiler || (M.kisiler = new Set()), s = K.sil; L.add(K); K.sil = function () { L.delete(K); s.call(K); }; return K; } finally { M.kurulan--; } }
+async function b3Kur(M, t) { M.kurulan = (M.kurulan || 0) + 1; b3IzKoy("kisi" + (M.kisiler ? M.kisiler.size + 1 : 1)); try { const K = await b3Kur_(M, t), L = M.kisiler || (M.kisiler = new Set()), s = K.sil; L.add(K); K.sil = function () { L.delete(K); s.call(K); }; return K; } finally { M.kurulan--; } }
 async function b3Kur_(M, t) {
   const c = t.cins === "K" ? "K" : "E", gc = t.yas < 14 ? "E" : c, dev = t.yas < 34 ? 1 : t.yas < 60 ? 2 : 3, cad = `cilt${c}${dev}`, G = await b3Yukle("govde"), ara = b3Nobet(); const parca = [], gecici = [], silD = [], taze = [];
   /* giysi paketleri */
