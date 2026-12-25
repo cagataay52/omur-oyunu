@@ -257,7 +257,7 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 
 ## 3B modellerin kaynağı
 
-`insan/` klasöründeki gövde, cilt, saç ve kıyafetler MakeHuman topluluğunun CC0 (kamu malı) modellerinden küçültülüp yeniden
+`insan/` klasöründeki saçlar (`s-*.js`) bu oyun için tel tel tutamlardan üretildi. Gövde, cilt ve kıyafetler MakeHuman topluluğunun CC0 (kamu malı) modellerinden küçültülüp yeniden
 paketlendi: Data Collection AB, Joel Palmius, Jonas Hauquier; topluluk paketleri: Margaret Toigo, Elvaerwyn, culturalibre,
 RehmanPolanski, aethelraed, mindfront, wdg. Yüzler rastgele üretilir, gerçek bir kişiyi göstermez.
 

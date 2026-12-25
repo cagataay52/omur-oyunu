@@ -2,7 +2,7 @@
    Oyun dosyaları önbelleğe alınır; internet yokken önbellekten açılır.
    Bir sürüm hep bütün hâlde açılır: dosyalar tek tek tazelenmez, yenisi eksiksiz inince topluca geçilir.
    Dosya eklenince veya değişince SURUM değerini (ve pwa.js içindeki OMUR_SURUM sayısını) artır. */
-const SURUM = "omur-v24";
+const SURUM = "omur-v25";
 const DOSYALAR = [
     "./",
     "index.html",
@@ -82,11 +82,11 @@ const DOSYALAR = [
 ];
 const YAZI_TIPI = "omur-yazi-tipi";
 /* 3B insan modelleri büyük; bir kez iner ve sürüm değişse de yerinde kalır. Modeller değişirse adı artır. */
-const MODEL = "omur-insan-1";
+const MODEL = "omur-insan-2";
 /* arabaların gerçek fotoğrafları: bakılan modelinki iner, sonra yerinde kalır. Fotoğraflar değişirse adı artır. */
 const OTO = "omur-oto-1";
 /* ana ekranın ve sayfaların arka planları: kurulurken eksik olanlar iner, sürüm değişse de kalır. Resimler değişirse adı artır. */
-const SAHNE = "omur-sahne-1", SAHNELER = "arac atolye cocuk genc genc-gece giris hastane hucre kafe kafe-on kampus kogus mezar mutfak ofis park-guz park-ilkbahar park-kis park-yaz saha sahil salon1 salon1-gece salon2 salon2-gece salon3 salon3-gece sinif sokak sokak-gece studyo".split(" ").map((a) => `sahne/${a}.webp`);
+const SAHNE = "omur-sahne-2", SAHNELER = "arac atolye cocuk genc genc-gece giris hastane hucre kafe kafe-on kampus kogus mezar mutfak ofis park-guz park-ilkbahar park-kis park-yaz saha sahil salon1 salon1-gece salon2 salon2-gece salon3 salon3-gece sinif sokak sokak-gece studyo".split(" ").map((a) => `sahne/${a}.webp`);
 const sahneIndir = () => caches.open(SAHNE).then((c) => Promise.all(SAHNELER.map((u) => c.match(u).then((v) => v || c.add(u))))).catch(() => {});
 
 self.addEventListener("install", (e) => {

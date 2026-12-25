@@ -36,13 +36,13 @@ const SN_YER = {
   "sokak-gece": {t:"#3a2e23",k:[-84,8.4,-43,18.5,-0.62,0.03],i:[[-0.4,0.9,0.5],[0.62,0.72,1.02],[0.5,0.52,0.7],[0.7,0.9,1.5,0.7],0.54],r:[3.7,2.5,1.38],l:[[-20,46,-29.5,34],[-145,26,-57,13],[-100,46,30,34],[-165,25,-86.68,44]],g:60},
   "studyo": {t:"#8e1c26",k:[0,8.4,-8,18.5,0,0.03],i:[[-0.4,0.8,0.75],[2.1,1.75,1.35],[1.05,0.92,0.82],[1.2,0.9,0.7,0.7],0.46],r:[1.1,0.78,0.45],l:[[-10,24,-6,26],[10,24,-6,26],[0,22,-20,24],[0,20,6,18]],g:12},
 };
-const SN_SURUM = 1, SN_W = 780, SN_H = 1100, SN_YATAY = 0.62;
+const SN_SURUM = 2, SN_W = 780, SN_H = 1100, SN_YATAY = 0.62;
 const snYol = (yer, on) => `sahne/${yer}${on ? "-on" : ""}.webp`;
 
 /* ================= kamera ================= */
 /* o: { h:[x,y,z], en, don, eg } → göz, hedef, görüş açısı ve nokta → resim (0..390, 0..550) */
 function snKam(o) {
-  const oran = SN_W / SN_H, uz = o.en / 2 / Math.tan(SN_YATAY / 2), aci = 2 * Math.atan(Math.tan(SN_YATAY / 2) / oran), [x, y, z] = o.h, goz = [x + Math.sin(o.don) * Math.cos(o.eg) * uz, y + Math.sin(o.eg) * uz, z + Math.cos(o.don) * Math.cos(o.eg) * uz];
+  const oran = SN_W / SN_H, yt = o.yt || SN_YATAY, uz = o.en / 2 / Math.tan(yt / 2), aci = 2 * Math.atan(Math.tan(yt / 2) / oran), [x, y, z] = o.h, goz = [x + Math.sin(o.don) * Math.cos(o.eg) * uz, y + Math.sin(o.eg) * uz, z + Math.cos(o.don) * Math.cos(o.eg) * uz];
   const v = b3Carp(b3Pers(aci, oran, 1, 1000), b3Bak(goz, o.h)), nok = (p) => { const q = [0, 1, 3].map((r) => v[r] * p[0] + v[4 + r] * p[1] + v[8 + r] * p[2] + v[12 + r]); return [q[0] / q[2], q[1] / q[2]]; };
   return { goz, hedef: o.h, aci, oran, uz, don: o.don, nok };
 }
@@ -89,7 +89,7 @@ async function snCek(P) {
   if (P.araba) await arabaCiz(P.araba);
   for (const q of S1) {
     const L1 = []; try {
-      const k = await snKisi(M, q, KM, sag); L1.push(k); if (P.yakin) { /* yüz üstte, omuzlar altta */ KM = snKam({ h: [k.x, k.boy - 0.462 * P.yakin.en, k.z], en: P.yakin.en, don, eg: 0.02 }); k.bak = KM.goz; } if (q.bebek) { const b = await snKisi(M, { ...q.bebek, x: q.x, z: q.z, a: q.a }, KM, sag); L1.push(b); snDur(k); ev3Kucakta(k, b); } snDur(k); if (L1[1]) { snDur(L1[1]); snDur(k); } if (!sag()) throw b3KayipHata();
+      const k = await snKisi(M, q, KM, sag); L1.push(k); if (P.yakin) { /* yüz üstte, omuzlar altta */ KM = snKam({ h: [k.x, k.boy - 0.462 * P.yakin.en, k.z], en: P.yakin.en, don, eg: 0.02, yt: SN_YATAY * 0.52 /* portre merceği: yakından geniş açı burnu büyütüp yüzü eziyordu */ }); k.bak = KM.goz; } if (q.bebek) { const b = await snKisi(M, { ...q.bebek, x: q.x, z: q.z, a: q.a }, KM, sag); L1.push(b); snDur(k); ev3Kucakta(k, b); } snDur(k); if (L1[1]) { snDur(L1[1]); snDur(k); } if (!sag()) throw b3KayipHata();
       const GR = L1.map((y) => ({ parca: y.K.parca, kemik: y.kem, d: y.d })), sahne = { grup: GR, goz: KM.goz, hedef: KM.hedef, aci: KM.aci, oran: KM.oran, yakin: Math.max(1.2, KM.uz * 0.25), uzak: KM.uz * 2 + 60, isik: L, merkez: [k.x, 6, k.z], gen: 14, sapma: 1.1, ir: Y.i[1], ton: Y.i[2], ark: Y.i[3], poz: Y.i[4], lamba: Y.l, lambaR: Y.r };
       for (const y of L1) { const p = b3MKemik(y, "head", [0, y.o.goz, y.o.yuz]), t2 = KM.nok([p[0], p[1] + y.s * 2.1, p[2]]), n = KM.nok(p); bas[y.id] = [Math.round((kx(n[0]) / W) * 390), Math.round((ky(n[1]) / H) * 550), Math.round((ky(t2[1]) / H) * 550)]; }
       const w = q.genis || (q.otur ? 3.4 : 3.6), on = q.otur ? 6.5 : 2.6, c1 = Math.cos(k.a), s1 = Math.sin(k.a), ku = (u, v) => [k.x + c1 * u + s1 * v, k.z - s1 * u + c1 * v], KO = [ku(-w, -2.6), ku(w, -2.6), ku(-w, on), ku(w, on)], a = [Math.min(...KO.map((v) => v[0])), -0.1, Math.min(...KO.map((v) => v[1]))], b = [Math.max(...KO.map((v) => v[0])), k.boy * (q.otur ? 0.86 : 1.02) + 0.8 + (q.ust || 0), Math.max(...KO.map((v) => v[1]))];

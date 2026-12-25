@@ -60,12 +60,15 @@ float V(float nv, float nl, float a){ float k = a * .5; return .25 / ((nv * (1. 
 vec2 brdf(float r, float nv){ vec4 q = r * vec4(-1., -.0275, -.572, .022) + vec4(1., .0425, 1.04, -.04); float a = min(q.x * q.x, exp2(-9.28 * nv)) * q.x + q.y; return vec2(-1.04, 1.04) * a + q.zw; }
 vec3 tonla(vec3 x){ x *= uPoz; float g = dot(x, vec3(.25,.6,.15)); x = max(vec3(0.), mix(vec3(g), x, 1.06)); vec3 y = .46 + .54 * (1. - exp(-(x - .46) / .54)); x = mix(x, y, step(.46, x)); return clamp(x * (1. + .12 * x) / 1.1, 0., 1.); }
 void main(){ int uTur = int(uM[7].x + .5);
-  vec3 N = normalize(vN), Vv = normalize(uGoz - vP), G = N; if (!gl_FrontFacing) { N = -N; G = N; }
-  vec4 t = texture(tRenk, vU); float alfa = t.a * uRenk.a; vec3 renk; float r = uA.y, f0 = .04, ao = vK; vec3 ek = vec3(0.);
+  vec3 N = normalize(vN), Vv = normalize(uGoz - vP), G = N; if (!gl_FrontFacing && dot(N, Vv) < .05) { N = -N; G = N; } /* kıvrımda ters dönen küçük üçgen, komşusuyla aynı ışığı alsın */
+  vec4 t = texture(tRenk, vU); float alfa = t.a * uRenk.a; vec3 renk; float r = uA.y, f0 = .04, ao = vK, parla = 0.; vec3 ek = vec3(0.);
   vec2 kucuk = vU * uA.w;
   if (uTur == 0) {
     renk = sr(t.rgb) * uRenk.rgb; float L = dot(t.rgb, vec3(.3,.59,.11));
-    if (uYuz.z > 0.) { vec2 q = (vU - uYuz.xy) / uYuz.zw; if (q.x > 0. && q.y > 0. && q.x < 1. && q.y < 1.) { vec4 y = texture(tEk, vec2(q.x, q.y)); if (uC.z > 0.) y.rgb = mix(y.rgb, textureLod(tEk, q, 4.6).rgb, uC.z); vec2 k = smoothstep(vec2(0.), vec2(.04), q) * smoothstep(vec2(1.), vec2(.96), q); renk = mix(renk, sr(y.rgb) * uRenk.rgb, k.x * k.y); L = dot(y.rgb, vec3(.3,.59,.11)); vec4 m = texture(tNor, q); renk = mix(renk, uRenk2.rgb * (.35 + .9 * L), clamp(m.r * uRenk2.a, 0., .93)); renk = mix(renk, renk * vec3(1.02,.62,.62) , m.g); } }
+    if (uYuz.z > 0.) { vec2 q = (vU - uYuz.xy) / uYuz.zw; if (q.x > 0. && q.y > 0. && q.x < 1. && q.y < 1.) { vec4 y = texture(tEk, vec2(q.x, q.y)); vec2 dq = (q - vec2(.768, .5)) / vec2(.062, .056); float du = (1. - smoothstep(.55, 1., length(dq))) * smoothstep(.19, .33, y.r - y.g); vec3 dr = sr(y.rgb); if (uC.z > 0.) y.rgb = mix(y.rgb, textureLod(tEk, q, 4.6).rgb, uC.z); vec2 k = smoothstep(vec2(0.), vec2(.04), q) * smoothstep(vec2(1.), vec2(.96), q); renk = mix(renk, sr(y.rgb) * uRenk.rgb, k.x * k.y); L = dot(y.rgb, vec3(.3,.59,.11)); vec4 m = texture(tNor, q); renk = mix(renk, uRenk2.rgb * (.35 + .9 * L), clamp(m.r * uRenk2.a, 0., .93)); 
+      vec2 y1 = (q - vec2(.652, .392)) / vec2(.078, .058), y2 = (q - vec2(.652, .608)) / vec2(.078, .058), y3 = (q - vec2(.672, .5)) / vec2(.03, .03); float al = exp(-dot(y1, y1)) + exp(-dot(y2, y2)) + .55 * exp(-dot(y3, y3)); renk *= mix(vec3(1.), vec3(1.07, .76, .72), min(1., al) * uB.x);
+      renk = mix(renk, dr * uRenk.rgb * mix(vec3(1.), vec3(1.06, .74, .76), uB.y), du * .85); r = mix(r, .34, du * .7); parla = du; } }
+    renk = max(vec3(0.), mix(vec3(dot(renk, vec3(.3,.59,.11))), renk, 1.1));
   } else if (uTur == 3 || uTur == 4) {
     vec3 a = sr(t.rgb); float l = dot(a, vec3(.3,.59,.11)), b = uA.z * clamp(t.a * 2.008 - 1.008, 0., 1.); vec3 z = uRenk.rgb;
     if (uDesM > .5) { vec2 q = vU * uDes.zw + uDes.xy; if (uDesM < 1.5 || (q.x > 0. && q.y > 0. && q.x < 1. && q.y < 1.)) { vec4 e = texture(tEk, q); z = mix(z, sr(e.rgb / max(e.a, .004)), e.a); } }
@@ -73,6 +76,9 @@ void main(){ int uTur = int(uM[7].x + .5);
   } else if (uTur == 9) { vec2 q = (vU - uYuz.xy) / uYuz.zw; float m = texture(tNor, q).b; float h = uKat; vec2 ku = vU * uA.w; vec4 y = texture(tPuru, ku); if (uC.z > .5) { float w = texture(tPuru, vU * uA.w * .23).g * 6.28; ku += .085 * h * vec2(cos(h * 11. + w), sin(h * 11. + w)); y = texture(tPuru, ku); y.r = max(y.r, 1.05 - h * 2.2); } if (m < .06 || y.r * smoothstep(0., .55, m) < h * .92 + .04) discard; renk = uRenk.rgb * (.35 + 1.1 * h) * (.45 + 1.1 * y.g); alfa = 1.; ao *= .45 + .55 * h;
   } else if (uTur == 2 || uTur == 5) { vec3 a = sr(t.rgb); float l = dot(a, vec3(.3,.59,.11)); renk = mix(a, uRenk.rgb * mix(.55, 1.5, clamp(l * uB.x, 0., 1.)), uA.z);
     if (uTur == 2) { float w = max(fwidth(alfa), 1e-3); alfa = clamp((alfa - uB.y) / w + .5, 0., 1.); } if (alfa < .02) discard;
+  } else if (uTur == 1) { /* iris: biraz iri, kenarı koyu halkalı, altı aydınlık; üst kapağın gölgesi düşer */
+    vec2 c1 = vec2(.2895, .7100), c2 = vec2(.7050, .2965), c = distance(vU, c1) < distance(vU, c2) ? c1 : c2, d = vU - c; float l = length(d) / (.116 * 1.13); t = texture(tRenk, c + d * mix(1. / 1.13, 1., smoothstep(1., 2., l))); renk = sr(t.rgb);
+    float ir = 1. - smoothstep(.95, 1.03, l), bk = smoothstep(.30, .40, l); vec3 g = renk * uRenk.rgb + uRenk2.rgb * bk; g *= (.72 + .62 * clamp(d.y / .13 + .3, 0., 1.)) * mix(1., .30, smoothstep(.80, .99, l)); renk = mix(renk * vec3(.93, .92, .93), g, ir) * mix(.50, 1., smoothstep(-.125, -.035, d.y)); alfa = 1.;
   } else renk = sr(t.rgb) * uRenk.rgb;
   if (uTur == 11) { vec3 k = max(vec3(0.), renk * uB.x); k = mix(k * 12.92, 1.055 * pow(max(k, 1e-5), vec3(1. / 2.4)) - .055, step(.0031308, k)); C = vec4(min(k, vec3(1.)) * alfa, alfa); return; }
   if (uTur == 3 && uB.w > 0. && t.a < uB.w) discard;
@@ -81,26 +87,27 @@ void main(){ int uTur = int(uM[7].x + .5);
   float nl = dot(N, uIsik), gl = dot(G, uIsik), nv = max(dot(N, Vv), 1e-3); vec3 H = normalize(Vv + uIsik); float nh = max(dot(N, H), 0.), vh = max(dot(Vv, H), 0.);
   float s = gol(G); if (uTur == 10) { float w = 1. - smoothstep(.35, 1., length(vU)); C = vec4(0., 0., 0., clamp((1. - s) * .26 * uC.x + (1. - ao) * .62, 0., .78) * w); return; }
   vec3 isin = isinim(N) * ao, dif, spe = vec3(0.); vec3 R = reflect(-Vv, N);
-  if (uTur == 0) {
-    vec3 w = vec3(.42, .14, .07) * uC.x; vec3 nlm = mix(vec3(nl), vec3(gl), vec3(.75, .35, .2)); vec3 d = max(vec3(0.), (nlm + w) / ((1. + w) * (1. + w)));
-    vec3 sg = vec3(pow(s, .55), pow(s, .86), s); sg = mix(sg, vec3(1.), (1. - smoothstep(-.1, .25, gl)) * vec3(.35,.05,.0));
-    dif = renk * (uIR * d * sg / 1. + isin * mix(vec3(1.), vec3(1.18, .96, .9), 1. - ao));
+  if (uTur == 0) { s = mix(.26, 1., s); /* saçın yüze düşen gölgesi yumuşak kalsın */
+    vec3 w = vec3(.27, .17, .125) * uC.x; vec3 nlm = mix(vec3(nl), vec3(gl), vec3(.75, .35, .2)); vec3 d = max(vec3(0.), (nlm + w) / ((1. + w) * (1. + w)));
+    vec3 sg = vec3(pow(s, .76), pow(s, .93), s); sg = mix(sg, vec3(1.), (1. - smoothstep(-.1, .25, gl)) * vec3(.16,.05,.02));
+    dif = renk * (uIR * d * sg / 1. + isin * mix(vec3(1.), vec3(1.12, .97, .92), 1. - ao));
     float a1 = r * r, a2 = a1 * .42; float F = .028 + .972 * pow(1. - vh, 5.); float oy = mix(.35, 1., smoothstep(.12, .5, dot(t.rgb, vec3(.33))));
     float sp = (D(nh, a1) * V(nv, max(nl, 0.), a1) * .7 + D(nh, a2) * V(nv, max(nl, 0.), a2) * .3) * F * max(nl, 0.);
-    spe = uIR * sp * s * oy * uC.y * PI * .5; vec2 b = brdf(r, nv); spe += ortam(R, r) * (.028 * b.x + b.y) * ao * oy * uC.y;
+    float mt = mix(.50, 1.5, parla); spe = uIR * sp * s * oy * uC.y * PI * .5 * mt; vec2 b = brdf(r, nv); spe += ortam(R, r) * (.028 * b.x + b.y * .7) * ao * oy * uC.y * mix(.62, 1.1, parla);
     ek += renk * uArk.rgb * uArk.a * pow(1. - nv, 3.) * .25 * ao;
   } else if (uTur == 9) { float dn = max(0., (gl + .4) / 1.4); dif = renk * (uIR * dn * dn * s + isin); float q = pow(1. - abs(dot(N, H)), 2.); spe = uIR * s * .11 * uKat * uC.y * pow(max(0., 1. - q), 5.) * max(gl, 0.);
   } else if (uTur == 2 || uTur == 5) {
     vec3 T = uTur == 2 ? normalize(vT + 1e-5) : vec3(0., 1., 0.); T = normalize(T - N * dot(N, T) * .8 + 1e-5); float o = (texture(tRenk, vU).g - .5) * .22; vec3 T1 = normalize(T + N * (o - .02)), T2 = normalize(T + N * (o + .16));
-    float w = .5, dn = max(0., (gl + w) / ((1. + w))); dif = renk * (uIR * dn * dn * s * .85 + isin * ao);
+    float w = .5, dn = max(0., (gl + w) / ((1. + w))); float s2 = mix(.42, 1., s); dif = renk * (uIR * dn * dn * s2 * .85 + isinim(N) * mix(.45, 1.12, ao));
     #define KK(t, l, e) (pow(sqrt(max(0., 1. - pow(dot(t, normalize(l + Vv)), 2.))), e))
     vec3 sR = mix(vec3(.35), renk, .55); float ks = uTur == 2 ? uC.y : .15;
     spe = uIR * s * ks * (sR * .30 * KK(T1, uIsik, 110.) + renk * .8 * KK(T2, uIsik, 26.)) * smoothstep(-.3, .4, gl);
     vec3 l1 = normalize(vec3(-.95,.25,-.62)), l2 = normalize(vec3(.95,.3,-.7)); spe += uArk.rgb * uArk.a * ks * ao * (sR * .35 * (KK(T1, l1, 40.) * smoothstep(-.4,.5,dot(G,l1)) + KK(T1, l2, 40.) * smoothstep(-.4,.5,dot(G,l2))));
     spe += uTon * vec3(.4,.43,.5) * ks * ao * sR * .25 * KK(T1, normalize(vec3(0.,1.,.25)), 30.);
   } else if (uTur == 1 || uTur == 8) {
-    float k = mix(1., ao, .85); dif = renk * (uIR * max(0., (gl + .3) / 1.3) * mix(1., s, .7) * .8 + isinim(G) * k); vec3 R2 = reflect(-Vv, G); float F = .03 + .97 * pow(1. - max(dot(G, Vv), 0.), 5.); spe = (ortam(R2, .03) * 1.6 + uIR * 16. * kutu(R2, normalize(uIsik + vec3(0., -.12, .25)), vec2(.13,.17), .0)) * F * mix(1., k, .5) * 2.2;
-    if (uTur == 8) { alfa = clamp(dot(spe, vec3(.5)), 0., 1.); dif = vec3(0.); }
+    float k = mix(1., ao, .85); dif = renk * (uIR * max(0., (gl + .3) / 1.3) * mix(1., s, .7) * .8 + isinim(G) * k); vec3 R2 = reflect(-Vv, G); float F = .03 + .97 * pow(1. - max(dot(G, Vv), 0.), 5.); spe = ortam(R2, .03) * F * k * 1.5;
+    if (uTur == 8) { vec3 sg = normalize(cross(Vv, vec3(0., 1., 0.))); float yn = dot(uIsik, sg) < 0. ? -1. : 1.; vec3 p1 = normalize(Vv + vec3(0., .62, 0.) + sg * yn * .52), p2 = normalize(Vv - vec3(0., .50, 0.) - sg * yn * .46); spe += uIR * .8 * (smoothstep(.962, .978, dot(R2, p1)) + .12 * smoothstep(.955, .985, dot(R2, p2))) * mix(1., k, .4);
+      alfa = clamp(dot(spe, vec3(.5)), 0., 1.); dif = vec3(0.); }
   } else {
     float a1 = r * r; float d = max(nl, 0.); dif = renk * (uIR * mix(d, (d + .15) / 1.15, uC.x) * s + isin); float F = f0 + (1. - f0) * pow(1. - vh, 5.);
     spe = uIR * D(nh, a1) * V(nv, d, a1) * F * d * s * PI * uC.y * .5; vec2 b = brdf(r, nv); spe += ortam(R, r) * (f0 * b.x + b.y) * ao * uC.y;
@@ -337,7 +344,7 @@ function b3Motor(tuval, ayar) {
     const tek = (x) => { const u = ku, a = x.ag.ana || x.ag; bagla(x.ag); tex(0, x.renkD || beyaz); tex(2, x.norD || duz); tex(3, x.puruD || duz); tex(4, x.ekD || beyaz); tex(5, a.kv ? a.ks.t : beyaz); const r = x.renk, z = x.renk2, y = x.yuz, d = x.des; mv[0] = r ? r[0] : 1; mv[1] = r ? r[1] : 1; mv[2] = r ? r[2] : 1; mv[3] = r ? r[3] : 1; mv[4] = z ? z[0] : 1; mv[5] = z ? z[1] : 1; mv[6] = z ? z[2] : 1; mv[7] = z ? z[3] : 0; mv[8] = x.norD && x.tur !== "ten" ? x.nor || 1 : 0; mv[9] = x.puruz == null ? 0.6 : x.puruz; mv[10] = x.boya || 0; mv[11] = x.puruD ? x.ayr || 0 : 0; mv[12] = x.parlak || 1; mv[13] = x.esik || 0.5; mv[14] = x.ayrG || 0; mv[15] = x.kes || 0; mv[16] = x.yumusak == null ? 1 : x.yumusak; mv[17] = x.yansi == null ? 1 : x.yansi; mv[18] = x.kiv || 0; mv[19] = x.tul || 0; for (let i = 0; i < 4; i++) { mv[20 + i] = y ? y[i] : 0; mv[24 + i] = d ? d[i] : i > 1 ? 1 : 0; } mv[28] = TUR[x.tur]; mv[29] = x.desM || 0; mv[30] = a.kv ? 1 : 0; mv[31] = a.ky || 0; mv[32] = x.tur === "sac" ? 1 : 0; gl.uniform4fv(u.uM, mv); say++;
       if (x.tur === "tuy") { gl.uniform3fv(u.uCek, x.cek || [0, 0, 0]); const n = Math.max(4, Math.round(x.kat * (s.tuyK || 1))); for (let i = 1; i <= n; i++) { gl.uniform2f(u.uKat2, (x.boy * i) / n, i / n); gl.drawElements(gl.TRIANGLES, x.ag.n, x.ag.tip, 0); } gl.uniform3f(u.uCek, 0, 0, 0); gl.uniform2f(u.uKat2, 0, 0); return; } gl.drawElements(gl.TRIANGLES, x.ag.n, x.ag.tip, 0); };
     const hep = (f) => { for (const g of GR) { let y = 0; for (const x of g.parca) if (x.tur !== "toplu" && !x.gizli && f(x)) { if (!y) { grupYaz(ku, g, g.mat || g.kemik); y = 1; } tek(x); } } }, kisi = () => { ku = genel(ana); bg = []; gl.uniform2f(ku.uKat2, 0, 0); gl.uniform3f(ku.uCek, 0, 0, 0); };
-    const insanVar = GR.some((g) => g.parca.some((x) => x.tur !== "toplu")); if (insanVar) { kisi(); hep((x) => x.tur !== "sac" && !saydam(x)); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); hep((x) => x.tur === "sac"); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); }
+    const insanVar = GR.some((g) => g.parca.some((x) => x.tur !== "toplu")); if (insanVar) { kisi(); hep((x) => x.tur !== "sac" && !saydam(x)); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); /* yarım kalan kenar pikseli arkasındaki saçla karışsın, sayfanın zemini görünmesin */ gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); hep((x) => x.tur === "sac"); gl.disable(gl.BLEND); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); }
     if (topluVar) { esya(0); if (kesVar) esya(1); } gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); if (camVar) esya(2); if (insanVar) { kisi(); hep(saydam); } gl.depthMask(true); gl.disable(gl.BLEND); gl.bindVertexArray(null); M.cizim = say;
   };
   /* ekrana değil resme çizim: portreler, ürün resimleri ve sahne kareleri (n: en, m: boy). Ekran kartı bitirince okunur, oyun beklemez → ImageData */

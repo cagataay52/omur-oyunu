@@ -120,7 +120,7 @@ function avatar(g, yas, cins, o = {}) {
   }
   if (!ortu && !bebek) arka = arka || sacArka(g.tip, E && !kel, { w, gy, ay, omuz, sacTepe, id, sacA, sacK });
   if (ortu) {
-    const or = g.ortuR || KIYAFET_SADE[(g.renk + 3) % KIYAFET_SADE.length];
+    const or = g.ortuR || (typeof B3_SAL === "object" ? B3_SAL[(g.renk || 0) % B3_SAL.length] : KIYAFET_SADE[(g.renk + 3) % KIYAFET_SADE.length]);
     arka = `<path d="M${50 - w - 4.5},${gy + 2} ${kubbe(w + 4.5, gy + 2, ust - 5.4)} C${50 + w + 5},${gy + 16} ${50 + w + 9},${omuz - 4} ${50 + w + 14},${omuz + 4} L${50 + w + 12},101 L${50 - w - 12},101 L${50 - w - 14},${omuz + 4} C${50 - w - 9},${omuz - 4} ${50 - w - 5},${gy + 16} ${50 - w - 4.5},${gy + 2} Z" fill="${or}"/><path d="M${50 - w - 4.5},${gy + 2} ${kubbe(w + 4.5, gy + 2, ust - 5.4)} C${50 + w + 5},${gy + 16} ${50 + w + 9},${omuz - 4} ${50 + w + 14},${omuz + 4} L${50 + w + 12},101 L${50 - w - 12},101 L${50 - w - 14},${omuz + 4} C${50 - w - 9},${omuz - 4} ${50 - w - 5},${gy + 16} ${50 - w - 4.5},${gy + 2} Z" fill="url(#${id}og)"/>` +
       `<path d="M${50 - w - 2},${cene + 2} Q50,${cene + 9} ${50 + w + 2},${cene + 2}" stroke="${renkKat(or, "#000000", 0.3)}" stroke-width="0.9" fill="none" opacity=".6"/><path d="M${50 + w + 3},${gy + 14} q3,10 7,${omuz - gy - 10}" stroke="${renkKat(or, "#000000", 0.3)}" stroke-width="0.8" fill="none" opacity=".5"/>`;
     on = `<path d="M${50 - w - 0.6},${gy + 1} ${kubbe(w + 0.6, gy + 1, ust - 2.4)} C${50 + w - 1.4},${ust + 5} ${50 - w + 1.4},${ust + 5} ${50 - w - 0.6},${gy + 1} Z" fill="${or}"/><path d="M${50 - w + 0.8},${gy - 2} C${50 - w + 2},${ust + 4.4} ${50 + w - 2},${ust + 4.4} ${50 + w - 0.8},${gy - 2}" stroke="${renkKat(or, "#ffffff", 0.25)}" stroke-width="0.7" fill="none" opacity=".6"/>`;

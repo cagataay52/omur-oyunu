@@ -61,7 +61,7 @@ const b3MKay = (k, x, z, a, sure = 0.7, y = 0) => new Promise((ok) => { if (saki
 /* noktalardan yürür; bitince söz tutulur */
 function b3MYuru(k, L, o = {}) { if (k.yolOk) k.yolOk(false); k.kay = null; return new Promise((ok) => { if (!L.length) return ok(true); if (sakinHareket() && !o.zorla) { const p = L[L.length - 1], q = L[L.length - 2] || [k.x, k.z]; k.a = Math.atan2(p[0] - q[0], p[1] - q[1]); [k.x, k.z] = p; b3M.kirli = 2; return ok(true); } k.yol = L.slice(); k.yolOk = ok; k.hiz = (o.hiz || (o.kos ? 26 : k.yas < 6 ? 8 : k.yas > 70 ? 7.5 : 11)); if (k.poz !== "yuru") b3MPoz(k, "yuru", { kos: o.kos, adim: o.adim }, 0.3); }); }
 const b3MDur = (k) => { if (k.yolOk) { k.yolOk(false); k.yolOk = null; } k.yol = null; k.kay = null; if (k.poz === "yuru") b3MPoz(k, "ayakta"); };
-const b3MIfade = { normal: [0.12, 0, 0], gul: [1.7, 0, 0], sicak: [1.15, 0, 0], uzgun: [0, 0.9, 0], agla: [0, 1, 0.1], kizgin: [0, 0.1, 0.95], ciddi: [0, 0.12, 0.25], saskin: [0.1, 0.25, 0] };
+const b3MIfade = { normal: [0.12, 0, 0], gul: [1.25, 0, 0], sicak: [0.62, 0, 0], uzgun: [0, 0.9, 0], agla: [0, 1, 0.1], kizgin: [0, 0.1, 0.95], ciddi: [0, 0.12, 0.25], saskin: [0.1, 0.25, 0] };
 const b3MYuz = (k, ad) => { if (!k) return; const v = b3MIfade[ad] || b3MIfade.normal; k.dH = [0, v[0], 0, v[1], v[2]]; k.goz = ad === "agla" ? 0.45 : ad === "gul" ? 0.12 : 0; };
 /* dünya noktası → kişinin kendi uzayı ve tersi */
 const b3MIc = (k, p) => { const x = p[0] - k.x, y = p[1] - k.y, z = p[2] - k.z, c = Math.cos(k.a), s = Math.sin(k.a); return [(c * x - s * z) / k.s, y / k.s + k.o.alt, (s * x + c * z) / k.s]; };

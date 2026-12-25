@@ -4,13 +4,15 @@
    Yan kemiklerde x dışa doğru artıdır, sağ ve sol aynı tarifle yazılır. */
 
 /* kol: [üst kol yönü, burulma, ön kol yönü, burulma, el yönü, burulma, parmak kıvrımı] ; bac: [uyluk yönü, burulma, baldır yönü, ayak eğimi, ayak dönüşü] */
-const B3D_KOL = [[0.16, -1, -0.02], -0.25, [0.07, -1, 0.2], -0.35, [0.02, -1, 0.12], -0.25, 1], B3D_BAC = [[0.075, -1, 0.02], 0.05, [0.05, -1, -0.03], 0, 0.06], B3D_BACL = [[0.085, -1, 0.07], 0.12, [0.055, -1, -0.07], 0, 0.2];
+const B3D_KOL = [[0.16, -1, -0.02], -0.25, [0.07, -1, 0.2], -0.35, [0.02, -1, 0.12], -0.25, 1], B3D_BAC = [[0.018, -1, 0.02], 0.05, [0.012, -1, -0.03], 0, 0.06], B3D_BACL = [[0.04, -1, 0.07], 0.12, [0.03, -1, -0.07], 0, 0.2];
+/* kadın duruşu: bacaklar daha bitişik, ağırlık bir kalçada, omuz ters yana eğik */
+const B3D_BACK = [[-0.022, -1, 0.015], 0.03, [0.004, -1, -0.03], 0, 0.05], B3D_BACKL = [[-0.005, -1, 0.10], 0.12, [0.012, -1, -0.10], 0, 0.2];
 /* elin varacağı nokta: ik: [x (dışa), y, z] kişinin kendi ölçüsünde; dir: dirseğin baktığı yön; el: elin yönü */
 /* y ayakta duruşa göredir (gövde inince birlikte iner); mut: olduğu gibi alınır, bas: başa bağlı nokta */
 const b3DUzan = (ik, dir, el, tw = 0, p = 1, o) => ({ ik, dir, el, tw, p, ...o });
 /* k: kişi (ölçüler k.o: kalça, diz, omuz...), t: saniye, a: duruş ayarı */
 const B3D = {
-  ayakta: (k, t, a) => ({ kol: B3D_KOL, bacL: B3D_BACL, bac: B3D_BAC, g: [0, -0.05, 0.03 + 0.006 * Math.sin(t * 0.42)], s: [-0.01, 0.05, -0.05], b: [0.02 * Math.sin(t * 0.53), 0.04 * Math.sin(t * 0.37), 0] }),
+  ayakta: (k, t, a) => ({ kol: B3D_KOL, ...(k.K && k.K.t && k.K.t.cins === "K" && k.K.t.yas > 13 ? { bacL: B3D_BACKL, bac: B3D_BACK, g: [0, -0.06, 0.048 + 0.006 * Math.sin(t * 0.42)], s: [-0.02, 0.06, -0.078] } : { bacL: B3D_BACL, bac: B3D_BAC, g: [0, -0.05, 0.03 + 0.006 * Math.sin(t * 0.42)], s: [-0.01, 0.05, -0.05] }), b: [0.02 * Math.sin(t * 0.53), 0.04 * Math.sin(t * 0.37), 0] }),
   bel: (k, t, a) => ({ ...B3D.ayakta(k, t, a), kolL: [[0.66, -0.74, -0.24], 0.5, [-0.8, -0.44, 0.42], 0.2, [-0.75, -0.6, 0.2], 0.3, 1.4] }),
   onde: (k, t) => ({ ...B3D.ayakta(k, t), kolL: b3DUzan([0.8, k.o.kal + 0.9, k.o.on + 0.75], [1, -0.5, -0.3], [-0.85, -0.5, 0.15], -0.6, 1.5), kolR: b3DUzan([0.68, k.o.kal + 0.72, k.o.on + 1.05], [1, -0.5, -0.3], [-0.85, -0.5, 0.15], -0.6, 1.7) }),
   kavus: (k, t) => ({ ...B3D.ayakta(k, t), s: [-0.05, 0, -0.03], kolL: b3DUzan([-0.75, k.o.om - 2.15, k.o.on + 0.85], [1, -0.7, 0.15], [-0.95, 0.05, 0.05], -0.8, 1.1), kolR: b3DUzan([-0.55, k.o.om - 1.95, k.o.on + 1.2], [1, -0.7, 0.2], [-0.9, 0.2, -0.3], -0.8, 1.1) }),

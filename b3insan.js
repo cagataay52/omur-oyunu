@@ -50,7 +50,27 @@ function b3Govde(t) {
   const kg = t.kilo || 0, ek = kg < 0 ? "Z" : "S", w = Math.abs(kg); ekle(`${c}_genc${ek}`, w * (1 - coc) * (1 - yas)); ekle(`${c}_yasli${ek}`, w * yas); ekle(`${c}_cocuk${ek}`, w * coc * (1 - beb)); if (t.kas) ekle(c + "_gencK", t.kas * (1 - coc) * (1 - yas * 0.7));
   const olg = 1 - 0.45 * Math.max(coc, beb), H = b3Hedef();
   for (const [ad, a] of Object.entries(t.yuz || {})) b3Seyrek(P, H, ad, a * olg); for (const [ad, a] of Object.entries(t.ifade || {})) b3Seyrek(P, H, "!" + ad, a);
-  return P;
+  b3Oran(P, t, coc, beb); return P;
+}
+/* oranlar: taramadan gelen gövdede baş küçük, kollar kalın, omuzlar geniş duruyordu. Baş büyür, kollar incelir, omuzlar biraz içeri ve aşağı iner.
+   Kemik ağırlıklarıyla yumuşak geçer; giysi ve saç gövdeye oturduğu için kendiliğinden uyar */
+function b3OranAg() {
+  const G = B3P.govde; if (G.oran) return G.oran; const n = G.m.n, K = G.m.kemik, U = G.m.ust, soy = (k, ad) => { for (; k >= 0; k = U[k]) if (K[k] === ad) return true; return false; }, bw = K.map((ad, k) => (soy(k, "head") ? 1 : ad === "neck03" ? 0.62 : ad === "neck02" ? 0.3 : ad === "neck01" ? 0.08 : 0)), N = n + K.length * 2, wb = new Float32Array(N), wk = new Float32Array(N), kol = [];
+  const kw = K.map((ad) => (/^(shoulder01|upperarm|lowerarm|wrist|finger|metacarpal)/.test(ad) ? 1 : /^clavicle/.test(ad) ? 0.45 : 0)), UZ = K.map((ad) => /^(upperarm0[12]|lowerarm0[12])/.test(ad));
+  for (let i = 0; i < n; i++) for (let e = 0; e < 4; e++) { const w = G.bw[i * 4 + e] / 255, k = G.bi[i * 4 + e]; if (!w) continue; wb[i] += w * bw[k]; wk[i] += w * kw[k]; if (UZ[k]) kol.push(i, k, w); }
+  for (let k = 0; k < K.length; k++) { wb[n + k] = bw[k]; wb[n + K.length + k] = K[k] === "neck03" ? 1 : bw[k]; wk[n + k] = /^clavicle/.test(K[k]) ? 0.12 : kw[k]; wk[n + K.length + k] = /^clavicle/.test(K[k]) ? 1 : kw[k]; }
+  return (G.oran = { wb, wk, kol: { i: Uint16Array.from(kol.filter((_, j) => j % 3 === 0)), k: Uint8Array.from(kol.filter((_, j) => j % 3 === 1)), w: Float32Array.from(kol.filter((_, j) => j % 3 === 2)) }, bas: K.indexOf("head") });
+}
+function b3Oran(P, t, coc, beb) {
+  const o = t.oran || (t.cins === "K" ? { bas: 1.19, kol: 0.85, ic: 0.27, as: 0.1 } : { bas: 1.16, kol: 0.91, ic: 0.25, as: 0.1 }), G = B3P.govde, A = b3OranAg(), n = G.m.n, y = 1 - Math.min(1, coc * 0.75 + beb * 0.4), nk = G.m.kemik.length;
+  const s = (o.bas - 1) * (1 - 0.35 * Math.min(1, coc) - 0.25 * Math.min(1, beb)), h = (n + A.bas) * 3, hx = P[h], hy = P[h + 1], hz = P[h + 2] + 0.15, W = A.wb, Q = A.wk, ic = o.ic * y, as = o.as * y;
+  /* kol kalınlığı: köşe kendi kemiğinin eksenine doğru çekilir */
+  const kq = 1 - (1 - (1 - o.kol) * (0.35 + 0.65 * y)), { i: I, k: K, w } = A.kol, E = {}; for (let j = 0; j < I.length; j++) { const k = K[j]; let e = E[k]; if (!e) { const a = (n + k) * 3, b = (n + nk + k) * 3, d = [P[b] - P[a], P[b + 1] - P[a + 1], P[b + 2] - P[a + 2]], l = Math.hypot(d[0], d[1], d[2]) || 1; e = E[k] = [P[a], P[a + 1], P[a + 2], d[0] / l, d[1] / l, d[2] / l]; } const v = I[j] * 3, x = P[v] - e[0], yy = P[v + 1] - e[1], z = P[v + 2] - e[2], u = x * e[3] + yy * e[4] + z * e[5], q = kq * w[j]; P[v] -= (x - e[3] * u) * q; P[v + 1] -= (yy - e[4] * u) * q; P[v + 2] -= (z - e[5] * u) * q; }
+  for (let i = 0; i < W.length; i++) { const v = i * 3, a = W[i], b = Q[i]; if (a) { const q = s * a; P[v] += (P[v] - hx) * q; P[v + 1] += (P[v + 1] - hy) * q; P[v + 2] += (P[v + 2] - hz) * q; } if (b) { P[v] -= Math.sign(P[v]) * ic * b; P[v + 1] -= as * b; } }
+  /* çocukta gözler iri, bebekte alın yüksek: göz çevresi merkezden büyür, kenara doğru yumuşar */
+  const gb = t.gozB == null ? 0.13 * Math.min(1, coc) + 0.13 * Math.min(1, beb) + (t.cins === "K" ? 0.035 : 0.02) : t.gozB, GZ = ["eye.L", "eye.R"].map((ad) => (n + G.m.kemik.indexOf(ad)) * 3).map((q) => [P[q], P[q + 1], P[q + 2]]), gy = GZ[0][1], al = 0.13 * Math.min(1, beb);
+  if (al > 0.01) for (let i = 0; i < W.length; i++) { const v = i * 3, u = P[v + 1] - gy; if (W[i] > 0.9 && u > 0) { const q = al * Math.min(1, u / 0.7); P[v] *= 1 + q * 0.7; P[v + 1] += u * q; P[v + 2] += (P[v + 2] - hz) * q * 0.7; } }
+  if (gb > 0.005) { const ar = Math.abs(GZ[0][0] - GZ[1][0]) / 2, r0 = ar * 0.5, r1 = ar * 0.98; for (let i = 0; i < n; i++) { const v = i * 3; if (W[i] < 0.9) continue; const c = GZ[P[v] > 0 === GZ[0][0] > 0 ? 0 : 1], x = P[v] - c[0], yy = P[v + 1] - c[1], z = P[v + 2] - c[2], r = Math.sqrt(x * x + yy * yy + z * z); if (r > r1) continue; const u = r < r0 ? 1 : 1 - (r - r0) / (r1 - r0), q = gb * u * u * (3 - 2 * u); P[v] += x * q; P[v + 1] += yy * q; P[v + 2] += z * q * 0.8; } }
 }
 function b3Hedef() { const G = B3P.govde; if (G.H) return G.H; const H = {}; for (const [ad, o, n] of G.m.hedef) { const i = new Uint16Array(n), v = new Int16Array(n * 3); let t = 0, x = 0, y = 0, z = 0; for (let j = 0; j < n; j++) { t += G.hi[o + j]; i[j] = t; } for (let e = 0; e < 3; e++) { const a = G["hv" + e]; if (!a.top) { let s = 0; for (let j = 0; j < a.length; j++) a[j] = a[j]; a.top = 1; } let s = 0; for (let j = 0; j < n; j++) { s += a[o + j]; v[j * 3 + e] = s; } } H[ad] = [i, v]; } return (G.H = H); }
 function b3Seyrek(P, H, ad, w) { const h = H[ad]; if (!h || !w) return; const k = w / (B3P.govde.m.Q * 2), [I, V] = h; for (let j = 0; j < I.length; j++) { const i = I[j] * 3; P[i] += V[j * 3] * k; P[i + 1] += V[j * 3 + 1] * k; P[i + 2] += V[j * 3 + 2] * k; } }
