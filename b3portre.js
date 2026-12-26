@@ -2,7 +2,7 @@
 /* Herkesin portresi: avatar() önce eski çizimi basar, 3B portre arka planda çizilince yerine geçer.
    Çizilenler bellekte ve (varsa) tarayıcının kendi deposunda saklanır; aynı yüz ikinci kez çizilmez. */
 
-const B3_PSURUM = 3, B3F = new Map(), B3O = new Map(), B3Q = new Map();
+const B3_PSURUM = 4, B3F = new Map(), B3O = new Map(), B3Q = new Map();
 let b3PVar, b3PKapali = false, b3PCalis = false;
 /* aygıt destekliyor mu? (bir kez bakılır) */
 const b3Yazilim = (a) => /swiftshader|llvmpipe|software|basic render/i.test(a) && !window.b3Zorla;

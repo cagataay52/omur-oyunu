@@ -115,7 +115,7 @@ function b3Durus(I, z, a = {}) {
   if (a.goz) R["eye.L"] = R["eye.R"] = b3Uc(b3Don(Yk, a.goz[0]), b3Don(X, a.goz[1] || 0));
   for (const [y, i] of [[".L", 1], [".R", -1]]) {
     R["clavicle" + y] = b3Don(Z, -i * (a.omuz == null ? 0.13 : a.omuz) + i * 0.012 * nf); R["shoulder01" + y] = b3Don(Z, -i * 0.14);
-    const ac = a.kol == null ? 0.16 : a.kol, sg = 0.012 * s(0.9, i);
+    const ac = Math.max(a.kol == null ? 0.16 : a.kol, a.kol == null || a.kol < 0.3 ? 0.16 + (I.kolAc || 0) : 0), sg = 0.012 * s(0.9, i);
     if (a.el === "bel" && i === 1) { Y["upperarm01" + y] = ["lowerarm01" + y, b3Bir([0.66, -0.74, -0.24]), 0.5]; Y["lowerarm01" + y] = ["wrist" + y, b3Bir([-0.80, -0.44, 0.42]), 0.2]; R["wrist" + y] = b3Don(Z, 0.35); }
     else { Y["upperarm01" + y] = ["lowerarm01" + y, b3Bir([i * (ac + sg), -1, -0.02 + sg]), i * -0.25]; Y["lowerarm01" + y] = ["wrist" + y, b3Bir([i * (ac * 0.45), -1, 0.20 + sg]), i * -0.35]; Y["wrist" + y] = ["finger3-1" + y, b3Bir([i * 0.02, -1, 0.12]), i * -0.25]; }
     /* gevşek parmaklar: avuç içine doğru kıvrım */

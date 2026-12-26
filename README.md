@@ -79,6 +79,10 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
 - **Mağaza, deneme kabini, gardırop, kuaför:** üst, elbise, alt, ayakkabı ve aksesuarları kabinde üstünde dene, rengini değiştir, aynada
   dön, beğendiklerini birlikte satın al. Gardırobunda parçaları karıştır; kombinin iş görüşmesini, buluşmayı ve geceyi etkiler.
   Saç kesimi, boya, sakal ve başörtüsü kuaförde aynada anında görünür.
+- **Kadın giyim:** 29 yeni parça ve 12 hazır kombin. Crop ve kolsuz üstler, askılı ve omuzu açık bluzlar, kot ve kumaş şort, pileli ve
+  ekose etek, midi etek, yazlık ve triko elbiseler, tulum, bol paça, İspanyol paça ve palazzo; yanında sandalet, babet, topuklu ayakkabı ve
+  topuklu bot. Kombini tek dokunuşla üstünde dener, tamamını birlikte alırsın. Ailendeki, sokaktaki ve sahnelerdeki kadınlar da yaşına ve
+  zevkine göre giyinir. Açık ve kısa parçalar 18 yaşından önce çıkmaz.
 - **Markalar çarşısı:** 29 gerçek marka, 144 ürün, 381 renk. Nike, Jordan, adidas, Puma, New Balance, Converse, Vans, The North Face,
   Levi's, Mavi, Lacoste, Tommy Hilfiger, Zara, LC Waikiki, Koton, DeFacto, Ray-Ban, Casio, Rolex ve diğerleri. Ayakkabı, giysi, şapka ve
   gözlüğü kabinde üstünde dene; saat, çanta, top gibi ürünleri al, kullan, hediye et. Her yıl indirimler ve tükenen modeller değişir,
@@ -278,7 +282,7 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 ## 3B modellerin kaynağı
 
 `insan/` klasöründeki saçlar (`s-*.js`) bu oyun için tel tel tutamlardan üretildi. Gövde, cilt ve kıyafetler MakeHuman topluluğunun CC0 (kamu malı) modellerinden küçültülüp yeniden
-paketlendi: Data Collection AB, Joel Palmius, Jonas Hauquier; topluluk paketleri: Margaret Toigo, Elvaerwyn, culturalibre,
+paketlendi (kadın giyim parçalarının çoğu, `g-k*.js`, bu gövdenin üstüne bu oyun için yeniden çizildi): Data Collection AB, Joel Palmius, Jonas Hauquier; topluluk paketleri: Margaret Toigo, Elvaerwyn, culturalibre,
 RehmanPolanski, aethelraed, mindfront, wdg. Yüzler rastgele üretilir, gerçek bir kişiyi göstermez.
 
 ## Markalar
