@@ -56,7 +56,7 @@ function cnTemizle() { const M = b3M.M; if (!M) return; for (const d of cn.sil |
 /* her karede */
 function cnHer(dt) {
   const m = b3M; if (cn.bek.length) { const h = cn.bek.filter((b) => b.t <= m.t); if (h.length) { cn.bek = cn.bek.filter((b) => b.t > m.t); h.forEach((b) => b.ok()); } }
-  if (cn.sur && !sakinHareket()) for (const [e, h] of Object.entries(cn.sur)) { m.kamH[e] += h * dt; m.kam[e] += h * dt; }
+  if (cn.sur && !sakinHareket()) { const y = Math.max(0, 1 - (m.t - (cn.surT || 0)) / 14) * dt; /* kayma ağırlaşıp durur: beklerken yakınlaşıp gitmez */ for (const [e, h] of Object.entries(cn.sur)) { m.kamH[e] += h * y; m.kam[e] += h * y; } }
   if (cn.S_) b3OPencere(cn.S_, cn.S_.gece); if (cn.her) cn.her(dt); if (cn.konf) cnKonfCiz(dt);
 }
 /* konfeti: sahnenin üstünde düz bir tuval */
@@ -90,7 +90,7 @@ function cnBaglam(sr, v, sn) {
   C.kay = (k, x, z, a, s) => b3MKay(C.k(k), x, z, a, s);
   C.baki = (a, b) => { a = C.k(a); b = C.k(b); return Math.atan2(b.x - a.x, b.z - a.z); };
   /* ---- kamera: kesme ile geçer, sonra ağır ağır kayar ---- */
-  C.kam = (o) => { kontrol(); const D = dar(), e = b3M.el, en = D && o.enD ? o.enD : o.en, h = (D && o.hD ? o.hD : o.h).slice(), boy = o.boy || en * 0.62; if (D) h[1] -= en * (e.clientHeight / e.clientWidth) * (o.kay == null ? 0.06 : o.kay); else h[1] -= boy * 0.05; b3MKamera({ h, en, boy: D ? 0 : boy, don: o.don, eg: o.eg == null ? 0.08 : o.eg }, !o.akis); if (o.akis) b3M.kamHiz = o.akis; else { b3M.kamHiz = 4.5; if (b3M.lambaK) b3M.lamba = b3M.lambaK(h); } cn.sur = o.sur || { uz: -0.55 }; { /* ana ışık kameranın sol üstünden gelir: yüz hep aydınlık */ const d = b3M.kamH.don + (o.isik || 0), c = Math.cos(d), s = Math.sin(d), v = [-0.55, 0.8, 0.8], Y = [c * v[0] + s * v[2], v[1], -s * v[0] + c * v[2]]; b3M.isikH.yon = Y; if (!o.akis) b3M.isik.yon = Y.slice(); } b3M.golC = o.golC || [h[0], 0, h[2]]; b3M.gen = o.gen || Math.max(15, Math.min(58, (D ? en * 1.5 : en) * 0.9)); };
+  C.kam = (o) => { kontrol(); const D = dar(), e = b3M.el, en = D && o.enD ? o.enD : o.en, h = (D && o.hD ? o.hD : o.h).slice(), boy = o.boy || en * 0.62; if (D) h[1] -= en * (e.clientHeight / e.clientWidth) * (o.kay == null ? 0.06 : o.kay); else h[1] -= boy * 0.05; b3MKamera({ h, en, boy: D ? 0 : boy, don: o.don, eg: o.eg == null ? 0.08 : o.eg }, !o.akis); if (o.akis) b3M.kamHiz = o.akis; else { b3M.kamHiz = 4.5; if (b3M.lambaK) b3M.lamba = b3M.lambaK(h); } cn.sur = o.sur || { uz: -0.55 }; cn.surT = b3M.t; { /* ana ışık kameranın sol üstünden gelir: yüz hep aydınlık */ const d = b3M.kamH.don + (o.isik || 0), c = Math.cos(d), s = Math.sin(d), v = [-0.55, 0.8, 0.8], Y = [c * v[0] + s * v[2], v[1], -s * v[0] + c * v[2]]; b3M.isikH.yon = Y; if (!o.akis) b3M.isik.yon = Y.slice(); } b3M.golC = o.golC || [h[0], 0, h[2]]; b3M.gen = o.gen || Math.max(15, Math.min(58, (D ? en * 1.5 : en) * 0.9)); };
   C.bas = (k) => { k = C.k(k); return k.O ? b3MKemik(k, "head", [0, k.o.goz, k.K.olcu.bas[2]]) : [k.x, 15, k.z]; };
   /* yakın çekim: kişinin yüzü */
   /* yan verilmezse: baktığı yöne doğru kayar; yakında biri varsa omzunun yanından bakar */

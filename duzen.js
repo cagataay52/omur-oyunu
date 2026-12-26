@@ -57,7 +57,7 @@ const ETK_KURAL = [
   [/^(Kitap oku|Hobiler|Yabancı dil)/, "kendin", "Kendini geliştir"],
   [/^(Doktora git|Ruh sağlığı|Estetik)/, "kendin", "Sağlık"],
   [/^(Yurt dışı|Yurt içinde|Dünya turu)/, "eglence", "Gezi"],
-  [/^(Geceye çık|Tavla|Penaltı)/, "eglence", "Eğlence"],
+  [/^(Gece hayatı|Konserler|Tavla|Penaltı)/, "eglence", "Eğlence"],
   [/^(Kumarhane|Şans oyunları)/, "eglence", "Şans oyunları"],
   [/^(Sevgili ara|Kalp Kalbe)/, "cevre", "Aşk"],
   [/^(Telefonun|Arkadaş edin|Evcil hayvan|Mahalle)/, "cevre", "Çevren"],
@@ -95,7 +95,7 @@ varlikSayfasi = function () {
   const r = _varlikDuzen();
   if (S.hapis || S.yas < 18) return r;
   r.h = yenidenDiz("varlik", r.h, [["sahip", "Sahip oldukların"], ["al", "Satın al"], ["yatirim", "Para ve yatırım"]],
-    (b, s) => b === "Satın al" ? (/^(Bütçen|Banka|Altın|Borsa)/.test(s.ad) ? ["yatirim", "Para ve yatırım"] : /^Kendi iş/.test(s.ad) ? ["yatirim", "Kendi işin"] : ["al", "Alışveriş"]) : ["sahip"],
+    (b, s) => b === "Satın al" ? (/^(Bütçen|Banka|Altın|Borsa)/.test(s.ad) ? ["yatirim", "Para ve yatırım"] : /^(Kendi iş|Şirket kur)/.test(s.ad) ? ["yatirim", "Kendi işin"] : ["al", "Alışveriş"]) : ["sahip"],
     ["Borç", "Evin ve araçların", "Sahip oldukların", "Konut", "Para ve yatırım", "Kendi işin"]).html;
   return r;
 };

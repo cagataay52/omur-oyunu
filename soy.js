@@ -39,6 +39,7 @@ function soyAgaciSayfasi() {
   let h = `<div class="mk"><span class="etiket">${esc(S.soyad)} ailesi</span><b>${S.nesil}. kuşak</b>
     <div class="mk-iki"><div><span>Kurucu</span><b>${kurucu ? esc(kurucu.ad) + " · " + kurucu.dogum : "Sensin"}</b></div><div><span>En uzun yaşayan</span><b>${enUzun && enUzun.yas > S.yas ? `${esc(enUzun.ad)} · ${enUzun.yas}` : `Sen · ${S.yas}`}</b></div>
     <div><span>Ortalama ömür</span><b>${atalar.length ? Math.round(atalar.reduce((t, a) => t + a.yas, 0) / atalar.length) + " yıl" : "—"}</b></div><div><span>Torun</span><b>${S.torun || 0}</b></div></div></div>`;
+  if (srL().length || S.asir) h += srL().concat(S.asir || []).map(srSatir).join("");
   h += `<p class="not">${atalar.length ? "Bir ataya dokun, hayatının özetini gör." : "Çocuğunla devam ettikçe ağaç yukarı doğru büyür."}</p><div class="soy">`;
   atalar.forEach((a, i) => {
     const son = i === atalar.length - 1;

@@ -2,7 +2,7 @@
    Oyun dosyaları önbelleğe alınır; internet yokken önbellekten açılır.
    Bir sürüm hep bütün hâlde açılır: dosyalar tek tek tazelenmez, yenisi eksiksiz inince topluca geçilir.
    Dosya eklenince veya değişince SURUM değerini (ve pwa.js içindeki OMUR_SURUM sayısını) artır. */
-const SURUM = "omur-v32";
+const SURUM = "omur-v33";
 const DOSYALAR = [
     "./",
     "index.html",
@@ -81,7 +81,7 @@ const DOSYALAR = [
     "b3esya.js", "b3durus.js", "b3mekan.js", "b3oda.js", "ev3b.js", "ev3ekran.js", "canli.js", "canliset.js", "canlioyun.js", "mh3esya.js", "mh3arac.js", "oto3b.js", "mh3b.js", "mh3soz.js", "mh3ekran.js",
     "sohbetyuz.js",
     "sohbetcan.js",
-    "sahne.js", "sahneui.js", "sahnesf.js", "aile.js",
+    "sahne.js", "sahneui.js", "sahnesf.js", "aile.js", "aisir.js", "gece.js",
     "ekler.js"
 ];
 const YAZI_TIPI = "omur-yazi-tipi";
@@ -92,7 +92,7 @@ const OTO = "omur-oto-1";
 /* 3B arabaların gövdesi ve fotoğraf dokusu: görünen modelinki iner, sonra yerinde kalır. Değişirse adı artır. */
 const OTO3 = "omur-oto3-1";
 /* ana ekranın ve sayfaların arka planları: kurulurken eksik olanlar iner, sürüm değişse de kalır. Resimler değişirse adı artır. */
-const SAHNE = "omur-sahne-2", SAHNELER = "arac atolye cocuk genc genc-gece giris hastane hucre kafe kafe-on kampus kogus mezar mutfak ofis park-guz park-ilkbahar park-kis park-yaz saha sahil salon1 salon1-gece salon2 salon2-gece salon3 salon3-gece sinif sokak sokak-gece studyo".split(" ").map((a) => `sahne/${a}.webp`);
+const SAHNE = "omur-sahne-2", SAHNELER = "arac atolye cocuk gece genc genc-gece giris hastane hucre kafe kafe-on kampus kogus mezar mutfak ofis park-guz park-ilkbahar park-kis park-yaz saha sahil salon1 salon1-gece salon2 salon2-gece salon3 salon3-gece sinif sirket sokak sokak-gece studyo".split(" ").map((a) => `sahne/${a}.webp`);
 const sahneIndir = () => caches.open(SAHNE).then((c) => Promise.all(SAHNELER.map((u) => c.match(u).then((v) => v || c.add(u))))).catch(() => {});
 
 self.addEventListener("install", (e) => {

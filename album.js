@@ -73,7 +73,7 @@ function albFon(f) {
   if (f.s === "dukkan") return albIc(dukkanCiz({ tur: x.tur, ad: x.ad || "", itibar: 34, lok: { kon: x.kon } }), -8, 0, 336, 196) + '<rect y="190" width="320" height="50" fill="#b9b1a4"/>';
   if (f.s === "gezi") return albIc(kartpostal(x.id), 0, 0, 360, 240).replace('x="0"', 'x="-20"');
   if (f.s === "hayvan") return ALB_FON.park() + `<defs><clipPath id="ah${f.i}"><circle cx="236" cy="176" r="56"/></clipPath></defs><circle cx="236" cy="176" r="60" fill="#fff"/><g clip-path="url(#ah${f.i})">${albIc(hayvanCiz(x.tur, x.irk), 176, 116, 120, 120)}</g>`;
-  return (ALB_FON[f.s] || ALB_FON.studyo)();
+  return (ALB_FON[f.s] || ALB_FON.studyo)(x.r);
 }
 function albUst(k, X, Y, W) {
   const o = yuzOlcu(k.y, k.c), t = o.ust, w = o.w, g = (s) => `<g transform="translate(${n1(X)} ${n1(Y)}) scale(${n1(W) / 100})">${s}</g>`;

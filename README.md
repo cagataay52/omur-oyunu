@@ -107,6 +107,14 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
 - **Canlı sahneler:** ilk buluşma, evlenme teklifi, kız isteme, düğün, doğum, mezuniyet ve kavga 3B sahne olarak oynar. Ne
   söyleyeceğini sen seçersin; buluşmada ve kavgada sözün sonucu etkiler, doğumda bebeğinin adını koyarsın. "Geç" ile atlanır,
   ayarlardan kapatılabilir. 3B çizemeyen aygıtlarda bu anlar eskisi gibi yazıyla anlatılır.
+- **Gece hayatı ve konserler:** yıl boyunca beş konser; yerini ve yanına alacağın kişiyi seçip bilet alırsın. Sahne, ışıklar, dev ekran ve
+  kalabalık 3B'dir; müzik oyunun içinde çalınır, ritme dokunarak dans eder ya da halay çekersin. Sanatçı mikrofonu sana uzatabilir,
+  kalabalıkta biriyle tanışabilirsin. 18 yaşından sonra iki kulüp ve iki türkü evi de açılır. Müzisyensen kendi konserine sen çıkarsın.
+  Sanatçıların hepsi kurgudur. Hareketi azalt ayarında ritim yerine seçim gelir.
+- **Aile şirketi:** zengin aileler çoğunlukla bir şirketle gelir; 23 yaşından sonra başına geçmeyi isteyebilir ya da kendi şirketini
+  dokuz işten birinde kurabilirsin. Müdürlüklere ailenden kişileri ya da dışarıdan uzmanları alır, maaşlarını belirler, kredi çeker,
+  yeni ürün çıkarır, atölyeden holdinge büyürsün. Veliahdını seçersin; ölünce şirket, ortakları ve çalışanlarıyla sonraki kuşağa kalır.
+  Kötü yönetilirse batar, batmadıkça nesiller boyu sürer.
 - **Miras paylaşımı:** anne babadan ev, tarla, para, borç ve yadigâr kalır; kardeşlerine teklif götürür, arabulucu tutar, dava
   açar, payını bırakır ya da mirası reddedersin. Tarlayı ortakçıya verebilir veya kendin ekebilirsin.
 - **Suç ve cezaevi:** usta ve iz puanına göre riskli suçlar, gözaltı ve mahkeme (avukat seçimi, beraat, erteleme),
@@ -287,6 +295,8 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `insan/` — gövde, cilt, saç ve kıyafet modelleri; yalnızca gerekenler, gerektiğinde iner
 - `sohbetyuz.js` — yüz yüze konuşma: evde, mahallede ve buluşmada karşılıklı sohbet, serbest yazı
 - `sohbetcan.js` — isteğe bağlı akıllı cevaplar: oyun claude.ai sayfasındaysa ve oyuncu açarsa karşıdakinin sözlerini Claude yazar; kapalıyken ya da hata olursa oyunun kendi motoru sürer
+- `aisir.js` — aile şirketi: kuruluş, yıllık hesap, müdürler, veliaht, kuşak değişimi, ekranlar
+- `gece.js` — gece hayatı: müzik, ışıklar, kalabalık, konser alanı, kulüp ve türkü evi; bilet ekranları, olaylar
 - `ekler.js` — kişilik, borsa, yurt dışına göç, soy ağacı, deneme sınavı, penaltı; oyunu başlatır
 
 ## 3B modellerin kaynağı

@@ -108,7 +108,7 @@ function borcSayfasi() {
     if (sans(0.75)) { para(n); yakin(p, -4); st("mutluluk", -2); return `${p.ad} sesini çıkarmadan ${tl(n)} gönderdi. Telefonu kapatırken "Bir daha olmasın" dedi.`; }
     yakin(p, -6); return `${p.ad}: "Bizim de elimiz dar evladım." Yardım edemedi.`;
   }) }));
-  const cocuk = canli("cocuk").filter((c) => c.yas >= 25 && (c.isId || c.isletme));
+  const cocuk = canli("cocuk").filter((c) => c.yas >= 25 && (c.isId || c.isletme || c.sir));
   if (borc && cocuk.length) L.push(satir({ a: "Çocuğundan yardım iste", kapali: b.cocukYil != null && S.yas - b.cocukYil < 3 ? "Yakın zamanda istedin" : null, f: () => yap(() => {
     b.cocukYil = S.yas; const c = sec(cocuk); const n = Math.min(borc, fx(rnd(40, 200) * 1000));
     if (c.yakinlik >= 45 && sans(0.7)) { para(n); yakin(c, -2); return `${c.ad} hiç düşünmeden ${tl(n)} gönderdi. "Sen bana yıllarca baktın" dedi.`; }

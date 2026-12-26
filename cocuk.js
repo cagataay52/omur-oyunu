@@ -38,6 +38,7 @@ function cocukBuyut(c) {
   }
   /* iş hayatı */
   if (c.isletme) { if (typeof devirliYili === "function") devirliYili(c); }
+  else if (c.sir) { /* aile şirketinde çalışıyor: aisir.js */ }
   else if (c.yas >= 18 && !c.okuyor && !c.isId && c.yas < 60) {
     if (sans(0.38 + (c.egitim || 3) * 0.06 + c.zeka / 500)) cocukIseGir(c);
     else if (c.yas >= 25 && c.issiz && sans(0.2)) kayit(`${c.ad} hâlâ iş arıyor; ${sec(["her gün özgeçmiş gönderiyor", "mülakatlardan eli boş dönüyor", "evde moral bozukluğuyla oturuyor"])}.`, "kotu");
@@ -52,7 +53,7 @@ function cocukBuyut(c) {
       c.isId = null; c.issiz = 1; c.meslek = "işsiz"; st("mutluluk", -3);
     } else c.maas = Math.round((c.maas || (m ? m.maas : 30000)) * 1.01);
   }
-  if (c.isId && c.yas >= 65) { c.emekli = 1; c.isId = null; c.meslek = "emekli"; kayit(`${c.ad} emekli oldu. Zaman ne çabuk geçti.`); }
+  if (c.isId && c.yas >= 65 && !c.sir) { c.emekli = 1; c.isId = null; c.meslek = "emekli"; kayit(`${c.ad} emekli oldu. Zaman ne çabuk geçti.`); }
   /* yurt dışı */
   if (!c.yurtdisi && c.egitim >= 5 && c.isId && c.yas >= 24 && c.yas <= 40 && sans(0.015)) {
     c.yurtdisi = sec(["Berlin", "Amsterdam", "Londra", "Toronto", "Viyana", "Münih", "Dubai", "Stockholm"]);
@@ -104,7 +105,7 @@ function cocukDurum(c) {
   else if (c.yas < 18) p.push(`${SINIF_AD(c.yas)} · ${notAd(c.not ?? 50)}${c.ozelOkul ? " · özel okul" : ""}`);
   else if (c.okuyor) p.push(`${bolumAd(c.bolum)} öğrencisi`);
   else if (c.isletme) p.push(`${c.isletme.ad} sahibi${c.maas ? ` · ${kisaTL(c.maas * S.fiyat)}/ay` : ""}`);
-  else if (c.isId) p.push(`${c.meslek[0].toLocaleUpperCase("tr")}${c.meslek.slice(1)}${c.maas ? ` · ${kisaTL(c.maas * S.fiyat)}/ay` : ""}`);
+  else if (c.isId || c.sir) p.push(`${c.meslek[0].toLocaleUpperCase("tr")}${c.meslek.slice(1)}${c.maas ? ` · ${kisaTL(c.maas * S.fiyat)}/ay` : ""}`);
   else if (c.emekli) p.push("Emekli");
   else p.push("İş arıyor");
   if (c.evli) p.push(`${c.esAd} ile evli`); else if (c.bosandi) p.push("Boşanmış");
@@ -133,14 +134,14 @@ function cocukEylemleri(c, bir) {
   if (c.okuyor && c.yas >= 18) e.push(c.uniDestek
     ? satir({ a: "Okul masraflarını kes", d: "Kendi ayakları üstünde dursun", f: () => yap(() => { c.uniDestek = false; yakin(c, -10); return `${c.ad} artık yarı zamanlı çalışarak okuyacak.`; }) })
     : satir({ a: "Okul masraflarını karşıla", d: `Yılda ${tl(fx(UNI_DESTEK))} · yurt ve kitap`, f: () => yap(() => { c.uniDestek = true; yakin(c, 10); return `${ek(c.ad, "in")} yurt ve okul masraflarını üstlendin.`; }) }));
-  if (c.yas >= 18 && !c.okuyor && !c.isId && !c.isletme && !c.emekli) e.push(satir({ a: "İş bulmasına yardım et", d: S.is && !S.is.yarim ? "Çevrene sor" : "Tanıdıklara sor", kapali: S.bu[k + "is"] ? "Bu yıl sordun" : null, f: () => yap(() => {
+  if (c.yas >= 18 && !c.okuyor && !c.isId && !c.sir && !c.isletme && !c.emekli) e.push(satir({ a: "İş bulmasına yardım et", d: S.is && !S.is.yarim ? "Çevrene sor" : "Tanıdıklara sor", kapali: S.bu[k + "is"] ? "Bu yıl sordun" : null, f: () => yap(() => {
     S.bu[k + "is"] = 1;
     const guc = (S.is && !S.is.yarim ? 0.25 + (S.is.sv || 0) * 0.08 : 0.15) + (S.makam ? 0.3 : 0) + (S.takipci > 1e5 ? 0.1 : 0);
     if (sans(Math.min(0.85, guc))) { cocukIseGir(c); S.log.pop(); yakin(c, 10); return { m: `Birkaç telefonla ${ek(c.ad, "e")} iş ayarladın: ${c.meslek}.`, t: "iyi" }; }
     return "Birkaç kişiye sordun ama kimse olumlu dönmedi.";
   }) }));
   if (c.yas >= 20) e.push(satir({ a: "Para gönder", d: tl(fx(100000)), kapali: S.para < fx(100000) ? "Paran yetmiyor" : null, f: () => yap(() => { const f = bir("pg"); para(-fx(100000)); yakin(c, Math.round(12 * (f || 0.2))); return `${ek(c.ad, "e")} ${tl(fx(100000))} gönderdin. ${c.evli ? "Ev taksitlerine iyi geldi." : "Hemen arayıp teşekkür etti."}`; }) }));
-  if (c.yas >= 25 && (c.isId || c.isletme) && S.yas >= 30) e.push(satir({ a: "Ondan para iste", kapali: S.bu[k + "pi"] ? "Bu yıl istedin" : null, f: () => yap(() => { S.bu[k + "pi"] = 1; if (sans(0.15 + c.yakinlik / 120)) { const n = Math.round(fx(rnd(15, 60) * 1000) * Math.max(1, (c.unvanI || 0))); para(n); return `${c.ad} hiç sorgulamadan ${tl(n)} gönderdi.`; } yakin(c, -6); return `${c.ad}: \"Bu ay benim de durumum iyi değil.\"`; }) }));
+  if (c.yas >= 25 && (c.isId || c.isletme || c.sir) && S.yas >= 30) e.push(satir({ a: "Ondan para iste", kapali: S.bu[k + "pi"] ? "Bu yıl istedin" : null, f: () => yap(() => { S.bu[k + "pi"] = 1; if (sans(0.15 + c.yakinlik / 120)) { const n = Math.round(fx(rnd(15, 60) * 1000) * Math.max(1, (c.unvanI || 0))); para(n); return `${c.ad} hiç sorgulamadan ${tl(n)} gönderdi.`; } yakin(c, -6); return `${c.ad}: \"Bu ay benim de durumum iyi değil.\"`; }) }));
   if (c.torunlar && c.torunlar.length && S.yas >= 40) e.push(satir({ a: "Torunlarla vakit geçir", d: c.torunlar.map((t) => `${t.ad} (${S.dogum + S.yas - t.dogum})`).join(", "), f: () => yap(() => { const f = bir("tv"); if (!f) return "Torunlar bu yıl seni yeterince yordu."; yakin(c, Math.round(5 * f)); st("mutluluk", Math.round(6 * f)); return `${sec(c.torunlar).ad} ile ${sec(["parkta salıncakta sallandınız", "kurabiye yaptınız", "masal okudunuz", "lunaparka gittiniz", "eski fotoğraflara baktınız"])}.`; }) }));
   if (c.evli && c.yas >= 25) e.push(satir({ a: "Ailesini yemeğe davet et", d: `${c.esAd} ile birlikte`, f: () => yap(() => { const f = bir("ye"); if (!f) return "Bu yıl yeterince sofra kurdun."; para(-fx(3000)); yakin(c, Math.round(8 * f)); st("mutluluk", 3); return `${ek(c.ad, "i")} ve ${ek(c.esAd, "i")} akşam yemeğine çağırdın; ${sec(["dolma sardın", "mangal yaktın", "mantı açtın", "balık pişirdin"])}.`; }) }));
   return e;
@@ -181,7 +182,7 @@ function devamAktar(c) {
     const yas = S.dogum + S.yas - t.dogum;
     kisiEkle({ tip: "cocuk", cins: t.cins, ad: t.ad, soyad: S.soyad, yas, yakinlik: rnd(70, 90), gorunus: ikiOrt(20, 90), zeka: ikiOrt(20, 95), ebeveyn: S.gor });
   }
-  if (c.isletme) { S.varlik.push(c.isletme); kayit(`${c.isletme.ad} artık tamamen senin.`, "sistem"); }
+  if (c.isletme) { S.varlik.push(isKaydir(c.isletme, S._yasFark || 0)); kayit(`${c.isletme.ad} artık tamamen senin.`, "sistem"); }
   if (c.isId && S.is) {
     const m = meslekBul(c.isId);
     if (m && m.un) { S.is.sv = Math.min(c.unvanI || 0, m.un.length - 1); S.is.unvan = m.un[S.is.sv]; }
@@ -205,7 +206,7 @@ OLAYLAR.push(
     { a: "Bekle, gelince konuşursun", f: () => { const c = kisi(S._ck); if (sans(0.75)) { yakin(c, 3); return `${c.ad} sabaha karşı geldi: \"Telefonumun şarjı bitti.\" Uzun bir konuşma yaptınız.`; } st("mutluluk", -6); para(-fx(8000)); return `${c.ad} karakoldan aradı; bir kavgaya karışmış. Gidip aldın.`; } },
     { a: "Polisi ara", f: () => { const c = kisi(S._ck); yakin(c, -10); return `Polis ${ek(c.ad, "i")} parkta arkadaşlarıyla buldu. Seni utandırdığını söyleyip küstü.`; } },
   ] },
-  { id: "ck-geri-don", w: 2, k: () => ckAday((c) => c.yas >= 23 && !c.isId && !c.isletme && !c.okuyor && !c.emekli && !c.evli).length && !S.olu, b: "Eve dönmek istiyor", m: () => { const c = sec(ckAday((c) => c.yas >= 23 && !c.isId && !c.isletme && !c.okuyor && !c.emekli && !c.evli)); S._ck = c.id; return `${c.ad} kirasını ödeyemiyor. \"Bir süre yanına taşınabilir miyim?\" diye soruyor.`; }, s: [
+  { id: "ck-geri-don", w: 2, k: () => ckAday((c) => c.yas >= 23 && !c.isId && !c.sir && !c.isletme && !c.okuyor && !c.emekli && !c.evli).length && !S.olu, b: "Eve dönmek istiyor", m: () => { const c = sec(ckAday((c) => c.yas >= 23 && !c.isId && !c.sir && !c.isletme && !c.okuyor && !c.emekli && !c.evli)); S._ck = c.id; return `${c.ad} kirasını ödeyemiyor. \"Bir süre yanına taşınabilir miyim?\" diye soruyor.`; }, s: [
     { a: "Kapım her zaman açık", f: () => { const c = kisi(S._ck); yakin(c, 12); para(-fx(30000)); return `${c.ad} eski odasına yerleşti. Buzdolabı hiç dolu durmuyor ama ev şenlendi.`; } },
     { a: "Kirasına yardım edeyim", f: () => { const c = kisi(S._ck); yakin(c, 6); para(-fx(70000)); return `${ek(c.ad, "in")} birkaç aylık kirasını ödedin.`; } },
     { a: "Kendi yolunu bulmalısın", f: () => { const c = kisi(S._ck); yakin(c, -14); if (sans(0.4)) { cocukIseGir(c); S.log.pop(); return `${c.ad} çok kırıldı ama iki ay içinde kendine iş buldu: ${c.meslek}.`; } return `${c.ad} bir arkadaşının kanepesinde yatıyor. Seninle konuşmuyor.`; } },
@@ -215,7 +216,7 @@ OLAYLAR.push(
     { a: "Burada kal, yanımızda ol", f: () => { const c = kisi(S._ck); if (sans(0.5)) { yakin(c, 4); return `${c.ad} teklifi geri çevirdi. \"Siz buradayken gidemezdim\" dedi.`; } c.yurtdisi = S._cks; yakin(c, -10); return `${c.ad} yine de gitti. Vedalaşmanız soğuk geçti.`; } },
   ] },
   { id: "ck-bosanma", w: 1, k: () => ckAday((c) => c.evli && c.yas >= 28).length, b: "Evliliği sallantıda", m: () => { const c = sec(ckAday((c) => c.evli && c.yas >= 28)); S._ck = c.id; return `${c.ad} ağlayarak aradı: ${c.esAd} ile evlilikleri bitmek üzere.`; }, s: [
-    { a: "Barışmaları için aracı ol", f: () => { const c = kisi(S._ck); if (sans(0.55)) { yakin(c, 8); return { m: `${ek(c.ad, "i")} ve ${ek(c.esAd, "i")} bir akşam yemeğinde barıştırdın.`, t: "iyi" }; } c.evli = 0; c.bosandi = 1; const e = c.esAd; c.esAd = null; yakin(c, -3); return { m: `Araya girdin ama ${c.ad} ile ${e} yine de boşandı.`, t: "kotu" }; } },
+    { a: "Barışmaları için aracı ol", f: () => { const c = kisi(S._ck); if (sans(0.55)) { yakin(c, 8); return { m: `${ek(c.ad, "i")} ve ${ek(c.esAd || "eşi", "i")} bir akşam yemeğinde barıştırdın.`, t: "iyi" }; } c.evli = 0; c.bosandi = 1; const e = c.esAd; c.esAd = null; yakin(c, -3); return { m: `Araya girdin ama ${c.ad} ile ${e || "eşi"} yine de boşandı.`, t: "kotu" }; } },
     { a: "Ne karar verirse arkasındayım", f: () => { const c = kisi(S._ck); yakin(c, 10); if (sans(0.5)) { c.evli = 0; c.bosandi = 1; const e = c.esAd; c.esAd = null; return `${c.ad} ile ${e} boşandı. Bir süre senin yanında kaldı.`; } return `${c.ad} biraz düşündükten sonra evliliğine bir şans daha vermeye karar verdi.`; } },
   ] },
   { id: "ck-mezuniyet-hediye", w: 1.2, k: () => ckAday((c) => c.yas >= 20 && c.yas <= 25 && c.okuyor === 1).length, b: "Mezuniyet yaklaşıyor", m: () => { const c = sec(ckAday((c) => c.yas >= 20 && c.yas <= 25 && c.okuyor === 1)); S._ck = c.id; return `${c.ad} bu yıl mezun olacak. Ona ne hediye edeceksin?`; }, s: [

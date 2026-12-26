@@ -37,7 +37,7 @@ function gorevEylemleri(m) {
   if (m === 3) L.push(
     ["Park ve millet bahçesi aç", "Popülerlik ve mutluluk", g("park", 4, 8, ["Yeni parkın açılışında çocuklarla birlikte kurdele kestin.", "Eski çöplük alanı yemyeşil bir millet bahçesine dönüştü."], () => st("mutluluk", 3))],
     ["Raylı sistem projesi başlat", "Büyük iş, büyük risk", () => yap(() => { if (S.bu.metro) return "Bu yıl zaten bir hattın temelini attın."; S.bu.metro = 1; if (sans(0.7)) { popEkle(rnd(7, 12)); return { m: "Yeni metro hattının temelini attın; şehir bu haberi konuşuyor.", t: "iyi" }; } popEkle(-5); return { m: "İhale tartışmaları gölge düşürdü; muhalefet meclis önünde eylem yaptı.", t: "kotu" }; })],
-    ["Belediye konseri düzenle", "Şehir eğlensin", g("konser", 3, 6, ["Meydanda ücretsiz konser verdirdin; binlerce kişi geldi.", "Yaz akşamı açık hava konserinde sahneye çıkıp selam verdin."], () => st("mutluluk", 4))],
+    ["Belediye konseri düzenle", "Şehir eğlensin", g("konser", 3, 6, ["Meydanda ücretsiz konser verdirdin; binlerce kişi geldi.", "Yaz akşamı açık hava konserinde sahneye çıkıp selam verdin."], () => { st("mutluluk", 4); gcSahneEk(`${S.sehir} meydanı`, 2); })],
     ["Kar ve asfalt mesaisi", "Sokak sokak hizmet", g("asfalt", 2, 5, ["Gece yarısı tuz kamyonlarıyla birlikte sahadaydın.", "Mahallenin yıllardır beklenen yolu asfaltlandı."])],
     ["Şüpheli bir ihaleye onay ver", "Cebin dolar; ortaya çıkarsa biter", () => yap(() => rusvetAl(fx(1500000), "Bir müteahhit firmanın ihalesine göz yumdun; zarf kapalı geldi, kimse görmedi. Şimdilik.")), true],
   );

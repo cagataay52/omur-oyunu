@@ -129,7 +129,7 @@ function isletmeYonet(v) {
   const subeEngel = v.itibar < 55 ? "İtibarın en az 55 olmalı" : v.sube >= 2 && !v.yonetici ? "Önce bir yönetici tut" : S.para < subeF ? `${tl(subeF - S.para)} eksiğin var` : null;
   L.push(satir({ a: "Yeni şube aç", d: `${tl(subeF)} · ${t.ideal} eleman daha gerekir`, kapali: subeEngel, f: () => yap(() => { para(-subeF); v.sube++; v.calisan += t.ideal; st("mutluluk", 5); return { m: `${v.ad} ${v.sube}. şubesini açtı! ${t.ideal} kişiyi daha işe aldın.`, t: "iyi" }; }) }));
   if (v.sube > 1) L.push(satir({ a: "Bir şubeyi kapat", d: "Kira ve maaş yükü azalır", f: () => yap(() => { v.sube--; v.calisan = Math.max(0, v.calisan - t.ideal); para(Math.round(islFiyat(v) * 0.25 * S.fiyat)); return "Bir şubenin kepenklerini indirdin; demirbaşları sattın."; }) }));
-  const cs = canli("cocuk").filter((c) => c.yas >= 20 && !c.isletme);
+  const cs = canli("cocuk").filter((c) => c.yas >= 20 && !c.isletme && !c.sir);
   const D = [];
   const teklif = Math.round(v.deger * S.fiyat * (0.85 + Math.random() * 0.25));
   D.push(satir({ a: "İşletmeyi sat", d: `Alıcının teklifi ${tl(teklif)}`, f: () => sor({ b: "İşletmeyi sat", m: `${v.ad} için ${tl(teklif)} teklif var. Satıyor musun?`, s: [{ a: "Sat", ana: true, f: () => { S.varlik = S.varlik.filter((z) => z !== v); para(teklif); st("mutluluk", 3); sayfaKapat(); return { m: `${v.ad} el değiştirdi. Hesabına ${tl(teklif)} geçti.`, t: "para" }; } }, { a: "Vazgeç" }] }) }));

@@ -361,6 +361,6 @@ function kiyafetTuru() {
   const id = S.is && S.is.id;
   if (["doktor", "dishekimi", "eczaci", "hemsire", "anestezi"].includes(id)) return "onluk";
   if (["polis", "guvenlik", "astsubay", "subay"].includes(id)) return "uniforma";
-  if (["avukat", "hakim", "bankaci", "muhasebe", "yonetici", "akademisyen", "mimar"].includes(id) || S.varlik.some((v) => v.tip === "isletme")) return "takim";
+  if (["avukat", "hakim", "bankaci", "muhasebe", "yonetici", "akademisyen", "mimar", "sirbas", "aileis"].includes(id) || S.varlik.some((v) => v.tip === "isletme")) return "takim";
   return null;
 }

@@ -192,7 +192,7 @@ void main(){
   ${kes ? "if (t.a < m2.w) discard;" : ""}
   vec3 a = sr(t.rgb), renk; float r = m1.x, ao = vK, alfa = 1.;
   if (tur < 4.5 || tur > 11.5) renk = mix(a * m3.rgb, m0.rgb * dot(a, vec3(.3,.59,.11)) * m2.x, m1.y * clamp(t.a * 2.008 - 1.008, 0., 1.)); else renk = a * m0.rgb;
-  if (tur > 10.5 && tur < 11.5) { vec3 k = max(vec3(0.), renk * m2.x); k = mix(k * 12.92, 1.055 * pow(max(k, 1e-5), vec3(1. / 2.4)) - .055, step(.0031308, k)); C = vec4(min(k, vec3(1.)) * t.a, t.a); return; }
+  if (tur > 10.5 && tur < 11.5) { vec3 k = max(vec3(0.), renk * m2.x); k = mix(k * 12.92, 1.055 * pow(max(k, 1e-5), vec3(1. / 2.4)) - .055, step(.0031308, k)); C = vec4(min(k, vec3(1.)) * t.a, m2.w > 1.5 ? 0. : t.a); return; }
   if (m1.z > 0.) { vec3 m = texture(tDizi, vec3(vU * m1.z, dt)).xyz * 2. - 1.; N = normalize(tbn(N, vU) * vec3(m.xy * m1.w, 1.)); }
   float nl = dot(N, uIsik), nv = max(dot(N, Vv), 1e-3); vec3 H = normalize(Vv + uIsik); float nh = max(dot(N, H), 0.), vh = max(dot(Vv, H), 0.), s = gol(G), a1 = r * r, d = max(nl, 0.);
   vec3 isin = isinim(N) * ao, spe, ek = vec3(0.), R = reflect(-Vv, N), dif = renk * (uIR * mix(d, (d + .15) / 1.15, m2.y) * s + isin); float dv = D(nh, a1) * V(nv, d, a1) * d * s;
@@ -270,6 +270,8 @@ function b3Motor(tuval, ayar) {
   M.malSatir = (L) => { const V = []; for (const x of L) { const s = [...(x.renk || [1, 1, 1]).slice(0, 3), x.tul ? 12 : TURNO[x.tur], x.puruz == null ? 0.6 : x.puruz, x.boya || 0, x.det != null ? x.ayr || 0 : 0, x.ayrG || 0, x.tur === "cam" ? x.renk[3] : x.parlak || 1, x.yumusak == null ? 1 : x.yumusak, x.yansi == null ? 1 : x.yansi, x.tul || x.kes || 0, ...(x.renk2 || [1, 1, 1]).slice(0, 3), (x.kat == null ? 127 : x.kat) + 128 * (x.det || 0) + (x.sabit ? 16384 : 0)]; V.push(...s); }
     const k = V.map((v) => +v.toFixed(4)).join(), e = malO.get(k); if (e != null) return e; const b = malN; if ((b + L.length) * 4 > MW * MH_) return 0; malV.set(V, b * 16); malN += L.length; malO.set(k, b); malK = [Math.min(malK[0], b), Math.max(malK[1], malN)]; return b; };
   M.malTemiz = () => { malO.clear(); malN = 0; };
+  /* satırın rengini ve parlaklığını yerinde değiştirir: sahne ışıkları her karede böyle yanar söner */
+  M.malRenk = (b, r, p) => { const i = b * 16; malV[i] = r[0]; malV[i + 1] = r[1]; malV[i + 2] = r[2]; malV[i + 8] = p; malK = [Math.min(malK[0], b), Math.max(malK[1], b + 1)]; };
   const malBagla = () => { gl.activeTexture(gl.TEXTURE3); if (!malT) { malT = gl.createTexture(); gl.bindTexture(T2, malT); gl.texStorage2D(T2, 1, gl.RGBA32F, MW, MH_); par(T2, NOK); } else gl.bindTexture(T2, malT); if (malK[1] >= 0) { const a = Math.floor((malK[0] * 4) / MW), b = Math.min(MH_, Math.ceil((malK[1] * 4) / MW)); gl.texSubImage2D(T2, 0, 0, a, MW, b - a, gl.RGBA, gl.FLOAT, malV.subarray(a * MW * 4, b * MW * 4)); malK = [1e9, -1]; } };
   const diziBagla = () => { if (!dz) diziYap(1); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(TD, dz.t); if (dz.kir) { gl.generateMipmap(TD); dz.kir = 0; } };
 
