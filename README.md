@@ -25,7 +25,8 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
   Yaşam düzeyini, telefon ve internet paketini oyuncu seçer. Kusurlu kaza sigorta primini yükseltir, kazasız yıl düşürür.
   Tutarlar 2026 sonuna göre yaklaşıktır.
 - **Gerçek arabalar:** Şahin'den Togg T10X'e, Clio'dan Porsche 911'e 60 gerçek model; gerçek motor, güç, tüketim ve ölçü
-  bilgileri, 2026'ya göre yaklaşık fiyatlar ve serbest lisanslı gerçek fotoğraflar. Mahalledeki 3B arabalar da bu modellerdir.
+  bilgileri, 2026'ya göre yaklaşık fiyatlar ve serbest lisanslı gerçek fotoğraflar. Varlıklar sayfasında ve mahallede
+  aynı arabalar 3B görünür: üstlerindeki far, ızgara, jant ve boya kendi fotoğraflarındandır, plakaları uydurmadır.
 - **Pazarlık ve ilanlar:** araba ve ev satıcılarıyla yazışıp fiyat kırarsın; bazı arabalarda ekspertizde çıkan gizli kusur
   vardır. Kendi arabanı ilana koyar, alıcıların tekliflerini görürsün. Her yıl satılık ve kiralık ev ilanları yenilenir;
   ikinci evine kiracı seçer, kira ödemeyenle uğraşırsın. Taşıt kredisi ödenmezse banka arabayı geri alır.
@@ -204,6 +205,7 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `mekan.js`, `mekan.css` — menülerin gerçek hayattaki görünümü: emlak ve araba ilan siteleri, karne, bordro, reçete, pasaport, tapu, oy pusulası, bankamatik
 - `otoveri.js` — gerçek arabalar: marka, model, motor, ölçü, fiyat; eski kayıttaki araçları gerçek modele bağlama; fotoğraf yükleme
 - `otofoto.js`, `oto/` — araba fotoğraflarının renkleri, çekenleri ve lisansları; fotoğrafların kendisi (bakılan modelinki iner)
+- `oto3b.js`, `oto3/` — 3B arabalar: gövdesi gerçek ölçülere, üstü arabanın kendi fotoğraflarına göre; 59 model, 198 renk (görünen modelinki iner)
 - `otoilan.js` — araba ilanları, ilan sayfası, garaj ve fotoğraf kaynakları sayfası
 - `piyasa.js` — borsa ekranı: endeks, portföy, mum grafiği, alış ve satış emirleri
 - `pazar.js` — pazarlık, gizli kusur, araba satışı, taşıt kredisi, ev ilanları ve kiracılar
@@ -288,6 +290,9 @@ oyun para kazanmaya başlarsa markaların izni gerekir. Fiyatlar yaklaşıktır.
 Fotoğraflar Wikimedia Commons'tandır; her biri çekenin verdiği serbest lisansla (CC BY, CC BY-SA, CC0, kamu malı ya da atıf şartıyla serbest) kullanılır.
 Kırpıldılar, küçültüldüler ve görünen plakalar silindi. Çekenlerin adı ve lisanslar oyunda "Fotoğraf kaynakları" sayfasında,
 kodda `otofoto.js` dosyasındadır. CC BY-SA ile verilen fotoğrafların bu hâlleri de aynı lisansla paylaşılır.
+`oto3/` klasöründeki 3B araba dokuları aynı fotoğraflardan üretildi: fotoğraf arabanın 3B gövdesine açıldı, görünmeyen yerleri dolduruldu,
+bazı renklerde boyası değiştirildi, plaka yerine "ÖMR" harfli uydurma plaka kondu. Dokuların kaynağı, çekeni ve lisansı aynı modelin
+`otofoto.js` kayıtlarıdır (birkaç renk, modelin başka renginin fotoğrafından yapıldı); aynı koşullarla paylaşılır.
 
 Marka ve model adları sahiplerinindir; oyunun bu firmalarla bir bağı yoktur. Fiyatlar yaklaşıktır.
 

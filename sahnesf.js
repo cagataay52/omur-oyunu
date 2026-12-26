@@ -91,7 +91,7 @@ const snOto = () => S.varlik.filter((v) => v.tip === "araba").sort((a, b) => (b.
 function snVarlikPlan() {
   if (S.hapis) return { yer: "hucre", K: [snKi(S, { ...snYer("hucre", -1.6, 0, 0.05), poz: "ayakta", yuz: "ciddi", net: 1 })] }; if (S.yas < 3) return { yer: "cocuk", K: [] };
   if (S.yas < 18) return { yer: "cocuk", K: [snKi(S, { ...snYer("cocuk", -1.6, 0, 0.05), poz: "ayakta", yuz: "sicak", net: 1 })] }; const v = snOto(), y = S.cins === "K" ? "bel" : "onde";
-  if (v) { const t = otoTani(v), id = t && MA_MODEL[t.id] ? t.id : maTurAd(t); return { yer: "arac", K: [snKi(S, { ...snYer("arac", -9, 13, 0.3), poz: y, net: 1, yuz: "sicak" })], araba: { id, renk: (otoSetler(t.id)[v.set || 0] || otoSetler(t.id)[0]).r[1], ...snYer("arac", 5, -1, -1.02) } }; }
+  if (v) { const t = otoTani(v), id = t && MA_MODEL[t.id] ? t.id : maTurAd(t); return { yer: "arac", K: [snKi(S, { ...snYer("arac", -9, 13, 0.3), poz: y, net: 1, yuz: "sicak" })], araba: { id, set: t && MA_MODEL[t.id] ? v.set || 0 : null, renk: (otoSetler(t.id)[v.set || 0] || otoSetler(t.id)[0]).r[1], ...snYer("arac", 5, -1, -1.02) } }; }
   return { yer: "sokak", K: [snKi(S, { ...snYer("sokak", -1.8, 0, 0.06), poz: y, net: 1, yuz: S.st.mutluluk > 40 ? "sicak" : "normal" })] };
 }
 const maTurAd = (t) => ({ suv: "suv", hatch: "hatch" }[t && t.t] || "sedan");
