@@ -209,7 +209,7 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `stil.js` — gardırop, mağaza, deneme kabini, kombin puanı, kuaför
 - `marka.js` — gerçek markalar ve ürün kataloğu
 - `carsi.js`, `carsi.css` — markalar çarşısı, marka mağazaları, markalı deneme kabini, ikinci el, marka olayları
-- `marka/` — ürün görselleri ve logolar
+- `marka/` — ürün görselleri (marka başına bir paket) ve logolar
 - `hastane.js` — ameliyat, yatış, organ nakli, tamamlayıcı sigorta
 - `miras.js` — kardeşlerle miras paylaşımı
 - `ehliyet.js` — trafik levhalı yazılı sınav ve direksiyon sınavı

@@ -1,12 +1,26 @@
 "use strict";
 /* Markalar çarşısı: marka vitrini, marka mağazası, markalı deneme kabini, giyilmeyen ürünler (saat, çanta, top), ikinci el satış ve olaylar.
-   Ürünler marka.js içindedir. Görseller marka/ klasöründe: <ürün>-<renk sırası>.webp (tek tek: yalnız görünen açılır), logolar.webp (5 sütun).
+   Ürünler marka.js içindedir. Görseller marka/ klasöründe: <marka>.js (o markanın bütün resimleri, ilk gerektiğinde iner; ekrana gelmeyen resim açılmaz), logolar.webp (5 sütun).
    Durum: S.stil.aksM = [{ u, r, y }] markalı şapka ve gözlükler · S.stil.esya = [{ u, r, y, k }] giyilmeyenler (k: kullanılıyor) · S.gor.aksU = { kasket: [u, r] } */
 
 const MR_AD = Object.keys(MARKA);
 const mrYer = (i, kol, top) => { const s = Math.ceil(top / kol), x = i % kol, y = Math.floor(i / kol); return `background-size:${kol * 100}% ${s * 100}%;background-position:${(x / (kol - 1)) * 100}% ${s > 1 ? (y / (s - 1)) * 100 : 0}%`; };
 /* ürünün hazır çizilmiş görseli */
-function urunRes(u, r) { return `<i class="crs-u" aria-hidden="true" style="background-image:url(marka/${u}-${Math.max(0, URUNLER[u].r.findIndex((v) => v[1] === r))}.webp)"></i>`; }
+/* ürün resmi: paket indiyse hemen, inmediyse yeri ayrılır ve paket gelince doldurulur */
+const MRP = {}, MRS = {}, MRA = {};
+function mrPak(m, o) { Object.assign(MRP, o); }
+function mrAdres(a) {
+  if (MRA[a]) return MRA[a]; const j = a.lastIndexOf("-"), P = MRP[a.slice(0, j)], i = +a.slice(j + 1); if (!P || !P[i]) return "";
+  const t = atob(P[i]), b = new Uint8Array(t.length); for (let q = 0; q < t.length; q++) b[q] = t.charCodeAt(q);
+  P[i] = 0; return (MRA[a] = URL.createObjectURL(new Blob([b], { type: "image/webp" })));
+}
+const mrDoldur = () => { for (const x of document.querySelectorAll("i[data-mru]")) { const a = mrAdres(x.dataset.mru); if (a) { x.style.backgroundImage = `url(${a})`; x.removeAttribute("data-mru"); } } };
+function mrIndir(m, kez = 0) {
+  if (MRS[m]) return; MRS[m] = 1; const s = document.createElement("script"); s.src = `marka/${m}.js`; s.async = true;
+  s.onload = () => { s.remove(); mrDoldur(); }; s.onerror = () => { s.remove(); MRS[m] = 0; if (kez < 5) setTimeout(() => { if (document.querySelector("i[data-mru]")) mrIndir(m, kez + 1); }, 1500 * (kez + 1)); };
+  document.head.appendChild(s);
+}
+function urunRes(u, r) { const a = `${u}-${Math.max(0, URUNLER[u].r.findIndex((v) => v[1] === r))}`, y = mrAdres(a); if (!y) mrIndir(URUNLER[u].m); return `<i class="crs-u" aria-hidden="true" ${y ? `style="background-image:url(${y})"` : `data-mru="${a}"`}></i>`; }
 const markaLogo = (m) => `<i class="crs-l" aria-hidden="true" style="${mrYer(MR_AD.indexOf(m), 5, MR_AD.length)}"></i>`;
 const markaRenk = (m) => `--mr:${MARKA[m].r[0]};--mrf:${MARKA[m].r[1]}`;
 const urunUygun = (p) => { const g = giyimBul(p.t); return !g || giyimUygun(g); };

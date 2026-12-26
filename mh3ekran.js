@@ -20,7 +20,7 @@ async function mh3Kur(sr) {
   const m = mh3; try { await mh3Ilerle(sr, 0.05); await new Promise((ok) => requestAnimationFrame(ok)); await mhKur((p) => mh3Ilerle(sr, 0.05 + p * 0.5)); m.kesit = b3MSabit(b3MYap((y) => y.mal("isik", "#4b3f37").levha(0, 60, 0, 420, 62)), b3EMat(0, MH.F - MH.IC - 0.6), { golsuz: 1, kapsiz: 1, kapa: 1 });
     const n = Array.isArray(m.basla) ? { x: m.basla[0], z: m.basla[1] - 2, a: m.basla[2], don: m.basla[2] } : m.nok[m.basla] && !m.nok[m.basla].ic ? m.nok[m.basla] : m.nok[m.basla] ? { ...m.nok[m.basla], x: m.nok[m.basla].kapi[0], z: m.nok[m.basla].kapi[1] + 2 } : m.nok.ev, c = b3OYakin(m.iz, n.x, n.z + 2), [bx, bz] = c < 0 ? [n.x, n.z] : mh3Hucre(c); Object.assign(b3M.kamH, { x: bx, y: 9, z: bz, don: n.don != null ? n.don : bz > 0 ? Math.PI : 0.55, eg: 0.24, uz: m.uzK }); Object.assign(b3M.kam, b3M.kamH, { uz: m.uzK + 40, eg: 0.4 }); b3M.yatay = 0.66; mh3Isik(1); mh3Hayvanlar();
     const ben = b3MKisi("ben", { gor: JSON.parse(JSON.stringify(S.gor)), yas: S.yas, cins: S.cins, av: { mutluluk: S.st.mutluluk, ...(typeof bedenPortre === "function" ? bedenPortre() : {}) }, boy: S.beden && S.beden.boy ? S.beden.boy : 0, p: S, x: bx, z: bz, a: n.a + Math.PI, tarif: (t) => mh3Dis(t, S.yas, S.gor && S.gor.giy) }).then((k) => { if (k && m.sira === sr) { m.ben = k; k.y = mhYuk(k.x, k.z); b3MYuz(k, S.st.mutluluk > 55 ? "sicak" : "normal"); } });
-    for (let i = 0; i < 7; i++) { await mhGolge(i); await mh3Ilerle(sr, 0.55 + i * 0.05); } await ben; await mh3Ilerle(sr, 1); if (!m.ben) throw new Error("kişi yok"); /* perde kapalıyken boşuna çizilmez; açılmadan bir kare hazırlanır */ mh3Gorunur(); b3MGoz(); b3MCiz(); await mh3Ilerle(sr, 1); b3M.perde = 0; m.hazir = 1; b3IzKoy("acik"); b3M.kirli = 4; const p = mh3Q(".m3-p"); if (p) { p.classList.add("git"); setTimeout(() => p.remove(), 700); } mh3Ciz(); mh3Roller(); mh3Nufus(1); if (typeof mh3Baslangic === "function") mh3Baslangic();
+    for (let i = 0; i < 7; i++) { await mhGolge(i); await mh3Ilerle(sr, 0.55 + i * 0.05); } await ben; await mh3Ilerle(sr, 1); if (!m.ben) throw new Error("kişi yok"); /* perde kapalıyken boşuna çizilmez; açılmadan bir kare hazırlanır */ mh3Gorunur(); b3MGoz(); b3MCiz(); await mh3Ilerle(sr, 1); b3M.perde = 0; m.hazir = 1; b3IzKoy("acik"); b3M.kirli = 4; const p = mh3Q(".m3-p"); if (p) { p.classList.add("git"); setTimeout(() => p.remove(), 700); } mh3Ciz(); mh3Roller(); mh3Nufus(1); if (typeof mh3Baslangic === "function") mh3Baslangic(); if (m.gecBek) mh3GeceDeg();
   } catch (e) { if (e.message !== "kapandı") throw e; }
 }
 /* mevsime göre dış giyim; kendi seçtiğin kıyafet değişmez */
@@ -28,7 +28,7 @@ function mh3Dis(t, yas, secili) { const mv = mh3.mev || mhMevsim(); if (!mv.kis 
 /* ekran kartı görüntüyü bırakırsa mahalle kaldığın yerde kendiliğinden yeniden açılır */
 function mh3Kayip() { const m = mh3; if (!m.ac) return; const b = m.ben, y = b && !m.ic ? [b.x, b.z, b3M.kamH.don] : m.ic || m.basla; mh3Kapat(); b3Yeniden("Mahalle", () => { if (!mh3.ac && !ev3.ac) mh3Ac(y); }); }
 function mh3Kapat() {
-  const m = mh3, el = $("mh3"); if (!m.ac) return; yyKes(); if (m.hazir) { const an = S.mah && S.mah.anahtar; b3MKapak((u) => { m.kapak = u; m.kapakA = an; }); } m.ac = 0; m.sira++; m.hazir = 0; const M = b3M.M; if (M) { for (const d of m.doku || []) M.silDoku(d); b3EDokuSil(M, /^(pano|cephe|cam[GN]|asfalt|kilit|dose|kiremit)/); } b3MKapat();
+  const m = mh3, el = $("mh3"); if (!m.ac) return; yyKes(); if (m.hazir) { const an = S.mah && S.mah.anahtar; b3MKapak((u) => { m.kapak = u; m.kapakA = an; }); } m.ac = 0; m.sira++; m.hazir = 0; m.gecBek = false; const M = b3M.M; if (M) { for (const d of m.doku || []) M.silDoku(d); b3EDokuSil(M, /^(pano|cephe|cam[GN]|asfalt|kilit|dose|kiremit)/); } b3MKapat();
   Object.assign(m, { ben: null, doku: [], hay: [], kus: [], trafik: [], rol: [], bina: null, gunG: [], geceG: [], alan: [], arc: [], tab: [], iz: null, sal: [], bank: [], nok: {}, top: null, eslik: null }); if (el) { el.hidden = true; el.innerHTML = ""; } document.body.classList.remove("yt-acik"); kaydet(); ciz(); sayfaYenile();
 }
 /* mahalle sayfasındaki kapak */
@@ -173,9 +173,11 @@ const mh3Dug = (L) => { mh3.isler = L; return `<div class="e3-i">${L.map((x, i) 
 function mh3Kart() { const s = mh3.sec; return `<section class="e3-k"><header>${s.p ? `<span class="mini">${s.p === S ? avatar(S.gor, S.yas, S.cins, { bg: "#e4ded2" }) : avatar(s.p.gor, s.p.yas, s.p.cins, { bg: "#e4ded2" })}</span>` : ""}<div><b>${esc(s.b)}</b>${s.d ? `<small>${esc(s.d)}</small>` : ""}</div><button type="button" data-e="birak" aria-label="Kapat">${IK.kapat}</button></header>${s.soz ? `<p class="m3-z">${esc(s.soz)}</p>` : ""}${s.yy ? yyHtml(s.yy) : mh3Dug(s.L || [])}</section>`; }
 function mh3Sec(s) { mh3.sec = s; mh3.tus.clear(); mh3Ciz(); }
 function mh3Birak() { yyKes(); const s = mh3.sec; mh3.sec = null; mh3.kilitK = null; mh3.sonDon = mh3.sonUz = null; mh3Ciz(); if (s && s.bit) s.bit(); }
+/* sokak daha kurulurken basılırsa istek beklenir, hazır olunca uygulanır */
+function mh3GeceDeg() { const m = mh3; if (!m.hazir) { m.gecBek = !m.gecBek; return; } m.gecBek = false; m.gece = m.gece ? 0 : 1; mhGeceYap(m.gece); mh3Isik(); mh3Lamba(); mh3Ciz(); mh3Mesaj(m.gece ? "Hava karardı, sokak lambaları yandı." : "Gün ışıdı."); }
 function mh3Tik(e) {
   const b = e.target.closest("button"); if (!b) return; const m = mh3, d = b.dataset; ses("tik"); if (d.i != null) { const x = m.isler && m.isler[+d.i]; if (x && !x.kapali) x.f(); return; } if (d.n) return void mh3Yere(m.nok[d.n]);
-  const f = { kapat: mh3Kapat, gece: () => { if (!m.bina) return; m.gece = m.gece ? 0 : 1; mhGeceYap(m.gece); mh3Isik(); mh3Lamba(); mh3Ciz(); mh3Mesaj(m.gece ? "Hava karardı, sokak lambaları yandı." : "Gün ışıdı."); }, birak: mh3Birak, yakin: mh3YakinAc }[d.e]; if (f) f();
+  const f = { kapat: mh3Kapat, gece: mh3GeceDeg, birak: mh3Birak, yakin: mh3YakinAc }[d.e]; if (f) f();
 }
 /* alttaki yer düğmesi: oraya yürür, varınca kartı açar */
 /* dükkâncı henüz çizilmediyse beklenir, gelince kartı açılır; başka yere gidilirse bırakılır */

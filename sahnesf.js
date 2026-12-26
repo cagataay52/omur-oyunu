@@ -21,7 +21,7 @@ function snFotoKur(k, K) {
   snDepo.al(ad).then((d) => { if (snF.an !== an) return; if (d && d.k === an && d.u) return koy(d.u, d.b, 1); if (!b3Var()) return K.yok && K.yok(k); for (const [a, q] of B3Q) if (q.sf) B3Q.delete(a); B3Q.set("sf|" + an, { sf: 1, bek: [], ciz: () => snCek(K.P), canli: () => k.isConnected && snF.an === an, son: (r) => { if (r) { snDepo.yaz(ad, { k: an, u: r.u, b: r.b }); koy(r.u, r.b); } else if (K.yok && k.isConnected) K.yok(k); } }); setTimeout(b3PIsle, 0); }, () => {});
 }
 /* sayfa çizildikten sonra: fotoğrafı kur, başlık kaydırınca belirginleşsin */
-const snSayfaBagla = (K) => (el) => { const p = el.querySelector(".panel"), g = p.querySelector(".gov"), k = p.querySelector(".sf-foto"); if (k && K) snFotoKur(k, K); const f = () => p.classList.toggle("kay", g.scrollTop > (k ? k.clientHeight - 90 : 6)); g.addEventListener("scroll", f, { passive: true }); f(); /* sekme seçilince içeriği başlığın altına gelir */ g.addEventListener("click", (e) => { if (!e.target.closest(".sekme")) return; const t = p.querySelector(".sekmeler"), i = [...p.querySelectorAll(".sekme-ic")].find((x) => !x.hidden); if (!t || !i) return; const y = g.scrollTop + i.getBoundingClientRect().top - g.getBoundingClientRect().top - t.offsetHeight - p.querySelector("header").offsetHeight; g.scrollTo({ top: Math.max(0, y), behavior: sakinHareket() ? "auto" : "smooth" }); }); };
+const snSayfaBagla = (K) => (el) => { const p = el.querySelector(".panel"); if (!p) return; const g = p.querySelector(".gov"), k = p.querySelector(".sf-foto"); if (k && K) snFotoKur(k, K); const f = () => p.classList.toggle("kay", g.scrollTop > (k ? k.clientHeight - 90 : 6)); g.addEventListener("scroll", f, { passive: true }); f(); /* sekme seçilince içeriği başlığın altına gelir */ g.addEventListener("click", (e) => { if (!e.target.closest(".sekme")) return; const t = p.querySelector(".sekmeler"), i = [...p.querySelectorAll(".sekme-ic")].find((x) => !x.hidden); if (!t || !i) return; const y = g.scrollTop + i.getBoundingClientRect().top - g.getBoundingClientRect().top - t.offsetHeight - p.querySelector("header").offsetHeight; g.scrollTo({ top: Math.max(0, y), behavior: sakinHareket() ? "auto" : "smooth" }); }); };
 
 /* fotoğraftan sonraki her şey beyaz karta girer */
 const snKartla = (K) => { const kart = K.querySelector(".sf-kart"); let e = kart.nextSibling; while (e) { const s = e.nextSibling; kart.append(e); e = s; } };
@@ -108,7 +108,7 @@ GIYSI["Varlıklar"] = (K, v) => {
 /* ================= kişi sayfası: yakın plan ================= */
 const _kisiSahne = kisiSayfasi;
 kisiSayfasi = function (p) {
-  const r = _kisiSahne(p); if (!p || !p.gor || p.tip === "pet" || !p.canli || p.yas < 1 || r.cls || r.giysi || S.hapis || !b3Var() || !S.kisiler.includes(p)) return r;
+  const r = _kisiSahne(p); if (telModu() || !p || !p.gor || p.tip === "pet" || !p.canli || p.yas < 1 || r.cls || r.giysi || S.hapis || !b3Var() || !S.kisiler.includes(p)) return r;
   const P = snYakP(p); return { ...r, cls: "sn-sf sf-kis", h: `${snFoto(P)}<div class="sf-kart">${r.h}</div>`, bagla: (el) => { snSayfaBagla({ ad: "y" + p.id, P, yakin: 1, alt: p.ad })(el); if (r.bagla) r.bagla(el); } };
 };
 
