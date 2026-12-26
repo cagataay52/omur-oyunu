@@ -44,18 +44,25 @@ const SACLAR = ["#1d1510", "#35221a", "#563823", "#80552f", "#b38246", "#d9b36d"
 const GOZLER = ["#3a2a1e", "#5a3d22", "#2f5a3a", "#3c6382", "#6b6b3a"];
 const KIYAFET = ["#0e8c87", "#e0364f", "#2f7fd8", "#f0a20b", "#5b6770", "#7a4fc0", "#2c9b5d", "#c2572e"];
 
+/* sokakta ne kadar sık görülür: [saç kesimi, ağırlık] */
+const siklik = (L) => L.map(([i, w]) => ({ i, w }));
+const TIP_E = siklik([[0, 14], [1, 14], [2, 8], [3, 12], [7, 6], [8, 7], [9, 2], [10, 10], [11, 4], [12, 8], [13, 4], [15, 2], [16, 5], [17, 4], [18, 1], [4, 2], [19, 0.5], [20, 0.3]]);
+const TIP_K = siklik([[0, 12], [1, 8], [2, 8], [3, 8], [4, 7], [6, 5], [7, 3], [8, 7], [9, 3], [10, 5], [11, 8], [12, 6], [13, 3], [14, 4], [15, 6], [16, 4], [17, 2], [18, 3], [19, 4], [21, 3], [24, 3], [23, 1], [5, 1], [20, 0.5], [25, 0.5], [26, 0.4]]);
+const BICIM_SIK = siklik([["kirli", 30], ["tam", 24], ["kutu", 16], ["biyik", 9], ["keci", 5], ["uzun", 4], ["pos", 3], ["balbo", 2], ["cene", 2], ["badem", 2], ["kalem", 1], ["sivri", 1], ["pala", 0.6], ["serit", 0.6], ["favori", 0.5]]);
 function gorunusUret(cins, ebeveyn) {
   const ten = ebeveyn ? kis(ebeveyn.ten + rnd(-1, 1), 0, 5) : agirlikli(TENLER.map((_, i) => ({ i, w: [10, 26, 30, 20, 9, 5][i] }))).i;
-  return {
+  const g = {
     ten,
     sac: ebeveyn && sans(0.6) ? ebeveyn.sac : agirlikli(SACLAR.map((_, i) => ({ i, w: [34, 30, 18, 8, 4, 3, 3][i] }))).i,
-    tip: cins === "E" ? rnd(0, 3) : rnd(0, 3),
+    tip: agirlikli(cins === "E" ? TIP_E : TIP_K).i,
     ortu: cins === "K" && sans(0.3),
     goz: agirlikli(GOZLER.map((_, i) => ({ i, w: [45, 30, 10, 10, 5][i] }))).i,
     sakal: cins === "E" && sans(0.45),
     gozluk: sans(0.25),
     renk: rnd(0, KIYAFET.length - 1),
   };
+  if (g.sakal) g.bicim = agirlikli(BICIM_SIK).i;
+  return g;
 }
 function adSec(cins) { return sec(cins === "E" ? ADLAR_E : ADLAR_K); }
 const ikiOrt = (a, b) => Math.round((rnd(a, b) + rnd(a, b)) / 2);

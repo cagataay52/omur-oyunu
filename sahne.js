@@ -36,7 +36,7 @@ const SN_YER = {
   "sokak-gece": {t:"#3a2e23",k:[-84,8.4,-43,18.5,-0.62,0.03],i:[[-0.4,0.9,0.5],[0.62,0.72,1.02],[0.5,0.52,0.7],[0.7,0.9,1.5,0.7],0.54],r:[3.7,2.5,1.38],l:[[-20,46,-29.5,34],[-145,26,-57,13],[-100,46,30,34],[-165,25,-86.68,44]],g:60},
   "studyo": {t:"#8e1c26",k:[0,8.4,-8,18.5,0,0.03],i:[[-0.4,0.8,0.75],[2.1,1.75,1.35],[1.05,0.92,0.82],[1.2,0.9,0.7,0.7],0.46],r:[1.1,0.78,0.45],l:[[-10,24,-6,26],[10,24,-6,26],[0,22,-20,24],[0,20,6,18]],g:12},
 };
-const SN_SURUM = 2, SN_W = 780, SN_H = 1100, SN_YATAY = 0.62;
+const SN_SURUM = 3, SN_W = 780, SN_H = 1100, SN_YATAY = 0.62;
 const snYol = (yer, on) => `sahne/${yer}${on ? "-on" : ""}.webp`;
 
 /* ================= kamera ================= */
@@ -164,4 +164,4 @@ function snCerceve(P) {
 }
 const snPlan = () => snCerceve(snPlan0());
 /* fotoğrafı değiştiren her şey anahtara girer; ruh hâli kabaca */
-const snAn = (P) => JSON.stringify([SN_SURUM, P.yer, P.K.map((q) => [q.id, b3Anahtar(q.gor, q.yas, q.cins, { ...(q.av || {}), mutluluk: 62 }), q.poz, q.yuz, Math.round(q.x), Math.round(q.z), q.mont || 0, q.bebek ? q.bebek.id : 0]), P.yakin ? 1 : 0, ...(P.araba ? [P.araba.id, P.araba.renk] : [])]);
+const snAn = (P) => JSON.stringify([SN_SURUM, P.yer, P.K.map((q) => [q.id, b3Anahtar(q.gor, q.yas, q.cins, { ...(q.av || {}), mutluluk: 62 }), q.poz, q.yuz, Math.round(q.x), Math.round(q.z), q.mont || 0, q.gor.alt || 0, q.gor.ayk || 0, q.bebek ? q.bebek.id : 0]), P.yakin ? 1 : 0, ...(P.araba ? [P.araba.id, P.araba.renk] : [])]);

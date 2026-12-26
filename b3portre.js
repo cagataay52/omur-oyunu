@@ -2,7 +2,7 @@
 /* Herkesin portresi: avatar() önce eski çizimi basar, 3B portre arka planda çizilince yerine geçer.
    Çizilenler bellekte ve (varsa) tarayıcının kendi deposunda saklanır; aynı yüz ikinci kez çizilmez. */
 
-const B3_PSURUM = 2, B3F = new Map(), B3O = new Map(), B3Q = new Map();
+const B3_PSURUM = 3, B3F = new Map(), B3O = new Map(), B3Q = new Map();
 let b3PVar, b3PKapali = false, b3PCalis = false;
 /* aygıt destekliyor mu? (bir kez bakılır) */
 const b3Yazilim = (a) => /swiftshader|llvmpipe|software|basic render/i.test(a) && !window.b3Zorla;
@@ -11,7 +11,7 @@ const b3Var = () => { if (b3PKapali) return false; if (b3PVar === undefined) { b
 const b3Dilim = (yas) => (yas < 3 ? Math.floor(yas * 2) / 2 : yas < 20 ? yas : Math.floor(yas / 3) * 3 + 1);
 function b3Anahtar(g, yas, cins, o) {
   const m = o.mutluluk == null ? 62 : o.mutluluk, v = o.vki && yas >= 13 ? Math.round(o.vki / 2.5) * 2.5 : 0;
-  return JSON.stringify([B3_PSURUM, b3Yz(g), g.eb || 0, g.ten, g.sac, g.tip, g.goz, g.ortu ? g.ortuR || 1 : 0, g.sakal ? g.bicim || 1 : 0, g.gz || (g.gozluk ? 1 : 0), g.boya || 0, g.ekim || 0, o.olu ? 0 : g.giy ? [g.giy.t, g.giy.r] : 0, g.aks && !o.olu ? g.aks : 0, g.renk, b3Dilim(yas), cins, o.kiyafet || 0, v, m < 20 ? 0 : m < 35 ? 1 : m < 55 ? 2 : m < 80 ? 3 : 4, o.olu ? 1 : 0, ...(g.yo ? [g.yo] : [])]);
+  return JSON.stringify([B3_PSURUM, b3Yz(g), g.eb || 0, g.ten, g.sac, g.tip, g.goz, g.ortu ? g.ortuR || 1 : 0, g.sakal ? g.bicim || 1 : 0, g.gz || (g.gozluk ? 1 : 0), g.boya || 0, g.ekim || 0, o.olu ? 0 : g.giy ? [g.giy.t, g.giy.r, ...(g.giy.u ? [g.giy.u] : [])] : 0, g.aks && !o.olu ? g.aks : 0, g.renk, b3Dilim(yas), cins, o.kiyafet || 0, v, m < 20 ? 0 : m < 35 ? 1 : m < 55 ? 2 : m < 80 ? 3 : 4, o.olu ? 1 : 0, ...(g.yo ? [g.yo] : []), ...(g.ks ? ["ks" + g.ks] : []), ...(g.aksU && Object.keys(g.aksU).length ? ["m" + JSON.stringify(g.aksU)] : [])]);
 }
 /* parmak ekrandayken ya da sayfa kayarken portre çizilmez: çizim boş anı bekler */
 let b3Dok = 0; for (const t of ["pointerdown", "pointermove", "touchmove", "scroll", "wheel"]) addEventListener(t, () => { b3Dok = performance.now(); }, { capture: true, passive: true });
@@ -27,8 +27,8 @@ function b3PIc(url, o, id) {
 let b3Say = 0;
 const _avatarB3 = avatar;
 /* 3B yokken: yeni kesim ve giysilerin eski çizimdeki en yakın karşılığı */
-const B3_ESKI = { E: { 8: 0, 9: 4 }, K: { 8: 0, 9: 2, 10: 7 }, giy: { tunik: "elbise", yazlik: "elbise", kokteyl: "abiye", salopet: "tisort", sabahlik: "kapson" } };
-const b3Eski = (g, cins) => { if (!g) return g; const t = B3_ESKI[cins] && B3_ESKI[cins][g.tip], y = g.giy && B3_ESKI.giy[g.giy.t]; return t == null && !y ? g : { ...g, ...(t == null ? {} : { tip: t }), ...(y ? { giy: { t: y, r: g.giy.r } } : {}) }; };
+const B3_ESKI = { E: { 8: 0, 9: 4, 10: 3, 11: 7, 12: 0, 13: 1, 14: 1, 15: 4, 16: 0, 17: 2, 18: 5, 19: 2, 20: 4, 21: 3 }, K: { 8: 0, 9: 2, 10: 7, 11: 3, 12: 3, 13: 0, 14: 2, 15: 6, 16: 2, 17: 7, 18: 4, 19: 0, 20: 1, 21: 1, 22: 5, 23: 1, 24: 4, 25: 3, 26: 5, 27: 1 }, bicim: { kutu: "tam", dervis: "uzun", viking: "uzun", sivri: "keci", capa: "keci", balbo: "keci", cene: "keci", serit: "kirli", favori: "kirli", favbiyik: "biyik", kalem: "biyik", badem: "biyik", pos: "biyik", pala: "biyik", burma: "biyik", nal: "biyik", dudak: "kirli" }, giy: { tunik: "elbise", yazlik: "elbise", kokteyl: "abiye", salopet: "tisort", sabahlik: "kapson", polo: "tisort", sweat: "kapson", puf: "kot" } };
+const b3Eski = (g, cins) => { if (!g) return g; const t = B3_ESKI[cins] && B3_ESKI[cins][g.tip], y = g.giy && B3_ESKI.giy[g.giy.t], b = g.bicim && B3_ESKI.bicim[g.bicim]; return t == null && !y && !b ? g : { ...g, ...(b ? { bicim: b } : {}), ...(t == null ? {} : { tip: t }), ...(y ? { giy: { t: y, r: g.giy.r } } : {}) }; };
 avatar = function (g, yas, cins, o = {}) {
   if (!g || !b3Var()) return _avatarB3(b3Eski(g, cins), yas, cins, o);
   if (o.askida) return b3Askida(g.giy.t, g.giy.r, cins);

@@ -88,20 +88,20 @@ document.addEventListener("visibilitychange", () => { const M = b3S.M; if (docum
 const B3ST = new Map();
 const b3S = { M: undefined, tv: null, K: null, an: "", istek: null, kuruyor: false, el: null, ad: "", don: -0.35, hiz: 0, z: 0, zh: 0, raf: 0, son: 0, bas: 0, kirp: 2.5, gul: 0, gulH: 0, bakis: 0, donus: null, parmak: new Map(), kirli: 9, yavas: 0, kalite: 1, yok: 0 };
 const b3SMesgul = () => b3S.odunc || b3S.kuruyor || b3S.parmak.size > 0;
-const B3_KAD = { boy: 0, bel: 0.5, yuz: 1 };
+const B3_KAD = { boy: 0, bel: 0.5, yuz: 1, ayak: -1 };
 /* ad: sahnenin adı; o: { gor, yas, cins, av: portre ayarları, kad: "boy|bel|yuz", dekor, yedek: 3B yoksa gösterilecek çizim, ust: sahnenin üstüne konacak html } */
 function b3Sahne(ad, o) {
   if (!b3Var()) return o.yedek;
   const yeni = !B3ST.has(ad) || b3S.ad !== ad; B3ST.set(ad, o); if (yeni) o.ilk = 1;
   const kd = (k, a) => `<button type="button" data-b3k="${k}">${a}</button>`;
-  return `<div class="b3-s b3-${o.dekor || "studyo"}" data-b3s="${ad}" tabindex="0" role="group" aria-label="${esc(o.et || "Üç boyutlu görünüm")}. Çevirmek için sürükle ya da sağ sol okları kullan."><div class="b3-dk" aria-hidden="true"><i></i><u></u></div><div class="b3-kd" role="group" aria-label="Yakınlık">${kd("boy", "Boydan")}${kd("bel", "Belden")}${kd("yuz", "Yüz")}</div>${o.ust || ""}<p class="b3-bk" aria-live="polite">Hazırlanıyor</p></div>`;
+  return `<div class="b3-s b3-${o.dekor || "studyo"}" data-b3s="${ad}" tabindex="0" role="group" aria-label="${esc(o.et || "Üç boyutlu görünüm")}. Çevirmek için sürükle ya da sağ sol okları kullan."><div class="b3-dk" aria-hidden="true"><i></i><u></u></div><div class="b3-kd" role="group" aria-label="Yakınlık">${o.ayak ? kd("ayak", "Ayak") : ""}${kd("boy", "Boydan")}${kd("bel", "Belden")}${kd("yuz", "Yüz")}</div>${o.ust || ""}<p class="b3-bk" aria-live="polite">Hazırlanıyor</p></div>`;
 }
 /* ---------- kurma ---------- */
 function b3SMotor() {
   if (b3S.M) return b3S.M; if (b3Kal()) { clearTimeout(b3S.bekT); b3S.bekT = setTimeout(b3SBak, b3Kal() + 60); return null; } b3IzKoy("motor"); const c = document.createElement("canvas"); c.className = "b3-tv"; c.width = c.height = 2; const M = b3Motor(c, b3Ay()); if (!M) { /* tarayıcı yeni bir görüntü vermedi: birkaç denemeden sonra düz çizimlere dönülür */ if (++b3S.yok > 5) b3PKapali = true; return null; } b3S.yok = 0; b3S.tv = c; b3S.M = M;
   c.addEventListener("webglcontextlost", (e) => { e.preventDefault(); if (b3S.M !== M) return; c.remove(); b3S.M = undefined; b3S.K = null; b3S.an = ""; b3S.el = null; b3Birakti(); const g = b3M.acik && b3M.tv === c && b3M.o.kayip; if (g) g(); else setTimeout(b3SBak, 500); }); return M;
 }
-const b3SKimlik = (t) => JSON.stringify({ ...t, giysi: t.giysi.map((g) => ({ ...g, r: 0 })), gulus: 0 }), b3SYuzsuz = (t) => b3SKimlik({ ...t, yuz: 0 });
+const b3SKimlik = (t) => JSON.stringify({ ...t, giysi: t.giysi.map((g) => ({ ...g, r: g.u ? g.r : 0 })), gulus: 0 }), b3SYuzsuz = (t) => b3SKimlik({ ...t, yuz: 0 });
 /* yalnız renk değiştiyse gövdeyi yeniden kurmaya gerek yok */
 function b3SBoya(K, t) {
   for (let i = 0; i < t.giysi.length; i++) {
@@ -135,10 +135,10 @@ function b3SCiz(zt) {
   /* bakış kameraya döner, sırtı dönükken serbest kalır */
   const hb = Math.abs(dg) < 1.75 ? Math.max(-0.62, Math.min(0.62, -dg)) : 0; b3S.bakis += (hb - b3S.bakis) * (sakin ? 1 : 0.12);
   const kem = b3SDondur(b3Durus(K.isk, sakin ? 0 : zt, { bas: [b3S.bakis * 0.72, 0], goz: [b3S.bakis * 0.28, 0], agirlik: T.yas < 3 ? 0.3 : 1 }), b3S.don);
-  const en = Math.max(1, el.clientWidth), yk = Math.max(1, el.clientHeight), ac = 0.27, up = (B3ST.get(b3S.ad) || {}).ustPay || 0, bb0 = o.boy * (1.17 + up), bb1 = 3.75 * o.s, bb = bb0 * Math.pow(bb1 / bb0, z), w = (bb0 - bb) / (bb0 - bb1), y0 = o.alt + o.boy * (0.485 + up / 2), y1 = o.bas[1] - 0.12 * o.s, cy = y0 + (y1 - y0) * w, u = bb / 2 / Math.tan(ac / 2), dar = Math.max(1, (0.62 * yk) / en), e = u * (1 + (dar - 1) * (1 - z) * 0.5), eg = 0.045 + (b3S.egim || 0);
+  const en = Math.max(1, el.clientWidth), yk = Math.max(1, el.clientHeight), ac = 0.27, up = (B3ST.get(b3S.ad) || {}).ustPay || 0, bb0 = o.boy * (1.17 + up), bb1 = 3.75 * o.s, ay = Math.max(0, -z), ab = 5.3 * Math.min(1, o.boy / 17) * Math.max(1, (1.22 * yk) / en), bb = bb0 * Math.pow((ay ? ab : bb1) / bb0, ay || z), w = ay ? (bb0 - bb) / (bb0 - ab) : (bb0 - bb) / (bb0 - bb1), y0 = o.alt + o.boy * (0.485 + up / 2), y1 = ay ? o.alt + ab * 0.22 : o.bas[1] - 0.12 * o.s, cy = y0 + (y1 - y0) * w, u = bb / 2 / Math.tan(ac / 2), dar = Math.max(1, (0.62 * yk) / en), e = u * (1 + (dar - 1) * (1 - z) * 0.5), eg = 0.045 + ay * 0.24 + (b3S.egim || 0);
   const kir = b3S.kirpma > 0 ? Math.sin(Math.min(1, b3S.kirpma) * Math.PI) : 0;
-  M.ciz({ parca: K.parca, kemik: kem, d: [kir, Math.max(0, Math.min(1, (T.gulus || 0) + b3S.gul))], goz: [0, cy + eg * e, Math.cos(eg) * e], hedef: [0, cy, 0], aci: ac, yakin: e * 0.4, uzak: e * 2, isik: [0.30, 0.60, 0.80], merkez: z > 0.7 ? [0, y1 - 0.8 * o.s, 0] : [0, o.alt + o.boy / 2, 0], gen: z > 0.7 ? 4.2 * o.s : o.boy * 0.62 });
-  el.style.setProperty("--b3z", z.toFixed(3));
+  M.ciz({ parca: K.parca, kemik: kem, d: [kir, Math.max(0, Math.min(1, (T.gulus || 0) + b3S.gul))], goz: [ay * 0.35, cy + eg * e, Math.cos(eg) * e], hedef: [ay * 0.35, cy, 0], aci: ac, yakin: e * 0.4, uzak: e * 2, isik: [0.30, 0.60, 0.80], merkez: z > 0.7 ? [0, y1 - 0.8 * o.s, 0] : [0, o.alt + o.boy / 2, 0], gen: z > 0.7 ? 4.2 * o.s : o.boy * 0.62 });
+  el.style.setProperty("--b3z", (z + ay * 2.6).toFixed(3)); el.style.setProperty("--b3a", ay.toFixed(3));
 }
 function b3SDon(t) {
   b3S.raf = 0; const { el, K } = b3S; if (b3S.odunc || !el || !K || !el.isConnected || document.hidden) return;
@@ -173,9 +173,9 @@ function b3SBagla(el) {
   const P = b3S.parmak; let sx = 0, st_ = 0, ar = 0, zb = 0; P.clear();
   el.addEventListener("click", (e) => { const b = e.target.closest("[data-b3k]"); if (!b) return; b3S.zh = B3_KAD[b.dataset.b3k]; b3SDugme(); ses("tik"); b3SCal(); });
   el.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) return; P.set(e.pointerId, [e.clientX, e.clientY]); try { el.setPointerCapture(e.pointerId); } catch (x) {} b3S.hiz = 0; b3S.donus = null; b3S.donH = null; sx = e.clientX; st_ = e.timeStamp; el.classList.add("tut"); if (P.size === 2) { const [a, b] = [...P.values()]; ar = Math.hypot(a[0] - b[0], a[1] - b[1]); zb = b3S.zh; } b3SCal(); });
-  el.addEventListener("pointermove", (e) => { const p = P.get(e.pointerId); if (!p) return; if (P.size === 2) { p[0] = e.clientX; p[1] = e.clientY; const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); b3S.zh = Math.max(0, Math.min(1, zb + Math.log(d / Math.max(20, ar)) * 0.75)); b3SDugme(); } else { const dx = e.clientX - p[0]; p[0] = e.clientX; p[1] = e.clientY; b3S.don += dx * 0.0105; const dt = Math.max(8, e.timeStamp - st_); b3S.hiz = 0.6 * b3S.hiz + 0.4 * ((e.clientX - sx) / dt) * 10.5; sx = e.clientX; st_ = e.timeStamp; } b3S.kirli = Math.max(b3S.kirli, 1); b3SCal(); });
+  el.addEventListener("pointermove", (e) => { const p = P.get(e.pointerId); if (!p) return; if (P.size === 2) { p[0] = e.clientX; p[1] = e.clientY; const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); b3S.zh = Math.max((B3ST.get(b3S.ad) || {}).ayak ? -1 : 0, Math.min(1, zb + Math.log(d / Math.max(20, ar)) * 0.75)); b3SDugme(); } else { const dx = e.clientX - p[0]; p[0] = e.clientX; p[1] = e.clientY; b3S.don += dx * 0.0105; const dt = Math.max(8, e.timeStamp - st_); b3S.hiz = 0.6 * b3S.hiz + 0.4 * ((e.clientX - sx) / dt) * 10.5; sx = e.clientX; st_ = e.timeStamp; } b3S.kirli = Math.max(b3S.kirli, 1); b3SCal(); });
   const bit = (e) => { if (!P.delete(e.pointerId)) return; if (e.timeStamp - st_ > 90) b3S.hiz = 0; b3S.hiz = Math.max(-7, Math.min(7, b3S.hiz)); el.classList.remove("tut"); el.classList.add("dondu"); b3SCal(); }; el.addEventListener("pointerup", bit); el.addEventListener("pointercancel", bit);
-  el.addEventListener("wheel", (e) => { if (!e.ctrlKey && !e.altKey) return; e.preventDefault(); b3S.zh = Math.max(0, Math.min(1, b3S.zh - e.deltaY * 0.004)); b3SDugme(); b3SCal(); }, { passive: false });
+  el.addEventListener("wheel", (e) => { if (!e.ctrlKey && !e.altKey) return; e.preventDefault(); b3S.zh = Math.max((B3ST.get(b3S.ad) || {}).ayak ? -1 : 0, Math.min(1, b3S.zh - e.deltaY * 0.004)); b3SDugme(); b3SCal(); }, { passive: false });
   el.addEventListener("keydown", (e) => { if (e.target !== el) return; const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); b3S.hiz = d * 1.6; if (sakinHareket() || b3S.yavas) { b3S.don += d * 0.4; b3S.hiz = 0; } b3S.kirli = 2; b3SCal(); } });
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && b3S.el) { b3S.son = performance.now(); b3S.kirli = 2; b3SCal(); } });

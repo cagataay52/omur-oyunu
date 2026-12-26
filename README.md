@@ -70,6 +70,11 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
 - **Mağaza, deneme kabini, gardırop, kuaför:** üst, elbise, alt, ayakkabı ve aksesuarları kabinde üstünde dene, rengini değiştir, aynada
   dön, beğendiklerini birlikte satın al. Gardırobunda parçaları karıştır; kombinin iş görüşmesini, buluşmayı ve geceyi etkiler.
   Saç kesimi, boya, sakal ve başörtüsü kuaförde aynada anında görünür.
+- **Markalar çarşısı:** 29 gerçek marka, 144 ürün, 381 renk. Nike, Jordan, adidas, Puma, New Balance, Converse, Vans, The North Face,
+  Levi's, Mavi, Lacoste, Tommy Hilfiger, Zara, LC Waikiki, Koton, DeFacto, Ray-Ban, Casio, Rolex ve diğerleri. Ayakkabı, giysi, şapka ve
+  gözlüğü kabinde üstünde dene; saat, çanta, top gibi ürünleri al, kullan, hediye et. Her yıl indirimler ve tükenen modeller değişir,
+  aranan modeller ikinci elde değerini korur. Çekiliş, pazarda çakma, çocuğun marka isteği, sponsorluk gibi olayları vardır.
+- **Kuaför:** onlarca saç kesimi ve yirmiyi aşkın sakal, bıyık biçimi.
 - **Kendi karakterini yarat:** yeni hayata başlarken yüz şekli, burun, göz, kaş, ağız, saç, ten, boy ve yapıyı kaydırıcılarla ayarla,
   kendini bebek, çocuk ve yaşlı hâlinle gör, yüzünü sakla. Ailen tasarladığın yüze benzer.
 - **Gezilebilen 3B ev:** evinin odalarında dolaş, eşyalara dokunup kullan, taşı, döndür, rengini değiştir; duvar ve zemini seç.
@@ -202,6 +207,9 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `duzen.js` — menüleri sekmelere ve başlıklara ayırır (sayfaları saran son dosya)
 - `pwa.js`, `sw.js`, `manifest.json`, `ikon/` — telefona kurulum ve çevrimdışı çalışma
 - `stil.js` — gardırop, mağaza, deneme kabini, kombin puanı, kuaför
+- `marka.js` — gerçek markalar ve ürün kataloğu
+- `carsi.js`, `carsi.css` — markalar çarşısı, marka mağazaları, markalı deneme kabini, ikinci el, marka olayları
+- `marka/` — ürün görselleri ve logolar
 - `hastane.js` — ameliyat, yatış, organ nakli, tamamlayıcı sigorta
 - `miras.js` — kardeşlerle miras paylaşımı
 - `ehliyet.js` — trafik levhalı yazılı sınav ve direksiyon sınavı
@@ -234,6 +242,7 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `yvsohbet.js`, `yvyayin.js` — yayıncılık: sohbet metinleri ve olaylar; canlı yayının kendisi
 - `yves.js`, `yvekran.js` — yayıncılık: espor maçları; yönetim ekranları
 - `b3motor.js` — 3B çizim motoru (WebGL2): cilt, göz, saç, kumaş, ışık, gölge
+- `b3marka.js` — markalı giysilerin 3B görünüşü: logo, şerit, dikiş, kumaş, ayakkabı boyası
 - `b3insan.js`, `b3kisi.js` — gövde, iskelet, duruş ve yüz ifadesi; bir kişinin yüzünü, saçını ve kıyafetini belirleyen tarif
 - `b3giydir.js`, `b3aks.js` — kıyafetlerin bedene oturtulması; başörtüsü, gözlük, bere, kasket, atkı, takı
 - `b3portre.js` — oyundaki bütün portreler ve kıyafet resimleri; sıraya koyma ve saklama
@@ -260,6 +269,13 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 `insan/` klasöründeki saçlar (`s-*.js`) bu oyun için tel tel tutamlardan üretildi. Gövde, cilt ve kıyafetler MakeHuman topluluğunun CC0 (kamu malı) modellerinden küçültülüp yeniden
 paketlendi: Data Collection AB, Joel Palmius, Jonas Hauquier; topluluk paketleri: Margaret Toigo, Elvaerwyn, culturalibre,
 RehmanPolanski, aethelraed, mindfront, wdg. Yüzler rastgele üretilir, gerçek bir kişiyi göstermez.
+
+## Markalar
+
+Ürünlerin 3B modelleri ve görselleri bu oyun için çizildi; gerçek ürün fotoğrafı kullanılmadı. Logo çizimleri `simple-icons` (CC0) paketinden,
+Wikimedia Commons'taki kamu malı SVG'lerden ve SIL Open Font License yazı tipleriyle dizilen yazılardan geldi. Bu lisanslar çizimi kapsar,
+marka hakkını kapsamaz: marka ve ürün adları ile logolar sahiplerinindir. Oyunun bu markalarla bir bağı, onların bir onayı yoktur;
+oyun para kazanmaya başlarsa markaların izni gerekir. Fiyatlar yaklaşıktır.
 
 ## Araba fotoğraflarının kaynağı
 

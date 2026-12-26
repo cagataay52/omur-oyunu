@@ -1,0 +1,41 @@
+/* Markalar çarşısı: açık renkli, sade alışveriş uygulaması görünümü. Sınıflar "crs-" ile başlar. */
+.panel.yr-markalar { --yz: #f4f4f2; --yk: #fff; --yv: #16161a; color: #16161a; background: var(--yz); }
+.panel.yr-markalar::before { background: rgba(0, 0, 0, 0.28); }
+.panel.yr-markalar header { background: #fff; border-radius: 25px 25px 0 0; border-bottom: 1px solid #dddcd7; }
+.panel.yr-markalar header .ikon { background: #efeeea; border-color: #dddcd7; color: #16161a; }
+.yr-markalar .yr-tabela i { background: #16161a; color: #fff; } .panel.yr-markalar .yr-tabela h2 { color: #16161a; } .yr-markalar .yr-tabela small { color: #5c5b57; }
+.panel.yr-markalar .gov h3 { color: #16161a; } .panel.yr-markalar .gov .not { color: #5c5b57; }
+.yr-markalar .yr-karar { background: linear-gradient(transparent, #f4f4f2 26%); } .yr-markalar .yr-karar .yr-ana.satir { background: #16161a; }
+.yr-markalar .yr-karar .yr-b.satir[aria-disabled="true"] { background: #dcdbd6; } .yr-markalar .yr-karar .yr-b.satir[aria-disabled="true"] b { color: #55544f; }
+.yr-markalar button:focus-visible { outline: 3px solid #2468d8; outline-offset: 2px; }
+/* görseller */
+.crs-u, .crs-l { display: block; background-repeat: no-repeat; } .crs-u { width: 100%; aspect-ratio: 1; background-size: contain; background-position: center; } .crs-l { width: 100%; aspect-ratio: 2; background-image: url(marka/logolar.webp); }
+.crs-cuz { display: flex; justify-content: space-between; gap: 12px; margin: 4px 2px 0; font-size: 14px; color: #5c5b57; } .crs-cuz b { color: #16161a; }
+/* gözdeler: yana kayan vitrin */
+.crs-vit, .crs-yan { display: flex; gap: 10px; margin: 0 -14px; padding: 2px 14px 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; } .crs-vit::-webkit-scrollbar, .crs-yan::-webkit-scrollbar, .crs-cip::-webkit-scrollbar { display: none; }
+.crs-vit button { flex: 0 0 168px; scroll-snap-align: center; padding: 13px 13px 14px; border: 0; border-radius: 20px; background: #fff; color: #16161a; font: inherit; text-align: left; } .crs-vit small { display: inline-block; padding: 3px 9px; border-radius: 9px; background: var(--mr); color: var(--mrf); font-size: 12.5px; font-weight: 700; }
+.crs-vit .crs-u { margin: 6px 0 8px; } .crs-vit b { display: block; min-height: 2.4em; font-size: 14.5px; line-height: 1.2; } .crs-vit button > span { display: block; margin-top: 5px; font-size: 15.5px; font-weight: 800; }
+/* süzgeç */
+.crs-cip { display: flex; gap: 7px; margin: 12px -14px; padding: 2px 14px; overflow-x: auto; scrollbar-width: none; } .crs-cip button { flex: 0 0 auto; min-height: 44px; padding: 0 16px; border: 1.5px solid #cfcdc6; border-radius: 22px; background: #fff; color: #16161a; font: inherit; font-size: 14.5px; font-weight: 600; } .crs-cip button.on { background: #16161a; border-color: #16161a; color: #fff; }
+/* marka karoları */
+.crs-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px 11px; } .crs-m, .crs-k { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; } .crs-m { padding: 0; border: 0; background: none; color: #16161a; font: inherit; text-align: left; } .crs-m > span { display: block; padding: 6px 0; overflow: hidden; border-radius: 17px; background: var(--mr); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.09); } .crs-m b { display: block; margin: 8px 3px 0; font-size: 15px; } .crs-m small { display: block; margin: 2px 3px 0; font-size: 13px; line-height: 1.35; color: #5c5b57; }
+.crs-m:active > span, .crs-k:active .crs-t, .crs-vit button:active { filter: brightness(0.95); }
+/* marka mağazası */
+.crs-ban { margin: 0 0 12px; padding: 12px 18px 17px; border-radius: 20px; background: var(--mr); color: var(--mrf); text-align: center; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.09); } .crs-ban .crs-l { width: min(230px, 66%); margin: 0 auto; } .crs-ban p { margin: 0; font-size: 14.5px; font-weight: 600; }
+.crs-ug { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 11px; margin-top: 12px; } .crs-k { padding: 0; border: 0; background: none; color: #16161a; font: inherit; text-align: left; }
+.crs-t { position: relative; display: block; padding: 9px; margin-bottom: 9px; border-radius: 17px; background: #fff; } .crs-k em { position: absolute; z-index: 1; top: 9px; left: 9px; padding: 3px 8px; border-radius: 7px; background: #c22a2a; color: #fff; font-size: 12.5px; font-style: normal; font-weight: 800; } .crs-k em.kp { background: #16161a; } .crs-k em.yk { background: #6a6964; } .crs-k.yok .crs-u { opacity: 0.4; }
+.crs-k b { display: block; margin: 0 3px; font-size: 14.5px; line-height: 1.25; } .crs-k small { display: block; margin: 2px 3px 0; font-size: 13px; color: #5c5b57; } .crs-f { display: block; margin: 4px 3px 0; font-size: 15px; } .crs-f strong { font-weight: 800; } .crs-f .ind { color: #b32020; } .crs-f s { font-size: 13px; font-weight: 500; color: #66655f; }
+/* deneme kabini ve ürün sayfası */
+.crs-ad { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; margin: 15px 2px 0; } .crs-ad small { display: block; font-size: 13.5px; font-weight: 700; color: #5c5b57; } .crs-ad b { display: block; font-size: 20px; line-height: 1.2; } .crs-ad .crs-f { flex: none; margin: 0; font-size: 19px; text-align: right; } .crs-ad .crs-f s { display: block; }
+.crs-rn { margin: 13px 2px 7px; font-size: 14.5px; color: #5c5b57; } .crs-rn b { color: #16161a; } .crs-rs { display: flex; gap: 8px; margin: 0 -14px; padding: 2px 14px; overflow-x: auto; scrollbar-width: none; } .crs-rs button { flex: 0 0 66px; height: 66px; padding: 4px; border: 2px solid transparent; border-radius: 14px; background: #fff; } .crs-rs button.on { border-color: #16161a; }
+.yr-markalar .gd-puan > div { background: #fff; } .yr-markalar .gd-puan small { color: #5c5b57; } .yr-markalar .gd-puan b { color: #16161a; } .yr-markalar .gd-puan .iy b { color: #0b6b3c; } .yr-markalar .gd-puan .kt b { color: #b32020; } .yr-markalar .gd-sp { background: #fff; border-radius: 16px; }
+.crs-yan button { flex: 0 0 118px; padding: 8px 9px 11px; border: 2px solid transparent; border-radius: 16px; background: #fff; color: #16161a; font: inherit; text-align: left; } .crs-yan button.on { border-color: #16161a; } .crs-yan small { display: block; min-height: 2.5em; margin-top: 5px; font-size: 12.5px; line-height: 1.25; } .crs-yan b { font-size: 14px; }
+.crs-buy { width: min(330px, 86%); margin: 6px auto 4px; } .crs-yed { width: min(300px, 74vw); margin: 20px auto; }
+.crs-oz { margin: 14px 2px 0; padding: 0; list-style: none; font-size: 14.5px; line-height: 1.45; } .crs-oz li { padding: 10px 0; border-top: 1px solid #dddcd7; }
+/* aynanın arkası: markanın duvarı */
+.b3-marka { background: var(--mr, #dcdad4); } .b3-marka .b3-dk { background: radial-gradient(70% 55% at 50% 30%, rgba(255, 255, 255, 0.34), transparent 70%), linear-gradient(rgba(255, 255, 255, 0.16), rgba(0, 0, 0, 0.14)), var(--mr, #dcdad4); }
+.b3-marka .b3-dk i { left: 0; right: 0; bottom: 0; height: 15.5%; background: linear-gradient(#b9b7b1, #dad8d2); box-shadow: 0 -4px 0 rgba(255, 255, 255, 0.45); }
+.b3-marka .b3-dk u { top: 5%; left: 50%; width: 62%; max-width: 270px; aspect-ratio: 2; transform: translateX(-50%); background: url(marka/logolar.webp) no-repeat; background-size: var(--mrl); background-position: var(--mrp); opacity: 0.9; }
+/* gardırop ve mağazadaki parçalar */
+.crs-z { background: linear-gradient(#e8e8e6, #cfcfcc) !important; } .crs-ak { margin-top: 11px; }
+.crs-gec { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 13px; padding: 14px 15px; border: 0; border-radius: 18px; background: #f4f4f2; color: #16161a; font: inherit; text-align: left; } .crs-gec .st-m b { font-size: 16.5px; color: #16161a; } .crs-gec .st-m small { display: block; margin-top: 2px; font-size: 13.5px; color: #55544f; } .crs-gl { flex: none; display: grid; grid-template-columns: 54px 54px; gap: 5px; } .crs-gl u { display: block; border-radius: 8px; background: var(--mr); text-decoration: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1); }

@@ -31,7 +31,12 @@ function b3Yuzu(g, yas, cins) {
 /* başörtüsünün kendiliğinden gelen renkleri: gerçek şal tonları */
 const B3_SAL = ["#b98d86", "#8d9a83", "#c9b79c", "#5f7390", "#a8a29a", "#7d4a55", "#9c86a6", "#4f6b6a"];
 /* kesim → saç paketi */
-const B3_SAC = { E: { 0: "yan", 1: "klasik", 7: "geri", 2: "kivE", 5: "topuzE", 4: "uzunE", 8: "percem", 9: "kutE" }, K: { 0: "uzun", 6: "kakul", 2: "kut", 3: "kivK", 1: "topuz", 4: "atk", 5: "orgu", 7: "kisa", 8: "duz", 9: "asim", 10: "percemK" } };
+const B3_SAC = { E: { 0: "yan", 1: "klasik", 7: "geri", 2: "kivE", 5: "topuzE", 4: "uzunE", 8: "percem", 9: "kutE", 10: "fade", 11: "pompa", 12: "crop", 13: "dik", 14: "mohawk", 15: "mullet", 16: "perde", 17: "kivF", 18: "samuray", 19: "afro", 20: "rasta", 21: "sira" }, K: { 0: "uzun", 6: "kakul", 2: "kut", 3: "kivK", 1: "topuz", 4: "atk", 5: "orgu", 7: "kisa", 8: "duz", 9: "asim", 10: "percemK", 11: "dalga", 12: "masa", 13: "bel", 14: "bob", 15: "perdeK", 16: "kurt", 17: "pixie", 18: "yuksek", 19: "yarim", 20: "ikitopuz", 21: "ense", 22: "ikikuyruk", 23: "tac", 24: "arkaorgu", 25: "afro", 26: "orgulu", 27: "sira" } };
+/* yanları makineyle alınan kesimlerde deri daha koyu görünür */
+const B3_KISA_YAN = { fade: 0.92, crop: 0.9, kivF: 0.92, mohawk: 0.7, sira: 0.8, samuray: 0.9 };
+/* yaşına uymayan kesim en yakın sade kesime döner; g.ks: kesimi oyuncu seçti (1 kuaförde, 2 karakter yaratmada), dokunulmaz */
+const B3_YASA = { E: [[50, { fade: "klasik", pompa: "geri", crop: "yan", dik: "klasik", mohawk: "klasik", mullet: "yan", perde: "yan", kivF: "kivE", samuray: "topuzE", rasta: "kivE", sira: "klasik" }]], K: [[58, { bel: "kut", yuksek: "topuz", ikitopuz: "ense", ikikuyruk: "kisa", perdeK: "kut", kurt: "kisa", orgulu: "ense", sira: "topuz", yarim: "kut", orgu: "ense", masa: "kut", dalga: "kut" }]] };
+const B3_COCUK = { geri: "percem", topuzE: "percem", uzunE: "percem", pompa: "yan", dik: "percem", mohawk: "crop", mullet: "percem", samuray: "percem", perde: "percem", bel: "uzun", dalga: "uzun", masa: "kivK", yuksek: "atk", ense: "topuz", pixie: "kisa", kurt: "percemK" };
 const b3Sec1 = (T, L) => L[Math.floor(T() * L.length)];
 const B3_KOTR = ["#3b5a80", "#2b3c55", "#5d7ea3", "#26282e"], B3_KUMR = ["#2e3138", "#3f4657", "#5c5346", "#6b6f78", "#22283a"];
 /* üst giysiye yakışan alt ve ayakkabı; kişi kendi altını/ayakkabısını seçtiyse o kalır */
@@ -39,31 +44,41 @@ function b3Kombin(ust, g, yas, cins, T) {
   const r = ust.r, K = cins === "K", kot = b3Sec1(T, B3_KOTR), ku = b3Sec1(T, B3_KUMR), L = [ust];
   if (B3_KALIP[ust.t] && B3_KALIP[ust.t].yer === "tek") { L.push(ust.t === "salopet" ? { t: "bot", r: b3Sec1(T, ["#4a3224", "#2a2422", "#6b4a30"]) } : ust.t === "sabahlik" ? { t: "sporA", r: "#e9e4da" } : { t: "loafer", r: b3Sec1(T, ["#1c1a1a", "#6b3a2e", "#8a7a5e"]) }); }
   else {
-    const a = { takim: { t: "kumas", r }, blazer: { t: "kumas", r: ku }, spor: { t: "esofman", r }, kapson: T() < 0.5 ? { t: "esofman", r: "#3a3e46" } : { t: "pantolonKot", r: kot }, deri: { t: "pantolonKot", r: "#26282e" }, kot: { t: "pantolonKot", r: "#2b3c55" }, gomlek: T() < 0.55 ? { t: "kumas", r: ku } : { t: "pantolonKot", r: kot }, triko: { t: "kumas", r: ku } }[ust.t] || { t: "pantolonKot", r: kot };
+    const a = { takim: { t: "kumas", r }, blazer: { t: "kumas", r: ku }, spor: { t: "esofman", r, ...(ust.u ? { u: ust.u } : {}) }, kapson: T() < 0.5 ? { t: "esofman", r: "#3a3e46" } : { t: "pantolonKot", r: kot }, deri: { t: "pantolonKot", r: "#26282e" }, kot: { t: "pantolonKot", r: "#2b3c55" }, gomlek: T() < 0.55 ? { t: "kumas", r: ku } : { t: "pantolonKot", r: kot }, triko: { t: "kumas", r: ku } }[ust.t] || { t: "pantolonKot", r: kot };
     const y = { takim: { t: "klasik", r: "#1c1a1a" }, blazer: { t: K ? "loafer" : "klasik", r: "#3a2419" }, deri: { t: "bot", r: b3Sec1(T, ["#4a3224", "#2a2422", "#6b4a30"]) }, triko: { t: "bot", r: b3Sec1(T, ["#4a3224", "#2a2422", "#6b4a30"]) }, gomlek: { t: T() < 0.5 ? "klasik" : "loafer", r: "#3a2419" }, kazak: { t: "bot", r: b3Sec1(T, ["#4a3224", "#2a2422", "#6b4a30"]) } }[ust.t] || { t: "sporA", r: b3Sec1(T, ["#f0f0ee", "#f0f0ee", "#2b2e35", "#7a2f3a"]) };
     L.push(a, y);
   }
   if (yas < 14) L.forEach((x) => { if (["klasik", "loafer"].includes(x.t)) { x.t = "sporA"; x.r = "#f0f0ee"; } });
   return L;
 }
+/* sokaktaki ve çevredeki insanların bir kısmı marka giyer: tohumdan, hep aynı kişi aynı parça */
+let b3MarkaH = null;
+function b3MarkaGiy(L, g, yas, cins) {
+  if (typeof URUN_L === "undefined") return; const R = tohum("mk" + g.yz), a = R(), b = R(); if (a > (yas < 30 ? 0.6 : 0.34)) return;
+  if (!b3MarkaH) { b3MarkaH = { ayak: [], ust: [] }; for (const p of URUN_L) if (p.n < 9000 && MARKA[p.m].g !== "Lüks" && !p.a && p.t !== "esya" && p.t !== "topuklu") { if (["tisort", "baskili", "kapson", "sweat", "polo"].includes(p.t)) b3MarkaH.ust.push(p); else if ((B3_KALIP[p.t] || {}).yer === "ayak") b3MarkaH.ayak.push(p); } }
+  const sc = (H) => { const G = H.filter((p) => { const q = giyimBul(p.t); return !q || !q.cins || q.cins === cins; }), p = G[Math.floor(R() * G.length)]; return p && { t: p.t, r: p.r[Math.floor(R() * p.r.length)][1], u: p.u }; }, n = L.length - 1;
+  if (b < 0.7 && ["sporA", "bot"].includes(L[n].t)) L[n] = sc(b3MarkaH.ayak) || L[n];
+  if (b > 0.42 && ["tisort", "baskili", "kapson", "kazak"].includes(L[0].t)) L[0] = sc(b3MarkaH.ust) || L[0];
+}
 function b3Tarif(g, yas, cins, o = {}) {
   const [yuz, H] = b3Yuzu(g, yas, cins), T = tohum("ks" + g.yz), K = cins === "K", bebek = yas < 3, cocuk = yas < 13;
   const griT = yas < 38 ? 0 : Math.min(1, (yas - 38) / 34), ana = SACLAR[g.sac] || SACLAR[0], sr = g.boya || renkKat(ana, "#cfccc6", griT), kr = renkKat(renkKat(ana, "#000000", 0.35), "#a19c94", griT * 0.75), ortu = g.ortu && K && yas >= 14;
   const kel = !K && !bebek && !g.ekim && g.tip !== 6 && ((g.tip === 0 && yas >= 48) || yas >= 72), vki = o.vki, t = { cins, yas, ten: g.ten, goz: g.goz, yuz, kas_: (g.yo ? (K ? [5, 6, 1, 0, 5, 6, 0, 1] : [0, 3, 4, 0, 5, 0, 3, 4]) : K ? [0, 7, 3, 0, 5, 7, 0, 3] : [0, 3, 4, 0, 7, 0, 3, 4])[H.kas], kasGuc: H.kasGuc * (cocuk ? 0.75 : 1), kasRenk: yas < 13 ? renkKat(kr, "#a5744f", yas < 3 ? 0.62 : 0.35) : kr, tohum: g.yz, kas: yas < 15 ? 0 : (K ? 0.12 : 0.3) + H.kasl * 0.3, kilo: vki && yas >= 13 ? Math.max(-1, Math.min(1.35, (vki - 22.5) / 11)) : yas < 13 ? H.kg * 0.6 : H.kg + (yas > 40 ? 0.2 : 0) };
   /* saç */
-  const uc = !K && (g.tip === 3 || g.tip === 6); let sac = B3_SAC[cins][g.tip] || (K ? "uzun" : "klasik"); if (cocuk && !K && g.giy == null && ["geri", "topuzE", "uzunE"].includes(sac)) sac = "percem"; if (yas < 1.5) sac = null;
-  if (ortu) { t.ortu = { r: g.ortuR || B3_SAL[(g.renk || 0) % B3_SAL.length] }; t.kazi = 0; } else if (bebek) { t.kazi = yas < 1 ? 0.12 : 0.4; t.kisa = { r: renkKat(sr, "#b98a62", yas < 1 ? 0.5 : 0.3), boy: 0.035 + yas * 0.05 }; t.sac = { ad: null, renk: sr }; if (yas >= 2) t.sac.ad = K ? "kisa" : "percem"; } else if (kel) { t.kelTac = 1; t.kisa = { r: sr, boy: 0.09, tac: 1 }; t.sac = { ad: null, renk: sr }; } else if (uc) { t.kazi = g.tip === 3 ? 0.95 : 0.55; if (g.tip === 3) t.kisa = { r: sr, boy: 0.075 }; t.sac = { ad: null, renk: sr }; } else t.sac = { ad: sac, renk: sr };
+  const uc = !K && (g.tip === 3 || g.tip === 6); let sac = B3_SAC[cins][g.tip] || (K ? "uzun" : "klasik"); if (cocuk && g.giy == null && g.ks !== 1) sac = B3_COCUK[sac] || sac; else if (g.giy == null && !g.ks) for (const [y, D] of B3_YASA[cins]) if (yas >= y) sac = D[sac] || sac; if (yas < 1.5) sac = null;
+  if (ortu) { t.ortu = { r: g.ortuR || B3_SAL[(g.renk || 0) % B3_SAL.length] }; t.kazi = 0; } else if (bebek) { t.kazi = yas < 1 ? 0.12 : 0.4; t.kisa = { r: renkKat(sr, "#b98a62", yas < 1 ? 0.5 : 0.3), boy: 0.035 + yas * 0.05 }; t.sac = { ad: null, renk: sr }; if (yas >= 2) t.sac.ad = K ? "kisa" : "percem"; } else if (kel) { t.kelTac = 1; t.kisa = { r: sr, boy: 0.09, tac: 1 }; t.sac = { ad: null, renk: sr }; } else if (uc) { t.kazi = g.tip === 3 ? 0.95 : 0.55; if (g.tip === 3) t.kisa = { r: sr, boy: 0.075 }; t.sac = { ad: null, renk: sr }; } else { t.sac = { ad: sac, renk: sr }; if (sac && B3_KISA_YAN[sac]) t.kazi = B3_KISA_YAN[sac]; }
   /* sakal */
   if (!K && yas >= 17) { const b = g.sakal ? g.bicim || "tam" : "yok"; t.sakal = { tur: yas < 20 && b !== "yok" ? "kirli" : b, renk: renkKat(renkKat(ana, "#000000", 0.15), "#c9c6c0", griT) }; t.golge = b === "yok" ? 0.16 : 0.3; }
   /* giysi */
   const is = yas >= 13 ? o.kiyafet : null; let L; const def = KIYAFET_SADE[(g.renk || 0) % KIYAFET_SADE.length], ust = !bebek && !o.olu && g.giy;
   if (is === "takim") L = b3Kombin({ t: "takim", r: K ? "#2b2f45" : "#22283a" }, g, yas, cins, T); else if (is === "onluk") L = [{ t: "takim", r: "#eef1f4" }, { t: "kumas", r: "#4a5263" }, { t: "loafer", r: "#e9e6df" }]; else if (is === "uniforma") L = [{ t: "mont", r: "#1f2c48" }, { t: "kumas", r: "#1a2238" }, { t: "bot", r: "#1d1d20" }]; else if (is === "asker") L = [{ t: "mont", r: "#5f6b45", desen: "kamuflaj" }, { t: "kumas", r: "#5f6b45", desen: "kamuflaj" }, { t: "bot", r: "#1d1d20" }];
-  else if (ust) L = b3Kombin({ t: ust.t, r: ust.r }, g, yas, cins, T);
+  else if (ust) L = b3Kombin({ ...ust }, g, yas, cins, T);
   else if (bebek) L = [{ t: "spor", r: renkKat(def, "#fff6ea", 0.62) }, { t: "esofman", r: renkKat(def, "#fff6ea", 0.62) }, { t: "sporA", r: "#f0ece4" }];
   else if (cocuk) L = b3Kombin(b3Sec1(T, [{ t: "tisort", r: def }, { t: "kapson", r: def }, { t: "baskili", r: def }, { t: "kazak", r: def }]), g, yas, cins, T);
   else L = b3Kombin(b3Sec1(T, K ? (yas > 60 ? [{ t: "triko", r: def }, { t: "gomlek", r: def }] : [{ t: "gomlek", r: def }, { t: "tisort", r: def }, { t: "triko", r: def }, { t: "blazer", r: def }]) : yas > 60 ? [{ t: "gomlek", r: def }, { t: "triko", r: def }, { t: "blazer", r: def }] : [{ t: "tisort", r: def }, { t: "gomlek", r: def }, { t: "gomlek", r: def }, { t: "kapson", r: def }]), g, yas, cins, T);
+  if (!is && !ust && !bebek && !o.olu && yas >= 9 && yas <= 58 && !g.ayk) b3MarkaGiy(L, g, yas, cins);
   if (!is && !bebek) { if (g.alt && !["tek"].includes((B3_KALIP[L[0].t] || {}).yer)) L[1] = { ...g.alt }; if (g.ayk) L[L.length - 1] = { ...g.ayk }; }
-  t.giysi = L; t.aks = []; const gz = g.gz ? g.gz : g.gozluk && yas >= 8 ? (g.yz % 2 ? "kemik" : "yuvarlak") : null; if (gz && gz !== "yok") t.aks.push({ ad: "gz-" + gz }); if (!bebek && !o.olu) for (const a of g.aks || []) t.aks.push({ ad: a });
+  t.giysi = L; t.aks = []; const gz = g.gz ? g.gz : g.gozluk && yas >= 8 ? (g.yz % 2 ? "kemik" : "yuvarlak") : null; if (gz && gz !== "yok") t.aks.push(b3MarkaAks("gz-" + gz, (g.aksU || {})["gz-" + gz])); if (!bebek && !o.olu) for (const a of g.aks || []) t.aks.push(b3MarkaAks(a, (g.aksU || {})[a]));
   if (t.kisa && t.aks.some((a) => a.ad === "bere" || a.ad === "kasket")) { t.kisa.boy = Math.min(t.kisa.boy, 0.05); t.kisa.kiv = 0; }
   const m = o.mutluluk == null ? 62 : o.mutluluk; t.gulus = m < 35 ? 0 : Math.min(1, 0.12 + (m - 35) / 70); if (m < 35) t.ifade = { uzul: ((35 - m) / 35) * 0.7, kascat: 0.2 };
   return t;

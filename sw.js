@@ -2,11 +2,11 @@
    Oyun dosyaları önbelleğe alınır; internet yokken önbellekten açılır.
    Bir sürüm hep bütün hâlde açılır: dosyalar tek tek tazelenmez, yenisi eksiksiz inince topluca geçilir.
    Dosya eklenince veya değişince SURUM değerini (ve pwa.js içindeki OMUR_SURUM sayısını) artır. */
-const SURUM = "omur-v25";
+const SURUM = "omur-v26";
 const DOSYALAR = [
     "./",
     "index.html",
-    "hayat.css", "cep.css", "mekan.css", "salon.css", "khsalon.css", "fkulup.css", "otel.css", "yayin.css", "insan.css", "sahne.css",
+    "hayat.css", "cep.css", "mekan.css", "salon.css", "khsalon.css", "fkulup.css", "otel.css", "yayin.css", "insan.css", "carsi.css", "sahne.css",
     "yazi/onest-latin.woff2", "yazi/onest-latin-ext.woff2",
     "manifest.json",
     "ikon/ikon.svg",
@@ -57,7 +57,9 @@ const DOSYALAR = [
     "cep.js",
     "duzen.js",
     "cepos.js", "cizim.js", "otoveri.js", "otofoto.js", "mekan.js", "otoilan.js", "piyasa.js", "pazar.js", "asker.js", "dava.js",
+    "marka.js",
     "stil.js",
+    "carsi.js",
     "hastane.js",
     "miras.js",
     "ehliyet.js",
@@ -73,7 +75,7 @@ const DOSYALAR = [
     "yvyayin.js",
     "yves.js",
     "yvekran.js",
-    "b3motor.js", "b3insan.js", "b3giydir.js", "b3aks.js", "b3kisi.js", "b3portre.js", "b3sahne.js", "yarat.js",
+    "b3motor.js", "b3insan.js", "b3giydir.js", "b3marka.js", "b3aks.js", "b3kisi.js", "b3portre.js", "b3sahne.js", "yarat.js",
     "b3esya.js", "b3durus.js", "b3mekan.js", "b3oda.js", "ev3b.js", "ev3ekran.js", "canli.js", "canliset.js", "canlioyun.js", "mh3esya.js", "mh3arac.js", "mh3b.js", "mh3soz.js", "mh3ekran.js",
     "sohbetyuz.js",
     "sohbetcan.js",
@@ -82,7 +84,7 @@ const DOSYALAR = [
 ];
 const YAZI_TIPI = "omur-yazi-tipi";
 /* 3B insan modelleri büyük; bir kez iner ve sürüm değişse de yerinde kalır. Modeller değişirse adı artır. */
-const MODEL = "omur-insan-2";
+const MODEL = "omur-insan-3";
 /* arabaların gerçek fotoğrafları: bakılan modelinki iner, sonra yerinde kalır. Fotoğraflar değişirse adı artır. */
 const OTO = "omur-oto-1";
 /* ana ekranın ve sayfaların arka planları: kurulurken eksik olanlar iner, sürüm değişse de kalır. Resimler değişirse adı artır. */
@@ -124,7 +126,7 @@ self.addEventListener("fetch", (e) => {
   if (u.origin !== self.location.origin) return;
 
   // 3B modeller ve araba fotoğrafları: ilk görüldüğünde iner, sonra hep önbellekten.
-  const buyuk = u.pathname.includes("/insan/") ? MODEL : u.pathname.includes("/oto/") ? OTO : u.pathname.includes("/sahne/") ? SAHNE : null;
+  const buyuk = u.pathname.includes("/insan/") || u.pathname.includes("/marka/") ? MODEL : u.pathname.includes("/oto/") ? OTO : u.pathname.includes("/sahne/") ? SAHNE : null;
   if (buyuk) {
     e.respondWith(caches.open(buyuk).then((c) => c.match(r, { ignoreSearch: true }).then((v) => v || fetch(r).then((y) => { if (y.ok) c.put(r, y.clone()); return y; }))));
     return;

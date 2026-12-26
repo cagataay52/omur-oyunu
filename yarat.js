@@ -106,7 +106,7 @@ function ytBagla(el) {
 /* ---------- yeni hayata bağlama ---------- */
 /* tasarlanan yüzle doğ: aile bu yüze benzer */
 function ytDogur(d) {
-  const g = S.gor; for (const k of ["ten", "sac", "tip", "goz", "sakal", "bicim", "ortu", "yz", "yo"]) if (d.gor[k] !== undefined) g[k] = d.gor[k]; else if (k === "bicim") delete g[k]; if (!d.gor.yo) delete g.yo;
+  const g = S.gor; for (const k of ["ten", "sac", "tip", "goz", "sakal", "bicim", "ortu", "yz", "yo"]) if (d.gor[k] !== undefined) g[k] = d.gor[k]; else if (k === "bicim") delete g[k]; if (!d.gor.yo) delete g.yo; g.ks = 2;
   const A = S.kisiler.filter((p) => ["anne", "baba", "kardes"].includes(p.tip) && p.gor), biri = sec(["anne", "baba"]); for (const p of A) { p.gor.ten = p.tip === "kardes" || p.tip === biri ? g.ten : kis(g.ten + rnd(-1, 1), 0, 5); if (p.tip === biri || (p.tip === "kardes" && sans(0.7))) p.gor.sac = g.sac; if (p.tip !== biri && sans(0.5)) p.gor.goz = g.goz; if (g.yo) p.gor.eb = [b3Soyu(g)]; }
   if (typeof bedenUret === "function") { S.beden = bedenUret(S); if (d.boy) { S.beden.hedef = d.boy; bedenBoy(S.beden, S.yas); } if (g.yo) S.beden.ofs = Math.round((g.yo.kg * 5 + 0.2) * 10) / 10; S.beden.kilo = Math.round((cocukVki(S.yas) + S.beden.ofs * 0.5) * (S.beden.boy / 100) ** 2 * 10) / 10; }
 }
