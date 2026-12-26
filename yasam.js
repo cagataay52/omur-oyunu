@@ -178,7 +178,7 @@ function luksYili() {
   for (const v of S.varlik.filter((x) => x.tip === "luks")) {
     const l = LUKSLER.find((x) => x.id === v.tur) || { deg: -0.1, bakim: 0, mut: 0 };
     v.deger *= 1 + l.deg + (l.oynak ? rnd(-15, 20) / 100 : 0);
-    if (l.bakim) { const n = l.bakim * S.fiyat; para(-n); kayit(`${v.ad} için ${tl(n)} bakım ve bağlama masrafı ödedin.`, "para"); }
+    if (l.bakim) { const n = l.bakim * S.fiyat; kayit(`${v.ad} için ${tl(n)} bakım ve bağlama masrafı ödedin.`, "para"); }
     if (l.mut >= 10) st("mutluluk", 1);
   }
 }

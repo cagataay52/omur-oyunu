@@ -139,7 +139,7 @@ OLAYLAR.push(
   { id: "r-tukenmis", w: 2.5, k: (s) => rr(s).tukenmis && s.is && !s.is.yarim, b: "Pazartesi sabahı", m: "Alarm çaldı. Yataktan kalkamıyorsun; işe gitmeyi düşünmek bile gözlerini dolduruyor.", s: [
     { a: "Hastalık izni al", f: () => { ruh().stres = kis(ruh().stres - 6); if (S.is) S.is.perf = kis(S.is.perf - 3); return "Bir gün evde kaldın, perdeleri açmadın."; } },
     { a: "Zorla git", f: () => { ruh().stres = kis(ruh().stres + 5); st("saglik", -2); return "İşe gittin ama gün boyu ekrana boş boş baktın."; } },
-    { a: "İstifa et", f: () => { const u = S.is.unvan; isBirak(); ruh().stres = kis(ruh().stres - 25); ruh().tukenmis = 0; st("mutluluk", 5); return { m: `${u} işinden istifa ettin. Korkutucu ama omzundan bir yük kalktı.`, t: "iyi" }; } },
+    { a: "İstifa et", f: () => { const u = S.is.unvan; isBirak(); S.isz = null; ruh().stres = kis(ruh().stres - 25); ruh().tukenmis = 0; st("mutluluk", 5); return { m: `${u} işinden istifa ettin. Korkutucu ama omzundan bir yük kalktı.`, t: "iyi" }; } },
   ] },
   { id: "r-arkadas-fark", w: 2, k: (s) => rr(s).stres >= 60 && canli("arkadas").some((p) => p.yakinlik >= 50), b: "Bir arkadaş fark etti", m: () => { const p = sec(canli("arkadas").filter((p) => p.yakinlik >= 50)); S._ra = p.id; return `${p.ad}: \"Son zamanlarda hiç iyi görünmüyorsun. Bir kahve içelim mi?\"`; }, s: [
     { a: "Evet, konuşalım", f: () => { const p = kisi(S._ra); yakin(p, 8); ruh().stres = kis(ruh().stres - 8); st("mutluluk", 4); return `${p.ad} ile saatlerce konuştunuz. Yalnız olmadığını hissettin.`; } },

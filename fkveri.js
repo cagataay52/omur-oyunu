@@ -208,5 +208,5 @@ ONCE_KANCA.push(() => {
   fkSezonKur(v); if (v.batik) { v.tab[FK_BEN][6] = -6 * v.batik; not.push(`Maaşlar gecikti. Federasyon ${ek(v.ad, "in")} ${6 * v.batik} puanını sildi${v.batik === 2 ? ", bir yıl daha böyle giderse lisans gidecek" : ""}.`); }
   if (v.tar < 15) not.push(`Tribünde "yönetim istifa" pankartı asılı kaldı.`); if (kal > 0 && kal < FK_HAFTA) not.push(`Sezonun son ${kal} maçını ekrandan takip ettin.`); v.deger = fkKulupDeger(v); fkNot = not;
 });
-GELIR_KANCA.push(() => { if (!fkNot) return null; fkNot.slice(1).forEach((n) => kayit(n, "olay")); return { n: 0, not: fkNot[0] }; });
+gelirKanca(() => { if (!fkNot) return null; fkNot.slice(1).forEach((n) => kayit(n, "olay")); return { n: 0, not: fkNot[0] }; }, "Futbol kulübün");
 ROZETLER.push({ id: "fk-yuksel", ad: "Bir üst lig", acik: "Kulübünle bir üst lige çık" }, { id: "fk-kupa", ad: "Başkan omuzlarda", acik: "Kulübünle Süper Lig şampiyonu ol" }, { id: "fk-derbi", ad: "Şehir bizim", acik: "Canlı izlediğin bir derbiyi kazan" });

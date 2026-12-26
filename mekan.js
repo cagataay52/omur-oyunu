@@ -130,7 +130,7 @@ function karneCiz(o) {
 }
 function bordroCiz(i) {
   const net = i.maas * S.fiyat, brut = net / 0.71491, sgk = brut * 0.14, iss = brut * 0.01, gv = (brut - sgk - iss) * 0.15, dv = brut * 0.00759;
-  return `<div class="yr-kagit yr-bordro"><div class="yr-kb"><span>${esc(i.kurum)}</span><b>Ücret bordrosu</b></div><dl>${[["Brüt ücret", brut, 1], ["SGK işçi payı (%14)", -sgk], ["İşsizlik sigortası (%1)", -iss], ["Gelir vergisi (%15)", -gv], ["Damga vergisi", -dv]].map(([a, n]) => `<div><dt>${a}</dt><dd>${n < 0 ? "−" : ""}${tl(Math.abs(Math.round(n)))}</dd></div>`).join("")}<div class="top"><dt>Bankaya yatan aylık net</dt><dd>${tl(net)}</dd></div></dl></div>`;
+  return `<div class="yr-kagit yr-bordro"><div class="yr-kb"><span>${esc(i.kurum)}</span><b>Ücret bordrosu</b></div><dl>${[["Brüt ücret", brut, 1], ["SGK işçi payı (%14)", -sgk], ["İşsizlik sigortası (%1)", -iss], ["Gelir vergisi (%15)", -gv], ["Damga vergisi", -dv]].map(([a, n]) => `<div><dt>${a}</dt><dd>${n < 0 ? "−" : ""}${tl(Math.abs(Math.round(n)))}</dd></div>`).join("")}<div class="top"><dt>Bankaya yatan aylık net</dt><dd>${tl(net)}</dd></div></dl>${i === S.is && gdDilimYil() ? `<small class="yr-bn">Yıl içinde vergi dilimin yükselir, yıl toplamında ${tl(fx(Math.round(gdDilimYil() / 100) * 100))} daha kesilir.</small>` : ""}</div>`;
 }
 const LOGO_RENK = ["#e4572e", "#2470d8", "#0f8f6b", "#7a3fd1", "#c22f6b", "#b98312", "#22788f"];
 const logo = (ad) => `<span class="yr-logo" style="--c:${tohum(ad).sec(LOGO_RENK)}">${esc(ad.replace(/[^A-Za-zÇĞİÖŞÜçğıöşü ]/g, "").split(" ").filter(Boolean).slice(0, 2).map((x) => x[0]).join("").toLocaleUpperCase("tr"))}</span>`;

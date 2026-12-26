@@ -175,7 +175,7 @@ ONCE_KANCA.push(() => {
   v.deger = otDeger(v, { kar });
   not.unshift(`${v.ad} Otel: ciro ${khTL(ciro)}, ${kar >= 0 ? "net kâr" : "zarar"} ${khTL(Math.abs(kar))}. Ortalama doluluk yüzde ${Math.round(H.ortDol * 100)}.`); if (kar > 0) rozetVer("dolu"); if (otBag(v)) rozetVer("paket"); if (v.kat >= OT_KATEN) rozetVer("kule");
 });
-GIDER_KANCA.push(() => (otSonuc && otSonuc.kar < 0 ? -otSonuc.kar : 0));
-GELIR_KANCA.push((f) => { if (!otSonuc) return null; otSonuc.not.slice(1).forEach((n) => kayit(n, "olay")); return { n: otSonuc.kar > 0 ? otSonuc.kar * f : 0, not: otSonuc.not[0] }; });
+giderKanca(() => (otSonuc && otSonuc.kar < 0 ? -otSonuc.kar : 0), "diger", "Otelin zararı");
+gelirKanca((f) => { if (!otSonuc) return null; otSonuc.not.slice(1).forEach((n) => kayit(n, "olay")); return { n: otSonuc.kar > 0 ? otSonuc.kar * f : 0, not: otSonuc.not[0] }; }, "Otelin");
 ROZETLER.push({ id: "otelci", ad: "Anahtar 101'de", acik: "Kendi otelini aç" }, { id: "dolu", ad: "Boş oda yok", acik: "Otelin yılı kârla kapatsın" }, { id: "bes", ad: "Beş yıldız", acik: "Otelin beş yıldızı alsın" }, { id: "kule", ad: "Asansörü bekleyin", acik: "Oteli sekiz kata çıkar" }, { id: "paket", ad: "Paket tur", acik: "Hem otelin hem kumarhanen olsun" });
 const otGun = (v) => { if (v.gun.yil !== S.yas) v.gun = { yil: S.yas, n: 0 }; return v.gun; };

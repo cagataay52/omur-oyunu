@@ -19,6 +19,11 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
 - **İlişkiler:** anne, baba, kardeşler, arkadaşlar, sevgili, eş, çocuklar, evcil hayvanlar; düğün (takılar
   dahil), çocuk sahibi olma, evlat edinme, boşanma.
 - **Varlıklar:** şehre göre ev fiyatları, araba, gram altın, kendi işini kurma; kira, yaşam gideri, borç, icra.
+- **Gelir ve gider:** maaş olduğu gibi birikmez. Kira, aidat, elektrik, su, doğal gaz, ev interneti ve telefon faturası;
+  arabası olana zorunlu trafik sigortası, MTV, muayene, yakıt, otopark (isteyene kasko); ev sahibine emlak vergisi ve DASK;
+  yıl içinde yükselen gelir vergisi dilimi, çocuk masrafı, taksitler ve beklenmedik masraflar kalem kalem kesilir.
+  Yaşam düzeyini, telefon ve internet paketini oyuncu seçer. Kusurlu kaza sigorta primini yükseltir, kazasız yıl düşürür.
+  Tutarlar 2026 sonuna göre yaklaşıktır.
 - **Gerçek arabalar:** Şahin'den Togg T10X'e, Clio'dan Porsche 911'e 60 gerçek model; gerçek motor, güç, tüketim ve ölçü
   bilgileri, 2026'ya göre yaklaşık fiyatlar ve serbest lisanslı gerçek fotoğraflar. Mahalledeki 3B arabalar da bu modellerdir.
 - **Pazarlık ve ilanlar:** araba ve ev satıcılarıyla yazışıp fiyat kırarsın; bazı arabalarda ekspertizde çıkan gizli kusur
@@ -209,6 +214,7 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `stil.js` — gardırop, mağaza, deneme kabini, kombin puanı, kuaför
 - `marka.js` — gerçek markalar ve ürün kataloğu
 - `carsi.js`, `carsi.css` — markalar çarşısı, marka mağazaları, markalı deneme kabini, ikinci el, marka olayları
+- `gider.js`, `gider.css` — bütçe: faturalar, araba giderleri, vergi, yaşam düzeyi, gelir ve gider ekranı
 - `marka/` — ürün görselleri (marka başına bir paket) ve logolar
 - `hastane.js` — ameliyat, yatış, organ nakli, tamamlayıcı sigorta
 - `miras.js` — kardeşlerle miras paylaşımı

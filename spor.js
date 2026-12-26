@@ -150,13 +150,13 @@ YIL_KANCA.push(() => {
   s.ant = 0; s.yuk = 0;
   if (y >= 40 && s.lig >= 1) jubile(true);
 });
-GELIR_KANCA.push(() => {
+gelirKanca(() => {
   const s = spr(); if (!s) return null;
   if (sporPro() && !s.men) { const n = s.maas * 12 * S.fiyat; const kom = s.menajer ? 0.1 : 0; return { n: Math.round(n * (1 - kom)), not: `${s.kulup} maaşın: ${tl(n)}${kom ? ` (menajer payı düşüldü)` : ""}.` }; }
   if (s.bitti && s.yorum) return { n: fx(30000) * 12 * Math.max(1, s.enLig - 1), not: "Televizyondaki maç yorumlarından gelir." };
   if (s.bitti && s.okul) return { n: fx(18000) * 12, not: "Spor okulundan gelir." };
   return null;
-});
+}, "Spor sözleşmesi");
 const _stresSpor = stresKaynaklari;
 stresKaynaklari = function () {
   const L = _stresSpor();

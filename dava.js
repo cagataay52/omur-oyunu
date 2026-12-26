@@ -140,17 +140,16 @@ YIL_KANCA.push(() => {
   S.nafaka = L.filter((x) => { const e = kisi(x.pid), c = x.cid && kisi(x.cid); if (!e || !e.canli || ["es", "sevgili"].includes(e.tip) || (x.cid && (!c || !c.canli || c.yas >= 18)) || x.yil <= 0) { if (x.yil <= 0 || (c && c.yas >= 18)) kayit(`${e ? ek(e.ad, "in") : "Eski eşinin"} nafaka süresi doldu.`); return false; } return true; });
   if (S.nafaka.some((x) => x.yon < 0) && S.para < 0 && !S.hapis) S._nafBorc = 1;
 });
-/* velayeti eski eşte olan çocuğun ev gideri sende değildir, ortaksa yarısı sendedir; yerine nafaka ödersin */
-GIDER_KANCA.push(() => {
+/* velayeti eski eşte olan çocuk için nafaka ödersin (ev gideri gider.js'te düşer) */
+giderKanca(() => {
   let g = 0;
-  for (const c of canli("cocuk")) if (c.yas < 18 && c.velayet) g -= GIDER.cocuk * 12 * (c.velayet === "es" ? 1 : c.velayet === "ortak" ? 0.5 : 0);
   for (const x of S.nafaka || []) if (x.yon < 0 && !S.hapis) g += x.n * 12;
   return g;
-});
-GELIR_KANCA.push((f) => {
+}, "cocuk", "Ödediğin nafaka");
+gelirKanca((f) => {
   let n = 0, eksik = 0; for (const x of S.nafaka || []) { x.yil--; if (x.yon > 0) { if (sans(0.85)) n += x.n * 12 * f; else { eksik += x.n * 12; S._nafYok = x.pid; } } }
   if (eksik) S._nafEksik = eksik; return n ? { n: Math.round(n), not: `Eski eşinden ${tl(Math.round(n))} nafaka aldın.` } : null;
-});
+}, "Nafaka");
 const velC = (f) => canli("cocuk").filter((c) => velAcik(c) && f(c)), dvK = () => kisi(S.bu.dvC), dvE = () => kisi(dvK().eb);
 OLAYLAR.push(
   { id: "dv-naf-borc", w: 40, k: () => !!S._nafBorc && (S.nafaka || []).some((x) => x.yon < 0) && !S.hapis, b: "Ödenmeyen nafaka", m: () => { S._nafBorc = 0; return "Nafakanı düzenli ödeyemedin. İcra dairesinden tebligat geldi; ödemezsen üç ay tazyik hapsi var."; }, s: [

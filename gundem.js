@@ -140,7 +140,7 @@ YIL_KANCA.push(() => {
     b.d[h.id] = b.f[h.id] / once - 1;
   }
 });
-GIDER_KANCA.push(() => (S.ulke && S.ulke.dask ? S.varlik.filter((v) => v.tip === "ev").length * 2500 : 0));
+giderKanca(() => (S.ulke && S.ulke.dask ? S.varlik.filter((v) => v.tip === "ev").length * 2500 : 0), "ev", "Deprem sigortası");
 
 /* ---------- Gündem sayfası ---------- */
 function gundemSayfasi() {

@@ -95,7 +95,7 @@ varlikSayfasi = function () {
   const r = _varlikDuzen();
   if (S.hapis || S.yas < 18) return r;
   r.h = yenidenDiz("varlik", r.h, [["sahip", "Sahip oldukların"], ["al", "Satın al"], ["yatirim", "Para ve yatırım"]],
-    (b, s) => b === "Satın al" ? (/^(Banka|Altın|Borsa)/.test(s.ad) ? ["yatirim", "Para ve yatırım"] : /^Kendi iş/.test(s.ad) ? ["yatirim", "Kendi işin"] : ["al", "Alışveriş"]) : ["sahip"],
+    (b, s) => b === "Satın al" ? (/^(Bütçen|Banka|Altın|Borsa)/.test(s.ad) ? ["yatirim", "Para ve yatırım"] : /^Kendi iş/.test(s.ad) ? ["yatirim", "Kendi işin"] : ["al", "Alışveriş"]) : ["sahip"],
     ["Borç", "Evin ve araçların", "Sahip oldukların", "Konut", "Para ve yatırım", "Kendi işin"]).html;
   return r;
 };

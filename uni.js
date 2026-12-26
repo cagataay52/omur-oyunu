@@ -179,8 +179,8 @@ function unDost(p) { const q = kisiEkle({ tip: "arkadas", ad: p.ad, soyad: p.soy
 /* ================= Para ================= */
 const UN_AILE = { dar: 1500, orta: 5000, varlikli: 14000 };
 const unKira = (u) => Math.round(UN_KAL[u.kal][1] * (1 + (u.zam || 0)));
-GIDER_KANCA.push(() => { const u = uniOgr() && S.okul.un; return u && !S.hapis ? (unKira(u) + UN_HARC[u.harc][1]) * 12 : 0; });
-GELIR_KANCA.push((f) => { const u = uniOgr() && S.okul.un; if (!u || S.hapis) return null; if (!canli("anne").length && !canli("baba").length) u.aile = 0; const n = (u.aile + u.burs) * 12 * f; return n ? { n } : null; });
+giderKanca(() => { const u = uniOgr() && S.okul.un; return u && !S.hapis ? (unKira(u) + UN_HARC[u.harc][1]) * 12 : 0; }, "ev", "Barınma ve okul harcaman");
+gelirKanca((f) => { const u = uniOgr() && S.okul.un; if (!u || S.hapis) return null; if (!canli("anne").length && !canli("baba").length) u.aile = 0; const n = (u.aile + u.burs) * 12 * f; return n ? { n } : null; }, "Aile harçlığı ve burs");
 
 /* ================= Çizimler ================= */
 const unYuz = (p, x, y, w, o = {}) => albIc(avatar(p.gor, p.yas, p.cins, { bg: false, kirp: false, ...o }), x, y, w, w);

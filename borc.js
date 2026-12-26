@@ -56,15 +56,11 @@ function borcSonrasi() {
   if (b.kemer && S.para > fx(100000) && !(S.krediler || []).some((k) => k.tur === "yapilandirma")) { b.kemer = 0; kayit("Borçların bitti; kemer sıkmayı bıraktın. İlk iş kendine bir dondurma aldın.", "iyi"); }
   if (b.yardim && !yardimHakki()) { b.yardim = 0; kayit("Artık sosyal yardım koşullarını taşımadığın için yardımın kesildi.", "olay"); }
 }
-GIDER_KANCA.push(() => {
-  const b = S.borc; if (!b || !b.kemer || S.hapis) return 0;
-  return -GIDER.yasam * 12 * 0.25 * (canli("es").length ? 1.6 : 1);
-});
-GELIR_KANCA.push(() => {
+gelirKanca(() => {
   const b = S.borc; if (!b || !b.yardim) return null;
   const n = fx(4500) * 12;
   return { n, not: `Sosyal yardımlaşma vakfından ${tl(n)} yardım aldın.` };
-});
+}, "Sosyal yardım");
 YIL_KANCA.push(() => { const b = S.borc; if (b && b.kemer) st("mutluluk", -2); });
 /* donmuş borç net servetten düşülür */
 const _netServetBorc = netServet;

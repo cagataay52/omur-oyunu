@@ -213,6 +213,8 @@ document.addEventListener("dblclick", (e) => { if (!e.target.closest("input, tex
 const kuyruk = [];
 /* Sonradan yüklenen modüllerin yıl akışına bağlandığı kancalar */
 const ONCE_KANCA = [], YIL_KANCA = [], GIDER_KANCA = [], GELIR_KANCA = [], KUR_KANCA = [];
+/* yıllık gider ve gelir kaynakları: adı, dökümde görünen addır */
+const giderKanca = (fn, grup, ad) => { fn.grup = grup; fn.ad = ad; GIDER_KANCA.push(fn); }, gelirKanca = (fn, ad) => { fn.ad = ad; GELIR_KANCA.push(fn); };
 let dlgAcik = null;
 /* pencere zaten ekrandaysa arkaya eklenen yenisi onu baştan çizdirmez */
 function dlgEkle(d, onde) { onde ? kuyruk.unshift(d) : kuyruk.push(d); if (dlgAcik && kuyruk[0] === dlgAcik && !$("dlg").hidden) return; dlgGoster(); }
@@ -606,49 +608,37 @@ function basvur(m) {
 
 /* ---------- Para ---------- */
 function ekonomiYili() {
-  const f = S.fiyat;
-  let gelir = 0, gider = 0;
-  const notlar = [];
-  if (S.is) gelir += S.is.maas * 12 * f;
-  if (S.emekli) gelir += S.emekli.maas * 12 * f;
+  const f = S.fiyat, Gl = [], notlar = [], al = (ad, n) => { if (Math.abs(n) >= 1) { const y = Gl.find((x) => x[0] === ad); if (y) y[1] += n; else Gl.push([ad, n]); } };
+  if (S.is) { al("Maaşın", S.is.maas * 12 * f); al("Vergi dilimi kesintisi", -gdDilimYil() * f); }
+  if (S.emekli) al("Emekli maaşın", S.emekli.maas * 12 * f);
+  al("İşsizlik maaşı", gdIssiz() * f); S.isz = null;
   const es = canli("es")[0];
-  if (es && es.maas) gelir += es.maas * 12 * f;
-  if (S.okul && S.okul.tur === "uni" && S.sinif !== "varlikli") { gelir += GIDER.kyk * 12 * f; }
+  if (es && es.maas) al(`${es.ad} (maaş)`, es.maas * 12 * f);
+  if (S.okul && S.okul.tur === "uni" && S.sinif !== "varlikli") al("Öğrenim kredisi", GIDER.kyk * 12 * f);
   // varlıklar
   const evler = S.varlik.filter((v) => v.tip === "ev");
-  evler.forEach((v, i) => { v.deger *= 1 + rnd(-4, 9) / 100; gelir += kiraGeliri(v, i) * f; });
-  S.varlik.filter((v) => v.tip === "araba").forEach((v) => { v.deger *= 0.9; gider += GIDER.araba * 12 * f; });
-  if (typeof isletmeYili === "function") { const r = isletmeYili(f); gelir += r.gelir; gider += r.gider; notlar.push(...r.notlar); }
+  evler.forEach((v, i) => { v.deger *= 1 + rnd(-4, 9) / 100; al("Kira gelirin", kiraGeliri(v, i) * f); });
+  let zarar = 0;
+  if (typeof isletmeYili === "function") { const r = isletmeYili(f); al("İşletmelerin", r.gelir); zarar = r.gider; notlar.push(...r.notlar); }
   S.varlik = S.varlik.filter((v) => !v.sil);
-  // giderler
-  if (S.yas >= 18 && !S.hapis) {
-    const ebeveyn = canli("anne").length + canli("baba").length > 0;
-    const ogrenci = S.okul && ["uni", "hazirlik", "acik"].includes(S.okul.tur);
-    let yasam = GIDER.yasam * 12 * f * (es ? 1.6 : 1);
-    if (S.evde && ebeveyn) yasam *= S.yas <= 24 || ogrenci ? 0 : 0.35;
-    else if (ogrenci) yasam *= ebeveyn ? 0.2 : 0.55;
-    gider += yasam * (S.gurbet ? S.gurbet.giderX : 1) * (kisilikVar("tutumlu") ? 0.88 : kisilikVar("savurgan") ? 1.12 : 1);
-    if (!S.evde && !evSahibi() && !ogrenci) gider += kiraTutar() * 12 * f;
-  }
-  gider += canli("cocuk").filter((c) => c.yas < 18).length * GIDER.cocuk * 12 * f;
-  if (S.bayrak.sigara) gider += 1500 * 12 * f;
-  if (S.beden && S.beden.spor) gider += 15000 * f;
-  if (typeof cocukGider === "function") gider += cocukGider() * f;
-  if (typeof ruhGider === "function") gider += ruhGider() * f;
-  GIDER_KANCA.forEach((fn) => { gider += (fn() || 0) * f; });
-  GELIR_KANCA.forEach((fn) => { const r = fn(f); if (r) { gelir += r.n || 0; if (r.not) notlar.push(r.not); } });
-  if (S.beden && S.beden.alkol >= 25) gider += (S.beden.alkol >= 50 ? 3000 : 1200) * 12 * f;
+  // giderler: kira, fatura, araba, vergi, çocuk, kredi (gider.js)
+  const K = giderKalem();
+  S.varlik.filter((v) => v.tip === "araba").forEach((v) => { v.deger *= 0.9; });
+  if (zarar >= 1) K.push(["diger", "İşletmelerinin zararı", Math.round(zarar / f)]);
+  GELIR_KANCA.forEach((fn) => { const r = fn(f); if (r) { al(fn.ad || "Diğer", r.n || 0); if (r.not) notlar.push(r.not); } });
   // aile desteği
-  if (S.yas >= 12 && S.yas < 18 && S.evde) {
-    const destek = AILE_SINIF.find((x) => x.id === S.sinif).destek;
-    gelir += 2500 * 12 * f * destek * 0.25;
-  }
-  const bk = bankaYili();
-  gider += bk.gider;
-  const net = gelir - gider;
+  if (S.yas >= 12 && S.yas < 18 && S.evde) al("Harçlığın", 2500 * 12 * f * AILE_SINIF.find((x) => x.id === S.sinif).destek * 0.25);
+  const gelir = Gl.reduce((t, x) => t + x[1], 0);
+  K.push(...yasamKalem(gelir / f, K));
+  const sz = gdSurpriz(gelir / f);
+  if (sz) K.push(["diger", "Beklenmedik masraf", sz[1]]);
+  bankaYili(); // taksitler giderKalem'de sayıldı; burada vadeleri ilerler, faiz işler
+  const gider = K.reduce((t, x) => t + x[2], 0) * f, net = gelir - gider;
+  S.hesap = { y: S.dogum + S.yas, gl: Gl.map(([a, n]) => [a, Math.round(n / f)]), gd: K };
   para(net);
   bankadanKarsila();
-  if (gelir || gider) kayit(`Bu yıl ${tl(gelir)} gelir, ${tl(gider)} gider; ${net >= 0 ? "kenara " + tl(net) + " kaldı" : tl(-net) + " açık verdin"}.`, "para");
+  if (gelir || gider) kayit(`Bu yıl ${tl(gelir)} gelir, ${tl(gider)} gider; ${net >= 0 ? "kenara " + tl(net) + " kaldı" : tl(-net) + " açık verdin"}.${gdOzet(K)}`, "para");
+  if (sz) kayit(`${sz[0]}: ${tl(fx(sz[1]))}.`, "para");
   notlar.forEach((n) => kayit(n, "para"));
   if (S.para < 0) {
     S.para = Math.round(S.para * (typeof borcFaizi === "function" ? borcFaizi() : 1.08));
@@ -917,7 +907,7 @@ function isEylemleri() {
   ];
   const emekliOl = (S.yas >= 58 && S.calismaYil >= 20) || (S.yas >= 65 && S.calismaYil >= 12);
   if (emekliOl) l.push(satir({ a: "Emekli ol", d: `${S.calismaYil} yıl prim gününle`, f: () => yap(() => { S.emekli = { maas: Math.max(GIDER.emekli, Math.min(i.maas * 0.42, 120000 * (S.gurbet ? S.gurbet.gelirX : 1))), unvan: i.unvan }; isBirak(); st("mutluluk", 10); return { m: "Emekli oldun! Artık sabahları alarm kurmak yok.", t: "iyi" }; }) }));
-  l.push(satir({ a: "İstifa et", cls: "tehlike", f: () => sor({ b: "İstifa", m: `${i.kurum} bünyesindeki işinden istifa etmek istediğine emin misin?`, s: [{ a: "İstifa et", f: () => { const u = i.unvan; isBirak(); st("mutluluk", 3); return `${u} görevinden istifa ettin.`; } }, { a: "Vazgeç" }] }) }));
+  l.push(satir({ a: "İstifa et", cls: "tehlike", f: () => sor({ b: "İstifa", m: `${i.kurum} bünyesindeki işinden istifa etmek istediğine emin misin?`, s: [{ a: "İstifa et", f: () => { const u = i.unvan; isBirak(); S.isz = null; st("mutluluk", 3); return `${u} görevinden istifa ettin.`; } }, { a: "Vazgeç" }] }) }));
   return l;
 }
 /* aynı eylemin yıl içindeki etkisi azalır: 1, 0.5, 0.25, sonra 0 */
@@ -939,6 +929,7 @@ function varlikSayfasi() {
   h += bolum("Satın al", [
     satir({ a: "Ev satın al", d: `${S.sehir} konut fiyatları`, f: () => sayfaAc(evSayfasi) }),
     satir({ a: "Araba satın al", d: S.ehliyet ? "Sıfır ve ikinci el" : "Önce ehliyet almalısın", kapali: !S.ehliyet ? "Ehliyetin yok" : null, f: () => sayfaAc(arabaSayfasi) }),
+    satir({ a: "Bütçen, gelir ve gider", d: "Kira, faturalar, sigorta, yakıt; ay sonunda ne kalıyor", f: () => sayfaAc(gelirGiderSayfasi) }),
     satir({ a: "Banka", d: S.krediler.length ? `Mevduat ${tl(S.mevduat)} · ${S.krediler.length} kredi` : `Mevduat, borsa fonu ve kredi`, f: () => sayfaAc(bankaSayfasi) }),
     satir({ a: "Altın al ya da sat", d: `Gramı ${tl(altinFiyat())}`, f: () => sayfaAc(altinSayfasi) }),
     satir({ a: "Lüks alışveriş", d: "Saatten yata, özel jete", f: () => sayfaAc(luksSayfasi) }),

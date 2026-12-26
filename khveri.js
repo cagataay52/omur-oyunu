@@ -193,8 +193,8 @@ ONCE_KANCA.push(() => {
   if (!v.ay.sorumlu) S.karma -= 2; else if (v.ay.sorumlu === 2) S.karma += 1;
   if (kar > 0) rozetVer("kasa"); if (v.mem >= 85) rozetVer("memnun"); if (v.boy >= 3) rozetVer("saray");
 });
-GIDER_KANCA.push(() => (khSonuc && khSonuc.kar < 0 ? -khSonuc.kar : 0));
-GELIR_KANCA.push((f) => { if (!khSonuc) return null; khSonuc.not.slice(1).forEach((n) => kayit(n, "para")); return { n: khSonuc.kar > 0 ? khSonuc.kar * f : 0, not: khSonuc.not[0] }; });
+giderKanca(() => (khSonuc && khSonuc.kar < 0 ? -khSonuc.kar : 0), "diger", "Kumarhanenin zararı");
+gelirKanca((f) => { if (!khSonuc) return null; khSonuc.not.slice(1).forEach((n) => kayit(n, "para")); return { n: khSonuc.kar > 0 ? khSonuc.kar * f : 0, not: khSonuc.not[0] }; }, "Kumarhanen");
 ROZETLER.push({ id: "kasa", ad: "Kasa sensin", acik: "Kendi kumarhanen yılı kârla kapatsın" }, { id: "memnun", ad: "Kaybeden bile teşekkür etti", acik: "Kumarhanende müşteri memnuniyeti 85 olsun" }, { id: "saray", ad: "Saray", acik: "Kumarhaneni en büyük boya çıkar" });
 
 /* ---------- Dört gala gecesi ---------- */

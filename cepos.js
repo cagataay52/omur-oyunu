@@ -436,6 +436,7 @@ function cepBanka() {
   return uyg("banka", ustBar({ b: `Merhaba, ${S.ad}`, sag: oDug(bkGizli ? "gozkapali" : "goz", bkGizli ? "Tutarları göster" : "Tutarları gizle", () => { bkGizli = !bkGizli; sayfaCiz(true); }) }), `<div class="bk-kart"><span class="bk-cip"></span><small>Kullanılabilir bakiye</small><b>${g(S.para)}</b><div><span>•••• •••• •••• ${no}</span><span>${esc(S.ad)} ${esc(S.soyad)}</span></div></div>
     <div class="bk-hiz">${hiz("para", "Gönder", paraGonder)}${hiz("kumbara", "Yatır", () => sayfaAc(bankaSayfasi))}${hiz("kivrim", "Borsa", () => sayfaAc(cepBorsa))}${hiz("takvim", "Kredi", () => sayfaAc(bankaSayfasi))}</div>
     <h3>Hesapların</h3>${hes("kumbara", "Vadeli mevduat", "Yılda %4 faiz", S.mevduat || 0, "#34d399")}${hes("kivrim", "Borsa fonu", "Değişken getiri", S.fon || 0, "#60a5fa")}${krediBorcu() ? hes("takvim", "Kredi borcu", `Yılda ${tl(krediTaksit())} taksit`, -krediBorcu(), "#ff5c7a") : ""}
+    ${gdBanka()}
     <h3>Son hareketler</h3>${H.map((l) => { const art = !/ödedin|aldın|gider|kaybet|zarar|gönderdin|yatırdın/.test(l.m); return `<div class="sr"><i class="yuv" style="--c:${art ? "#34d399" : "#98a0bd"}">${oik("para")}</i><span class="sr-m"><p>${esc(l.m)}</p><small>${S.dogum + l.y}</small></span></div>`; }).join("") || `<p class="dip">Henüz hesap hareketi yok.</p>`}`);
 }
 function paraGonder() {

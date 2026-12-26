@@ -90,8 +90,8 @@ ONCE_KANCA.push(() => {
   else yvSonuc = { n: top, not: N };
   if (S.yas >= 18 && v.birik) { const n = v.birik; v.birik = 0; para(n); N.push(`18 yaşına bastın: yayından biriken ${tl(n)} artık senin.`); }
 });
-GIDER_KANCA.push(() => (yvSonuc && yvSonuc.n < 0 ? -yvSonuc.n : 0));
-GELIR_KANCA.push((f) => { if (!yvSonuc) return null; yvSonuc.not.slice(1).forEach((n) => kayit(n, "olay")); return { n: yvSonuc.n > 0 ? yvSonuc.n * f : 0, not: yvSonuc.not[0] }; });
+giderKanca(() => (yvSonuc && yvSonuc.n < 0 ? -yvSonuc.n : 0), "diger", "Yayın masrafı");
+gelirKanca((f) => { if (!yvSonuc) return null; yvSonuc.not.slice(1).forEach((n) => kayit(n, "olay")); return { n: yvSonuc.n > 0 ? yvSonuc.n * f : 0, not: yvSonuc.not[0] }; }, "Yayın geliri");
 function yvPlaket(v, N) { v.plk = v.plk || 0; while (v.plk < YV_PLAKET.length && v.tak >= YV_PLAKET[v.plk]) { const n = YV_PLAKET[v.plk++]; if (N) N.push(`${yvDil(n)} takipçi plaketi kapına geldi. Duvarda yeri hazır.`); if (n === 1e5) rozetVer("yuz-bin-kanal"); if (n === 1e6) rozetVer("milyon-kanal"); } }
 
 /* ---------- Espor ---------- */

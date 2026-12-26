@@ -239,7 +239,7 @@ YIL_KANCA.push(() => {
   if (D.duzenli && !S.gor.boya) D.duzenli = 0;
   const u = dolapUst(); if (u && S.yas - u.y === parcaOmur(u)) kayit(`${parcaAd(u)} eskidi; dirsekleri parladı, rengi soldu.`);
 });
-GIDER_KANCA.push(() => (S.stil && S.stil.duzenli && S.gor.boya && !S.hapis ? 7800 : 0));
+giderKanca(() => (S.stil && S.stil.duzenli && S.gor.boya && !S.hapis ? 7800 : 0), "yasam", "Kuaför");
 
 const stU = (...t) => { const u = S.gor && S.stil && dolapUst(); return u && (!t.length || t.includes(u.t)); };
 OLAYLAR.push(

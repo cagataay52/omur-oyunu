@@ -2,11 +2,12 @@
    Oyun dosyaları önbelleğe alınır; internet yokken önbellekten açılır.
    Bir sürüm hep bütün hâlde açılır: dosyalar tek tek tazelenmez, yenisi eksiksiz inince topluca geçilir.
    Dosya eklenince veya değişince SURUM değerini (ve pwa.js içindeki OMUR_SURUM sayısını) artır. */
-const SURUM = "omur-v27";
+const SURUM = "omur-v28";
 const DOSYALAR = [
     "./",
     "index.html",
-    "hayat.css", "cep.css", "mekan.css", "salon.css", "khsalon.css", "fkulup.css", "otel.css", "yayin.css", "insan.css", "carsi.css", "sahne.css",
+    "hayat.css", "cep.css", "mekan.css", "salon.css", "khsalon.css", "fkulup.css", "otel.css", "yayin.css", "insan.css", "carsi.css",
+    "gider.css", "sahne.css",
     "yazi/onest-latin.woff2", "yazi/onest-latin-ext.woff2",
     "manifest.json",
     "ikon/ikon.svg",
@@ -51,6 +52,7 @@ const DOSYALAR = [
     "ask.js",
     "mahalle.js",
     "ev.js",
+    "gider.js",
     "kart.js",
     "pwa.js",
     "gonul.js",

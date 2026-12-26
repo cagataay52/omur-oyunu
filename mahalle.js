@@ -127,11 +127,11 @@ function aptToplanti() {
 }
 
 /* ---------- yıl akışı ---------- */
-GIDER_KANCA.push(() => {
+giderKanca(() => {
   const M = S.mah;
   if (!M || !mahKendi() || M.yonetici || M.protesto || M.anahtar !== mahAnahtar()) return 0;
   return AIDAT * 12;
-});
+}, "ev", "Apartman aidatı");
 YIL_KANCA.push(() => {
   const M = mahHazir();
   if (!M) return;

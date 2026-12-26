@@ -185,7 +185,7 @@ function arabamSayfasi(v) {
     satir({ a: "Oto yıkamaya götür", d: tl(fx(400)), kapali: S.bu[k + "y"] ? "Bu yıl yıkattın" : null, f: () => yap(() => { S.bu[k + "y"] = 1; para(-fx(400)); st("mutluluk", 1); return "Araban pırıl pırıl oldu. Ertesi gün yağmur yağdı."; }) }),
     satir({ a: "Uzun yola çık", d: "Bir hafta sonu, açık yol", kapali: S.bu[k + "u"] ? "Bu yıl gittin" : S.para < fx(6000) ? "Paran yetmiyor" : null, f: () => yap(() => { S.bu[k + "u"] = 1; para(-fx(6000)); v.km += rnd(800, 2000); v.bakim = kis(v.bakim - 5); st("mutluluk", 6); const es = canli("es")[0] || canli("sevgili")[0]; if (es) yakin(es, 6); return `${sec(["Ege kıyısı boyunca", "Karadeniz sahil yolunda", "Kapadokya'ya doğru", "Toroslar'ın arasından"])} ${es ? es.ad + " ile " : ""}direksiyon salladın. Camı açtın, müziği sonuna kadar açtın.`; }) }),
   ];
-  h += bolum("Ne yapmak istersin?", L.join(""));
+  h += bolum("Ne yapmak istersin?", L.join("")) + gdArabaKart(v);
   return { b: v.ad, h };
 }
 
@@ -203,7 +203,6 @@ varlikSayfasi = function () {
 };
 
 /* ---------- yıl akışı ---------- */
-GIDER_KANCA.push(() => arabalar().filter((v) => v.kasko).reduce((t, v) => t + kaskoUcret(v), 0));
 YIL_KANCA.push(() => {
   const E = evimHazir();
   const a = evAnahtar();
@@ -224,7 +223,7 @@ YIL_KANCA.push(() => {
   if (!S.evde && sans(0.05) && Object.keys(E.esya).some((id) => ["tv", "konsol"].includes(id)) && !E.esya.akilli) S._evHirsiz = 1;
   // arabalar
   for (const v of arabalar()) {
-    v.km += rnd(7000, 18000);
+    v.km += yilKm(v);
     v.bakim = kis(v.bakim - rnd(12, 22));
     v.lastik++;
     if (v.bakim < 30 && sans(0.4)) S._evAriza = v.vid || (v.vid = Math.random().toString(36).slice(2, 8));
@@ -286,12 +285,12 @@ function evTrafikSonuc(yol) {
     else m = "Biraz bağırıştınız, sonra sakinleşip tutanak tuttunuz. ";
   }
   if (yol === "nakit") {
-    if (kusur) { tutar = Math.round(tutar * 0.9); para(-tutar); v.deger *= 1 - hasar * 0.5; return `Sigortaya gitmeden karşı tarafla ${tl(tutar)} karşılığında anlaştınız. Kendi arabanın göçüğü hatıra kaldı.`; }
+    if (kusur) { tutar = Math.round(tutar * 0.9); para(-tutar); v.deger *= 1 - hasar * 0.5; return `Sigortaya gitmeden karşı tarafla ${tl(tutar)} karşılığında anlaştınız. Hasar kaydı açılmadığı için primin artmadı. Kendi arabanın göçüğü hatıra kaldı.`; }
     if (sans(0.3)) { para(-Math.round(tutar * 0.5)); return `Karşı taraf "Nakit verirsen hallederiz" dedi; ${tl(Math.round(tutar * 0.5))} verdin. Sonradan kusurun olmadığını öğrendin.`; }
     v.deger *= 1 - hasar * 0.3; return "Karşı taraf hasarını kendisi karşılamayı kabul etti; tampon için usta buldun.";
   }
-  if (kusur && !v.kasko) { para(-tutar); v.deger *= 1 - hasar * 0.4; m += `Kusurlu bulundun; kaskon olmadığı için ${tl(tutar)} onarım masrafını kendin ödedin. Trafik sigortan karşı tarafın hasarını karşıladı.`; }
-  else if (kusur && v.kasko) { v.deger *= 1 - hasar * 0.2; m += "Kusurlu bulundun ama kasko onarımı karşıladı; gelecek yıl primin artacak."; }
+  if (kusur && !v.kasko) { para(-tutar); v.deger *= 1 - hasar * 0.4; m += `Kusurlu bulundun; kaskon olmadığı için ${tl(tutar)} onarım masrafını kendin ödedin. Trafik sigortan karşı tarafın hasarını karşıladı.${gdKaza()}`; }
+  else if (kusur && v.kasko) { v.deger *= 1 - hasar * 0.2; m += `Kusurlu bulundun ama kasko onarımı karşıladı.${gdKaza()}`; }
   else { v.deger *= 1 - hasar * 0.2; m += "Kusur karşı taraftaydı; onların sigortası aracını yaptırdı. Değer kaybı için dava açabileceğini öğrendin."; }
   v.bakim = kis(v.bakim - 10);
   st("mutluluk", -3);

@@ -176,7 +176,7 @@ olaylariSec = function () { _olaySecHs.apply(this, arguments); if (S._organCik) 
 
 /* ---------- doktor sayfasına ekler ---------- */
 const ssigUcret = () => 14000 + Math.max(0, S.yas - 40) * 500;
-GIDER_KANCA.push(() => (S.ssig && !S.hapis ? ssigUcret() : 0));
+giderKanca(() => (S.ssig && !S.hapis ? ssigUcret() : 0), "saglik", "Sağlık sigortası");
 const _doktorHs = doktorSayfasi;
 doktorSayfasi = function () {
   if (S.yatis) return yatisSayfasi();

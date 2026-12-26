@@ -132,13 +132,13 @@ function tarlaSayfasi(v) {
     <h3>Bu yıl ne yapılsın?</h3><div class="hs-sec">${Object.entries(M).map(([k, [a, d]]) => `<button class="${(v.mod || "ortak") === k ? "on" : ""}" aria-pressed="${(v.mod || "ortak") === k}" data-a="${act(() => { v.mod = k; ses("tik"); kaydet(); sayfaCiz(true); })}"><span><b>${a}</b><small>${d}</small></span></button>`).join("")}</div>
     <div class="yr-karar"><button class="satir yr-b yr-iki" data-a="${act(() => sor({ b: "Tarlayı sat", m: `Köydeki komşun ${tl(v.deger * S.fiyat * 0.93)} veriyor.`, s: [{ a: "Sat", f: () => { const n = Math.round(v.deger * S.fiyat * 0.93); para(n); S.varlik = S.varlik.filter((x) => x !== v); sayfaKapat(); return `${v.ad} satıldı: ${tl(n)}. Sınır taşının yanında son bir kez durdun.`; } }, { a: "Vazgeç" }] }))}"><span class="st-m"><b>Tarlayı sat</b></span></button></div>` };
 }
-GELIR_KANCA.push((f) => {
+gelirKanca((f) => {
   let n = 0; const L = []; for (const v of S.varlik) if (v.tip === "tarla") {
     v.deger *= 1 + rnd(-2, 7) / 100; const m = v.mod || "ortak", o = m === "bos" ? null : m === "ortak" || S.hapis ? 0.035 : rnd(-4, 17) / 100;
     if (o == null) { v.son = null; continue; } v.son = Math.round(v.deger * o); n += v.son * f; if (m === "ek" && !S.hapis) { st("saglik", -1); L.push(v.son >= 0 ? `Hasat iyiydi; tarla ${tl(fx(v.son))} kazandırdı.` : `Kuraklık vurdu; tarla ${tl(fx(-v.son))} zarar etti.`); }
   }
   return n ? { n: Math.round(n), not: L[0] || `Tarla geliri: ${tl(Math.round(n))}.` } : null;
-});
+}, "Tarla geliri");
 
 /* ---------- menü ve olaylar ---------- */
 const mirasSatir = () => bolum("Miras", satir({ a: "Miras dosyası", d: mrKardes().length ? "Kardeşlerinle paylaşım bekliyor" : "İşlemler seni bekliyor", f: () => sayfaAc(mirasSayfasi) }));

@@ -188,19 +188,16 @@ YIL_KANCA.push(() => {
   else e.yalniz = 0;
   if (emekliYil() === 20 && !e.aylik) rozetVer("emekli20");
 });
-GIDER_KANCA.push(() => {
+giderKanca(() => {
   const e = S.emekli; if (!e || S.hapis) return 0;
   let g = 0;
   if (e.dernek) g += 1200;
   if (e.bakici && !e.huzur) g += 25000 * 12;
   if (e.huzur) {
-    const yasam = GIDER.yasam * 12 * (canli("es").length ? 1.6 : 1);
-    const kira = !evSahibi() && !S.evde ? kiraTutar() * 12 : 0;
-    const ucret = e.huzur === 2 ? 50000 * 12 : e.maas * 12 * 0.4;
-    g += ucret - yasam * 0.75 - kira;
-  } else if (e.koy) g -= GIDER.yasam * 12 * 0.2;
+    g += e.huzur === 2 ? 50000 * 12 : e.maas * 12 * 0.4; // kira, fatura ve mutfak gider.js'te düşer
+  }
   return g;
-});
+}, "saglik", "Bakım, huzurevi, dernek");
 const _stresEmk = stresKaynaklari;
 stresKaynaklari = function () {
   const L = _stresEmk();

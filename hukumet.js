@@ -128,14 +128,14 @@ siyasetYili = function () {
   if (ynVar()) { ynHaz(); sor({ b: "Ülke artık senin masanda", m: "Bütçe bölünecek, kabine kurulacak, yasalar sırada. Halk ilk yılını yakından izliyor.", s: [{ a: "Yönetim masasına geç", ana: true, direkt: true, f: () => { ynSek = "kabine"; sayfaAc(yonetimSayfasi, true); } }, { a: "Önce bir çay", direkt: true, f: () => {} }] }); }
 };
 /* yasalar kendi hayatına da dokunur */
-GIDER_KANCA.push(() => {
+giderKanca(() => {
   const u = S.ulke; if (!u || !u.yasa || S.yas < 18 || S.gurbet) return 0; let n = 0;
   if (u.yasa.otobus) n -= 6000; if (u.yasa.yemek) n -= canli("cocuk").filter((c) => c.yas >= 6 && c.yas < 18).length * 6000;
   if (u.yasa.kira && !S.evde && !S.hapis && !evSahibi() && !(S.okul && S.okul.tur === "uni")) n -= Math.round(kiraTutar() * 12 * 0.12);
   if (u.yasa.luks) n += Math.round(S.varlik.filter((v) => v.tip === "luks").reduce((a, v) => a + v.deger, 0) * 0.02);
   return n;
-});
-GELIR_KANCA.push((f) => { if (!ynYasa("ikramiye") || !S.emekli) return null; const n = Math.round(24000 * f); return { n, not: `Bayram ikramiyen: ${tl(n)}.` }; });
+}, "diger", "Yeni yasaların etkisi");
+gelirKanca((f) => { if (!ynYasa("ikramiye") || !S.emekli) return null; const n = Math.round(24000 * f); return { n, not: `Bayram ikramiyen: ${tl(n)}.` }; }, "Bayram ikramiyesi");
 YIL_KANCA.push(() => { if (S.ruh && S.is && !S.is.yarim) S.ruh.stres = kis(S.ruh.stres - (ynYasa("dortgun") ? 4 : 0) - (ynYasa("mesaj") ? 3 : 0)); });
 
 /* ---------- Çizimler ---------- */

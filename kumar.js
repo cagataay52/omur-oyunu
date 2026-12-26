@@ -144,7 +144,7 @@ YIL_KANCA.push(() => {
     if (es && sans(0.35)) { yakin(es, -rnd(8, 15)); kayit(`${es.ad} banka hesabındaki açığı fark etti. O gece evde kimse uyumadı.`, "kotu"); }
   }
 });
-GIDER_KANCA.push(() => (kmr().tedavi ? 30000 : 0));
+giderKanca(() => (kmr().tedavi ? 30000 : 0), "saglik", "Bağımlılık tedavisi");
 const _stresKaynaklariKumar = stresKaynaklari;
 stresKaynaklari = function () {
   const L = _stresKaynaklariKumar();

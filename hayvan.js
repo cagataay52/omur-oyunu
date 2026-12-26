@@ -179,7 +179,7 @@ YIL_KANCA.push(() => {
     if (sans(p.tur === "tavsan" ? 0.35 : 0.18)) S._yavru = p.id;
   }
 });
-GIDER_KANCA.push(() => S.hapis || (S.yas < 18 && S.evde) ? 0 : hayvanlar().reduce((a, p) => a + ht(p).mama * MAMA[p.mama].x * 12 + ht(p).vet * 0.6, 0));
+giderKanca(() => S.hapis || (S.yas < 18 && S.evde) ? 0 : hayvanlar().reduce((a, p) => a + ht(p).mama * MAMA[p.mama].x * 12 + ht(p).vet * 0.6, 0), "diger", "Evcil hayvan bakımı");
 
 const _kisiOlduPet = kisiOldu;
 kisiOldu = function (p, sebep) {

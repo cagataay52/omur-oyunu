@@ -321,7 +321,7 @@ etkinlikSayfasi = function () {
 };
 
 /* ---------- yıl akışı ---------- */
-GIDER_KANCA.push(() => { const A = S.ask; if (!A) return 0; return (A.uyg && A.uyg.premium ? 350 * 12 : 0) + (A.terapi ? 4000 * 12 : 0); });
+giderKanca(() => { const A = S.ask; if (!A) return 0; return (A.uyg && A.uyg.premium ? 350 * 12 : 0) + (A.terapi ? 4000 * 12 : 0); }, "saglik", "Çift terapisi ve üyelik");
 YIL_KANCA.push(() => {
   const A = S.ask;
   if (!A) return;

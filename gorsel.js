@@ -64,6 +64,7 @@ const SIMGE_KURAL = [
   ["kupa", "altin", ["devlet nişanı", "madalya"]],
   ["yildiz", "mor", ["tiyatro", "oyunculuk", "seçme", "sahnele"]],
   ["sohbet", "mavi", ["selamlaş", "hatır sor"]],
+  ["liste", "yesil", ["bütçen"]],
   ["ev", "turk", ["apartman", "yönetici", "aidat"]],
   ["hediye", "mor", ["aşure", "tatlısı", "hıdırellez", "iftar"]],
   ["para", "nar", ["ihale"]],
