@@ -4,6 +4,8 @@
    o: {mutluluk, olu, bg, kirp, dikey, kiyafet: "takim"|"onluk"|"uniforma"}
    g'ye sonradan eklenebilenler (stil.js): tip 4-7 (kuaför kesimleri), boya, ekim, bicim (sakal), gz (gözlük), giy: { t, r }, aks: [] */
 
+/* erkek kalıpları düz portrede en yakın parçayla çizilir */
+const GIY_DUZ = { genisT: "tisort", genisB: "baskili", atletE: "tisort", gomE: "gomlek", ekoseG: "gomlek", yazG: "gomlek", tatilG: "gomlek", hirkaD: "kot", bomber: "spor", yelekli: "takim", kaban: "blazer", kruvaze: "takim", smokin: "takim" };
 const KIYAFET_SADE = ["#2f4f53", "#6e2c38", "#2d4466", "#8a6a33", "#3d4248", "#4b3a66", "#2f5a45", "#7a4a32"];
 
 function renkKat(a, b, t) {
@@ -63,8 +65,8 @@ function avatar(g, yas, cins, o = {}) {
   const genis = (bebek ? 26 : cocuk ? 31 : E ? 38 : 34) + kg * 6;
   const govdeD = `M${50 - genis},101 C${50 - genis},${omuz + 4} ${50 - genis + 8},${omuz - 1} ${50 - 13},${omuz - 2} L${50 + 13},${omuz - 2} C${50 + genis - 8},${omuz - 1} ${50 + genis},${omuz + 4} ${50 + genis},101 Z`;
   let kiyafet = bebek ? "#e9e4da" : giy ? giy.r : KIYAFET_SADE[g.renk || 0];
-  const tur = !cocuk && o.kiyafet ? o.kiyafet : giy ? giy.t : null;
-  if (tur === "takim" && !(giy && giy.t === "takim" && !o.kiyafet)) kiyafet = E ? "#22283a" : "#2b2f45";
+  const giyT = giy ? GIY_DUZ[giy.t] || giy.t : null, tur = !cocuk && o.kiyafet ? o.kiyafet : giyT;
+  if (tur === "takim" && !(giyT === "takim" && !o.kiyafet)) kiyafet = E ? "#22283a" : "#2b2f45";
   if (tur === "onluk") kiyafet = "#e8ebef";
   if (tur === "uniforma") kiyafet = "#1f2c48";
   if (tur === "asker") kiyafet = "#5f6b45";
@@ -231,7 +233,7 @@ function avatar(g, yas, cins, o = {}) {
     `</g>` + (yas >= 60 ? `<circle cx="${50 - ara - 4}" cy="${by + 3}" r="0.45" fill="${tenK}" opacity=".3"/><circle cx="${50 + w - 4}" cy="${gy - 7}" r="0.5" fill="${tenK}" opacity=".25"/>` : "");
 
   /* --- ağız --- */
-  const dudakR = renkKat(ten, "#a2454b", cins === "K" && yas >= 16 ? 0.66 : E && !cocuk ? 0.26 : 0.42);
+  const dudakR = g.mk && g.mk.ruj && yas >= 15 && !o.olu ? renkKat(ten, g.mk.ruj, 0.88) : renkKat(ten, "#a2454b", cins === "K" && yas >= 16 ? 0.66 : E && !cocuk ? 0.26 : 0.42);
   const dudakK = renkKat(dudakR, "#3a1512", 0.35), dudakA = renkKat(dudakR, "#ffffff", 0.16);
   const k = o.olu ? 0 : mutlu >= 78 ? 1.6 : mutlu >= 55 ? 0.9 : mutlu >= 30 ? 0.1 : -0.9; // köşe kalkışı
   const aw2 = aw + (mutlu >= 78 ? 0.6 : 0);

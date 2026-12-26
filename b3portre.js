@@ -2,7 +2,7 @@
 /* Herkesin portresi: avatar() önce eski çizimi basar, 3B portre arka planda çizilince yerine geçer.
    Çizilenler bellekte ve (varsa) tarayıcının kendi deposunda saklanır; aynı yüz ikinci kez çizilmez. */
 
-const B3_PSURUM = 4, B3F = new Map(), B3O = new Map(), B3Q = new Map();
+const B3_PSURUM = 5, B3F = new Map(), B3O = new Map(), B3Q = new Map();
 let b3PVar, b3PKapali = false, b3PCalis = false;
 /* aygıt destekliyor mu? (bir kez bakılır) */
 const b3Yazilim = (a) => /swiftshader|llvmpipe|software|basic render/i.test(a) && !window.b3Zorla;
@@ -11,7 +11,7 @@ const b3Var = () => { if (b3PKapali) return false; if (b3PVar === undefined) { b
 const b3Dilim = (yas) => (yas < 3 ? Math.floor(yas * 2) / 2 : yas < 20 ? yas : Math.floor(yas / 3) * 3 + 1);
 function b3Anahtar(g, yas, cins, o) {
   const m = o.mutluluk == null ? 62 : o.mutluluk, v = o.vki && yas >= 13 ? Math.round(o.vki / 2.5) * 2.5 : 0;
-  return JSON.stringify([B3_PSURUM, b3Yz(g), g.eb || 0, g.ten, g.sac, g.tip, g.goz, g.ortu ? g.ortuR || 1 : 0, g.sakal ? g.bicim || 1 : 0, g.gz || (g.gozluk ? 1 : 0), g.boya || 0, g.ekim || 0, o.olu ? 0 : g.giy ? [g.giy.t, g.giy.r, ...(g.giy.u ? [g.giy.u] : [])] : 0, g.aks && !o.olu ? g.aks : 0, g.renk, b3Dilim(yas), cins, o.kiyafet || 0, v, m < 20 ? 0 : m < 35 ? 1 : m < 55 ? 2 : m < 80 ? 3 : 4, o.olu ? 1 : 0, ...(g.yo ? [g.yo] : []), ...(g.ks ? ["ks" + g.ks] : []), ...(g.aksU && Object.keys(g.aksU).length ? ["m" + JSON.stringify(g.aksU)] : [])]);
+  return JSON.stringify([B3_PSURUM, b3Yz(g), g.eb || 0, g.ten, g.sac, g.tip, g.goz, g.ortu ? g.ortuR || 1 : 0, g.sakal ? g.bicim || 1 : 0, g.gz || (g.gozluk ? 1 : 0), g.boya || 0, g.ekim || 0, o.olu ? 0 : g.giy ? [g.giy.t, g.giy.r, ...(g.giy.u ? [g.giy.u] : [])] : 0, g.aks && !o.olu ? g.aks : 0, g.renk, b3Dilim(yas), cins, o.kiyafet || 0, v, m < 20 ? 0 : m < 35 ? 1 : m < 55 ? 2 : m < 80 ? 3 : 4, o.olu ? 1 : 0, ...(g.yo ? [g.yo] : []), ...(g.ks ? ["ks" + g.ks] : []), ...(g.aksU && Object.keys(g.aksU).length ? ["m" + JSON.stringify(g.aksU)] : []), ...((g.mk || g.pr || g.dv) && !o.olu ? ["s" + JSON.stringify([g.mk || 0, g.pr || 0, (g.dv || []).filter((x) => x.y === "boyun")])] : [])]);
 }
 /* parmak ekrandayken ya da sayfa kayarken portre çizilmez: çizim boş anı bekler */
 let b3Dok = 0; for (const t of ["pointerdown", "pointermove", "touchmove", "scroll", "wheel"]) addEventListener(t, () => { b3Dok = performance.now(); }, { capture: true, passive: true });
@@ -59,7 +59,7 @@ let b3PTv = null;
 /* tuvali resim adresine çevirir; sıkıştırma oyunu bekletmeden arkada yapılır */
 const b3Url = (c, tur, k) => new Promise((ok) => c.toBlob((b) => { if (!b) return ok(null); const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = () => ok(null); f.readAsDataURL(b); }, tur, k));
 async function b3PCiz(q) {
-  const M = b3SMotor(); if (!M) throw b3KayipHata(); const K = await b3Kur(M, { ...q.f(), kc: 0.5 }), kem = b3Durus(K.isk, 0, { agirlik: 0.5 }), o = K.olcu, G = [{ parca: K.parca, kemik: kem }]; let D = null, T = null;
+  const M = b3SMotor(); if (!M) throw b3KayipHata(); const t_ = q.f(), K = await b3Kur(M, { ...t_, kc: 0.5, oje: undefined, dovme: (t_.dovme || []).filter((x) => x.y === "boyun") }), kem = b3Durus(K.isk, 0, { agirlik: 0.5 }), o = K.olcu, G = [{ parca: K.parca, kemik: kem }]; let D = null, T = null;
   try { if (await M.derlendi() && await M.kapanmaS(G, G, [0, o.alt + o.boy / 2, 0], o.boy * 0.56, 32, 0.03, () => M === b3S.M)) D = await M.resim({ parca: K.t.yalin ? K.parca.filter((x) => x.yer || ["kapuson", "ip", "yaka"].includes(x.ad)) : K.parca, kemik: kem, d: [0, K.t.gulus || 0], tap: 12, ...b3PKamera(K, kem, q.kd) }, 360); } finally { T = K.dokular(); K.sil(); if (M === b3S.M) b3DokuTemizle(M, T, 16); }
   if (!D) { if (M.gl.isContextLost() || M !== b3S.M) throw b3KayipHata(); return null; } const c = b3PTv || (b3PTv = b3Tuv(360)); c.getContext("2d", { willReadFrequently: true }).putImageData(D, 0, 0); let url = await b3Url(c, "image/webp", 0.88); if (!url || !url.startsWith("data:image/webp")) { const k = b3Tuv(260), x = k.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(c, 0, 0, 260, 260); url = await b3Url(k, "image/png"); } return url;
 }

@@ -41,10 +41,10 @@ function ytAn() { const s = JSON.stringify([ytD.gor, ytD.boy]); if (ytD.geri[ytD
 
 /* ---------- çizim ---------- */
 /* önizleme sade giyinir, örtü ve gözlük seçiliyse görünür */
-const ytOnGor = () => { const g = { ...ytD.gor }; if (!ytD.duzen) { g.giy = ytD.yas >= 3 ? { t: ytD.cins === "K" ? "tisort" : "tisort", r: "#e9e4da" } : undefined; delete g.alt; delete g.ayk; delete g.aks; } delete g.boya; if (ytD.topla && YT_KAY[ytD.sek] && ytD.yas >= 3) { g.ortu = false; g.tip = 1; } return g; };
+const ytOnGor = () => { const g = { ...ytD.gor }; if (!ytD.duzen) { g.giy = ytD.yas >= 3 ? { t: ytD.cins === "K" ? "tisort" : "tisort", r: "#e9e4da" } : undefined; delete g.alt; delete g.ayk; delete g.aks; } delete g.boya; for (const k of ["mk", "oj", "dv", "pr"]) delete g[k]; if (ytD.topla && YT_KAY[ytD.sek] && ytD.yas >= 3) { g.ortu = false; g.tip = 1; } return g; };
 const ytVki = () => 21.6 + (ytD.gor.yo ? ytD.gor.yo.kg : 0) * 9;
 function ytSahne() {
-  const g = ytOnGor(), av = { mutluluk: 60, vki: ytD.duzen && S && S.beden ? vkiHesap(S.beden) : ytVki() };
+  const g = ytOnGor(), av = { mutluluk: 60, sade: 1, vki: ytD.duzen && S && S.beden ? vkiHesap(S.beden) : ytVki() };
   return ytVar() ? b3Sahne("yarat", { gor: g, yas: ytD.yas, cins: ytD.cins, av, canli: 1, kad: ytD.sek === "vucut" ? "boy" : "yuz", dekor: "studyo", et: "Karakterin", yedek: "", ustPay: 0.17, ust: `<button type="button" class="yt-topla" data-yt="topla" aria-pressed="true">Saçı topla</button>` }) : `<div class="yt-eski">${avatar(g, ytD.yas, ytD.cins, { ...av, bg: "#5a6478" })}</div>`;
 }
 function ytTazele() { if (!ytVar()) { const e = document.querySelector("#yarat .yt-sahne"); if (e) e.innerHTML = ytSahne(); return; } const o = B3ST.get("yarat"); if (!o) return; o.gor = ytOnGor(); o.yas = ytD.yas; o.av = { ...o.av, vki: ytD.duzen && S && S.beden ? vkiHesap(S.beden) : ytVki() }; b3SBak(); }

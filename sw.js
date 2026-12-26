@@ -2,7 +2,7 @@
    Oyun dosyaları önbelleğe alınır; internet yokken önbellekten açılır.
    Bir sürüm hep bütün hâlde açılır: dosyalar tek tek tazelenmez, yenisi eksiksiz inince topluca geçilir.
    Dosya eklenince veya değişince SURUM değerini (ve pwa.js içindeki OMUR_SURUM sayısını) artır. */
-const SURUM = "omur-v31";
+const SURUM = "omur-v32";
 const DOSYALAR = [
     "./",
     "index.html",
@@ -61,7 +61,7 @@ const DOSYALAR = [
     "cepos.js", "cizim.js", "otoveri.js", "otofoto.js", "mekan.js", "otoilan.js", "piyasa.js", "pazar.js", "asker.js", "dava.js",
     "marka.js",
     "stil.js",
-    "carsi.js",
+    "carsi.js", "ayna.js",
     "hastane.js",
     "miras.js",
     "ehliyet.js",
@@ -77,7 +77,7 @@ const DOSYALAR = [
     "yvyayin.js",
     "yves.js",
     "yvekran.js",
-    "b3motor.js", "b3insan.js", "b3giydir.js", "b3marka.js", "b3aks.js", "b3kisi.js", "b3portre.js", "b3sahne.js", "yarat.js",
+    "b3motor.js", "b3insan.js", "b3giydir.js", "b3marka.js", "b3aks.js", "dovme.js", "b3ten.js", "b3kisi.js", "b3portre.js", "b3sahne.js", "yarat.js",
     "b3esya.js", "b3durus.js", "b3mekan.js", "b3oda.js", "ev3b.js", "ev3ekran.js", "canli.js", "canliset.js", "canlioyun.js", "mh3esya.js", "mh3arac.js", "oto3b.js", "mh3b.js", "mh3soz.js", "mh3ekran.js",
     "sohbetyuz.js",
     "sohbetcan.js",

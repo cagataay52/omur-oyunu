@@ -79,6 +79,30 @@ const GIYIM = [
   { t: "cizme", yer: "ayak", ad: "Topuklu bot", n: 5400, cins: "K", yas: 14, is: 1, bulus: 2, gece: 2, r: ["#1c1a1a", "#4a3224", "#7a4a32", "#7b2e3a", "#d9cdbb"] },
   { t: "sandalet", yer: "ayak", ad: "Bilekten bağlı sandalet", n: 1900, cins: "K", yas: 14, is: -2, bulus: 1, gece: 0, r: ["#8a5a3a", "#1c1a1a", "#d9c7a8", "#c9a04c"] },
   { t: "topuklu", yer: "ayak", ad: "Topuklu ayakkabı", n: 4400, cins: "K", yas: 18, is: 1, bulus: 3, gece: 3, r: ["#1c1a1a", "#c9a68a", "#7b1e3a", "#c9c4bd"] },
+  /* erkek: üst */
+  { t: "genisT", ad: "Oversize tişört", n: 950, cins: "E", yas: 14, is: -2, bulus: 1, gece: 1, r: ["#f0eee9", "#26282e", "#7a8b6a", "#b08a6a", "#5c7a8a"] },
+  { t: "genisB", ad: "Baskılı oversize tişört", n: 1150, cins: "E", yas: 14, is: -3, bulus: 0, gece: 1, r: ["#26282e", "#f0eee9", "#3d4a5c", "#6e2c38"] },
+  { t: "atletE", ad: "Atlet", n: 550, cins: "E", yas: 18, is: -3, bulus: -1, gece: -1, r: ["#f0eee9", "#26282e", "#8f939b", "#2d3a55"] },
+  { t: "gomE", ad: "Rahat kesim gömlek", n: 1950, cins: "E", yas: 14, is: 1, bulus: 2, gece: 1, r: ["#e9edf2", "#8fb0d0", "#26282e", "#d8cdb8", "#7d8a5c"] },
+  { t: "ekoseG", ad: "Oduncu gömleği", n: 1850, cins: "E", yas: 14, is: -1, bulus: 1, gece: 0, r: ["#7a2f3a", "#2d4466", "#2f5a45", "#8a5a3a"] },
+  { t: "yazG", ad: "Keten gömlek", n: 2100, cins: "E", yas: 14, is: 0, bulus: 3, gece: 2, r: ["#f2efe6", "#a9c2de", "#d8c9a8", "#9fb7a2", "#c98a6a"] },
+  { t: "tatilG", ad: "Çiçekli tatil gömleği", n: 1700, cins: "E", yas: 14, is: -3, bulus: 1, gece: 1, r: ["#2f6f8f", "#26282e", "#2f5a45", "#a33b45"] },
+  { t: "hirkaD", ad: "Düğmeli hırka", n: 2700, cins: "E", yas: 14, is: 1, bulus: 2, gece: 0, r: ["#8a7a6a", "#2d3a55", "#5c6248", "#6e2c38", "#8f939b"] },
+  { t: "bomber", ad: "Bomber ceket", n: 4300, cins: "E", yas: 14, is: -1, bulus: 2, gece: 3, r: ["#3f4a35", "#26282e", "#2d3a55", "#6e2430"] },
+  { t: "yelekli", ad: "Yelek, gömlek ve kravat", n: 6200, cins: "E", yas: 14, is: 3, bulus: 2, gece: 1, r: ["#3a3d45", "#6a5a48", "#22283a", "#2f4f53"] },
+  { t: "kaban", ad: "Yün kaban", n: 8800, cins: "E", yas: 14, is: 2, bulus: 3, gece: 2, r: ["#2a2c33", "#8a6d4c", "#2d3a55", "#5c5f66"] },
+  { t: "kruvaze", ad: "Kruvaze takım elbise", n: 15500, cins: "E", yas: 14, is: 3, bulus: 2, gece: 3, r: ["#22283a", "#3b3f47", "#5a4534", "#1f3a34"] },
+  { t: "smokin", ad: "Smokin", n: 18500, cins: "E", yas: 14, is: -1, bulus: 1, gece: 4, r: ["#15171d", "#1c2540", "#f0ede4", "#5a1a28"] },
+  /* erkek: alt */
+  { t: "bolKotE", yer: "alt", ad: "Bol kot", n: 2500, cins: "E", yas: 14, is: -1, bulus: 1, gece: 1, r: ["#7f9cbd", "#3b5a80", "#26282e", "#e9e6df"] },
+  { t: "kargo", yer: "alt", ad: "Kargo pantolon", n: 2350, cins: "E", yas: 14, is: -2, bulus: 0, gece: 1, r: ["#5c6248", "#26282e", "#a5967c", "#4a4e57"] },
+  { t: "ketenP", yer: "alt", ad: "Keten pantolon", n: 2600, cins: "E", yas: 14, is: 1, bulus: 2, gece: 1, r: ["#d8c9a8", "#f0ede4", "#7d8a5c", "#2d3a55"] },
+  { t: "pileP", yer: "alt", ad: "Pileli kumaş pantolon", n: 3300, cins: "E", yas: 14, is: 2, bulus: 2, gece: 2, r: ["#33363d", "#6a5a48", "#22283a", "#8b8f97"] },
+  { t: "kotSortE", yer: "alt", ad: "Kot şort", n: 1500, cins: "E", yas: 14, is: -3, bulus: 0, gece: 0, r: ["#7f9cbd", "#3b5a80", "#26282e"] },
+  { t: "sortB", yer: "alt", ad: "Basketbol şortu", n: 1100, cins: "E", yas: 14, is: -3, bulus: -2, gece: -2, r: ["#26282e", "#2356a8", "#a3182a", "#f0eee9"] },
+  /* erkek: ayakkabı */
+  { t: "chelsea", yer: "ayak", ad: "Chelsea bot", n: 5900, cins: "E", yas: 14, is: 1, bulus: 2, gece: 3, r: ["#1c1a1a", "#5a3a22", "#8a6a4a"] },
+  { t: "terlik", yer: "ayak", ad: "Terlik", n: 850, cins: "E", yas: 14, is: -3, bulus: -2, gece: -3, r: ["#1c1c1e", "#f0f0ee", "#2d3a55", "#5c6248"] },
 ];
 /* hazır kombinler: mağazada bir dokunuşla kabine gelir. [ad, açıklama, parçalar] */
 const KOMBIN = [
@@ -95,13 +119,28 @@ const KOMBIN = [
   ["Kokteyl", "Gece uzun sürecek", [["tulum", "#26282e"], ["topuklu", "#c9c4bd"]]],
   ["Pazar kahvaltısı", "Puantiye hiç eskimez", [["puantE", "#2d3a55"], ["babet", "#7a2f3a"]]],
 ];
+/* erkek kombinleri */
+const KOMBIN_E = [
+  ["Yaz günü", "Gölge bul, limonata söyle", [["yazG", "#f2efe6"], ["sort", "#8a7a5e"], ["terlik", "#1c1c1e"]]],
+  ["Kampüs", "İlk derse yetişmeden", [["kapson", "#6b7078"], ["bolKotE", "#7f9cbd"], ["sporA", "#f0f0ee"]]],
+  ["Sokak", "Köşede arkadaşlar bekliyor", [["genisB", "#26282e"], ["kargo", "#5c6248"], ["sporA", "#f0f0ee"]]],
+  ["Hafta sonu", "Kahve ve plakçı gezmesi", [["genisT", "#f0eee9"], ["bolKotE", "#3b5a80"], ["sporA", "#f0f0ee"]]],
+  ["Ofis", "Toplantıdan toplantıya", [["gomlek", "#8fb0d0"], ["pileP", "#33363d"], ["loafer", "#3a2419"]]],
+  ["Akşam yemeği", "İyi bir masa ayırtıldı", [["gomE", "#26282e"], ["pileP", "#6a5a48"], ["chelsea", "#5a3a22"]]],
+  ["Gece dışarı", "Kapıda isim listesi var", [["deri", "#26262b"], ["pantolonKot", "#26282e"], ["chelsea", "#1c1a1a"]]],
+  ["Sahil akşamı", "Rüzgâr serin, müzik hafif", [["tatilG", "#2f6f8f"], ["ketenP", "#f0ede4"], ["loafer", "#b08a5a"]]],
+  ["Sonbahar", "Yapraklar düşerken", [["kaban", "#8a6d4c"], ["pantolonKot", "#2b3c55"], ["chelsea", "#5a3a22"]]],
+  ["Dağ evi", "Soba yanıyor, kar yağıyor", [["ekoseG", "#7a2f3a"], ["kargo", "#26282e"], ["bot", "#4a3224"]]],
+  ["Düğün", "Halaya ön sıradan gir", [["kruvaze", "#22283a"], ["kumas", "#22283a"], ["klasik", "#1c1a1a"]]],
+  ["Davet", "Kırmızı halıya bir adım", [["smokin", "#15171d"], ["kumas", "#15171d"], ["klasik", "#1c1a1a"]]],
+];
 for (const g of GIYIM) if (!g.yer) g.yer = ["elbise", "abiye"].includes(g.t) ? "tek" : "ust";
 /* mağaza: [ad, açıklama, fiyat çarpanı, dayanma yılı, şıklık eki] */
 const MAGAZA = [["Salı Pazarı", "Ucuz, iki yılda eskir", 0.3, 2, -1], ["Dolap Dolusu", "Her yerde şubesi var", 1, 5, 0], ["Maison Lâl", "Özel dikim, yıllarca giyilir", 5, 10, 1], ["Çarşı", "Gerçek markalar", 1, 6, 0]];
 const AKSESUAR = [["kolye", "Kolye", 5500], ["kupe", "Küpe", 1800], ["atki", "Atkı", 900], ["bere", "Bere", 500], ["kasket", "Kasket", 800], ["gz-kemik", "Kemik çerçeve gözlük", 3200], ["gz-yuvarlak", "Yuvarlak gözlük", 3800], ["gz-gunes", "Güneş gözlüğü", 4500]];
 
-/* bu listedeki ilk ve son kadın kalıbı arası yeni sezondur, reyonda önde durur */
-{ const i = GIYIM.findIndex((g) => g.t === "crop"), j = GIYIM.findIndex((g) => g.t === "palazzo"); GIYIM.forEach((g, k) => { if (k >= i && k <= j) g.ye = 1; }); }
+/* bu listedeki ilk ve son kadın kalıbı arası ile erkek kalıpları yeni sezondur, reyonda önde durur */
+{ const i = GIYIM.findIndex((g) => g.t === "crop"), j = GIYIM.findIndex((g) => g.t === "palazzo"); GIYIM.forEach((g, k) => { if ((k >= i && k <= j) || g.cins === "E") g.ye = 1; }); }
 const giyimBul = (t) => GIYIM.find((x) => x.t === t);
 /* giysinin bedendeki yeri: üst ve tek parçalar S.gor.giy, altlar .alt, ayakkabılar .ayk içinde durur */
 const giyYuva = (t) => ({ alt: "alt", ayak: "ayk" })[(giyimBul(t) || {}).yer] || "giy";
@@ -140,7 +179,10 @@ const GIYIM_DUZ = (() => {
   const cift = (f) => (r, k, a) => `<g>${f(r, k, a)}</g><g transform="translate(38 0)">${f(r, k, a)}</g>`; D.babet = cift((r, k, a) => `<path d="M4 33q7 9 15 5 10-1 17 9v3H4z" fill="${r}"/><path d="M4 49h32v2H4z" fill="${k}"/><path d="M20 37l5-2v5zM30 37l-5-2v5z" fill="${a}"/>`); D.topuklu = cift((r, k) => `<path d="M4 22q6 13 14 14 11 2 18 13v2h-9Q15 41 8 37l-1 14H4z" fill="${r}"/><path d="M4 51h3" stroke="${k}"/>`); D.cizme = cift((r, k) => `<path d="M5 12h13l2 20q12 6 16 15v2h-9Q17 44 13 40l-1 11H5z" fill="${r}"/><path d="M5 51h7M27 50h9" stroke="${k}" stroke-width="2"/>`); D.sandalet = cift((r, k) => `<path d="M4 47h32v4H4z" fill="${k}"/><path d="M5 47V26h10M24 47q0-9 8-8" stroke="${r}" stroke-width="3" fill="none"/>`);
   return D;
 })();
+/* erkek kalıpları düz çizimde en yakın parçayla gösterilir */
+const GIYIM_AYNI = { genisT: "tisort", genisB: "baskili", atletE: "atlet", gomE: "gomlek", ekoseG: "gomlek", yazG: "polo", tatilG: "polo", hirkaD: "sweat", bomber: "sweat", yelekli: "takim", kaban: "blazer", kruvaze: "takim", smokin: "takim", bolKotE: "bolKot", kargo: "kumas", ketenP: "kumas", pileP: "kumas", kotSortE: "kotSort", sortB: "sort", chelsea: "bot", terlik: "sandalet" };
 function giyimCiz(t, r) {
+  t = GIYIM_AYNI[t] || t;
   const k = renkKat(r, "#0b0d14", 0.3), a = renkKat(r, "#ffffff", 0.3), sv = (h) => `<svg viewBox="0 0 80 60" class="av" aria-hidden="true">${h}</svg>`, bas = (uz, gen) => `<path d="M24 8h32l${gen} ${uz}H42l-2-${uz - 12}-2 ${uz - 12}H${24 - gen}z" fill="${r}"/><path d="M24 8h32v4H24z" fill="${k}"/><path d="M40 12v10" stroke="${k}"/>`;
   if (GIYIM_DUZ[t]) return sv(GIYIM_DUZ[t](r, k, a));
   if (["polo", "sweat", "puf"].includes(t)) return sv(`<path d="M29 7q11 7 22 0l16 9${t === "polo" ? " 3 13-9 3-3-5v26H22V27l-3 5-9-3 3-13z" : " 4 34-8 1-5-20v24H20V28l-5 20-8-1 4-34z"}" fill="${r}"/>${t === "polo" ? `<path d="M31 6l9 9 9-9" stroke="${a}" stroke-width="3" fill="none"/>` : t === "puf" ? [20, 29, 38, 46].map((y) => `<path d="M20 ${y}h40" stroke="${k}" stroke-width="1.500"/>`).join("") + `<path d="M40 11v42" stroke="${k}"/>` : `<path d="M31 8q9 6 18 0" stroke="${k}" stroke-width="2" fill="none"/>`}`);
@@ -241,6 +283,7 @@ function parcaSayfasi(x) {
    mgD: kabinde üstünde duranlar. Satın alınana kadar S.gor'a dokunulmaz. */
 let mgSec = 1, mgKat = null, mgD = null;
 const MG_DOLAP = 40, MG_KAT = [["ust", "Üst"], ["tek", "Elbise ve tulum"], ["alt", "Alt"], ["ayak", "Ayakkabı"], ["aks", "Aksesuar"]];
+const mgKatlar = () => (S.cins === "K" ? MG_KAT : MG_KAT.map(([k, a]) => [k, k === "tek" ? "Tulum" : a]));
 const mgIndirim = (t) => tohum(`${t}${yrYil()}ind`)() < 0.2;
 const mgFiyat = (g, m) => fx(g.n * MAGAZA[m][2] * (mgIndirim(g.t) ? 0.6 : 1));
 const mgTas = () => { const k = `${S.id}-${S.yas}`; if (!mgD || mgD.sahip !== k) { const g = S.gor; mgD = { sahip: k, giy: g.giy || null, alt: g.alt || null, ayk: g.ayk || null, aks: (g.aks || []).slice(), aksU: { ...(g.aksU || {}) }, gz: g.gz, sec: null }; } return mgD; };
@@ -251,13 +294,13 @@ const mgSepet = (D) => [...["giy", "alt", "ayk"].filter((k) => D[k] && D[k].yeni
 const mgGiy = (D, t, r, u) => { D[giyYuva(t)] = { t, r, m: u ? 3 : mgSec, yeni: 1, ...(u ? { u } : {}) }; if (["takim", "spor"].includes(t)) D.alt = null; D.sec = { t, r, ...(u ? { u } : {}) }; };
 const mgTak = (D, k) => { delete D.aksU[k]; if (k.startsWith("gz-")) D.gz = D.gz === k.slice(3) ? "yok" : k.slice(3); else if (D.aks.includes(k)) D.aks = D.aks.filter((y) => y !== k); else D.aks = D.aks.filter((y) => !(["bere", "kasket"].includes(k) && ["bere", "kasket"].includes(y))).concat(k); D.sec = { aks: k }; };
 /* kadın reyonunda kadın kalıpları önde durur */
-const mgListe = (kat) => { const L = GIYIM.filter((g) => g.yer === kat && giyimUygun(g)); return S.cins === "K" ? [...L.filter((g) => g.ye), ...L.filter((g) => g.cins && !g.ye), ...L.filter((g) => !g.cins)] : L; };
-const mgKombin = () => (S.cins === "K" ? KOMBIN.filter((k) => k[2].every(([t]) => giyimUygun(giyimBul(t)))) : []);
+const mgListe = (kat) => { const L = GIYIM.filter((g) => g.yer === kat && giyimUygun(g)); return [...L.filter((g) => g.ye), ...L.filter((g) => g.cins && !g.ye), ...L.filter((g) => !g.cins)]; };
+const mgKombin = () => (S.cins === "K" ? KOMBIN : KOMBIN_E).filter((k) => k[2].every(([t]) => giyimUygun(giyimBul(t))));
 const mgKombinGiy = (T, P) => { for (const [t, r] of P) mgGiy(T, t, r); const [t, r] = P[0]; T.sec = { t, r }; };
 const mgIlkRenk = (g) => g.r[tohum(g.t + yrYil() + mgSec).ara(0, g.r.length - 1)];
 const aksCizim = (k) => `<svg viewBox="0 0 80 60" class="av" aria-hidden="true" fill="none" stroke-linecap="round">${{ kolye: '<path d="M18 8q2 34 22 36 20-2 22-36" stroke="#e5bd63" stroke-width="2.500"/><circle cx="40" cy="49" r="5" fill="#e5bd63"/><circle cx="38.500" cy="47.500" r="1.500" fill="#fff"/>', kupe: '<circle cx="26" cy="34" r="12" stroke="#e5bd63" stroke-width="3"/><circle cx="54" cy="34" r="12" stroke="#e5bd63" stroke-width="3"/><circle cx="26" cy="20" r="3" fill="#f5dc9c"/><circle cx="54" cy="20" r="3" fill="#f5dc9c"/>', atki: '<path d="M16 18q24-14 48 0-4 16-24 16T16 18z" fill="#b5474a"/><path d="M40 32l14-3 4 24H44z" fill="#9c383c"/><path d="M45 53v4M49 53v4M53 53v4M57 53v4" stroke="#b5474a" stroke-width="1.500"/>', bere: '<path d="M18 40q0-30 22-30t22 30z" fill="#46566e"/><rect x="15" y="37" width="50" height="11" rx="5" fill="#5b6d88"/><path d="M24 39v7M31 39v7M38 39v7M45 39v7M52 39v7M58 39v7" stroke="#46566e"/>', kasket: '<path d="M16 36q0-24 24-24 20 0 22 24z" fill="#3e5a4a"/><path d="M44 35q22-2 28 8-14-3-30-2z" fill="#2c4236"/><circle cx="40" cy="12" r="2" fill="#2c4236"/>', "gz-kemik": '<rect x="10" y="22" width="25" height="19" rx="6" stroke="#2a2422" stroke-width="4"/><rect x="45" y="22" width="25" height="19" rx="6" stroke="#2a2422" stroke-width="4"/><path d="M35 28h10" stroke="#2a2422" stroke-width="4"/>', "gz-yuvarlak": '<circle cx="24" cy="32" r="12" stroke="#d2ac5b" stroke-width="2.500"/><circle cx="56" cy="32" r="12" stroke="#d2ac5b" stroke-width="2.500"/><path d="M36 30q4-3 8 0" stroke="#d2ac5b" stroke-width="2.500"/>', "gz-gunes": '<path d="M9 23h27q1 20-13 20T9 23zM44 23h27q0 20-14 20T44 23z" fill="#15171c" stroke="#0a0b0e" stroke-width="2.500"/><path d="M36 25h8" stroke="#0a0b0e" stroke-width="3"/><path d="M14 27l8 10M49 27l8 10" stroke="#3b4150" stroke-width="2"/>' }[k] || ""}</svg>`;
 function magazaSayfasi() {
-  if (mgSec > 2) mgSec = 1; const D = stil(), kom = mgKombin(), KT = kom.length > 3 ? [["kom", "Kombinler"], ...MG_KAT] : MG_KAT, kat = KT.some(([k]) => k === mgKat) ? mgKat : KT[0][0], kabin = (f) => act(() => { mgD = null; f(mgTas()); sayfaAc(deneSayfasi); });
+  if (mgSec > 2) mgSec = 1; const D = stil(), kom = mgKombin(), KT = [...(kom.length > 3 ? [["kom", "Kombinler"]] : []), ...mgKatlar()], kat = KT.some(([k]) => k === mgKat) ? mgKat : KT[0][0], kabin = (f) => act(() => { mgD = null; f(mgTas()); sayfaAc(deneSayfasi); });
   const h = `${carsiSerit()}<div class="kf-sek" role="tablist">${MAGAZA.slice(0, 3).map(([ad], i) => `<button role="tab" aria-selected="${mgSec === i}" class="${mgSec === i ? "on" : ""}" data-a="${act(() => { mgSec = i; sayfaCiz(true); })}">${ad}</button>`).join("")}</div><p class="gd-ack">${MAGAZA[mgSec][1]}. Cebinde ${tl(S.para)} var.</p>${gdSuzgec(KT, kat, (k) => { mgKat = k; })}
     <div class="gd-g${kat === "kom" ? " gd-kom" : ""}">${kat === "kom" ? kom.map(([ad, ac, P]) => { const f = P.reduce((a, [t, r]) => a + (mgVar({ t, r }) ? 0 : mgFiyat(giyimBul(t), mgSec)), 0); return `<button class="gd-a" data-a="${kabin((T) => mgKombinGiy(T, P))}"><span class="gd-uc n${P.length}">${P.map(([t, r]) => `<i${t === "cizme" ? ' class="ct"' : ""}>${askida(t, r)}</i>`).join("")}</span><b>${ad}</b><em class="gd-ac">${ac}</em><small${S.para < f ? ' class="neden"' : ""}>${f ? tl(f) : "Hepsi dolabında"}</small></button>`; }).join("") : kat === "aks" ? AKSESUAR.map(([k, ad, n]) => { const f = fx(n), v = D.aks.includes(k); return `<button class="gd-a" data-a="${kabin((T) => { if (k.startsWith("gz-")) T.gz = null; else T.aks = T.aks.filter((y) => y !== k); mgTak(T, k); })}"><span>${aksCizim(k)}</span><b>${ad}</b><small${!v && S.para < f ? ' class="neden"' : ""}>${v ? "Dolabında var" : tl(f)}</small></button>`; }).join("") : mgListe(kat).map((g) => { const f = mgFiyat(g, mgSec), i = mgIndirim(g.t), rk = mgIlkRenk(g); return `<button class="gd-a" data-a="${kabin((T) => mgGiy(T, g.t, rk))}">${i ? "<em>İndirim</em>" : ""}<span>${askida(g.t, rk)}</span><b>${g.ad}</b><small${S.para < f ? ' class="neden"' : ""}>${tl(f)}</small></button>`; }).join("")}</div>
     <p class="not">Beğendiğine dokun, deneme kabininde üstünde gör. İstediğin kadar parçayı birlikte deneyebilirsin.</p>`;
@@ -280,7 +323,7 @@ function deneSayfasi() {
   const gor = mgGor(D), o = { gor, yas: S.yas, cins: S.cins, av: { ...(typeof bedenPortre === "function" ? bedenPortre() : {}), mutluluk: 72 }, kad, dekor: "kabin", doner: 1, et: "Aynadaki sen", yedek: `<div class="gd-dene">${stilPortre(gor)}</div>` }; if (D.kadY) { o.kadH = kad; D.kadY = 0; }
   const git = (k) => { const L = mgListe(k), x = D[k === "alt" ? "alt" : k === "ayak" ? "ayk" : "giy"]; if (k === "aks") D.sec = { aks: D.gz && D.gz !== "yok" ? "gz-" + D.gz : D.aks[0] || AKSESUAR[0][0] }; else { const y = x && !x.u && L.find((q) => q.t === x.t); D.sec = y ? { t: x.t, r: x.r } : { t: L[0].t, r: mgIlkRenk(L[0]) }; } };
   return { b: "Deneme kabini", cls: "yr yr-gardirop yr-kabin", tabela: [MAGAZA[mgSec][0], "Deneme kabini", "aski"], h: `${b3SahneYa("kabin", o)}
-    ${gdSuzgec(MG_KAT, kat, git)}<div class="gd-serit" role="group" aria-label="Askıdakiler">${serit.join("")}</div>
+    ${gdSuzgec(mgKatlar(), kat, git)}<div class="gd-serit" role="group" aria-label="Askıdakiler">${serit.join("")}</div>
     <div class="gd-ad"><b>${g ? g.ad : ax[1]}</b><strong>${vr ? "Dolabında var" : tl(f)}</strong></div>${g ? `<div class="gd-renk" role="group" aria-label="Renk">${g.r.map((r) => `<button class="${sc.r === r ? "on" : ""}" aria-pressed="${sc.r === r}" aria-label="Renk seçeneği" style="background:${r}" data-a="${yn(() => mgGiy(D, sc.t, r))}"></button>`).join("")}</div>${gdPuan(v)}` : `<p class="not">${tkl ? "Üstünde duruyor." : "Şu an takılı değil."} Aynada yakından bakabilirsin.</p>`}
     ${P.length ? `<div class="gd-sp"><h4>Alacakların</h4>${P.map((p) => `<div>${p.k === "aks" ? "" : `<i style="background:${p.x.r}"></i>`}<span>${p.ad}</span><b>${tl(p.f)}</b><button aria-label="${esc(p.ad)} vazgeç" data-a="${yn(() => { p.at(); })}">×</button></div>`).join("")}</div>` : ""}
     <div class="yr-karar"><button class="satir yr-b yr-ana" data-a="${act(() => yap(() => mgAl(D)))}"${!P.length || dolu || S.para < top ? ' aria-disabled="true"' : ""}><span class="st-m"><b>${!P.length ? "Üstündekilerin hepsi zaten senin" : dolu ? "Dolabında yer kalmadı" : S.para < top ? `Paran yetmiyor, ${tl(top)}` : `Satın al ve giy · ${tl(top)}`}</b></span></button></div>` };

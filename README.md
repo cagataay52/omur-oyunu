@@ -83,6 +83,14 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
   ekose etek, midi etek, yazlık ve triko elbiseler, tulum, bol paça, İspanyol paça ve palazzo; yanında sandalet, babet, topuklu ayakkabı ve
   topuklu bot. Kombini tek dokunuşla üstünde dener, tamamını birlikte alırsın. Ailendeki, sokaktaki ve sahnelerdeki kadınlar da yaşına ve
   zevkine göre giyinir. Açık ve kısa parçalar 18 yaşından önce çıkmaz.
+- **Erkek giyim:** 21 yeni parça ve 12 hazır kombin. Oversize ve baskılı tişört, atlet, keten, ekose ve desenli gömlek, fermuarlı
+  hırka, bomber ceket, kaban, yelekli ve kruvaze takım, smokin; bol kot, kargo, keten ve pileli pantolon, kot ve kumaş şort, Chelsea bot
+  ve terlik. Çevrendeki erkekler de yaşına ve zevkine göre giyinir.
+- **Makyaj masası:** aynada kendi yüzünde dene. 13 ruj (mat, saten, parlak), 11 far, göz kalemi, allık, 13 oje ve 9 hazır makyaj.
+  18 yaşından önce yalnızca hafif tonlar var.
+- **Dövme ve piercing:** 27 desen, dokuz yer, siyah ya da renkli, üç boy; isim ve tarih de yazdırabilirsin. Koltuğa oturmadan önce
+  üstünde görürsün. Ucuz dövmeci adı yanlış yazabilir, eskisini kapattırabilir ya da lazerle sildirebilirsin. Beş çeşit piercing takılır.
+  Annen kızabilir, müdürün lafı dolandırabilir, eski sevgilinin adı kolunda kalabilir.
 - **Markalar çarşısı:** 29 gerçek marka, 144 ürün, 381 renk. Nike, Jordan, adidas, Puma, New Balance, Converse, Vans, The North Face,
   Levi's, Mavi, Lacoste, Tommy Hilfiger, Zara, LC Waikiki, Koton, DeFacto, Ray-Ban, Casio, Rolex ve diğerleri. Ayakkabı, giysi, şapka ve
   gözlüğü kabinde üstünde dene; saat, çanta, top gibi ürünleri al, kullan, hediye et. Her yıl indirimler ve tükenen modeller değişir,
@@ -221,6 +229,7 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `duzen.js` — menüleri sekmelere ve başlıklara ayırır (sayfaları saran son dosya)
 - `pwa.js`, `sw.js`, `manifest.json`, `ikon/` — telefona kurulum ve çevrimdışı çalışma
 - `stil.js` — gardırop, mağaza, deneme kabini, kombin puanı, kuaför
+- `ayna.js` — makyaj masası, dövmeci ve piercing; anne, iş ve eski sevgili olayları
 - `marka.js` — gerçek markalar ve ürün kataloğu
 - `carsi.js`, `carsi.css` — markalar çarşısı, marka mağazaları, markalı deneme kabini, ikinci el, marka olayları
 - `gider.js`, `gider.css` — bütçe: faturalar, araba giderleri, vergi, yaşam düzeyi, gelir ve gider ekranı
@@ -260,6 +269,7 @@ hayatının bir anını boş bir yuvaya kopyalayıp oradan farklı bir yol deney
 - `b3marka.js` — markalı giysilerin 3B görünüşü: logo, şerit, dikiş, kumaş, ayakkabı boyası
 - `b3insan.js`, `b3kisi.js` — gövde, iskelet, duruş ve yüz ifadesi; bir kişinin yüzünü, saçını ve kıyafetini belirleyen tarif
 - `b3giydir.js`, `b3aks.js` — kıyafetlerin bedene oturtulması; başörtüsü, gözlük, bere, kasket, atkı, takı
+- `b3ten.js`, `dovme.js` — makyaj, oje, dövme ve piercing'in 3B yüze ve bedene işlenmesi; dövme desenleri
 - `b3portre.js` — oyundaki bütün portreler ve kıyafet resimleri; sıraya koyma ve saklama
 - `b3sahne.js`, `insan.css` — döndürülen canlı sahne, karakter sayfası; görünüş
 - `yarat.js` — karakter yaratma ekranı ve oyun içinde yüz düzenleme

@@ -116,7 +116,9 @@ function b3Durus(I, z, a = {}) {
   for (const [y, i] of [[".L", 1], [".R", -1]]) {
     R["clavicle" + y] = b3Don(Z, -i * (a.omuz == null ? 0.13 : a.omuz) + i * 0.012 * nf); R["shoulder01" + y] = b3Don(Z, -i * 0.14);
     const ac = Math.max(a.kol == null ? 0.16 : a.kol, a.kol == null || a.kol < 0.3 ? 0.16 + (I.kolAc || 0) : 0), sg = 0.012 * s(0.9, i);
-    if (a.el === "bel" && i === 1) { Y["upperarm01" + y] = ["lowerarm01" + y, b3Bir([0.66, -0.74, -0.24]), 0.5]; Y["lowerarm01" + y] = ["wrist" + y, b3Bir([-0.80, -0.44, 0.42]), 0.2]; R["wrist" + y] = b3Don(Z, 0.35); }
+    if (a.goster && a.goster.y === y) { /* kolunu gösterir. ic: ön kolun içi karşıya bakar, yoksa elin sırtı; kal: kol havada, yoksa yana açılıp sarkar (dövme düz durur) */
+      const g = a.goster, kal = g.kal, d = i * (kal ? (g.ic ? 1.25 : -1.75) : g.ic ? -1.55 : 1.5), e = i * (kal ? (g.ic ? 0.5 : -1) : g.ic ? -0.8 : 0.75); Y["upperarm01" + y] = ["lowerarm01" + y, b3Bir(kal ? [i * 0.26, -1, 0.34 + sg] : [i * 0.36, -1, 0.06 + sg]), i * -0.25]; Y["lowerarm01" + y] = ["wrist" + y, b3Bir(kal ? [i * -0.1, 0.92 + sg, 0.5] : [i * 0.3, -1, 0.3 + sg]), d]; Y["wrist" + y] = ["finger3-1" + y, b3Bir(kal ? [i * -0.06, 1, 0.3] : [i * 0.22, -1, 0.22]), e]; }
+    else if (a.el === "bel" && i === 1) { Y["upperarm01" + y] = ["lowerarm01" + y, b3Bir([0.66, -0.74, -0.24]), 0.5]; Y["lowerarm01" + y] = ["wrist" + y, b3Bir([-0.80, -0.44, 0.42]), 0.2]; R["wrist" + y] = b3Don(Z, 0.35); }
     else { Y["upperarm01" + y] = ["lowerarm01" + y, b3Bir([i * (ac + sg), -1, -0.02 + sg]), i * -0.25]; Y["lowerarm01" + y] = ["wrist" + y, b3Bir([i * (ac * 0.45), -1, 0.20 + sg]), i * -0.35]; Y["wrist" + y] = ["finger3-1" + y, b3Bir([i * 0.02, -1, 0.12]), i * -0.25]; }
     /* gevşek parmaklar: avuç içine doğru kıvrım */
     const w = I.bas[I.no["wrist" + y]], f2 = I.bas[I.no["finger2-1" + y]], f5 = I.bas[I.no["finger5-1" + y]], avuc = b3Bir(b3Cap([f2[0] - w[0], f2[1] - w[1], f2[2] - w[2]], [f5[0] - w[0], f5[1] - w[1], f5[2] - w[2]])).map((v) => v * i);

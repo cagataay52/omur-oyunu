@@ -4,7 +4,7 @@
    çalışanı desteklenmeyen yerlerde sessizce devre dışı kalır. */
 
 /* sw.js içindeki SURUM ile aynı sayı; menüde ve sorun kodunda görünür */
-const OMUR_SURUM = 31;
+const OMUR_SURUM = 32;
 let pwaIstek = null;
 let pwaKuruldu = false;
 

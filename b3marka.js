@@ -22,7 +22,7 @@ async function b3AyakDoku(M, hr, pal, kc) {
 }
 /* dolaptaki parça { t, r, u } → marka ürünüyse kalıbı, çizim haritası, renkleri ve baskısıyla birlikte */
 function b3MarkaG(g) {
-  if (!g.u || typeof URUNLER === "undefined") return g.des ? g : g.t === "puf" ? { ...g, des: [{ k: "kapitone", a: 0.6 }] } : g.t === "polo" ? { ...g, des: [{ k: "pat", r: mrKoyu(g.r) }] } : g; const p = URUNLER[g.u]; if (!p) return g; const v = p.r.find((x) => x[1] === g.r) || p.r[0], o = { ...g };
+  if (!g.u || typeof URUNLER === "undefined") return g.des ? g : g.t === "puf" ? { ...g, des: [{ k: "kapitone", a: 0.6 }] } : g.t === "polo" ? { ...g, des: [{ k: "pat", r: mrKoyu(g.r) }] } : g.t === "genisB" ? { ...g, des: [{ k: "logo", bas: g.r, yer: "gogus", en: 2.5, dy: -0.15 }] } : g; const p = URUNLER[g.u]; if (!p) return g; const v = p.r.find((x) => x[1] === g.r) || p.r[0], o = { ...g };
   if (p.kl) o.kl = p.kl; if (p.yaka) o.yr = p.yaka(v); if (p.hr) { o.hr = p.hr; o.pal = v[2]; } if (g.t !== p.t) { if (p.desA) o.des = p.desA(v); } else if (p.des) o.des = p.des(v); return o;
 }
 
@@ -47,7 +47,7 @@ async function b3GiysiDoku(M, pad, Q, V, h, I, g, s, kc) {
   const GR = hex(g.r), L = []; for (const k of g.des || []) {
     const r = k.r ? hex(k.r) : null, r2 = k.r2 ? hex(k.r2) : null;
     if (k.k === "logo") {
-      const L0 = await b3LogoCek(k.i), en = k.en, bo = (en * L0.height) / L0.width, arka = ["sirt", "ense", "arkacep", "bel"].includes(k.yer), diz = B("lowerleg01.L"), kal = B("upperleg01.L"), sy = om[0] > 0 ? 1 : -1;
+      const L0 = k.bas ? (() => { const c = b3Tuv(512), x = c.getContext("2d"); B3_DESEN.baski(c, x, 512, k.bas); return c; })() : await b3LogoCek(k.i), en = k.en, bo = (en * L0.height) / L0.width, arka = ["sirt", "ense", "arkacep", "bel"].includes(k.yer), diz = B("lowerleg01.L"), kal = B("upperleg01.L"), sy = om[0] > 0 ? 1 : -1;
       const m = { gogus: [0, oy - 1.02 * s], sol: [sy * ox * 0.56, oy - 0.62 * s], sag: [-sy * ox * 0.56, oy - 0.62 * s], sirt: [0, oy - 0.95 * s], ense: [0, oy - 0.02 * s], sagsirt: [-sy * ox * 0.55, oy - 0.3 * s], uyluk: [sy * Math.abs(kal[0]) * 1.02, kal[1] - 1.05 * s], arkacep: [-sy * Math.abs(kal[0]) * 1.02, kal[1] + 0.10 * s], bel: [-sy * Math.abs(kal[0]) * 0.95, kal[1] + 0.86 * s] }[k.yer] || [0, oy - s]; m[0] += (k.dx || 0) * (m[0] < 0 ? -1 : 1); m[1] += k.dy || 0;
       L.push({ k, r, en, bo, arka: arka || k.yer === "sagsirt", m, L0, x0: m[0] - en / 2, x1: m[0] + en / 2, y0: m[1] - bo / 2, y1: m[1] + bo / 2 });
     } else L.push({ k, r, r2 });
@@ -71,14 +71,15 @@ async function b3GiysiDoku(M, pad, Q, V, h, I, g, s, kc) {
   /* önce bütün kumaş ürünün rengine boyanır (gölge ve dikişler kalır); baskı onun üstüne biner, kenarında açık saçak olmaz */
   const LT = new Float32Array(256); for (let i = 0; i < 256; i++) LT[i] = Math.min(1.12, Math.pow(Math.min(1.25, Math.pow(i / 255, 2.2) * par), 0.4545));
   for (let j = 0; j < d.length; j += 4) { const k = Math.max(0, (A[j + 3] - 128) / 127), sh = LT[(A[j] * 77 + A[j + 1] * 150 + A[j + 2] * 29) >> 8] * k, z = 1 - k; d[j] = A[j] * z + GR[0] * sh; d[j + 1] = A[j + 1] * z + GR[1] * sh; d[j + 2] = A[j + 2] * z + GR[2] * sh; if (A[j + 3] > 128) d[j + 3] = 128; }
-  const T0 = d.slice();
+  const dolu = new Uint8Array(W * H), T0 = d.slice(), serit_ = Q.m.kd && /^e(?!t|l)/.test(pad), se0 = pad === "ebolK" || pad === "ederiM" ? 0.729 : 0.829, blok = L.some((q) => q.k.k === "omuz" || q.k.k === "kup");
   for (let i = 0; i < F.length; i += 3) {
     const a = h.v[F[i]] * 3, b = h.v[F[i + 1]] * 3, e = h.v[F[i + 2]] * 3, ax = U[F[i] * 2] * W, ay = U[F[i] * 2 + 1] * H, bx = U[F[i + 1] * 2] * W, by = U[F[i + 1] * 2 + 1] * H, cx = U[F[i + 2] * 2] * W, cy = U[F[i + 2] * 2 + 1] * H, al = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay); if (Math.abs(al) < 1e-6) continue;
     const e1 = [V[b] - V[a], V[b + 1] - V[a + 1], V[b + 2] - V[a + 2]], e2 = [V[e] - V[a], V[e + 1] - V[a + 1], V[e + 2] - V[a + 2]], nr = b3Cap(e1, e2), yog = Math.sqrt(Math.abs(al) / (Math.hypot(...nr) || 1e-6)), Zm = (V[a + 2] + V[b + 2] + V[e + 2]) / 3, on = Zm > ON, x0 = Math.min(V[a], V[b], V[e]), x1 = Math.max(V[a], V[b], V[e]), y0 = Math.min(V[a + 1], V[b + 1], V[e + 1]), y1 = Math.max(V[a + 1], V[b + 1], V[e + 1]);
     const K = L.filter((q) => (q.L0 ? on !== q.arka && x1 > q.x0 && x0 < q.x1 && y1 > q.y0 && y0 < q.y1 : q.k.k !== "kapitone")); if (!K.length && !ici) continue;
+    if (serit_ && Math.min(ay, by, cy) > H * (blok ? 0.894 : se0)) continue; /* erkek kalıplarında alttaki şeritlerde fermuar, düğme, bağcık, kapüşon ve ribana durur: parçalar aynı yeri paylaşır, logo ve çizgi almaz */
     const py = 1.3, u0 = Math.max(0, Math.floor(Math.min(ax, bx, cx) - py)), u1 = Math.min(W - 1, Math.ceil(Math.max(ax, bx, cx) + py)), v0 = Math.max(0, Math.floor(Math.min(ay, by, cy) - py)), v1 = Math.min(H - 1, Math.ceil(Math.max(ay, by, cy) + py)), ta = (py * Math.hypot(cx - bx, cy - by)) / Math.abs(al), tb = (py * Math.hypot(cx - ax, cy - ay)) / Math.abs(al), tc = (py * Math.hypot(bx - ax, by - ay)) / Math.abs(al);
     for (let v = v0; v <= v1; v++) for (let u = u0; u <= u1; u++) {
-      const X_ = u + 0.5, Y_ = v + 0.5, wb = ((X_ - ax) * (cy - ay) - (cx - ax) * (Y_ - ay)) / al, wc = ((bx - ax) * (Y_ - ay) - (X_ - ax) * (by - ay)) / al, wa = 1 - wb - wc; if (wa < -ta || wb < -tb || wc < -tc) continue;
+      const X_ = u + 0.5, Y_ = v + 0.5, wb = ((X_ - ax) * (cy - ay) - (cx - ax) * (Y_ - ay)) / al, wc = ((bx - ax) * (Y_ - ay) - (X_ - ax) * (by - ay)) / al, wa = 1 - wb - wc; if (wa < -ta || wb < -tb || wc < -tc) continue; if (wa >= 0 && wb >= 0 && wc >= 0) dolu[v * W + u] = 1; else if (dolu[v * W + u]) continue; /* taşma payı, komşu üçgenin kendi noktasını bozmaz: baskı kenarı düzgün kalır */
       const X = wa * V[a] + wb * V[b] + wc * V[e], Y = wa * V[a + 1] + wb * V[b + 1] + wc * V[e + 1], Z = wa * V[a + 2] + wb * V[b + 2] + wc * V[e + 2], j = (v * W + u) * 4; let R = 0, G = 0, Bb = 0, Al = 0;
       for (const q of K) { const k = bak(q, X, Y, Z, yog, on); if (k <= 0) continue; const y = 1 - k; R = R * y + cik[0] * k; G = G * y + cik[1] * k; Bb = Bb * y + cik[2] * k; Al = Al * y + k; }
       let gl = 1; if (ici && A[j + 3] > 140) { const kl = Math.abs(X) > ox * 1.02, E = KOL[X * KOL[0].A[0] > 0 ? 0 : 1], t = kl ? (X - E.A[0]) * E.u[0] + (Y - E.A[1]) * E.u[1] + (Z - E.A[2]) * E.u[2] : oy + 0.4 * s - Y, q = ((((t / ici.a) % 1) + 1) % 1), k = Math.min(q, 1 - q) * ici.a; gl = (0.82 + 0.26 * Math.sin(q * 3.14159)) * (1 - 0.42 * Math.exp(-((k / 0.028) ** 2))); }
