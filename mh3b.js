@@ -10,7 +10,7 @@ function mhMevsim() {
 const mhTohum = () => "mh" + (S.mah ? S.mah.anahtar + S.mah.ad : S.sehir);
 const mhBakkal = () => (S.mah ? S.mah.komsu.find((c) => c.tip === "Mahallenin bakkalı") : null);
 /* ev türü mahalledeki evin görünüşünü belirler */
-const mhEvTur = () => { const t = ev3EvTur(); return t === "mustakil" || t === "villa" ? "bahceli" : t === "yurt" ? "yurt" : "apt"; };
+const mhEvTur = () => { const t = ev3EvTur(); return t === "mustakil" || t === "villa" || t === "aileZ" ? "bahceli" : t === "yurt" ? "yurt" : "apt"; };
 function mhPlan() {
   const T = tohum(mhTohum()), D = ["#e2d2b0", "#d9b79a", "#c9cfc6", "#e6c9b8", "#d5cbb8", "#bfcbd2", "#e3d9c4", "#d8a98c", "#cdbf9d"], R = () => D.splice(Math.floor(T() * D.length), 1)[0], bk = mhBakkal(), ev = mhEvTur(), K = ["#8a5a3f", "#efe8da", "#5c4a3d", "#7a8a86"], r2 = () => K[Math.floor(T() * K.length)];
   return [
@@ -204,7 +204,7 @@ const MH_PARK = [["egea", 6], ["megane4", 4], ["clio", 5], ["corolla", 3], ["lin
 /* arabalar: önce hangileri duracak seçilir, fotoğraf dokuları yüklenir, sonra yerlerine konur (doku gelmezse eski çizim) */
 async function mhArabaKoy(m, ilerle = async () => {}) {
   m.arcP = new Map(); m.arc = []; const T = tohum("ark" + S.yas), kul = new Set(), sec = () => { const L = MH_PARK.filter((p) => !kul.has(p[0])); let n = T() * L.reduce((s, p) => s + p[1], 0); for (const p of L) if ((n -= p[1]) <= 0) { kul.add(p[0]); return p[0]; } return "egea"; }, zay = b3M.yavas || (b3M.M.ayar.gol || 0) < 1024;
-  const v = typeof arabalar === "function" && S.yas >= 18 ? arabalar().map((x) => (otoTani(x), x)).find((x) => MA_MODEL[x.mod]) : null; if (v) kul.add(v.mod); const se = (id) => { const L = OTO3_L[id]; return L ? L[Math.floor(T() * L.length)] : null; };
+  const v = typeof arabalar === "function" && S.yas >= 18 ? arabalar().map((x) => (otoTani(x), x)).find((x) => MA_MODEL[x.mod]) : S.evde ? aileOto() : null; if (v) kul.add(v.mod); const se = (id) => { const L = OTO3_L[id]; return L ? L[Math.floor(T() * L.length)] : null; };
   /* durağa yanaşan araç */ const dol = kul.has("doblo") ? sec() : (kul.add("doblo"), "doblo"); const L = []; if (v) L.push({ t: v.mod, s: v.set || 0, r: v.renk || "#e9ebec", v }); for (const x of [-338, -232, 102, 178, 346]) { const t = sec(); L.push({ t, s: se(t), r: "#e4e6e7", x, a: (T() < 0.15 ? 1 : -1) * Math.PI / 2 }); }
   for (const [r, u, d, mi] of [["#e9ebec", 60, 0], ["#3d74a8", 128, 0, 1], ["#8c1f24", 90, 1], ["#4f5358", 200, 1]].slice(0, b3M.yavas ? 2 : 4)) { const t = mi ? dol : sec(); L.push({ t, s: se(t), r, u, d, git: 1, dol: mi }); }
   for (let i = 0; i < L.length; i++) { const q = L[i]; q.f = await oto3Hazir(q.t, q.s, q.v && !zay ? 1024 : 512); if (!m.ac) return; await ilerle(0.94 + ((i + 1) / L.length) * 0.05); }

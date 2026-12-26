@@ -216,7 +216,7 @@ function dugunMaliyet(pl) {
   const me = dSec("mekan", pl.mekan), dv = Math.min(pl.davetli, me.kap);
   const kalem = { mekan: me.n, yemek: dv * me.kisi, muzik: pl.mekan === "nikah" ? 0 : dSec("muzik", pl.muzik).n, foto: dSec("foto", pl.foto).n, kiyafet: dSec("kiyafet", pl.kiyafet).n, balayi: dSec("balayi", pl.balayi).n };
   const top = Object.values(kalem).reduce((a, b) => a + b, 0);
-  const sinifX = { yoksul: 0.6, orta: 1, varlikli: 1.8 }[S.sinif] || 1;
+  const sinifX = { dar: 0.6, orta: 1, varlikli: 1.8 }[S.sinif] || 1;
   return { kalem, top, dv, taki: [Math.round(dv * 600 * sinifX), Math.round(dv * 1800 * sinifX)] };
 }
 function dugunPlanSayfasi(p) {

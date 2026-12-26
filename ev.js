@@ -64,7 +64,7 @@ const evTur = () => (S.evde ? "aile" : evinV() ? "sahip" : S.okul && S.okul.tur 
 const esyaGor = (x) => evTur() === "sahip" || evTur() === "kira" || x.oda;
 function evKonfor() {
   const E = evimHazir(), t = evTur(), v = evinV();
-  let k = t === "aile" ? 22 : t === "yurt" ? 12 : v ? EV_TABAN[v.tur] || 15 : S.kiraEv ? (EV_TABAN[S.kiraEv.tur] || 15) - 1 + (S.kiraEv.esyali ? 10 : 0) : 12;
+  let k = t === "aile" ? { dar: 20, varlikli: 48 }[S.sinif] || 32 : t === "yurt" ? 12 : v ? EV_TABAN[v.tur] || 15 : S.kiraEv ? (EV_TABAN[S.kiraEv.tur] || 15) - 1 + (S.kiraEv.esyali ? 10 : 0) : 12;
   for (const x of ESYA) { const e = E.esya[x.id]; if (e && esyaGor(x)) k += x.p[e.q] * (0.4 + 0.6 * e.d / 100); }
   if (v && v.tad) for (const id of v.tad) { const t2 = TADILAT.find((y) => y.id === id); if (t2) k += t2.p; }
   if (E.tema && t !== "aile" && t !== "yurt") k += 4;
@@ -196,6 +196,7 @@ varlikSayfasi = function () {
   if (S.hapis) return r;
   const rows = [satir({ a: evTur() === "aile" ? "Odan" : "Evin", d: `${konforAd(evKonfor())} · konfor ${evKonfor()}`, f: () => sayfaAc(evimSayfasi) })];
   for (const v of arabalar()) rows.push(satir({ a: v.ad, d: `${binlik(Math.round(v.km))} km · bakım ${Math.round(v.bakim)}${v.kasko ? " · kaskolu" : ""}`, f: () => sayfaAc(() => arabamSayfasi(v)) }));
+  const ao = S.yas < 18 && S.evde && aileOto(); if (ao) rows.push(satir({ a: ao.ad, d: "Ailenin arabası", f: () => sayfaAc(aileSayfasi) }));
   const row = bolum("Evin ve araçların", rows.join(""));
   const i = r.h.indexOf("<h3>Sahip oldukların</h3>");
   r.h = i >= 0 ? r.h.slice(0, i) + row + r.h.slice(i) : r.h + row;

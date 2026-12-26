@@ -62,6 +62,9 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
   oluşan direksiyon sınavı. Ders alabilir, istersen sınavı oynamadan şansına bırakabilirsin.
 - **Kafe ve restoran:** tabela adı ve konsept seçimi, yemek yemek menü ve fiyat, isim isim çalışanlar (ustalık, huy, maaş), menüden,
   servisten ve fiyattan doğan müşteri yorumları, yılda bir gün tezgâha geçip sipariş alma.
+- **Doğduğun aile:** şansa fakir (%35), orta halli (%45) ya da zengin (%20) bir ailede doğarsın; doğumda kader kartı açılır. Ailenin evi, arabası,
+  anne babanın işi, eve giren para, harçlığın, okulun ve çocukluk olayların buna göre değişir. Ailenden bir şey isteyebilir, yazın çalışabilir,
+  büyüyünce onlara destek olabilirsin; aileler yıllar içinde yükselir ya da düşer
 - **Üniversite hayatı:** yurt, özel yurt, öğrenci evi ya da aile yanı; huyu olan oda arkadaşları, vize ve final haftasını dilim dilim
   çalışarak oynama, harf notlu karne, kulüp panosu, staj görüşmesi ve iş teklifi, aylık öğrenci bütçesi.
 - **Ülkeyi yönetmek:** başbakan ya da cumhurbaşkanı olunca bütçeyi altı alana böl, vergiyi belirle, yedi bakanı adaylar arasından seç,

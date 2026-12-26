@@ -115,8 +115,8 @@ function yeniHayat(o = {}) {
   S.id = Date.now();
   S.gor = gorunusUret(cins);
   const anneYas = rnd(20, 37), babaYas = anneYas + rnd(-1, 7);
-  const anne = kisiEkle({ tip: "anne", cins: "K", yas: anneYas, yakinlik: rnd(65, 95), meslek: sec(EBEVEYN_MESLEK) });
-  const baba = kisiEkle({ tip: "baba", cins: "E", yas: babaYas, yakinlik: rnd(55, 95), meslek: sec(EBEVEYN_MESLEK.filter((m) => m !== "ev hanımı")) });
+  const anne = kisiEkle({ tip: "anne", cins: "K", yas: anneYas, yakinlik: rnd(65, 95), meslek: aileMeslek(sinif.id, "K") });
+  const baba = kisiEkle({ tip: "baba", cins: "E", yas: babaYas, yakinlik: rnd(55, 95), meslek: aileMeslek(sinif.id, "E") });
   S.gor.ten = sans(0.5) ? anne.gor.ten : baba.gor.ten;
   const buyuk = anneYas > 24 ? rnd(0, 2) : 0;
   for (let i = 0; i < buyuk; i++) kisiEkle({ tip: "kardes", yas: rnd(2, Math.min(12, anneYas - 19)), yakinlik: rnd(40, 80), ebeveyn: S.gor });
@@ -445,12 +445,12 @@ function lgs() {
   lgsSecim(puan);
 }
 function lgsSecim(puan) {
-  const sec2 = LISELER.filter((l) => l.taban <= puan);
+  const sec2 = LISELER.filter((l) => l.taban <= puan && (!l.ozel || aileKolej(puan)));
   sor({
     b: "Lise tercihi", m: `LGS puanın ${NF1.format(puan)}. Hangi liseye gitmek istiyorsun?`,
-    s: sec2.map((l) => ({ a: l.ad, d: l.taban ? `Taban puanı ${l.taban}` : "Adrese dayalı yerleştirme", ana: l === sec2[0], f: () => {
+    s: sec2.map((l) => ({ a: l.ad, d: l.ozel ? aileKolej(puan) : l.taban ? `Taban puanı ${l.taban}` : "Adrese dayalı yerleştirme", ana: l === sec2[0], f: () => {
       if (!S.okul || S.okul.tur !== "lgs") return null;
-      S.okul = { tur: "lise", lise: l.id, ad: l.id === "mahalle" ? okulAdi("Anadolu Lisesi") : `${S.sehir} ${l.ad}`, notu: S.okul.notu || 50, sinif: 9 };
+      S.okul = { tur: "lise", lise: l.id, ad: l.id === "mahalle" ? okulAdi("Anadolu Lisesi") : l.ozel ? `Özel ${S.sehir} Koleji` : `${S.sehir} ${l.ad}`, notu: S.okul.notu || 50, sinif: 9 };
       S.bayrak.liseTur = l.id;
       if (l.id === "fen") rozetVer("fen");
       if (sans(0.7)) arkadasEkle();
@@ -627,7 +627,7 @@ function ekonomiYili() {
   if (zarar >= 1) K.push(["diger", "İşletmelerinin zararı", Math.round(zarar / f)]);
   GELIR_KANCA.forEach((fn) => { const r = fn(f); if (r) { al(fn.ad || "Diğer", r.n || 0); if (r.not) notlar.push(r.not); } });
   // aile desteği
-  if (S.yas >= 12 && S.yas < 18 && S.evde) al("Harçlığın", 2500 * 12 * f * AILE_SINIF.find((x) => x.id === S.sinif).destek * 0.25);
+  if (S.yas >= 12 && S.yas < 18 && S.evde) al("Harçlığın", aileHarclik() * f);
   const gelir = Gl.reduce((t, x) => t + x[1], 0);
   K.push(...yasamKalem(gelir / f, K));
   const sz = gdSurpriz(gelir / f);
@@ -1250,7 +1250,7 @@ function girisAc(yeniForm) {
     <div class="tuslar">
       ${typeof yuvaKartlari === "function" ? yuvaKartlari() : ""}${devamVar && typeof yuvaKartlari !== "function" ? `<button class="btn ana buyuk" id="g-devam" data-a="${act(() => { S = kayitli; S.bu = S.bu || {}; oyunAc(); })}">Devam et<small>${esc(kayitli.ad)} ${esc(kayitli.soyad)} · ${kayitli.yas} yaşında</small></button>` : ""}
       <button class="btn ${devamVar ? "" : "ana"} buyuk" id="g-yeni" data-a="${act(() => (typeof yuvaliBasla === "function" ? yuvaliBasla(formAc) : formAc()))}">Yeni hayat<small>Adını, şehrini sen seç</small></button>
-      <button class="btn buyuk" id="g-rastgele" data-a="${act(() => { const f = () => { yeniHayat(); kaydet(); oyunAc(); }; typeof yuvaliBasla === "function" ? yuvaliBasla(f) : f(); })}">Rastgele doğ<small>Kader seçsin</small></button>
+      <button class="btn buyuk" id="g-rastgele" data-a="${act(() => { const f = () => { yeniHayat(); kaydet(); oyunAc(); dogumKarti(); }; typeof yuvaliBasla === "function" ? yuvaliBasla(f) : f(); })}">Rastgele doğ<small>Kader seçsin</small></button>
       <div class="ikili"><button class="btn" id="g-mezar" data-a="${act(mezarAc)}">Mezarlık</button><button class="btn" id="g-rozet" data-a="${act(rozetAc)}">Rozetler</button></div>
     </div>
     <p class="dipnot">Bir oyundur; kişiler, kurumlar ve olaylar kurgudur.</p>`;
@@ -1278,7 +1278,7 @@ function formAc() {
     const c = document.querySelector('input[name="cins"]:checked').value;
     const ad = $("f-ad").value.trim() || adSec(c), soyad = $("f-soyad").value.trim() || sec(SOYADLAR);
     yeniHayat({ cins: c, ad, soyad, sehir: $("f-sehir").value });
-    kaydet(); oyunAc();
+    kaydet(); oyunAc(); dogumKarti();
   });
   document.querySelectorAll('input[name="cins"]').forEach((r) => r.addEventListener("change", () => { $("f-ad").value = adSec(r.value); }));
 }

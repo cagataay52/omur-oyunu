@@ -80,7 +80,7 @@ GIYSI["Varlıklar"] = (K) => {
     yrDegis(SH.liste, (html.length ? `<div class="yr-kasa">${html.join("")}</div>` : "") + (kalan.length ? `<div class="liste">${kalan.join("")}</div>` : ""));
   }
   const EV = yrBol(K, /^Evin ve araçların$/);
-  const gor = new Set(); if (EV) yrDegis(EV.liste, `<div class="yr-kasa">${EV.L.map((o) => { const v = S.varlik.find((x) => x.tip === "araba" && x.ad === o.a && !gor.has(x)); if (v) gor.add(v); return yrDug(o, "yr-parca", `<span class="yr-kutu yr-genis${v ? " yr-oft" : ""}">${v ? otoImg(otoTani(v).id, v.set || 0) : evCiz((S.varlik.find((x) => x.tip === "ev") || { tur: "2+1" }).tur, tohum(yrAdS()))}</span>${yrAd(o)}${v ? `<span class="yr-plaka">${yrPlaka(v)}</span>` : `<i class="ok">${IK.ileri}</i>`}`); }).join("")}</div>`);
+  const gor = new Set(); if (EV) yrDegis(EV.liste, `<div class="yr-kasa">${EV.L.map((o) => { const ao = aileOto(), v = S.varlik.find((x) => x.tip === "araba" && x.ad === o.a && !gor.has(x)) || (ao && ao.ad === o.a && /^Ailenin/.test(o.d) ? ao : null); if (v) gor.add(v); return yrDug(o, "yr-parca", `<span class="yr-kutu yr-genis${v ? " yr-oft" : ""}">${v ? otoImg(otoTani(v).id, v.set || 0) : evCiz((S.varlik.find((x) => x.tip === "ev") || { tur: evTur() === "aile" ? aileEvTuru() : "2+1" }).tur, tohum(yrAdS()))}</span>${yrAd(o)}${v ? `<span class="yr-plaka">${yrPlaka(v)}</span>` : `<i class="ok">${IK.ileri}</i>`}`); }).join("")}</div>`);
   if (oz) oz.classList.add("yr-cuzdan");
   return { cls: "yr-varlik" };
 };

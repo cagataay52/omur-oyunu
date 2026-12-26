@@ -24,9 +24,9 @@ const ASKER_SEHIR = ["Tokat", "Burdur", "Isparta", "Kars", "Hakkâri", "Şırnak
 
 /* Aile varlığı: başlangıç birikimi (2026 TL), çocuğa yıllık destek çarpanı */
 const AILE_SINIF = [
-  { id: "dar", ad: "dar gelirli", w: 35, birikim: [0, 60000], destek: 0.3 },
-  { id: "orta", ad: "orta gelirli", w: 50, birikim: [150000, 900000], destek: 1 },
-  { id: "varlikli", ad: "varlıklı", w: 15, birikim: [3000000, 25000000], destek: 3.5 },
+  { id: "dar", ad: "fakir", w: 35, birikim: [0, 60000], destek: 0.3 },
+  { id: "orta", ad: "orta halli", w: 45, birikim: [150000, 900000], destek: 1 },
+  { id: "varlikli", ad: "zengin", w: 20, birikim: [8000000, 32000000], destek: 3.5 },
 ];
 
 const EBEVEYN_MESLEK = ["öğretmen", "esnaf", "memur", "işçi", "şoför", "hemşire", "mühendis", "çiftçi", "emekli", "ev hanımı", "muhasebeci", "polis", "aşçı", "terzi", "doktor", "avukat", "kuaför", "inşaat ustası", "bakkal", "serbest çalışan"];
