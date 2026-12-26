@@ -227,7 +227,7 @@ function deneSayfasi() {
 const _etkStil = etkinlikSayfasi;
 etkinlikSayfasi = function () {
   const r = _etkStil();
-  if (S.yas >= 13 && !S.hapis && !S.asker) r.h += bolum("Bakım ve giyim", [satir({ a: "Kuaför", d: S.cins === "E" ? "Saç, sakal ve boya" : "Saç, boya ve başörtüsü", f: () => { kfT = null; sayfaAc(kuaforSayfasi); } }), satir({ a: "Gardırop", d: dolapUst() ? `Üzerinde ${parcaAdK(dolapUst())} var` : "Kıyafetlerin ve aksesuarların", f: () => sayfaAc(gardiropSayfasi) }), satir({ a: "Markalar çarşısı", d: "Nike, adidas, Levi's ve 26 gerçek marka", f: () => sayfaAc(carsiSayfasi) }), satir({ a: "Giyim mağazası", d: "Üç mağaza, her yıl yeni indirim", f: () => sayfaAc(magazaSayfasi) })].join(""));
+  if (S.yas >= 13 && !S.hapis && !S.asker) r.h += bolum("Bakım ve giyim", [satir({ a: "Kuaför", d: S.cins === "E" ? "Saç, sakal ve boya" : "Saç, boya ve başörtüsü", f: () => { kfT = null; sayfaAc(kuaforSayfasi); } }), satir({ a: "Gardırop", d: dolapUst() ? `Üzerinde ${parcaAdK(dolapUst())} var` : "Kıyafetlerin ve aksesuarların", f: () => sayfaAc(gardiropSayfasi) }), satir({ a: "Markalar çarşısı", d: "Nike, adidas, Levi's ve 26 marka daha", f: () => sayfaAc(carsiSayfasi) }), satir({ a: "Giyim mağazası", d: "Üç mağaza, her yıl yeni indirim", f: () => sayfaAc(magazaSayfasi) })].join(""));
   return r;
 };
 const _askBaslaStil = askereBasla;

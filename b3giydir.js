@@ -130,7 +130,7 @@ const B3_SAKAL = {
 /* seçilen kanalların birleşimi: piksel başına 0-255 */
 async function b3SakalAlan(tur) {
   const Q = B3P.maske, K = (B3_SAKAL[tur] || B3_SAKAL.tam).k, O = Q.alan || (Q.alan = {}), ad = K.join("-"); if (O[ad]) return O[ad]; const A = Q.px[0], W = A.width, H = A.height, n = W * H, o = new Uint8Array(n);
-  for (const k of K) { let D = A.data, c = k; if (k > 2) { const im = await b3Resim(Q, "sk" + Math.floor((k - 3) / 3)), cv = b3Tuv(im.width, im.height), x = cv.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0); if (im.close) im.close(); D = x.getImageData(0, 0, W, H).data; c = (k - 3) % 3; } for (let i = 0, j = c; i < n; i++, j += 4) if (D[j] > o[i]) o[i] = D[j]; }
+  for (const k of K) { let D = A.data, c = k; const sk = "sk" + Math.floor((k - 3) / 3); if (k > 2 && !Q.res[sk]) c = 0; else if (k > 2) { const im = await b3Resim(Q, sk), cv = b3Tuv(im.width, im.height), x = cv.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0); if (im.close) im.close(); D = x.getImageData(0, 0, W, H).data; c = (k - 3) % 3; } for (let i = 0, j = c; i < n; i++, j += 4) if (D[j] > o[i]) o[i] = D[j]; }
   return (O[ad] = { width: W, height: H, data: o, ad });
 }
 /* kazınmış saç + sakal gölgesi: karaktere özel maske (R saç/sakal gölgesi, G dudak, B sakal bölgesi) */
