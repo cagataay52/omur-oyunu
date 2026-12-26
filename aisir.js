@@ -7,7 +7,7 @@
 const IS_TIP = new Set(["isletme", "otel", "kumarhane", "kulup", "sirket"]);
 /* büyüklük: olağan yıllık ciro, çalışan, müdür maaşı (aylık), yönetim giderinden önceki kâr oranı */
 const SR_KAD = [
-  { ad: "Atölye", ciro: 12e6, kisi: 14, maas: 32e3, brut: 0.3 }, { ad: "Fabrika", ciro: 60e6, kisi: 70, maas: 55e3, brut: 0.215 }, { ad: "Orta ölçekli şirket", ciro: 280e6, kisi: 310, maas: 100e3, brut: 0.165 },
+  { ad: "Atölye", ciro: 12e6, kisi: 14, maas: 32e3, brut: 0.335 }, { ad: "Fabrika", ciro: 60e6, kisi: 70, maas: 55e3, brut: 0.215 }, { ad: "Orta ölçekli şirket", ciro: 280e6, kisi: 310, maas: 100e3, brut: 0.165 },
   { ad: "Büyük şirket", ciro: 1.2e9, kisi: 1250, maas: 180e3, brut: 0.145 }, { ad: "Holding", ciro: 5e9, kisi: 4800, maas: 330e3, brut: 0.135 }, { ad: "Uluslararası holding", ciro: 2e10, kisi: 17500, maas: 600e3, brut: 0.13 },
 ];
 const SR_YAT = 0.36; // bir üst büyüklüğe geçmenin bedeli: yeni cironun oranı
@@ -31,10 +31,12 @@ const SR_ROL = {
 };
 const SR_AGIR = ["Gece yarısı depoda yangın çıktı. Kimseye bir şey olmadı ama üç aylık mal kül oldu.", "En büyük müşteriniz iflas etti, alacağınız bir dosyada kaldı.", "Döviz bir haftada fırladı, yabancı parayla alınan her şey ikiye katlandı.", "Ülkede işler durdu. Siparişlerin yarısı iptal edildi.", "Rakipleriniz birleşti ve fiyatları maliyetin altına çekti."];
 const SR_TEM = [["Dağıtma", 0, "Kârın hepsi şirkette kalır, büyüme hızlanır"], ["Az", 0.25, "Kârın dörtte biri ortaklara"], ["Yarı yarıya", 0.5, "Kârın yarısı ortaklara"], ["Çoğunu dağıt", 0.75, "Cebin dolar, şirket yavaş büyür"]];
+/* başkanın kendi maaşı: katı, çalışanların morali (hedef puanı) */
+const SR_MK = [["Sembolik", 0.4, 3], ["Piyasa ayarında", 1, 0], ["Yüksek", 1.7, -5], ["Dudak uçuklatan", 2.8, -13]], SR_HUZUR = 0.35;
 const SR_BABA = { "iş insanı": ["gida", "tekstil", "teknoloji", "kozmetik", "lojistik"], "müteahhit": ["insaat"], "fabrika sahibi": ["gida", "tekstil", "mobilya", "kozmetik"], "otel sahibi": ["turizm"], "ihracatçı": ["tekstil", "gida", "mobilya", "lojistik"] };
 /* başkanın işi: iş listesinde görünmez */
 if (!MESLEKLER.some((m) => m.id === "sirbas")) MESLEKLER.push({ id: "sirbas", ad: "Şirket başkanı", eg: 9, gizli: 1, secim: 1, maas: 95000, un: ["Yönetim kurulu başkanı"], kurum: ["Aile şirketi"] });
-const SR_BMAAS = [45e3, 95e3, 190e3, 360e3, 700e3, 1.3e6];
+const SR_BMAAS = [60e3, 120e3, 190e3, 360e3, 700e3, 1.3e6];
 
 /* ================= küçük sorgular ================= */
 const srL = () => (S && S.varlik ? S.varlik.filter((v) => v.tip === "sirket") : []);
@@ -50,15 +52,19 @@ const srBasta = (v) => v.bas === "ben" && !v.vekil && S.yas >= 18 && !S.hapis &&
 const srTam = () => !!(S.is && S.is.id === "sirbas");
 const srKidem = (v) => Math.max(0, S.yas - (v.basYas == null ? S.yas : v.basYas));
 const srBenYt = (v) => kis(Math.round(22 + S.st.zeka * 0.36 + Math.min(20, srKidem(v) * 1.5) + S.egitim * 1.6 + (["isletme", "iktisat", "ekonomi"].includes(S.bolum) ? 6 : 0) + (v.haz || 0) * 0.12), 10, 97);
-const srBasYt = (v) => (srBasta(v) ? Math.round(srBenYt(v) * (srTam() ? 1 : 0.8)) : v.bas !== "ben" && v.bk ? v.bk.yt : 0);
+const srTamB = (v) => srTam() && S.is.sid === v.sid;
+const srBasYt = (v) => (srBasta(v) ? Math.round(srBenYt(v) * (srTamB(v) ? 1 : 0.8)) : v.bas !== "ben" && v.bk ? v.bk.yt : 0);
 function srYt(v, r) {
   const p = srRol(v, r);
   if (r === "gm") { const b = srBasYt(v), g = p ? p.yt : 0; return b || g ? kis(Math.max(b, g) + (b && g ? Math.min(b, g) * 0.08 : 0)) : 28; }
   return p ? kis(p.yt * (0.86 + kis(p.sad) / 700)) : 25;
 }
 const srAdil = (v, r, yt) => Math.round((SR_KAD[v.kad].maas * SR_ROL[r].kat * (0.62 + yt / 130)) / 500) * 500;
+const srBosK = (v) => (v.kad ? 0.022 : 0.014); // boş koltuğun cirodan götürdüğü
 const srBMaas = (v) => SR_BMAAS[v.kad];
-const srMaasY = (v) => (v.ekip.reduce((t, p) => t + p.maas, 0) + (srBasta(v) && srTam() ? S.is.maas : v.bas !== "ben" ? srBMaas(v) : 0)) * 15; // vergi ve primle on beş ay
+/* oyuncunun aylığı: tam zamanlı başkansa maaş, başka işi varsa daha küçük bir başkanlık ücreti */
+const srMaasim = (v) => Math.round((srBMaas(v) * SR_MK[v.mk == null ? 1 : v.mk][1]) / 500) * 500, srUcret = (v) => (!srBasta(v) || srTamB(v) ? 0 : Math.round((srMaasim(v) * SR_HUZUR) / 500) * 500);
+const srMaasY = (v) => (v.ekip.reduce((t, p) => t + p.maas, 0) + (srBasta(v) ? (srTamB(v) ? S.is.maas : srUcret(v)) : v.bas !== "ben" ? srBMaas(v) : 0)) * 15; // vergi ve primle on beş ay
 const srOrtKar = (v) => { const g = v.gecmis.slice(-3); return g.length ? g.reduce((t, x) => t + x.kar, 0) / g.length : 0; };
 const srToplam = (v) => Math.max(0, srBaz(v) * 0.22 + Math.max(0, srOrtKar(v)) * 2.4 + v.kasa - v.borc);
 const srDeg = (v) => (v.deger = Math.round((srToplam(v) * srHisse(v)) / 100));
@@ -76,7 +82,7 @@ const srNesil = (n) => ["", "Birinci", "İkinci", "Üçüncü", "Dördüncü", "
 
 /* ================= kuruluş ================= */
 function srYeni(o) {
-  const v = { tip: "sirket", sid: "s" + Math.random().toString(36).slice(2, 8), ad: o.ad, sek: o.sek, kur: o.kur == null ? srYil() : o.kur, bas: "ben", tb: srYil(), nes: 1, kad: o.kad || 0, ramp: 1, kasa: 0, borc: 0, itibar: 42, kalite: 48, moral: 60, pazar: 32, kol: [], ort: [], ekip: [], tem: 1, kriz: 0, tar: [], gecmis: [], not: [], toplam: 0, deger: 0, pn: 0, ...o.ek };
+  const v = { tip: "sirket", sid: "s" + Math.random().toString(36).slice(2, 8), ad: o.ad, sek: o.sek, kur: o.kur == null ? srYil() : o.kur, bas: "ben", tb: srYil(), nes: 1, kad: o.kad || 0, ramp: 1, kasa: 0, borc: 0, itibar: 42, kalite: 48, moral: 60, pazar: 32, kol: [], ort: [], ekip: [], tem: 2, s2: 1, kriz: 0, tar: [], gecmis: [], not: [], toplam: 0, deger: 0, pn: 0, ...o.ek };
   return v;
 }
 function srProf(v, rol, yt) { const cins = sans(0.5) ? "E" : "K", y = kis(Math.round(yt), 20, 96); return { id: ++v.pn, ad: adSec(cins), soyad: sec(SOYADLAR), cins, gor: gorunusUret(cins), dog: srYil() - rnd(30, 56), rol, yt: y, tav: kis(y + rnd(4, 18), 0, 98), sad: rnd(52, 76), maas: srAdil(v, rol, y), yil: 0 }; }
@@ -98,7 +104,7 @@ const srKabul = (v, k, rol) => kis(0.34 + (k.yakinlik - 40) / 90 + (!k.meslek ||
 /* ================= yönetime geçme ================= */
 function srIsim(v) { return v.ad; }
 /* başkanlık işini ver: yarı zamanlı iş dışındaki işini bırakır */
-function srIsAl(v) { if (S.is && S.is.id === "sirbas") { S.is.kurum = v.ad; S.is.sid = v.sid; S.is.maas = srBMaas(v); return; } if (S.is) isBirak(); const m = meslekBul("sirbas"); S.is = { id: m.id, unvan: m.un[0], kurum: v.ad, sid: v.sid, sv: 0, maas: srBMaas(v), perf: 60, yil: 0, yarim: false }; }
+function srIsAl(v) { if (S.is && S.is.id === "sirbas") { S.is.kurum = v.ad; S.is.sid = v.sid; S.is.maas = srMaasim(v); return; } if (S.is) isBirak(); const m = meslekBul("sirbas"); S.is = { id: m.id, unvan: m.un[0], kurum: v.ad, sid: v.sid, sv: 0, maas: srMaasim(v), perf: 60, yil: 0, yarim: false }; }
 function srBasKapat(v, neden) { const b = srBaskan(v); if (!b) return; v.tar.push({ ...srKimlik(b), bas: v.tb, son: srYil(), neden }); v.tar = v.tar.slice(-14); }
 /* k: "ben" | kişi | { ad, soyad, cins, gor, yt } (dışarıdan) */
 function srBasYap(v, k, neden, sus) {
@@ -114,7 +120,7 @@ const srPatron = () => aileBuyuk().find((p) => p.tip === "baba" && AL_PATRON.inc
 function asirKur(o = {}) {
   const p = o.p || srPatron(); if (!p) return null; const sek = sec(SR_BABA[p.meslek] || SR_BABA["iş insanı"]), y = srYil(), Q = SR_SEK[sek], r = Math.random(), kad = o.kad != null ? o.kad : r < 0.45 ? 1 : r < 0.86 ? 2 : 3;
   const dede = !o.yeni && kad >= 2 ? sans(0.75) : !o.yeni && sans(0.35), gen = o.yeni ? 1 : dede ? 2 : 1, pb = o.yeni ? y - rnd(3, 8) : y - rnd(6, Math.max(7, Math.min(24, p.yas - 24))), kur = dede ? pb - rnd(18, 34) : pb;
-  const v = srYeni({ ad: o.ad || `${S.soyad} ${sec([Q.ad, Q.ad, kad >= 3 ? "Holding" : Q.ad, "Kardeşler"])}`, sek, kad, kur, ek: { bas: "oteki", tb: pb, nes: gen, kalite: rnd(50, 66), moral: rnd(50, 68), pazar: rnd(44, 60), itibar: rnd(48, 66), borc: Math.round(SR_KAD[kad].ciro * rnd(2, 9) / 100), kasa: Math.round(SR_KAD[kad].ciro * rnd(2, 6) / 100) } });
+  const v = srYeni({ ad: o.ad || `${S.soyad} ${sec([Q.ad, Q.ad, kad >= 3 ? "Holding" : Q.ad, "Kardeşler"])}`, sek, kad, kur, ek: { bas: "oteki", tem: 1, tb: pb, nes: gen, kalite: rnd(50, 66), moral: rnd(50, 68), pazar: rnd(44, 60), itibar: rnd(48, 66), borc: Math.round(SR_KAD[kad].ciro * rnd(2, 9) / 100), kasa: Math.round(SR_KAD[kad].ciro * rnd(2, 6) / 100) } });
   v.bk = { ...srKimlik(p), kid: p.id, dog: y - p.yas, yt: rnd(54, 74) };
   if (dede) { const c = sans(0.8) ? "E" : "K"; v.tar.push({ ad: adSec(c), soyad: S.soyad, cins: c, gor: gorunusUret(c, p.gor), bas: kur, son: pb, neden: "emekli" }); }
   for (const rl of srRoller(v)) if (rl !== "gm" && sans(0.85)) { const q = srProf(v, rl, rnd(48, 68)); q.yil = rnd(1, 9); v.ekip.push(q); }
@@ -123,7 +129,9 @@ function asirKur(o = {}) {
 }
 /* yeni hayat ve eski kayıtlar: zengin, işi olan ailenin gerçek bir şirketi olsun */
 KUR_KANCA.push((s) => {
-  if (s !== S) return; for (const v of srL()) srDuzelt(v); if (s.asir) srDuzelt(s.asir);
+  if (s !== S) return; for (const v of srL()) { srDuzelt(v); if (!v.s2) {
+    v.s2 = 1; const n = v.bas === "ben" ? Math.round(v.gecmis.reduce((t, g) => t + (g.y > v.tb && g.kar > 0 ? g.kar * SR_TEM[v.tem][1] : 0), 0)) : 0;
+    if (n >= 1000) { /* v33'te ödenmeyen kâr payları kasaya döner */ v.kasa += n; srDeg(v); kayit(`${ek(v.ad, "in")} ödenmemiş kâr payları kasaya kondu: ${srTL(n)}. Şirket sayfasından kendine alabilirsin.`, "para"); } if (v.tem === 1) v.tem = 2; } } if (s.asir) srDuzelt(s.asir);
   if (s.asirB) return; s.asirB = 1; const ai = s.is && s.is.id === "aileis";
   if (!(s.nesil > 1 && !ai) && s.sinif === "varlikli" && aileBuyuk().length) { let p = srPatron(); if (!p && ai) { p = aileBuyuk()[0]; p.meslek = "iş insanı"; } if (p) { const v = asirKur({ p, ad: ai ? s.is.kurum : null }); if (v && ai) { s.is.sid = v.sid; } } }
 });
@@ -134,13 +142,14 @@ function srDuzelt(v) { for (const [a, b] of [["kol", []], ["ort", []], ["ekip", 
 function srYilHesap(v) {
   const K = SR_KAD[v.kad], Q = SR_SEK[v.sek], not = [], yon = (h, x, k = 0.34) => kis(Math.round(x + (h - x) * k + rnd(-3, 3)), 3, 100), gm = srYt(v, "gm"), u = srYt(v, "uretim"), s = srYt(v, "satis"), m = srYt(v, "mali"), ik = v.kad >= 1 ? srYt(v, "ik") : 52, ar = v.kad >= 2 ? srYt(v, "arge") : 50;
   if (!srBasta(v) && sans(0.3)) v.sonU = srYil(); const esk = srYil() - (v.sonU || v.tb) > 5; if (esk && (srYil() - (v.sonU || v.tb)) % 4 === 2) not.push("Ürünleriniz eskidi. Müşteriler yenisini rakipte buluyor.");
-  v.kalite = yon(18 + u * 0.44 + ar * 0.18 + gm * 0.1 - (esk ? 14 : 0), v.kalite); v.moral = yon(24 + ik * 0.4 + gm * 0.18 + (v.kriz ? -10 : 0), v.moral); v.pazar = yon(6 + s * 0.42 + v.kalite * 0.24 + v.itibar * 0.14 + gm * 0.08 - v.kad * 1.5 - (esk ? 14 : 0), v.pazar); v.itibar = yon(12 + v.kalite * 0.48 + v.moral * 0.22 + (v.kad > 2 ? 4 : 0), v.itibar);
+  v.kalite = yon(18 + u * 0.44 + ar * 0.18 + gm * 0.1 - (esk ? 14 : 0), v.kalite); v.moral = yon(24 + ik * 0.4 + gm * 0.18 + (v.kriz ? -10 : 0) + (srBasta(v) ? SR_MK[v.mk == null ? 1 : v.mk][2] : 0), v.moral); v.pazar = yon(6 + s * 0.42 + v.kalite * 0.24 + v.itibar * 0.14 + gm * 0.08 - v.kad * 1.5 - (esk ? 14 : 0), v.pazar); v.itibar = yon(12 + v.kalite * 0.48 + v.moral * 0.22 + (v.kad > 2 ? 4 : 0), v.itibar);
   let sok = 1; const az = 1 - Math.min(0.45, v.kol.length * 0.15), r = Math.random(); if (r < 0.13) { sok = 1.09 + Math.random() * 0.09; not.push(Q.iyi); } else if (r < 0.25) { sok = 1 - (0.08 + Math.random() * 0.12) * az; not.push(Q.kotu); }
   else if (r < 0.31) { sok = 1 - (0.22 + Math.random() * 0.2) * az * (1.25 - m / 200); not.push(sec(SR_AGIR)); v.agir = srYil(); }
   const tal0 = (0.5 + v.pazar / 108) * (0.87 + v.kalite / 380), tal = (tal0 > 1 ? 1 + (tal0 - 1) * 0.55 : tal0) * (1 + (Math.random() * 2 - 1) * Q.risk * az) * sok * (1 + 0.05 * v.kol.length) * (esk ? 0.95 : 1), ciro = srBaz(v) * tal, maas = srMaasY(v), sabit = 0.42, bos = srRoller(v).filter((q) => q !== "gm" && !srRol(v, q)).length;
-  const marj = K.brut + Q.marj + (m - 50) * 0.0009 + (u - 50) * 0.0008 + (gm - 50) * 0.0008 + (v.moral - 50) * 0.0006 + (v.kalite - 50) * 0.0004; let kar = ciro * (marj + sabit) - srBaz(v) * (sabit + bos * 0.022) - maas - v.borc * (0.13 - m * 0.0004);
+  const marj = K.brut + Q.marj + (m - 50) * 0.0009 + (u - 50) * 0.0008 + (gm - 50) * 0.0008 + (v.moral - 50) * 0.0006 + (v.kalite - 50) * 0.0004; let kar = ciro * (marj + sabit) - srBaz(v) * (sabit + bos * srBosK(v)) - maas - v.borc * (0.13 - m * 0.0004);
   if (!srRol(v, "mali") && sans(0.07)) { const n = srBaz(v) * 0.03; kar -= n; not.push(`Defterlere bakan kimse yoktu. Kasadan ${srTL(n)} eksildiği yıl sonunda anlaşıldı.`); }
-  const brutKar = kar; if (kar > 0) kar *= 0.75; const tem = kar > 0 && v.kriz < 2 ? kar * SR_TEM[v.tem][1] : 0; v.ciro = Math.round(ciro); v.kar = Math.round(kar); v.toplam += v.kar; v.kasa += kar - tem;
+  const brutKar = kar; if (kar > 0) kar *= 0.75; let tem = kar > 0 && v.kriz < 2 ? kar * SR_TEM[v.tem][1] : 0; v.ciro = Math.round(ciro); v.kar = Math.round(kar); v.toplam += v.kar; v.kasa += kar - tem;
+  /* koltukta başkası varken kasada biriken para da ortaklara dağıtılır */ if (S.asir !== v && !srBasta(v) && !v.kriz) { const x = Math.min(v.kasa * 0.5, (v.kasa - v.borc - srBaz(v) * 0.12) * 0.5); if (x > srBaz(v) * 0.003) { tem += x; v.kasa -= x; } }
   if (v.kasa < 0) { v.borc += -v.kasa * 1.02; v.kasa = 0; } v.kasa = Math.round(v.kasa); v.borc = Math.round(v.borc); v.ramp = Math.min(1, v.ramp + 0.15);
   v.gecmis = [...v.gecmis, { y: srYil(), ciro: v.ciro, kar: v.kar }].slice(-14); if (v.kar < 0) v.zar = (v.zar || 0) + 1; else v.zar = 0;
   const o = srOran(v); if (o > 0.8) v.kriz++; else if (o < 0.55 && v.kriz) v.kriz--;
@@ -161,16 +170,22 @@ function srEkipYil(v, not) {
 /* ---- yıl akışı: öncesi (hesap), gelir (temettü), sonrası (kriz ve koltuk) ---- */
 let srSon = [];
 ONCE_KANCA.push(() => {
-  srSon = []; if (S.is && S.is.id === "sirbas") { S.is.perf = Math.max(55, S.is.perf); const v = srL().find((q) => q.sid === S.is.sid); if (!v || v.bas !== "ben") isBirak(); else S.is.maas = srBMaas(v); }
-  for (const v of [...srL()]) { const o = srHisse(v), R = srYilHesap(v); v.not = R.not; srSon.push({ v, o, R }); if (srBasta(v)) v.haz = Math.max(0, (v.haz || 0) - 1); if (R.kar > 0 && v.bas === "ben") rozetVer("patron"); }
+  srSon = []; if (S.is && S.is.id === "sirbas") { S.is.perf = Math.max(55, S.is.perf); const v = srL().find((q) => q.sid === S.is.sid); if (!v || v.bas !== "ben") isBirak(); else S.is.maas = srMaasim(v); }
+  for (const v of [...srL()]) { const o = srHisse(v), R = srYilHesap(v); v.not = R.not; srSon.push({ v, o, R, u: srUcret(v) }); if (srBasta(v)) v.haz = Math.max(0, (v.haz || 0) - 1); if (R.kar > 0 && v.bas === "ben") rozetVer("patron"); }
   if (S.asir) { const v = S.asir, k = kisi(v.bk && v.bk.kid); if (k) v.bk.yt = kis(v.bk.yt + (k.yas < 58 ? rnd(0, 1) : -rnd(0, 1)), 20, 90); const R = srYilHesap(v); v.not = R.not; if (v.kad < 4 && v.kasa > SR_KAD[v.kad + 1].ciro * SR_YAT * 0.5 && v.pazar > 58 && !v.kriz && sans(0.35)) { srBuyut(v, Math.max(0, SR_KAD[v.kad + 1].ciro * SR_YAT - v.kasa)); kayit(`${v.ad} büyüdü: artık ${srKadAd(v).toLocaleLowerCase("tr")}.`, "iyi"); } if (v.kriz && v.borc > v.kasa) { const n = Math.min(v.kasa, v.borc); v.kasa -= n; v.borc -= n; } asirAkis(v, R); }
 });
-gelirKanca((f) => { let n = 0; const L = []; for (const { v, o, R } of srSon) { n += (R.tem * o) / 100; L.push(`${v.ad}: ciro ${srTL(R.ciro)}, ${R.kar >= 0 ? "net kâr" : "zarar"} ${srTL(Math.abs(R.kar))}.`); R.not.forEach((x) => kayit(`${v.ad}: ${x}`, "olay")); } return L.length ? { n: n * f, not: L.join(" ") } : null; }, "Şirketten temettün");
-YIL_KANCA.push(() => { for (const { v, R } of srSon) if (S.varlik.includes(v)) { if (R.bat) srBatti(v); else if (v.kriz && v.bas === "ben" && srBasta(v)) srKrizSor(v); else srYilOlay(v); } srSon = []; });
+gelirKanca((f) => {
+  let n = 0; const L = []; for (const { v, o, R, u } of srSon) {
+    const t = R.bat ? 0 : (R.tem * o) / 100; n += t; v.cep = { y: srYil(), t: Math.round(t), m: (srTamB(v) ? S.is.maas : u) * 12 };
+    L.push(`${v.ad}: ciro ${srTL(R.ciro)}, ${R.kar >= 0 ? "net kâr" : "zarar"} ${srTL(Math.abs(R.kar))}. ${t >= 1 ? `Kâr payı olarak cebine ${tl(t * f)} girdi.` : R.kar <= 0 ? "Bu yıl kâr payı yok." : v.kriz >= 2 ? "Borç alarmı yüzünden kâr dağıtılmadı." : v.tem ? "" : "Kâr dağıtılmadı, hepsi kasada kaldı."}`.trim()); R.not.forEach((x) => kayit(`${v.ad}: ${x}`, "olay"));
+  } return L.length ? { n: n * f, not: L.join(" ") } : null;
+}, "Şirketten kâr payın");
+gelirKanca((f) => { const n = srSon.reduce((t, x) => t + x.u * 12, 0); srSon = []; return n ? { n: n * f } : null; }, "Şirketten başkanlık ücretin");
+YIL_KANCA.push(() => { for (const { v, R } of srSon) if (S.varlik.includes(v)) { if (R.bat) srBatti(v); else if (v.kriz && v.bas === "ben" && srBasta(v)) srKrizSor(v); else srYilOlay(v); } /* srSon burada silinmez: gelir hesabı bundan sonra yapılır */ });
 
 /* ================= büyüme, para, ortaklar ================= */
 const srBuyutF = (v) => (v.kad < SR_KAD.length - 1 ? SR_KAD[v.kad + 1].ciro * SR_YAT : 0);
-function srBuyut(v, kredi) { const f = srBuyutF(v); v.borc += Math.round(kredi); v.kasa = Math.max(0, Math.round(v.kasa + kredi - f)); v.kad++; v.ramp = 0.55; v.pazar = kis(Math.round(v.pazar * 0.86)); v.moral = kis(v.moral - 2); if (S.is && S.is.sid === v.sid && S.is.id === "sirbas") S.is.maas = srBMaas(v); srDeg(v); }
+function srBuyut(v, kredi) { const f = srBuyutF(v); v.borc += Math.round(kredi); v.kasa = Math.max(0, Math.round(v.kasa + kredi - f)); v.kad++; v.ramp = 0.55; v.pazar = kis(Math.round(v.pazar * 0.86)); v.moral = kis(v.moral - 2); if (S.is && S.is.sid === v.sid && S.is.id === "sirbas") S.is.maas = srMaasim(v); srDeg(v); }
 /* hisse ekleme: aynı kişiye ait paylar birleşir */
 function srOrtEkle(v, o) { const e = v.ort.find((x) => (o.kid ? x.kid === o.kid : !x.kid && x.t === o.t && x.ad === o.ad)); if (e) e.o = Math.round((e.o + o.o) * 10) / 10; else v.ort.push({ ...o, o: Math.round(o.o * 10) / 10 }); v.ort = v.ort.filter((x) => x.o >= 0.1); }
 /* kişisel borç yüzünden haciz: şirket kapanmaz, hissenin bir bölümü satılır */
@@ -186,7 +201,7 @@ function srBatti(v) {
 function srKrizSor(v) {
   const T = srToplam(v), koy = Math.round(v.borc * 0.35), kucul = v.kad > 0; const s = [];
   s.push({ a: `Kendi cebinden ${srTL(koy)} koy`, d: `Nakdin ${tl(S.para)}`, kapali: S.para < koy * S.fiyat ? "Paran yetmiyor" : null, f: () => { para(-Math.round(koy * S.fiyat)); v.borc -= koy; v.kriz = Math.max(0, v.kriz - 1); srDeg(v); return { m: `Hesabındaki parayı şirkete aktardın. Banka müdürü o akşam ilk kez sana "geçmiş olsun" dedi.`, t: "iyi" }; } });
-  if (kucul) s.push({ a: "Küçül: fabrikanın bir kısmını sat", d: "İşten çıkarmalar olur", f: () => { const n = srBaz(v) * SR_YAT * 0.62; v.borc = Math.max(0, Math.round(v.borc - n)); v.kad--; v.ramp = 1; v.moral = kis(v.moral - 16); v.itibar = kis(v.itibar - 6); v.kriz = srOran(v) > 0.8 ? v.kriz : 0; for (const p of [...v.ekip]) if (SR_ROL[p.rol].kad > v.kad) srIstenAyir(v, p); if (S.is && S.is.id === "sirbas") S.is.maas = srBMaas(v); srDeg(v); st("mutluluk", -6); return { m: `Makineler tırlara yüklendi. Kapıda vedalaşırken herkesin elini tek tek sıktın. ${v.ad} artık ${srKadAd(v).toLocaleLowerCase("tr")}, ama ayakta.`, t: "olay" }; } });
+  if (kucul) s.push({ a: "Küçül: fabrikanın bir kısmını sat", d: "İşten çıkarmalar olur", f: () => { const n = srBaz(v) * SR_YAT * 0.62; v.borc = Math.max(0, Math.round(v.borc - n)); v.kad--; v.ramp = 1; v.moral = kis(v.moral - 16); v.itibar = kis(v.itibar - 6); v.kriz = srOran(v) > 0.8 ? v.kriz : 0; for (const p of [...v.ekip]) if (SR_ROL[p.rol].kad > v.kad) srIstenAyir(v, p); if (S.is && S.is.id === "sirbas") S.is.maas = srMaasim(v); srDeg(v); st("mutluluk", -6); return { m: `Makineler tırlara yüklendi. Kapıda vedalaşırken herkesin elini tek tek sıktın. ${v.ad} artık ${srKadAd(v).toLocaleLowerCase("tr")}, ama ayakta.`, t: "olay" }; } });
   if (srHisse(v) > 45) s.push({ a: "Yüzde yirmi beşini bir ortağa sat", d: "Para doğrudan borca gider", f: () => { const n = Math.max(srBaz(v) * SR_YAT * 0.3, (T + v.borc) * 0.25); srOrtEkle(v, { t: "ortak", ad: `${sec(SOYADLAR)} Yatırım`, o: 25 }); v.borc = Math.max(0, Math.round(v.borc - n)); v.kriz = Math.max(0, v.kriz - 1); srDeg(v); return { m: `Ortaklık sözleşmesini imzaladın. Yönetim masasında artık soyadı farklı biri de oturuyor.`, t: "olay" }; } });
   s.push({ a: "Mahkemeden konkordato iste", d: "Borcun bir bölümü silinir, adınız zedelenir", kapali: v.konk && srYil() - v.konk < 12 ? "Yakın zamanda kullandın" : null, f: () => { v.konk = srYil(); if (sans(0.55 + v.itibar / 300)) { v.borc = Math.round(v.borc * 0.62); v.itibar = kis(v.itibar - 16); v.pazar = kis(v.pazar - 6); v.kriz = Math.max(0, v.kriz - 1); srDeg(v); return { m: "Mahkeme süre verdi, bankalar borcun üçte birinden vazgeçti. Tedarikçiler artık peşin çalışıyor.", t: "olay" }; } v.itibar = kis(v.itibar - 10); return { m: "Mahkeme talebi reddetti. Haber akşam bültenine çıktı.", t: "kotu" }; } });
   s.push({ a: "Dişini sık, bekle", d: "Belki seneye düzelir", f: () => { st("mutluluk", -4); return "Işıkları erken söndürdünüz, çayı evden getirdiniz. Bu yıl da geçti."; } });
@@ -228,7 +243,7 @@ function isAktarBitir(T, c, eski) {
     if (dede && kr.length) { const h = srHisse(v); kr.forEach((k) => srOrtEkle(v, { t: "kisi", kid: k.id, ...srKimlik(k), o: h / (kr.length + 1) })); }
     if (v.bas === "ben") { v.tar.push({ ...srKimlik(eski), bas: v.tb, son: y, neden: "vefat" }); v.nes++; const k = T.baska && bul(T.baska.ad, T.baska.yas, ["kardes"]); if (k) srBasYap(v, k, "", 1); else koltuk = koltuk || v; v.tb = y; }
     else if (v.bk) { const r = cevir(v.bk); if (r === "ben") { v.bas = "ben"; v.bk = null; v.haz = Math.min(100, (v.haz || 0) + 40); srIsAl(v); } }
-    v.vekil = 0; if (v.bas === "ben" && S.yas < 18) { v.vekil = 1; if (!srRol(v, "gm")) v.ekip.push(srProf(v, "gm", rnd(56, 70))); }
+    delete v.cep; delete v.ck; delete v.krY; v.vekil = 0; if (v.bas === "ben" && S.yas < 18) { v.vekil = 1; if (!srRol(v, "gm")) v.ekip.push(srProf(v, "gm", rnd(56, 70))); }
     v.tar = v.tar.slice(-14); srDeg(v);
     kayit(v.bas !== "ben" ? `${ek(v.ad, "de")} yüzde ${NF1.format(srHisse(v))} hissen var. Şirketi ${v.bk.ad} yönetiyor.` : v.vekil ? `${v.ad} sana kaldı. Sen on sekizine basana kadar koltukta vekil genel müdür ${srRol(v, "gm").ad} oturacak.` : `${v.ad} artık senin. ${srNesil(v.nes)} kuşak başlıyor.`, "iyi");
   }
@@ -246,7 +261,7 @@ function srGmTut(v) { const e = srRol(v, "gm"); if (e && e.yt > 55) return; if (
 function srDevral(v, kim, neden) {
   const kr = canli("kardes").slice(0, 6), B = aileBuyuk(), dis = v.ort.reduce((t, o) => t + o.o, 0), bos = 100 - dis, be = B.length ? bos * 0.3 : 0, kal = bos - be, n = kr.length + 1; let ben = kal / n; if (kim === "ben" && n > 1) ben = Math.max(ben, Math.min(kal * 0.75, 51));
   if (be) { const p = B.find((q) => v.bk && q.id === v.bk.kid) || B[0]; srOrtEkle(v, { t: "kisi", kid: p.id, ...srKimlik(p), o: be }); } kr.forEach((k) => srOrtEkle(v, { t: "kisi", kid: k.id, ...srKimlik(k), o: (kal - ben) / kr.length }));
-  const p0 = v.bk && kisi(v.bk.kid); srBasYap(v, kim, neden); if (p0 && p0.canli) { delete p0.sir; p0.meslek = "emekli"; } v.nes++; if (S.asir === v) S.asir = null; if (S.is && S.is.sid === v.sid && S.is.id === "aileis" && kim === "ben") { v.haz = Math.min(100, (v.haz || 0) + 20 + S.is.sv * 12 + S.is.yil * 2); }
+  v.tem = 2; v.s2 = 1; const p0 = v.bk && kisi(v.bk.kid); srBasYap(v, kim, neden); if (p0 && p0.canli) { delete p0.sir; p0.meslek = "emekli"; } v.nes++; if (S.asir === v) S.asir = null; if (S.is && S.is.sid === v.sid && S.is.id === "aileis" && kim === "ben") { v.haz = Math.min(100, (v.haz || 0) + 20 + S.is.sv * 12 + S.is.yil * 2); }
   if (!S.varlik.includes(v)) S.varlik.push(v); srDeg(v); if (kim === "ben") rozetVer("aibaskan");
 }
 function srKoltukSor(v, neden) {
@@ -339,6 +354,7 @@ function srSayfasi(v) {
   if (v.kriz) ust += `<p class="not asr-kriz"><b>${v.kriz >= 3 ? "Son yıl." : "Borç alarmı."}</b> Borç şirketin taşıyabileceğinden fazla. ${v.kriz >= 3 ? "Bu yıl düzelmezse iflas eder." : "Düşmezse banka kapıya dayanır."}</p>`;
   if (ben && v.vekil) ust += `<p class="not">${S.yas < 18 ? "On sekizine basana kadar" : "Sen dönene kadar"} şirketi vekil genel müdür yönetiyor.</p>`;
   let g = `<div class="beden-kart"><div><span class="etiket">Yıllık ciro</span><b>${v.ciro != null || v.gecmis.length ? srTL(v.ciro != null ? v.ciro : v.gecmis[v.gecmis.length - 1].ciro) : "Yeni açıldı"}</b></div><div><span class="etiket">Net kâr</span><b class="${v.kar < 0 ? "kotu" : "iyi"}">${v.kar != null || v.gecmis.length ? srTL(v.kar != null ? v.kar : v.gecmis[v.gecmis.length - 1].kar) : "Yıl sonunda"}</b></div><div><span class="etiket">Kasa</span><b>${srTL(v.kasa)}</b></div><div><span class="etiket">Borç</span><b class="${v.kriz ? "kotu" : ""}">${srTL(v.borc)}</b></div></div>`;
+  if (!asir) g += srKazanc(v, yet) + "<h3>Şirketin durumu</h3>";
   g += srGos("Ürün kalitesi", v.kalite) + srGos("Pazar payı", v.pazar) + srGos("Çalışan morali", v.moral) + srGos("İtibar", v.itibar) + karGrafik(v);
   g += mal(srYuz(bs, 42, ben ? S.yas : srYil() - v.bk.dog), esc(`${bs.ad} ${bs.soyad}`), `Başkan, ${v.tb} yılından beri${ben ? "" : v.bk.kid && kisi(v.bk.kid) ? `. ${iliskiAd(kisi(v.bk.kid))}` : v.bk.bag ? `. ${v.bk.bag}` : ""}`);
   if (!asir) g += mal(snSimge("cuzdan"), "Senin payın", `Yüzde ${NF1.format(H)} hisse`, tl(v.deger * S.fiyat));
@@ -348,10 +364,32 @@ function srSayfasi(v) {
   return { b: v.ad, cls: "sn-sf asr-say", h: `${snFoto(P)}<div class="sf-kart">${ust}${sekmeli("sirket", "", L, 99)}</div>`, bagla: (el) => { const f = snSayfaBagla({ ad: "sirket" + v.sid, P, ust: 118, alt: `${v.ad} ve ailen` }); if (f) f(el); if (v.tar.length && b3Var()) b3SvgHazir(() => v.tar.slice(-3).map((t) => avatar(t.gor, 62, t.cins, { bg: "#cfc7b8" })).join(""), 1).catch(() => {}); } };
 }
 const srBu = (v, k) => S.bu[`sr${k}${v.sid}`], srIs = (v, k) => (S.bu[`sr${k}${v.sid}`] = 1);
+/* kasadan alınabilecek: bir aylık işletme parası ve bu yıl çekilen kredi kasada kalır */
+const srCek = (v) => (v.kriz ? 0 : Math.max(0, Math.floor(v.kasa - srBaz(v) * 0.015 - (v.krY && v.krY.y === srYil() ? v.krY.n : 0))));
+function srCekSor(v) {
+  const c = srCek(v), H = srHisse(v), ort = v.ort.filter((o) => o.o > 0).length, yuv = (n) => { const b = 10 ** Math.max(3, Math.floor(Math.log10(Math.max(1, n))) - 2); return Math.floor(n / b) * b; };
+  sor({ b: "Kasadan para al", m: `Kasada ${srTL(v.kasa)} var. ${ort ? `Payın yüzde ${NF1.format(H)}; ortaklar da kendi paylarını alır.` : "Şirketin tamamı senin, alınan para olduğu gibi sana geçer."} Kasa boşalırsa büyümek ve kötü yılı atlatmak zorlaşır.`, s: [0.25, 0.5, 1].map((o) => yuv((c * o * H) / 100)).filter((n, i, L) => n > 0 && L.indexOf(n) === i).map((ben) => { const n = Math.min(c, Math.round((ben * 100) / H)); return { a: `${tl(ben * S.fiyat)} al`, d: `Kasada ${srTL(v.kasa - n)} kalır`, f: () => {
+    const b = n > c * 0.8; v.kasa -= n; para(Math.round(ben * S.fiyat)); v.ck = { y: srYil(), n: (v.ck && v.ck.y === srYil() ? v.ck.n : 0) + ben }; for (const x of v.ort) { const k = x.kid && kisi(x.kid); if (k) yakin(k, 2); } if (b) srEt(v, { moral: -3 }); srDeg(v);
+    return { m: `${ek(v.ad, "in")} kasasından hesabına ${tl(ben * S.fiyat)} geçti.${ort ? ` Ortaklara da ${srTL(n - ben)} dağıtıldı.` : ""}${b ? " Muhasebeci boş kasaya bakıp bir şey demedi." : ""}`, t: "para" };
+  } }; }).concat([{ a: "Vazgeç" }]) });
+}
+/* genel sekmesinin başı: şirket sana ne kazandırıyor */
+function srKazanc(v, yet) {
+  const c = v.cep, cek = srCek(v), H = srHisse(v), tam = srTamB(v), ay = tam ? S.is.maas : srUcret(v), L = [], bos = yet ? srRoller(v).filter((q) => q !== "gm" && !srRol(v, q)).length : 0, ck = v.ck && v.ck.y === srYil() ? v.ck.n : 0;
+  let h = `<h3>Sana kazandırdığı</h3><div class="beden-kart"><div><span class="etiket">Geçen yıl cebine</span><b class="iyi">${c ? tl((c.t + c.m) * S.fiyat) : "Yıl sonunda"}</b></div><div><span class="etiket">${tam || !yet ? "Aylık maaşın" : "Başkanlık ücretin"}</span><b>${ay ? tl(ay * S.fiyat) : "Yok"}</b></div></div>`;
+  if (c) h += `<p class="not">${tl(c.t * S.fiyat)} kâr payı${c.m ? `, ${tl(c.m * S.fiyat)} ${tam ? "maaş" : "ücret"}` : ""}.${ck ? ` Bu yıl kasadan ${tl(ck * S.fiyat)} aldın.` : ""}</p>`; else if (ck) h += `<p class="not">Bu yıl kasadan ${tl(ck * S.fiyat)} aldın.</p>`;
+  if (bos) h += `<p class="not asr-kriz"><b>${bos} koltuk boş.</b> Boş her müdürlük yılda ${srTL(srBaz(v) * srBosK(v))} kâr kaybettiriyor. Ekip bölümünden birini bul.</p>`;
+  if (yet) {
+    L.push(satir({ sol: snSimge("cuzdan"), a: "Kasadan para al", d: cek > 0 ? `En çok ${tl(((cek * H) / 100) * S.fiyat)} alabilirsin` : "Kârdan kasada kalan parayı kendine al", kapali: v.kriz ? "Borç alarmı varken alınmaz" : cek < srBaz(v) * 0.001 ? "Kasada ayıracak para yok" : null, f: () => srCekSor(v) }));
+    L.push(satir({ a: "Kâr payı", d: `${SR_TEM[v.tem][0]}. ${SR_TEM[v.tem][2]}`, f: () => sor({ b: "Kâr payı", m: "Her yıl kârın ne kadarı ortaklara dağıtılsın?", s: SR_TEM.map(([a, , d], i) => ({ a: `${a}${i === v.tem ? " (şimdiki)" : ""}`, d, f: () => { v.tem = i; return `Kâr payı kararı deftere geçti: ${a.toLocaleLowerCase("tr")}.`; } })) }) }));
+    const mk = v.mk == null ? 1 : v.mk; L.push(satir({ a: "Maaşını belirle", d: `${SR_MK[mk][0]}${tam ? "" : ". Başka işin olduğu için bir bölümünü alırsın"}`, f: () => sor({ b: "Kendi maaşın", m: "Maaş şirketin kasasından çıkar. Çok yükselirse çalışanların morali düşer.", s: SR_MK.map(([a, x], i) => ({ a: `${a}${i === mk ? " (şimdiki)" : ""}`, d: `Ayda ${tl(Math.round((srBMaas(v) * x * (tam ? 1 : SR_HUZUR)) / 500) * 500 * S.fiyat)}`, f: () => { v.mk = i; if (srTamB(v)) S.is.maas = srMaasim(v); return i > mk && i > 1 ? `Yeni maaşın ${tl((tam ? S.is.maas : srUcret(v)) * S.fiyat)}. Haber yemekhaneye senden önce indi.` : `Yeni maaşın ${tl((tam ? S.is.maas : srUcret(v)) * S.fiyat)}.`; } })) }) }));
+  } else if (v.bas !== "ben" && v.tem < 3 && S.yas >= 18 && !S.hapis) L.push(satir({ a: "Daha çok kâr payı iste", d: `Şu an: ${SR_TEM[v.tem][0].toLocaleLowerCase("tr")}`, kapali: srBu(v, "kp") ? "Bu yıl istedin" : null, f: () => yap(() => { srIs(v, "kp"); const p = v.bk && kisi(v.bk.kid); if (sans(0.25 + (p ? p.yakinlik / 170 : 0.15) + H / 300)) { v.tem++; return { m: `${v.bk.ad} hesap makinesini önüne çekti, sonra başını salladı. Artık kârın daha büyük bir bölümü ortaklara dağıtılacak.`, t: "iyi" }; } if (p) yakin(p, -2); return `${v.bk.ad} "Önce makineleri yenileyelim" dedi. Bu yıl değişen bir şey yok.`; }) }));
+  return h + (L.length ? `<div class="asr-kz">${bolumHam("", L.join(""))}</div>` : "");
+}
 /* genel sekmesindeki işler: şirketin başındayken */
 function srSahipIs(v) {
   const L = [satir({ a: "Yönetim kurulunu topla", d: "Müdürler önerilerini getirir, sen karar verirsin", kapali: srBu(v, "k") || S.bu["srk" + v.sid] ? "Bu yıl toplandınız" : !v.ekip.length ? "Önce en az bir müdür bul" : null, f: () => { srKurul(v); } })];
-  if (!srTam()) L.push(satir({ a: "Tam zamanlı başına geç", d: S.is ? `${S.is.unvan} işini bırakırsın` : `Aylık ${tl(srBMaas(v) * S.fiyat)} başkan maaşı`, f: () => yap(() => { srIsAl(v); return { m: `Artık bütün günün ${ek(v.ad, "de")}. Çaycı ilk sabah şekerini sordu, ikinci sabah sormadı.`, t: "iyi" }; }) }));
+  if (!srTamB(v)) L.push(satir({ a: "Tam zamanlı başına geç", d: `${S.is ? `${S.is.unvan} işini bırakırsın. ` : ""}Aylık maaşın ${tl(srMaasim(v) * S.fiyat)} olur`, f: () => yap(() => { srIsAl(v); return { m: `Artık bütün günün ${ek(v.ad, "de")}. Çaycı ilk sabah şekerini sordu, ikinci sabah sormadı.`, t: "iyi" }; }) }));
   L.push(satir({ a: "Fabrikayı gez, çalışanlarla konuş", d: "Moral yükselir, sorunları ilk ağızdan duyarsın", kapali: srBu(v, "gez") ? "Bu yıl gezdin" : null, f: () => yap(() => { srIs(v, "gez"); srEt(v, { moral: 6, kalite: 2 }); return sec(["Gece vardiyasında çay içtin. Usta, on yıldır söylediği arızayı nihayet birine anlatabildi.", "Depoda bir saat koli taşıdın. Kimse bir şey demedi ama ertesi gün herkes selam verdi.", "Yemekhanede sıraya girdin. Aşçı mercimeği iki kepçe koydu."]); }) }));
   const cu = canli("cocuk").filter((c) => c.yas >= 5 && c.yas < 18 && !v.vh); if (v.vh) { const c = kisi(v.vh.id); if (c) L.push(satir({ a: `${ek(c.ad, "i")} yanına al`, d: `Veliahdın. Hazırlığı ${Math.round(v.vh.y)}/100`, kapali: srBu(v, "vh") ? "Bu yıl götürdün" : v.vh.y >= 100 ? "Hazır" : null, f: () => yap(() => { srIs(v, "vh"); v.vh.y = Math.min(100, v.vh.y + rnd(9, 15) + (c.zeka > 65 ? 4 : 0)); yakin(c, 4); return c.yas < 12 ? `${c.ad} bütün gün döner sandalyede döndü, sonra "Bu tabelada neden bizim adımız var?" diye sordu.` : `${c.ad} toplantıda köşede oturdu, akşam yemeğinde üç soru sordu. Üçü de iyi soruydu.`; }) })); } else if (cu.length) L.push(satir({ a: "Çocuklarını şirkete getir", d: "Makineleri, depoyu görsünler", kapali: srBu(v, "ck") ? "Bu yıl getirdin" : null, f: () => yap(() => { srIs(v, "ck"); cu.forEach((c) => yakin(c, 4)); srEt(v, { moral: 2 }); return `${cu.map((c) => c.ad).join(" ve ")} forklift sürmek istedi. Müdür direksiyona oturttu, anahtarı cebine koydu.`; }) }));
   return bolum("Bu yıl", L.join(""));
@@ -404,10 +442,9 @@ function srKararSek(v) {
   if (f) { const kr = Math.min(lim, Math.max(0, f - v.kasa)), ek0 = f - v.kasa - kr; L.push(satir({ a: `Büyüt: ${v.kad + 1 < 2 ? SR_SEK[v.sek].k[v.kad + 1] : SR_KAD[v.kad + 1].ad}`, d: `Yatırım ${srTL(f)}${kr > 0 ? `, ${srTL(kr)} kısmı krediyle` : ", hepsi kasadan"}`, kapali: ek0 > 0 ? `${srTL(ek0)} daha gerekiyor` : v.pazar < 45 ? "Önce pazar payını 45'e çıkar" : v.kriz ? "Borç alarmı varken olmaz" : v.ramp < 1 ? "Son yatırım henüz tam çalışmıyor" : null, f: () => sor({ b: "Büyük yatırım", m: `${v.ad} artık ${(v.kad + 1 < 2 ? SR_SEK[v.sek].k[v.kad + 1] : SR_KAD[v.kad + 1].ad).toLocaleLowerCase("tr")} olacak. Yatırım ${srTL(f)}.${kr > 0 ? ` Bankaya ${srTL(kr)} borçlanacaksınız.` : ""}`, s: [{ a: "İmzala", ana: true, f: () => { srBuyut(v, kr); st("mutluluk", 7); if (v.kad >= 4) rozetVer("holding"); return { b: "Kurdele kesildi", m: `${v.ad} artık ${srKadAd(v).toLocaleLowerCase("tr")}. Açılışta makası sana uzattılar; yanında ${canli("es")[0] ? canli("es")[0].ad : canli("cocuk")[0] ? canli("cocuk")[0].ad : "eski ustabaşı"} vardı.`, t: "iyi" }; } }, { a: "Henüz değil" }] }) })); }
   L.push(y(0.02, "urun", "Yeni ürün geliştir", "Kalite artar", () => { v.sonU = srYil(); const a = v.kad >= 2 ? srYt(v, "arge") : srYt(v, "uretim"), u = sec(SR_SEK[v.sek].u), ok = sans(0.35 + a / 170); srEt(v, { kalite: ok ? 7 : 2, pazar: ok ? 5 : 0, itibar: ok ? 3 : 0 }); return ok ? { m: `Yeni ürün çıktı: ${u}. İlk ay sipariş telefonları susmadı.`, t: "iyi" } : `Yeni ürün çıktı: ${u}. Müşteriler biraz mesafeli.`; }), y(0.02, "rek", "Reklam kampanyası", "Pazar payı ve itibar artar", () => { srEt(v, { pazar: 6, itibar: 4 }); return "Şehrin girişindeki panoda artık sizin adınız var."; }), y(0.012, "prim", "Çalışanlara prim dağıt", "Moral artar", () => { srEt(v, { moral: 11 }); return "Primler bayramdan önce yattı. Servis otobüsünde türkü söylenmiş."; }), y(0.008, "hay", "Bölgene yatırım yap", "Okul, burs, park. İtibar artar", () => { srEt(v, { itibar: 8, moral: 2 }); S.karma += 5; return sec([`${v.ad} Ortaokulu'nun kapısını sen açtın. Müdür adını yanlış okudu, kimse düzeltmedi.`, "Kırk öğrenciye burs verdiniz. Biri teşekkür mektubunda fabrikada çalışmak istediğini yazmış."]); }));
   if (v.kad >= 2 && v.kol.length < 4) L.push(satir({ a: "Yeni bir sektöre gir", d: `${srTL(B * 0.09)}. Ciro büyür, kötü yıllar yumuşar`, kapali: v.kasa < B * 0.09 ? "Kasada para yok" : srBu(v, "kol") ? "Bu yıl girdin" : null, f: () => sor({ b: "Yeni sektör", m: "Hangi alana girelim?", s: Object.keys(SR_SEK).filter((q) => q !== v.sek && !v.kol.includes(q)).sort(() => Math.random() - 0.5).slice(0, 4).map((q) => ({ a: SR_SEK[q].ad, f: () => { srIs(v, "kol"); v.kasa -= Math.round(B * 0.09); v.kol.push(q); srDeg(v); return { m: `${v.ad} artık ${SR_SEK[q].ad.toLocaleLowerCase("tr")} işinde de var.`, t: "iyi" }; } })) }) }));
-  const kd = Math.min(lim, B * 0.1); G.push(satir({ a: "Kredi çek", d: `${srTL(kd)} kasaya girer`, kapali: kd < B * 0.01 ? "Bankalar daha fazla vermiyor" : null, f: () => yap(() => { v.borc += Math.round(kd); v.kasa += Math.round(kd); srDeg(v); return `Banka ${srTL(kd)} krediyi onayladı.`; }) }));
+  const kd = Math.min(lim, B * 0.1); G.push(satir({ a: "Kredi çek", d: `${srTL(kd)} kasaya girer`, kapali: kd < B * 0.01 ? "Bankalar daha fazla vermiyor" : null, f: () => yap(() => { v.borc += Math.round(kd); v.kasa += Math.round(kd); v.krY = { y: srYil(), n: (v.krY && v.krY.y === srYil() ? v.krY.n : 0) + Math.round(kd) }; srDeg(v); return `Banka ${srTL(kd)} krediyi onayladı.`; }) }));
   const od = Math.min(v.kasa, v.borc); if (v.borc > 0) G.push(satir({ a: "Borç öde", d: `${srTL(od)} kapanır`, kapali: od < 1000 ? "Kasada para yok" : null, f: () => yap(() => { v.kasa -= od; v.borc -= od; srDeg(v); return v.borc < 1 ? { m: "Son taksit de ödendi. Muhasebe bir pasta aldı.", t: "iyi" } : `${srTL(od)} borç ödendi.`; }) }));
   G.push(satir({ a: "Kendi cebinden para koy", d: `Nakdin ${tl(S.para)}`, kapali: S.para < fx(100000) ? "Paran yetmiyor" : null, f: () => sor({ b: "Sermaye koy", m: "Şirkete ne kadar aktaralım?", s: [0.1, 0.25, 0.5, 0.9].map((o) => Math.floor((S.para * o) / 1e4) * 1e4).filter((n) => n >= 1e4).map((n) => ({ a: tl(n), f: () => { para(-n); v.kasa += Math.round(n / S.fiyat); srDeg(v); return `${tl(n)} şirket kasasına geçti.`; } })).concat([{ a: "Vazgeç" }]) }) }));
-  G.push(satir({ a: "Kâr dağıtımı", d: `${SR_TEM[v.tem][0]}. ${SR_TEM[v.tem][2]}`, f: () => sor({ b: "Kâr dağıtımı", m: "Her yıl kârın ne kadarı ortaklara dağıtılsın?", s: SR_TEM.map(([a, , d], i) => ({ a: `${a}${i === v.tem ? " (şimdiki)" : ""}`, d, f: () => { v.tem = i; return `Kâr payı kararı deftere geçti: ${a.toLocaleLowerCase("tr")}.`; } })) }) }));
   const H = srHisse(v), T = srToplam(v); O.push(satir({ a: "Hissenin beşte birini sat", d: `Yaklaşık ${srTL((T * H * 0.2 * 0.9) / 100)}, senin hesabına`, kapali: H < 10 ? "Payın zaten az" : null, f: () => sor({ b: "Hisse sat", m: `Payının beşte biri bir yatırımcıya geçecek. Yüzde ${NF1.format(H * 0.8)} sende kalır.`, s: [{ a: "Sat", f: () => srHisseSat(v, 20) }, { a: "Vazgeç", ana: true }] }) }));
   if (v.kad >= 3 && !v.halka) O.push(satir({ a: "Halka arz et", d: `Yüzde 25 borsada satılır, ${srTL(T * 0.3)} kasaya girer`, kapali: v.itibar < 55 ? "İtibarın en az 55 olmalı" : H < 40 ? "Payın yetmiyor" : null, f: () => sor({ b: "Halka arz", m: "Şirketin bir bölümünü herkes alabilecek. Kararlarını artık gazeteler de konuşacak.", s: [{ a: "Gongu çal", ana: true, f: () => { const o = 25; v.ort.forEach((x) => (x.o = Math.round(x.o * (100 - o)) / 100)); srOrtEkle(v, { t: "halk", ad: "Borsadaki yatırımcılar", o }); v.kasa += Math.round(T * 0.3); v.halka = srYil(); srEt(v, { itibar: 8, pazar: 4 }); st("mutluluk", 8); rozetVer("gong"); return { b: "Gong çaldı", m: `${v.ad} artık borsada. Gongu çaldığında ekranda soyadın kayıyordu.`, t: "iyi" }; } }, { a: "Vazgeç" }] }) }));
   v.ort.filter((o) => o.t !== "halk").slice(0, 5).forEach((o) => { const k = o.kid && kisi(o.kid), n = Math.round(T * (o.o / 100) * (k ? 1.05 : 1.2) * S.fiyat); O.push(satir({ a: `${o.ad} payını satın al`, d: `Yüzde ${NF1.format(o.o)}, ${tl(n)}`, kapali: S.para < n ? "Paran yetmiyor" : srBu(v, "ha" + o.ad) ? "Bu yıl sordun" : null, f: () => yap(() => { srIs(v, "ha" + o.ad); if (k && !sans(0.3 + k.yakinlik / 160)) { yakin(k, -3); return `${k.ad} "Bu hisse bana kaldı, bende kalsın" dedi.`; } para(-n); v.ort = v.ort.filter((x) => x !== o); srDeg(v); if (k) yakin(k, 3); return { m: `Yüzde ${NF1.format(o.o)} pay da sana geçti. Artık yüzde ${NF1.format(srHisse(v))} senin.`, t: "iyi" }; }) })); });

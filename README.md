@@ -113,7 +113,7 @@ telefonun ana ekranına eklenebilir ve internetsiz de çalışır.
   Sanatçıların hepsi kurgudur. Hareketi azalt ayarında ritim yerine seçim gelir.
 - **Aile şirketi:** zengin aileler çoğunlukla bir şirketle gelir; 23 yaşından sonra başına geçmeyi isteyebilir ya da kendi şirketini
   dokuz işten birinde kurabilirsin. Müdürlüklere ailenden kişileri ya da dışarıdan uzmanları alır, maaşlarını belirler, kredi çeker,
-  yeni ürün çıkarır, atölyeden holdinge büyürsün. Veliahdını seçersin; ölünce şirket, ortakları ve çalışanlarıyla sonraki kuşağa kalır.
+  yeni ürün çıkarır, atölyeden holdinge büyürsün. Her yıl maaş ve kâr payı alır, kasadan kendine para çekersin. Veliahdını seçersin; ölünce şirket, ortakları ve çalışanlarıyla sonraki kuşağa kalır.
   Kötü yönetilirse batar, batmadıkça nesiller boyu sürer.
 - **Miras paylaşımı:** anne babadan ev, tarla, para, borç ve yadigâr kalır; kardeşlerine teklif götürür, arabulucu tutar, dava
   açar, payını bırakır ya da mirası reddedersin. Tarlayı ortakçıya verebilir veya kendin ekebilirsin.
